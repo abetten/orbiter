@@ -115,6 +115,7 @@ create_graph_description::create_graph_description()
 	//std::string orbital_graph_group;
 	orbital_graph_orbit_idx = 0;
 
+
 	f_collinearity_graph = false;
 	//std::string collinearity_graph_matrix;
 
@@ -533,13 +534,18 @@ void create_graph_description::print()
 		cout << "-non_attacking_queens_graph " << non_attacking_queens_graph_n << endl;
 	}
 	if (f_subset) {
-		cout << "-subset " << subset_label << " " << subset_label_tex << " " << subset_text << endl;
+		cout << "-subset " << subset_label << " "
+				<< subset_label_tex << " "
+				<< subset_text << endl;
 	}
 	if (f_disjoint_sets_graph) {
-		cout << "-disjoint_sets_graph " << disjoint_sets_graph_fname << endl;
+		cout << "-disjoint_sets_graph "
+				<< disjoint_sets_graph_fname << endl;
 	}
 	if (f_orbital_graph) {
-		cout << "-orbital_graph " << orbital_graph_group << " " << orbital_graph_orbit_idx << endl;
+		cout << "-orbital_graph "
+				<< orbital_graph_group << " "
+				<< orbital_graph_orbit_idx << endl;
 	}
 	if (f_collinearity_graph) {
 		cout << "-collinearity_graph "

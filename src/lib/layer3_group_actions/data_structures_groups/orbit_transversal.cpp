@@ -200,7 +200,9 @@ void orbit_transversal::read_from_file(
 				0 /* verbose_level */);
 		
 		set = NEW_lint(Set_sizes[i]);
+
 		Lint_vec_copy(Sets[i], set, Set_sizes[i]);
+
 		Reps[i].init_everything(
 				A, A2, set, Set_sizes[i],
 				gens,

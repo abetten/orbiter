@@ -485,7 +485,7 @@ void easy_BMP_interface::random_noise_in_bitmap_file(
 	int f_v = (verbose_level >= 1);
 
 	if (f_v) {
-		cout << "graphical_output::random_noise_in_bitmap_file" << endl;
+		cout << "easy_BMP_interface::random_noise_in_bitmap_file" << endl;
 	}
 	orbiter_kernel_system::file_io Fio;
 
@@ -498,18 +498,28 @@ void easy_BMP_interface::random_noise_in_bitmap_file(
 	H = image.TellHeight();
 	W = image.TellWidth();
 
-	cout << "image size H=" << H << " W=" << W << endl;
-
+	if (f_v) {
+		cout << "easy_BMP_interface::random_noise_in_bitmap_file "
+				"image size H=" << H << " W=" << W << endl;
+	}
 
 	for (i = 0; i < H; i++) {
 		for (j = 0; j < W; j++) {
+
 			RGBApixel pix, pix1;
 
 			pix = image.GetPixel(j, i);
-			cout << i << " : " << j << " : " << (int) pix.Blue << "," << (int) pix.Green << "," << (int) pix.Red << endl;
+
+			if (f_v) {
+				cout << "easy_BMP_interface::random_noise_in_bitmap_file "
+						<< i << " : " << j << " : " << (int) pix.Blue << ","
+						<< (int) pix.Green << "," << (int) pix.Red
+						<< endl;
+			}
 
 
 			r = Os.random_integer(probability_denominator);
+
 			if (r < probability_numerator) {
 
 				c = Os.random_integer(256);
@@ -552,7 +562,10 @@ void easy_BMP_interface::random_noise_in_bitmap_file_burst(
 	H = image.TellHeight();
 	W = image.TellWidth();
 
-	cout << "image size H=" << H << " W=" << W << endl;
+	if (f_v) {
+		cout << "easy_BMP_interface::random_noise_in_bitmap_file_burst "
+				"image size H=" << H << " W=" << W << endl;
+	}
 
 	probability_denominator *= burst_length_max * 2;
 
@@ -561,7 +574,12 @@ void easy_BMP_interface::random_noise_in_bitmap_file_burst(
 			RGBApixel pix, pix1;
 
 			pix = image.GetPixel(j, i);
-			cout << i << " : " << j << " : " << (int) pix.Blue << "," << (int) pix.Green << "," << (int) pix.Red << endl;
+			if (f_v) {
+				cout << "easy_BMP_interface::random_noise_in_bitmap_file_burst "
+					<< i << " : " << j << " : " << (int) pix.Blue << ","
+					<< (int) pix.Green << "," << (int) pix.Red
+					<< endl;
+			}
 
 
 			r = Os.random_integer(probability_denominator);
@@ -594,7 +612,8 @@ void easy_BMP_interface::random_noise_in_bitmap_file_burst(
 
 
 std::vector<int> get_color_grayscale(
-		int bit_depth, int max_value, int loopCount, int f_invert_colors, int verbose_level)
+		int bit_depth, int max_value, int loopCount, int f_invert_colors,
+		int verbose_level)
 {
 	//int f_v = (verbose_level >= 1);
 	int r, g, b;

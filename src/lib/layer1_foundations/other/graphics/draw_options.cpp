@@ -66,6 +66,12 @@ draw_options::draw_options()
 	f_node_color = false;
 	node_color_value = 1;
 
+	f_node_color_offset = false;
+	node_color_offset_value = 0;
+
+	f_edge_color_offset = false;
+	edge_color_offset_value = 0;
+
 	f_select_layers = false;
 	//select_layers = NULL;
 	nb_layer_select = 0;
@@ -270,6 +276,20 @@ int draw_options::read_arguments(
 				cout << "-node_color " << node_color_value << endl;
 			}
 		}
+		else if (ST.stringcmp(argv[i], "-node_color_offset") == 0) {
+			f_node_color_offset = true;
+			node_color_offset_value = ST.strtoi(argv[++i]);
+			if (f_v) {
+				cout << "-node_color_offset " << node_color_offset_value << endl;
+			}
+		}
+		else if (ST.stringcmp(argv[i], "-edge_color_offset") == 0) {
+			f_edge_color_offset = true;
+			edge_color_offset_value = ST.strtoi(argv[++i]);
+			if (f_v) {
+				cout << "-edge_color_offset " << edge_color_offset_value << endl;
+			}
+		}
 		else if (ST.stringcmp(argv[i], "-select_layers") == 0) {
 			f_select_layers = true;
 			select_layers.assign(argv[++i]);
@@ -411,6 +431,12 @@ void draw_options::print()
 	if (f_node_color) {
 		cout << "-node_color " << node_color_value << endl;
 	}
+	if (f_node_color_offset) {
+		cout << "-node_color_offset " << node_color_offset_value << endl;
+	}
+	if (f_edge_color_offset) {
+		cout << "-edge_color_offset " << edge_color_offset_value << endl;
+	}
 	if (f_select_layers) {
 		cout << "select_layers=" << select_layers << endl;
 	}
@@ -521,7 +547,15 @@ std::string draw_options::stringify()
 	if (f_show_colors) {
 		s += " -show_colors ";
 	}
-
+	if (f_node_color) {
+		s += " -node_color " + std::to_string(node_color_value) + " ";
+	}
+	if (f_node_color_offset) {
+		s += " -node_color_offset " + std::to_string(node_color_offset_value) + " ";
+	}
+	if (f_edge_color_offset) {
+		s += " -edge_color_offset " + std::to_string(edge_color_offset_value) + " ";
+	}
 #if 0
 	if (f_select_layers) {
 		cout << "select_layers=" << select_layers << endl;

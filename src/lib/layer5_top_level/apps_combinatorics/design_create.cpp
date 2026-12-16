@@ -94,7 +94,12 @@ void design_create::init(
 				cout << "please use option -field <label> to specify the field" << endl;
 				exit(1);
 			}
-			create_design_PG_2_q(Design_object->F, Design_object->set, Design_object->sz, Design_object->k, verbose_level);
+			create_design_PG_2_q(
+					Design_object->F,
+					Design_object->set,
+					Design_object->sz,
+					Design_object->k,
+					verbose_level);
 
 			Design_object->f_has_set = true;
 
@@ -973,10 +978,11 @@ void design_create::init(
 			cout << "design_create::init "
 					"before PCG.get_whole_orbit" << endl;
 		}
-
 		PCG.get_whole_orbit(
-				Design_object->k, local_idx,
-			Blocks, orbit_length, verbose_level - 2);
+				Design_object->k,
+				local_idx,
+				Blocks, orbit_length,
+				verbose_level - 2);
 
 		if (f_v) {
 			cout << "design_create::init "
@@ -1261,7 +1267,10 @@ int design_create::get_color_as_two_design_assume_sorted(
 	combinatorics::other_combinatorics::combinatorics_domain Combi;
 
 	Combi.unrank_k_subset(
-			design[0], Design_object->block, P->Subspaces->N_points, Design_object->k);
+			design[0],
+			Design_object->block,
+			P->Subspaces->N_points,
+			Design_object->k);
 	if (Design_object->block[0] != 0) {
 		cout << "block[0] != 0" << endl;
 		exit(1);
@@ -1274,7 +1283,9 @@ int design_create::get_color_as_two_design_assume_sorted(
 		Design_object->block[i] -= 2;
 	}
 	c = Combi.rank_k_subset(
-			Design_object->block + 2, P->Subspaces->N_points - 2, Design_object->k - 2);
+			Design_object->block + 2,
+			P->Subspaces->N_points - 2,
+			Design_object->k - 2);
 	if (f_v) {
 		cout << "design_create::get_color_as_two_design_assume_sorted done" << endl;
 	}

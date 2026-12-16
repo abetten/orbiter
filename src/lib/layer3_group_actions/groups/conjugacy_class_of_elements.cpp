@@ -392,7 +392,7 @@ void conjugacy_class_of_elements::report_single_class(
 
 	ost << "\\bigskip" << endl;
 	ost << "\\subsection*{Class " << idx << " / "
-			<< Class_data->nb_classes << "}" << endl;
+			<< Class_data->nb_classes << " = " << Class_data->Conjugacy_class[idx]->class_label() << "}" << endl;
 	ost << "Order of element = " << Class_data->class_order_of_element[idx]
 			<< "\\\\" << endl;
 	ost << "Class size = " << Class_data->class_size[idx] << "\\\\" << endl;

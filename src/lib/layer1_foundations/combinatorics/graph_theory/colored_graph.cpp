@@ -1335,6 +1335,15 @@ void colored_graph::draw_on_circle_2(
 		}
 	}
 
+	int edge_color_offset = 0;
+
+	if (Draw_options->f_edge_color_offset) {
+		edge_color_offset = Draw_options->edge_color_offset_value;
+	}
+
+
+	G.sl_color(edge_color_offset + 1);
+
 	for (i = 0; i < n; i++) {
 
 		if (i) {
@@ -1358,16 +1367,23 @@ void colored_graph::draw_on_circle_2(
 
 		int c;
 
+		int offset = 0;
+
+		if (Draw_options->f_node_color_offset) {
+			offset = Draw_options->node_color_offset_value;
+		}
+
 		if (nb_colors > 1) {
-			c = point_color[i];
+
+			c = offset + point_color[i];
 			// to start with red, use 2 + point_color[i];
 		}
 		else {
 			if (Draw_options->f_node_color) {
-				c = Draw_options->node_color_value;
+				c = offset + Draw_options->node_color_value;
 			}
 			else {
-				c = 1;
+				c = offset + 1;
 			}
 		}
 		// draw solid:
@@ -4472,7 +4488,6 @@ layer1_foundations::combinatorics::graph_theory::layered_graph
 	for (l = 0; l < Distance_information->Set_partition->nb_classes; l++) {
 		for (n = 0; n < Distance_information->Set_partition->Class_size[l]; n++) {
 			a = SoS->Sets[l][n];
-			//Layered_graph->L[l].Nodes[n].id = a;
 			Layered_graph->L[l].Nodes[n].f_has_data1 = true;
 			Layered_graph->L[l].Nodes[n].data1 = a;
 

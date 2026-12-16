@@ -665,11 +665,11 @@ void group_element::element_print_latex_with_extras(
 	ost << "$$" << label << endl;
 	element_print_latex(elt, ost);
 	ost << "$$" << endl << "of order $" << ord << "$ and with "
-			<< n << " fixed points." << endl;
+			<< n << " fixed points.\\\\" << endl;
 	ost << "The fixed points are: ";
 	Lint_vec_stl_print_fully(ost, fixed_points);
-	ost << endl;
-	ost << "The degree of the action is " << A->degree << endl;
+	ost << "\\\\" << endl;
+	ost << "The degree of the action is " << A->degree << "\\\\" << endl;
 }
 
 
@@ -747,8 +747,10 @@ void group_element::element_print_as_permutation_verbose(
 		void *elt,
 		std::ostream &ost, int verbose_level)
 {
-	element_print_as_permutation_with_offset(elt,
-			ost, 0, false, true, verbose_level);
+	element_print_as_permutation_with_offset(
+			elt,
+			ost, 0, false, true,
+			verbose_level);
 }
 
 

@@ -1236,18 +1236,30 @@ public:
 			int verbose_level);
 	void draw_with_options(
 			std::string &fname,
-			other::graphics::draw_options *O,
+			other::graphics::draw_options *Draw_options,
 			int verbose_level);
 	void draw_edges(
-			other::graphics::draw_options *O,
+			other::graphics::draw_options *Draw_options,
 			other::graphics::mp_graphics *G,
 			int verbose_level);
+	void draw_edges_from_one_node(
+			other::graphics::draw_options *Draw_options,
+			other::graphics::mp_graphics *G,
+			int i, int j,
+			int verbose_level);
+	void make_edge_label(
+			other::graphics::mp_graphics *G,
+			int *Px, int *Py, int edge_label,
+			int xoffset, int  yoffset);
+	int skip_layer(
+			int l,
+			other::graphics::draw_options *Draw_options);
 	void draw_vertices(
-			other::graphics::draw_options *O,
+			other::graphics::draw_options *Draw_options,
 			other::graphics::mp_graphics *G,
 			int verbose_level);
 	void draw_level_info(
-			other::graphics::draw_options *O,
+			other::graphics::draw_options *Draw_options,
 			other::graphics::mp_graphics *G,
 			int verbose_level);
 	void coordinates_direct(
@@ -1255,6 +1267,10 @@ public:
 		int x_max, int y_max,
 		int f_rotated, int f_upside_down,
 		int &x, int &y);
+	void get_coordinates(
+			int id,
+			other::graphics::draw_options *Draw_options,
+			int &x, int &y);
 	void coordinates(
 			int id, int x_max, int y_max,
 		int f_rotated, int f_upside_down,

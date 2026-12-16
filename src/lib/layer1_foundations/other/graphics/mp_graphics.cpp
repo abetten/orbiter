@@ -1723,8 +1723,13 @@ void mp_graphics::sl_thickness(
 void mp_graphics::sl_color(
 		int line_color)
 {
+	int verbose_level = 0;
+	int f_v = (verbose_level >= 1);
+
 	if (line_color == 0) {
-		cout << "mp_graphics::sl_color line_color == 0" << endl;
+		if (f_v) {
+			cout << "mp_graphics::sl_color line_color == 0" << endl;
+		}
 	}
 	mp_graphics::line_color = line_color;
 	sl_color_log();

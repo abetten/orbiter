@@ -3686,7 +3686,9 @@ F_8_tables:
 
 F_8b:
 	$(ORBITER) -v 3 \
-		-define F -finite_field -q 8 -override_polynomial 11 -end \
+		-define F -finite_field -q 8 \
+			-override_polynomial 11 \
+		-end \
 		-with F -do -finite_field_activity -cheat_sheet_GF -end
 	$(PDFLATEX) GF_8.tex
 	$(OPEN) GF_8.pdf
@@ -3704,7 +3706,9 @@ F_9:
 
 F_16:
 	$(ORBITER) -v 10 \
-		-define F -finite_field -q 16 -compute_related_fields -end \
+		-define F -finite_field -q 16 \
+			-compute_related_fields \
+		-end \
 		-with F -do -finite_field_activity \
 			-cheat_sheet_GF \
 		-end
@@ -4126,7 +4130,10 @@ F_17_NTT_compile: NTT_k4_q17.cpp
 
 F64_1:
 	$(ORBITER) -v 3 \
-		-define F -finite_field -q 64 -override_polynomial 97 -end \
+		-define F -finite_field \
+			-q 64 \
+			-override_polynomial 97 \
+		-end \
 		-with F -do -finite_field_activity \
 			-nth_roots 7 \
 		-end
@@ -4978,6 +4985,8 @@ Cyclic_6:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define G -permutation_group -cyclic_group 6 -end \
 		-with G -do \
@@ -4992,6 +5001,8 @@ Cyclic_6_from_generator:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define gens -vector -dense \
 			"1,2,3,4,5,0" \
@@ -5029,6 +5040,8 @@ Dihedral_6:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define G -permutation_group -dihedral_group 6 -end \
 		-with G -do \
@@ -5043,6 +5056,8 @@ Symmetric_3:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define G -permutation_group -symmetric_group 3 -end \
 		-with G -do \
@@ -5098,6 +5113,8 @@ Symmetric_3_long:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define G -permutation_group -symmetric_group 3 -end \
 		-with G -do \
@@ -5152,8 +5169,12 @@ Elementary_abelian_8:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
-		-define G -permutation_group -elementary_abelian_group 8 -end \
+		-define G -permutation_group \
+			-elementary_abelian_group 8 \
+		-end \
 		-with G -do \
 			-group_theoretic_activity \
 			-report Do \
@@ -5166,6 +5187,8 @@ Symmetric_4:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define G -permutation_group -symmetric_group 4 -end \
 		-with G -do \
@@ -5200,6 +5223,8 @@ Symmetric_4_long:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define G -permutation_group -symmetric_group 4 -end \
 		-with G -do \
@@ -5419,6 +5444,8 @@ Group_M12:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define gens -vector -dense $(GENERATORS_M12) -end \
 		-define G -permutation_group -symmetric_group 12 \
@@ -5523,6 +5550,8 @@ PGL_2_17:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 17 -end \
 		-define G -linear_group -PGL 2 F -end \
@@ -5537,6 +5566,8 @@ PSL_2_17:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 17 -end \
 		-define G -linear_group -PSL 2 F -end \
@@ -5553,6 +5584,8 @@ PGL_3_2:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 2 -end \
 		-define G -linear_group -PGL 3 F -end \
@@ -5604,6 +5637,8 @@ PGL_4_2_report:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define G -linear_group -PGL 4 2 -end \
 		-with G -do \
@@ -5630,6 +5665,8 @@ PGL_4_2_export:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 2 -end \
 		-define G -linear_group -PGL 4 F -end \
@@ -5651,6 +5688,8 @@ PGL_4_2_export_GAP:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 2 -end \
 		-define G -linear_group -PGL 4 F -end \
@@ -5676,6 +5715,8 @@ PGL_5_2:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 2 -end \
 		-define G -linear_group -PGL 5 F -lex_least_base -end \
@@ -5704,6 +5745,8 @@ L_5_3:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 3 -end \
 		-define G -linear_group -PSL 5 F -end \
@@ -5722,6 +5765,8 @@ L_4_5:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 5 -end \
 		-define G -linear_group -PSL 4 F -end \
@@ -5746,6 +5791,8 @@ PGL_4_5:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 5 -end \
 		-define G -linear_group -PGL 4 F -end \
@@ -5762,6 +5809,8 @@ PGGL_2_9:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define G -linear_group -PGGL 2 9 -end \
 		-with G -do \
@@ -5777,6 +5826,8 @@ PGGL_3_4:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define G -linear_group -PGGL 3 4 -end \
 		-with G -do \
@@ -5800,6 +5851,8 @@ PGGL_3_8:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define G -linear_group -PGGL 3 8 -end \
 		-with G -do \
@@ -5836,6 +5889,8 @@ AGL_1_27:
 	$(ORBITER) -v 4 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 27 -end \
 		-define G -linear_group -AGL 1 F -end \
@@ -5851,6 +5906,8 @@ AGGL_2_27:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 27 -compute_related_fields -end \
 		-define G -linear_group -AGGL 2 F -end \
@@ -5867,6 +5924,8 @@ AGGL_1_81:
 	$(ORBITER) -v 4 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 81 \
 			-override_polynomial 89 \
@@ -5887,6 +5946,8 @@ SP_4_2:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 2 -end \
 		-define G -linear_group -GL 4 F \
@@ -5906,6 +5967,8 @@ PSP_4_4:
 	$(ORBITER) -v 5 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 4 -end \
 		-define G -linear_group -PGL 4 F \
@@ -5925,6 +5988,8 @@ PGOp_4_2:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 2 -end \
 		-define G -linear_group -PGOp 4 F -end \
@@ -5942,6 +6007,8 @@ PGO_5_2:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 2 -end \
 		-define G -linear_group -PGO 5 F -end \
@@ -5959,6 +6026,8 @@ PGGO_5_4:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F4 -finite_field -q 4 -compute_related_fields -end \
 		-define G -linear_group -PGGO 5 F4 -end \
@@ -5995,6 +6064,8 @@ PGOp_6_2:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 2 -end \
 		-define G -linear_group -PGOp 6 F -end \
@@ -6009,6 +6080,8 @@ PGOm_6_2:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 2 -end \
 		-define G -linear_group -PGOm 6 F -end \
@@ -6029,6 +6102,8 @@ PSP_6_2:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 2 -end \
 		-define G -linear_group -PGL 6 F \
@@ -6048,6 +6123,8 @@ PGO_7_2:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 2 -end \
 		-define G -linear_group -PGO 7 F -end \
@@ -6069,6 +6146,8 @@ NullPolarity_6_2:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 2 -end \
 		-define G -linear_group -PGL 6 F \
@@ -6088,6 +6167,8 @@ M24_matrix_group:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 2 -end \
 		-define G -linear_group -PGL 12 2 \
@@ -6173,6 +6254,8 @@ C13:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define gens -vector -dense $(GEN_C13) -end \
 		-define G -permutation_group \
@@ -6211,6 +6294,8 @@ C13_as_subgroup:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define G -permutation_group -symmetric_group 13 \
 			-subgroup_by_generators C13 13 1 $(GEN_C13) \
@@ -6237,6 +6322,8 @@ J1:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define G -linear_group -PGL 7 11 -Janko1 -end \
 		-with G -do \
@@ -6251,6 +6338,8 @@ PGL_3_11_singer:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define G -linear_group -PGL 3 11 -singer 19 -end \
 		-with G -do \
@@ -6265,6 +6354,8 @@ PGL_3_11_singer_and_frobenius:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define G -linear_group -PGL 3 11 \
 			-singer_and_frobenius 19 \
@@ -6290,6 +6381,8 @@ Sym3_in_PGL_2_3_group_table:
 			-xout 10000 -yout 10000 \
 			-embedded -radius 50 \
 			-scale 0.1 -line_width 2 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define G -linear_group -PGL 2 3 \
 		-subgroup_by_generators "Sym3" "6" 2 \
@@ -6311,6 +6404,8 @@ Sym3_in_PGL_2_3_report:
 		-define Do -draw_options -xout 1000000 -yout 1000000 \
 			-radius 250 \
 			-scale 0.5 -line_width 2 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define G -linear_group -PGL 2 3 \
 		-subgroup_by_generators "Sym3" "6" 2 \
@@ -6354,6 +6449,8 @@ quaternion:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define G -linear_group -SL 2 3 \
 		-subgroup_by_generators "quaternion" "8" 3 \
@@ -6381,6 +6478,8 @@ cube_group:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define gens -vector -dense \
 			"0,1,0,2,0,0,0,0,1, \
@@ -6407,6 +6506,8 @@ tetra_group:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define G -linear_group -GL 3 3 \
 		-subgroup_by_generators "tetra" "12" 2 \
@@ -6429,6 +6530,8 @@ Hesse_group:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define gens -vector -compact \
 			$(GENERATORS_HESSE_GROUP) \
@@ -6453,6 +6556,8 @@ Weyl_E8:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define gens -vector -dense \
 			$(GENERATORS_WEYL_GROUP_E8) \
@@ -6516,6 +6621,8 @@ SP_6_2_point_stab_subgroup:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 2 -end \
 		-define G -linear_group -PGL 6 F \
@@ -6539,6 +6646,8 @@ PGOp_6_2_report:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 2 -end \
 		-define G -linear_group -PGOp 6 F -end \
@@ -6556,6 +6665,8 @@ PGOm_6_2_report:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 2 -end \
 		-define G -linear_group -PGOm 6 F -end \
@@ -6585,6 +6696,8 @@ PGOp_6_2_point_stab_subgroup:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 2 -end \
 		-define G -linear_group -PGOp 6 F -end \
@@ -6606,6 +6719,8 @@ PGOp_6_2_linear:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 2 -end \
 		-define G -linear_group -PGL 6 F \
@@ -6625,6 +6740,8 @@ PGOp_6_2_linear_stab_6:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 2 -end \
 		-define G -linear_group -PGL 6 F \
@@ -6699,6 +6816,8 @@ Cyclic_6_aut:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define G -permutation_group -cyclic_group 6 -end \
 		-with G -do \
@@ -6719,6 +6838,8 @@ Elementary_abelian_8_aut:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define G -permutation_group -elementary_abelian_group 8 -end \
 		-with G -do \
@@ -6741,6 +6862,8 @@ Symmetric_4_on_pairs:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define G -permutation_group -symmetric_group 4 -end \
 		-define G_on_2subsets -modified_group -from G \
@@ -6759,6 +6882,8 @@ Alternating_5:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Sym5 -permutation_group -symmetric_group 5 -end \
 		-define Alt5 -modified_group -from Sym5 \
@@ -6801,6 +6926,8 @@ Alternating_5_derived:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Sym5 -permutation_group -symmetric_group 5 -end \
 		-define Alt5 -modified_group -from Sym5 \
@@ -6821,6 +6948,8 @@ direct_product_AGL:
 		-orbiter_path $(ORBITER_EXE_PATH) \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define G1 -linear_group -AGL 1 3 \
 			-end \
@@ -6843,6 +6972,8 @@ PGLstar_3_2:
 	$(ORBITER) -v 6 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 2 -end \
 		-define P -projective_space -n 2 -field F -v 0 -end \
@@ -6861,6 +6992,8 @@ PGLstar_3_2_restrict:
 	$(ORBITER) -v 6 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 2 -end \
 		-define P -projective_space -n 2 -field F -v 0 -end \
@@ -6884,6 +7017,8 @@ PGGLstar_3_4:
 	$(ORBITER) -v 6 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 4 -end \
 		-define P -projective_space -n 2 -field F -v 0 -end \
@@ -6902,6 +7037,8 @@ PGLstar_4_2:
 	$(ORBITER) -v 6 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 2 -end \
 		-define P -projective_space -n 3 -field F -v 0 -end \
@@ -6922,6 +7059,8 @@ PGGL_4_4:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define G -linear_group -PGGL 4 4 -end \
 		-with G -do \
@@ -6937,6 +7076,8 @@ PGGLstar_4_4:
 	$(ORBITER) -v 6 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 4 -end \
 		-define P -projective_space -n 3 -field F -v 0 -end \
@@ -6960,6 +7101,8 @@ PGGLstar_4_4_on_lines:
 	$(ORBITER) -v 6 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 4 -end \
 		-define P -projective_space -n 3 -field F -v 0 -end \
@@ -6983,6 +7126,8 @@ Group_M11:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define gens -vector -dense $(GENERATORS_M12) -end \
 		-define G -permutation_group -symmetric_group 12 \
@@ -7003,6 +7148,8 @@ surface_q13_Eckardt:
 	$(ORBITER) -v 10 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 13 -end \
 		-define P -projective_space -n 3 -field F -v 0 -end \
@@ -7028,6 +7175,8 @@ surface_q13_Eckardt_on_tritangent_planes:
 		-orbiter_path $(ORBITER_EXE_PATH) \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 13 -end \
 		-define gens -vector -field F \
@@ -7075,6 +7224,8 @@ Hirschfeld_group:
 		-orbiter_path $(ORBITER_EXE_PATH) \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define G -linear_group -PGGL 4 4 \
 			-subgroup_by_generators "Hirschfeld_Stab" \
@@ -7107,6 +7258,8 @@ Hirschfeld_stab_projectivity_group:
 		-orbiter_path $(ORBITER_EXE_PATH) \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define G -linear_group -PGGL 4 4 \
 			-subgroup_by_generators "Hirschfeld_Stab" \
@@ -7129,6 +7282,8 @@ Hirschfeld_stab_field_reduction:
 		-orbiter_path $(ORBITER_EXE_PATH) \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define G -linear_group -PGGL 4 4 \
 			-subgroup_by_generators "Hirschfeld_Stab" \
@@ -7172,6 +7327,8 @@ on_planes_restricted:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define planes -vector -dense "0,8,1,6,4,3,7,2,5" -end \
 		-define F -finite_field -q 8 -end \
@@ -7198,6 +7355,8 @@ T3_on_tensors:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define G \
 		-linear_group -GL_d_q_wr_Sym_n 2 2 3 \
@@ -7215,6 +7374,8 @@ T3r1:
 	$(ORBITER) -v 4 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define G \
 		-linear_group -GL_d_q_wr_Sym_n 2 2 3 \
@@ -7234,6 +7395,8 @@ T4_on_tensors:
 	$(ORBITER) -v 4 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define G \
 		-linear_group -GL_d_q_wr_Sym_n 2 2 4 \
@@ -7250,6 +7413,8 @@ T4r1:
 	$(ORBITER) -v 4 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define G \
 		-linear_group -GL_d_q_wr_Sym_n 2 2 4 \
@@ -7269,6 +7434,8 @@ PGGL_2_8_on_conic:
 	$(ORBITER) -v 4 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define G -linear_group \
 			-PGGL 2 8 -PGL2OnConic \
@@ -7284,6 +7451,8 @@ PGL_4_2_wedge:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define G -linear_group -PGL 4 2 -end \
 		-define G2 -modified_group -from G \
@@ -7303,6 +7472,8 @@ PGL_5_3_wedge:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define G -linear_group -PGL 5 3 -end \
 		-define G2 -modified_group -from G \
@@ -7323,6 +7494,8 @@ PGL_4_2_wd:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define G -linear_group -PGL 4 2 -wedge_detached -end \
 		-with G -do \
@@ -7339,6 +7512,8 @@ PGL_5_3_wd:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define G -linear_group -PGL 5 3 -wedge_detached -end \
 		-with G -do \
@@ -7364,6 +7539,8 @@ M24_perm_group:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define v -vector \
 			-dense $(GOLAY_24_CODE_PROJECTIVE) \
@@ -7391,6 +7568,8 @@ M22_bar:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 50 -scale 0.5  -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define code -vector \
 			-dense $(GOLAY_24_CODE_PROJECTIVE) \
@@ -7432,6 +7611,8 @@ curve_q13_f0_clean2_variety_make_group:
 	$(ORBITER) -v 6 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 13 -end \
 		-define P -projective_space -n 2 -field F -v 0 -end \
@@ -7480,6 +7661,8 @@ conic_group_q5:
 	$(ORBITER) -v 6 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 5 -end \
 		-define P -projective_space -n 2 -field F -v 0 -end \
@@ -7514,6 +7697,8 @@ group_of_Hirschfeld_surface_q4:
 	$(ORBITER) -v 6 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 4 -compute_related_fields -end \
 		-define P -projective_space -n 3 -field F -v 0 -end \
@@ -7555,6 +7740,8 @@ Higman_Sims_on_176_points:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define gens -vector -dense \
 			$(HIGMAN_SIMS_GENS) \
@@ -7590,6 +7777,8 @@ group_U_4_3:
 	$(ORBITER) -v 6 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 9 -compute_related_fields -end \
 		-define P -projective_space -n 3 -field F -v 0 -end \
@@ -7728,6 +7917,8 @@ Sym_3_make_element_tree:
 			-xin 10000 -yin 10000 \
 			-xout 1000000 -yout 600000 \
 			-scale 0.3 -line_width 1.0 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-tree_draw \
 			-file Sym_3_elements_tree.txt \
@@ -7966,7 +8157,10 @@ PGL_2_3_subgroup_lattice:
 
 PGL_2_3_subgroup_lattice_load_and_draw_by_groups:
 	$(ORBITER) -v 3 \
-		-define Do -draw_options -embedded -end \
+		-define Do -draw_options -embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
+		-end \
 		-define F -finite_field -q 3 -end \
 		-define G -linear_group -PGL 2 F -end \
 		-with G -do \
@@ -7984,7 +8178,10 @@ PGL_2_3_subgroup_lattice_load_and_draw_by_groups:
 
 PGL_2_3_subgroup_lattice_load_and_draw_by_orbits:
 	$(ORBITER) -v 3 \
-		-define Do -draw_options -embedded -end \
+		-define Do -draw_options -embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
+		-end \
 		-define F -finite_field -q 3 -end \
 		-define G -linear_group -PGL 2 F -end \
 		-with G -do \
@@ -8094,6 +8291,8 @@ PGGL_2_4_export_magma:
 	$(ORBITER) -v 20 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 4 \
 			-compute_related_fields \
@@ -8568,6 +8767,8 @@ PGOm_6_2_Class_2A_centralizer_recover:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 2 -end \
 		-define Class2A_cent_gens -vector \
@@ -8717,6 +8918,8 @@ U_3_3:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 9 \
 			-override_polynomial "17" \
@@ -8742,6 +8945,8 @@ PGL_2_3_group_table:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define G -linear_group -PGL 2 3 -end \
 		-with G -do \
@@ -8768,6 +8973,8 @@ Co3:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 2 -end \
 		-define g1 -vector -field F -format 22 \
@@ -8791,6 +8998,8 @@ Ree_27:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 27 \
 			-override_polynomial "34" \
@@ -8817,6 +9026,8 @@ Higman_Sims_group:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define gens -vector -dense \
 			$(HIGMAN_SIMS_GENS) \
@@ -8873,6 +9084,8 @@ Higman_Sims_subgroup_176a:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define gens -vector -dense \
 			$(HIGMAN_SIMS_GENS) \
@@ -8904,6 +9117,8 @@ Higman_Sims_subgroup_176b:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define gens -vector -dense \
 			$(HIGMAN_SIMS_GENS) \
@@ -8978,6 +9193,8 @@ Hirschfeld_surface_get_subfield_subgroup:
 	$(ORBITER) -v 6 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 4 -end \
 		-define P -projective_space -n 3 -field F -v 0 -end \
@@ -9172,6 +9389,8 @@ GL_2_3_RNF_elements:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 3 -end \
 		-define G -linear_group -GL 2 F -end \
@@ -9892,6 +10111,8 @@ polynomial_ring_degree3_vars4_q13:
 	$(ORBITER) -v 6 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 13 -end \
 		-define P -projective_space -n 3 -field F -v 0 -end \
@@ -10313,6 +10534,8 @@ Op_4_2:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 -nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 2 -end \
 		-define O -orthogonal_space 1 4 F -without_group -end \
@@ -10349,6 +10572,8 @@ Op_6_2:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 -nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 2 -end \
 		-define O -orthogonal_space 1 6 F -without_group -end \
@@ -10382,6 +10607,8 @@ Op_6_2_with_group:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 -nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 2 -end \
 		-define O -orthogonal_space 1 6 F -end \
@@ -10396,6 +10623,8 @@ Op_6_8:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 -nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 8 -end \
 		-define O -orthogonal_space 1 6 F -without_group -end \
@@ -10410,6 +10639,8 @@ Op_8_2:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 -nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 2 -end \
 		-define O -orthogonal_space 1 8 F -without_group -end \
@@ -10424,6 +10655,8 @@ Op_6_64:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 -nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 64 -end \
 		-define O -orthogonal_space 1 6 F -without_group -end \
@@ -10460,6 +10693,8 @@ Op_6_64_report:
 	$(ORBITER) -v 4 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 -nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 64 -end \
 		-define O -orthogonal_space 1 6 F -without_group -end \
@@ -11037,9 +11272,12 @@ Op_6_2_group:
 	$(PDFLATEX) variety_Op_6_2_report.tex
 	$(OPEN) variety_Op_6_2_report.pdf
 	$(ORBITER) -v 2 \
-		-define Do -draw_options -embedded -radius 150 \
+		-define Do -draw_options \
+			-embedded -radius 150 \
 			-nodes_empty \
 			-scale 0.5 -line_width 0.3 -end \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-tree_draw \
 			-file Op6_2_nauty_log.txt \
 			-draw_options Do \
@@ -11231,13 +11469,16 @@ quartic_curve_test_isomorphism:
 		-end \
 		-stats "iso_q9"
 	$(ORBITER) -v 2 \
-		-define Do -draw_options -embedded -radius 150 \
+		-define Do -draw_options \
+			-embedded -radius 150 \
 			-nodes_empty \
 			-scale 0.5 -line_width 1.3 \
 			-xin 10000 \
 			-yin 10000 \
 			-xout 1000000 \
 			-yout  500000 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-tree_draw \
 			-file nauty_log.txt \
@@ -11284,9 +11525,13 @@ quartic_curve_q27_fo159_fo338_test_isomorphism:
 			-end \
 		-end
 	$(ORBITER) -v 2 \
-		-define Do -draw_options -embedded -radius 150 \
+		-define Do -draw_options \
+			-embedded -radius 150 \
 			-nodes_empty \
-			-scale 0.5 -line_width 0.3 -end \
+			-scale 0.5 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
+		-end \
 		-tree_draw \
 			-file quartic_curve_q27_nauty_log.txt \
 			-draw_options Do \
@@ -11542,7 +11787,10 @@ test_8_1:
 
 orbits_PGL_4_2_on_points_draw_tree:
 	$(ORBITER) -v 8 \
-		-define Do -draw_options -embedded -end \
+		-define Do -draw_options -embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
+		-end \
 		-define G -linear_group -PGL 4 2 -end \
 		-define Orb -orbits \
 			-group G \
@@ -11584,7 +11832,10 @@ orbits_PGL_4_2_on_points_draw_tree:
 
 orbits_PGL_4_2_on_points_export_trees:
 	$(ORBITER) -v 4 \
-		-define Do -draw_options -embedded -end \
+		-define Do -draw_options -embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
+		-end \
 		-define G -linear_group -PGL 4 2 -end \
 		-define Orb -orbits -group G \
 			-on_points \
@@ -11616,6 +11867,8 @@ DD_PP4_orbit:
 	$(ORBITER) -v 4 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define G1 -linear_group -AGL 1 3 \
 			-end \
@@ -11636,7 +11889,10 @@ DD_PP4_orbit:
 
 T3r1_orbits:
 	$(ORBITER) -v 4 \
-		-define Do -draw_options -embedded -end \
+		-define Do -draw_options -embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
+		-end \
 		-define G \
 		-linear_group -GL_d_q_wr_Sym_n 2 2 3 \
 			-on_rank_one_tensors -end \
@@ -11738,6 +11994,8 @@ orbits_cubic_curves_q2_with_draw_tree:
 		-define Do -draw_options \
 			-yout 500000 -radius 150 -nodes_empty \
 			-line_width 0.5 -y_stretch 0.25 -embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 2 -end \
 		-define G -linear_group -PGL 3 F -end \
@@ -11766,6 +12024,8 @@ poly_orbits_d3_n2_q2_compute:
 		-define Do -draw_options \
 			-yout 500000 -radius 15 -nodes_empty \
 			-line_width 0.5 -y_stretch 0.25 -embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 2 -end \
 		-define P -projective_space -n 2 -field F -v 0 -end \
@@ -11800,6 +12060,8 @@ poly_orbits_d3_n3_q2_compute_with_sgs:
 		-define Do -draw_options \
 			-yout 500000 -radius 15 -nodes_empty \
 			-line_width 0.5 -y_stretch 0.25 -embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 2 -end \
 		-define P -projective_space -n 3 -field F -v 0 -end \
@@ -11899,7 +12161,10 @@ T4r1_orbits_draw:
 T4r1_orbits_4:
 	$(ORBITER) -v 4 \
 		-orbiter_path $(ORBITER_EXE_PATH) \
-		-define Do -draw_options -end \
+		-define Do -draw_options \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
+		-end \
 		-define Control -poset_classification_control \
 			-problem_label T4r1 -W \
 			-draw_options Do \
@@ -11950,6 +12215,8 @@ PGL_3_2_matrix_group_action_by_rm:
 		-orbiter_path $(ORBITER_EXE_PATH) \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 2 -end \
 		-define G -linear_group -PGL 3 2 \
@@ -12061,7 +12328,10 @@ poset_of_4subsets:
 			-problem_label poset_4 \
 			-W -depth 4 \
 		-end \
-		-define Do -draw_options -radius 150 -end \
+		-define Do -draw_options -radius 150 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
+		-end \
 		-define G -permutation_group -identity_group 4 -end \
 		-define Orb -orbits \
 			-group G \
@@ -12097,7 +12367,10 @@ poset_of_4subsets_draw:
 poset_of_5subsets:
 	$(ORBITER) -v 3 \
 		-orbiter_path $(ORBITER_EXE_PATH) \
-		-define Do -draw_options -radius 150 -end \
+		-define Do -draw_options -radius 150 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
+		-end \
 		-define Control -poset_classification_control \
 			-problem_label poset_5 \
 			-W -depth 5 \
@@ -12141,7 +12414,10 @@ poset_of_5subsets_draw:
 Symmetric_4_on_pairs_poset:
 	$(ORBITER) -v 3 \
 		-orbiter_path $(ORBITER_EXE_PATH) \
-		-define Do -draw_options -radius 150 -end \
+		-define Do -draw_options -radius 150 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
+		-end \
 		-define Control -poset_classification_control \
 			-problem_label Sym4_on2 \
 			-W -depth 6 \
@@ -12190,6 +12466,8 @@ V_3_2_trivial:
 		-orbiter_path $(ORBITER_EXE_PATH) \
 		-define Do -draw_options \
 			-radius 200 -embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control -poset_classification_control \
 			-problem_label V_3_2_trivial \
@@ -12220,6 +12498,8 @@ V_4_2_trivial:
 		-define Do -draw_options \
 			-radius 200 -embedded \
 			-select_layers "1,2,3,4" \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control -poset_classification_control \
 			-problem_label V_4_2_trivial \
@@ -12278,12 +12558,16 @@ poset_of_subsets_under_C6:
 			-W -depth 6 \
 		-end \
 		-define Do -draw_options -radius 150 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define DoA -draw_options \
 			-radius 200 -line_width 1.0 \
 			-poset_orbits_x_stretch 750 \
 			-embedded \
 			-poset_with_horizontal_lines \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define G -permutation_group -cyclic_group 6 -end \
 		-define Orb -orbits \
@@ -12323,12 +12607,16 @@ orbits_on_subsets_in_action_on_pairs:
 		-orbiter_path $(ORBITER_EXE_PATH) \
 		-define Do -draw_options \
 			-radius 200 -embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define DoA -draw_options \
 			-radius 200 -line_width 1.0 \
 			-poset_orbits_x_stretch 750 \
 			-embedded \
 			-poset_with_horizontal_lines \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control -poset_classification_control \
 			-problem_label graphs4 \
@@ -12380,6 +12668,8 @@ PG_2_2_subsets:
 		-orbiter_path $(ORBITER_EXE_PATH) \
 		-define Do -draw_options \
 			-radius 200 -embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control -poset_classification_control \
 			-problem_label PGL_3_2 \
@@ -12427,6 +12717,8 @@ PG_3_2_subsets:
 		-orbiter_path $(ORBITER_EXE_PATH) \
 		-define Do -draw_options \
 			-radius 200 -embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control -poset_classification_control \
 			-problem_label PGL_4_2 \
@@ -12458,6 +12750,8 @@ PGL_3_2_singer:
 		-orbiter_path $(ORBITER_EXE_PATH) \
 		-define Do -draw_options \
 			-radius 200 -embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control -poset_classification_control \
 			-problem_label PGL_3_2_singer_1 \
@@ -12490,6 +12784,8 @@ PGL_3_2_on_lines:
 		-orbiter_path $(ORBITER_EXE_PATH) \
 		-define Do -draw_options \
 			-radius 200 -embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control -poset_classification_control \
 			-problem_label PGL_3_2_lines \
@@ -12524,6 +12820,8 @@ PGL_2_5_on_subsets:
 		-orbiter_path $(ORBITER_EXE_PATH) \
 		-define Do -draw_options \
 			-radius 200 -embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control -poset_classification_control \
 			-problem_label PGL_2_5 \
@@ -12553,6 +12851,8 @@ PGL_2_7_on_subsets:
 		-orbiter_path $(ORBITER_EXE_PATH) \
 		-define Do -draw_options \
 			-radius 200 -embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control -poset_classification_control \
 			-problem_label PGL_2_7 \
@@ -12582,6 +12882,8 @@ PGGL_2_8_on_subsets:
 		-orbiter_path $(ORBITER_EXE_PATH) \
 		-define Do -draw_options \
 			-radius 200 -embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control -poset_classification_control \
 			-problem_label PGGL_2_8 \
@@ -12612,6 +12914,8 @@ PGGL_2_9_on_subsets:
 		-orbiter_path $(ORBITER_EXE_PATH) \
 		-define Do -draw_options \
 			-radius 200 -embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control -poset_classification_control \
 			-problem_label PGGL_2_9 \
@@ -12642,6 +12946,8 @@ PGL_2_11_on_subsets:
 		-orbiter_path $(ORBITER_EXE_PATH) \
 		-define Do -draw_options \
 			-radius 200 -embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control -poset_classification_control \
 			-problem_label PGL_2_11 \
@@ -12673,6 +12979,8 @@ PGGL_2_16_on_subsets:
 		-orbiter_path $(ORBITER_EXE_PATH) \
 		-define Do -draw_options \
 			-radius 200 -embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control -poset_classification_control \
 			-problem_label PGGL_2_16 \
@@ -12703,6 +13011,8 @@ PGGL_2_32_on_subsets:
 		-orbiter_path $(ORBITER_EXE_PATH) \
 		-define Do -draw_options \
 			-radius 200 -embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control -poset_classification_control \
 			-problem_label PGGL_2_32 \
@@ -12733,6 +13043,8 @@ PG_3_4_subsets:
 		-orbiter_path $(ORBITER_EXE_PATH) \
 		-define Do -draw_options \
 			-radius 200 -embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control -poset_classification_control \
 			-problem_label PGGL_4_4 \
@@ -12763,6 +13075,8 @@ PGGL_2_9_orbits:
 		-orbiter_path $(ORBITER_EXE_PATH) \
 		-define Do -draw_options \
 			-radius 200 -embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control -poset_classification_control \
 			-problem_label PGGL_2_9 -W -depth 5 \
@@ -12794,6 +13108,8 @@ PGO_5_2_on_subsets:
 		-orbiter_path $(ORBITER_EXE_PATH) \
 		-define Do -draw_options \
 			-radius 200 -embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control -poset_classification_control \
 			-problem_label PGO_5_2 \
@@ -12856,6 +13172,8 @@ subspaces_Op_4_2:
 			-radius 200 -line_width 0.3 \
 			-poset_orbits_x_stretch 750 \
 			-embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control -poset_classification_control \
 			-problem_label Op_4_2 -W -depth 4 \
@@ -12904,6 +13222,8 @@ PGL_4_2_on_subspaces:
 		-orbiter_path $(ORBITER_EXE_PATH) \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control -poset_classification_control \
 			-problem_label PGL_4_2 \
@@ -12936,6 +13256,8 @@ PGL_4_2_singer_on_subspaces:
 		-orbiter_path $(ORBITER_EXE_PATH) \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control -poset_classification_control \
 			-problem_label PGL_4_2_singer \
@@ -12968,6 +13290,8 @@ PGL_8_2_singer_on_subspaces:
 		-orbiter_path $(ORBITER_EXE_PATH) \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control -poset_classification_control \
 			-problem_label PGL_8_2_singer \
@@ -13004,6 +13328,8 @@ Op_6_2_orbits_on_subspaces:
 		-orbiter_path $(ORBITER_EXE_PATH) \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control -poset_classification_control \
 			-problem_label Op_6_2 -W \
@@ -13073,6 +13399,8 @@ Op_8_2_orbits_on_subspaces:
 		-orbiter_path $(ORBITER_EXE_PATH) \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control -poset_classification_control \
 			-problem_label Op_8_2 -W -depth 8 \
@@ -13119,6 +13447,8 @@ PGL_5_3_wedge_subspace_orbits:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 75 -embedded -nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define G -linear_group -PGL 5 3 -end \
 		-define G2 -modified_group -from G \
@@ -13216,6 +13546,8 @@ PGL_3_27:
 	$(ORBITER) -v 5 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define G \
 		-linear_group -PGL 3 27 -end \
@@ -13496,6 +13828,8 @@ cubic_curves_PG_2_4:
 		-orbiter_path $(ORBITER_EXE_PATH) \
 		-define Do -draw_options \
 			-radius 200 -embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 4 -end \
 		-define P -projective_space -n 2 -field F -v 0 -end \
@@ -13534,7 +13868,10 @@ poly_orbits_q4:
 	$(ORBITER) -v 4 \
 		-define Do -draw_options \
 			-yout 500000 -radius 15 -nodes_empty \
-			-line_width 0.5 -y_stretch 0.25 -embedded -end \
+			-line_width 0.5 -y_stretch 0.25 -embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
+		-end \
 		-define F -finite_field -q 4 -print_numerically -end \
 		-define R -polynomial_ring \
 			-field F \
@@ -13574,6 +13911,8 @@ cubic_curves_PG_2_9:
 		-orbiter_path $(ORBITER_EXE_PATH) \
 		-define Do -draw_options \
 			-radius 200 -embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 9 -end \
 		-define P -projective_space -n 2 -field F -v 0 -end \
@@ -13862,6 +14201,8 @@ Hirschfeld_surface_q4:
 	$(ORBITER) -v 6 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 4 -compute_related_fields -end \
 		-define P -projective_space -n 3 -field F -v 0 -end \
@@ -14000,6 +14341,8 @@ Hirschfeld_surface_by_arc_lifting_with_two_lines:
 		-end \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-with Surf -do \
 		-cubic_surface_activity \
@@ -14018,6 +14361,8 @@ Dickson6_q2:
 	$(ORBITER) -v 10 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 -nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 2 -end \
 		-define P -projective_space -n 3 -field F -v 0 -end \
@@ -14160,6 +14505,8 @@ surface_4_0_report:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 -nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 4 -end \
 		-define P -projective_space -n 3 -field F -end \
@@ -14176,6 +14523,8 @@ surface_4_0_clean_report:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 -nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 4 -end \
 		-define P -projective_space -n 3 -field F -end \
@@ -14292,6 +14641,8 @@ surface_7_0:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 -nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 7 -end \
 		-define P -projective_space -n 3 -field F -v 0 -end \
@@ -14330,6 +14681,8 @@ Family_general_F7_report:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 -nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 7 -end \
 		-define P -projective_space -n 3 -field F -v 0 -end \
@@ -14352,6 +14705,8 @@ surface_8_0:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 -nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 8 -end \
 		-define P -projective_space -n 3 -field F -v 0 -end \
@@ -14409,6 +14764,8 @@ surface_8_0_catalogue:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 -nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 8 -end \
 		-define P -projective_space -n 3 -field F -v 0 -end \
@@ -14426,6 +14783,8 @@ surface_8_0_clean:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 -nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 8 -end \
 		-define P -projective_space -n 3 -field F -v 0 -end \
@@ -14451,6 +14810,8 @@ surface_8_0b:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 -nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 8 -end \
 		-define P -projective_space -n 3 -field F -v 0 -end \
@@ -14475,6 +14836,8 @@ surface_9_0:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 -nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 9 -end \
 		-define P -projective_space -n 3 -field F -v 0 -end \
@@ -14528,6 +14891,8 @@ surface_9_1:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 -nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 9 -end \
 		-define P -projective_space -n 3 -field F -v 0 -end \
@@ -14585,6 +14950,8 @@ surface_eckardt_13_4_12_report:
 	$(ORBITER) -v 6 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 -nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 13 -end \
 		-define P -projective_space -n 3 -field F -v 0 -end \
@@ -14616,6 +14983,8 @@ Eckardt_13_report:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 -nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 13 -end \
 		-define P -projective_space -n 3 -field F -v 0 -end \
@@ -14634,6 +15003,8 @@ Eckardt_13_by_arc_lifting_report:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 -nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 13 -end \
 		-define P -projective_space -n 3 -field F -v 0 -end \
@@ -14652,6 +15023,8 @@ surface_13_0:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 -nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 13 -end \
 		-define P -projective_space -n 3 -field F -v 0 -end \
@@ -14672,6 +15045,8 @@ surface_16_0:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 -nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 16 -end \
 		-define P -projective_space -n 3 -field F -v 0 -end \
@@ -14705,6 +15080,8 @@ G13_8:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 -nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 8 -end \
 		-define P -projective_space -n 3 -field F -v 0 -end \
@@ -14721,6 +15098,8 @@ F13_8:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 -nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 8 -end \
 		-define P -projective_space -n 3 -field F -v 0 -end \
@@ -14741,6 +15120,8 @@ F13_16:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 -nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 16 -end \
 		-define P -projective_space -n 3 -field F -v 0 -end \
@@ -14757,6 +15138,8 @@ F13_32:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 -nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 32 -end \
 		-define P -projective_space -n 3 -field F -v 0 -end \
@@ -14773,6 +15156,8 @@ F13_64a:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 -nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 64 -end \
 		-define P -projective_space -n 3 -field F -v 0 -end \
@@ -14789,6 +15174,8 @@ F13_64b:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 -nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 64 -end \
 		-define P -projective_space -n 3 -field F -v 0 -end \
@@ -14803,6 +15190,8 @@ Colorado1:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 -nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 128 -end \
 		-define P -projective_space -n 3 -field F -v 0 -end \
@@ -14823,6 +15212,8 @@ Colorado2:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 -nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 128 -end \
 		-define P -projective_space -n 3 -field F -v 0 -end \
@@ -14838,6 +15229,8 @@ Colorado3:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 -nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 128 -end \
 		-define P -projective_space -n 3 -field F -v 0 -end \
@@ -14856,6 +15249,8 @@ F13_128a:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 -nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 128 -end \
 		-define P -projective_space -n 3 -field F -v 0 -end \
@@ -14871,6 +15266,8 @@ F13_128b:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 -nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 128 -end \
 		-define P -projective_space -n 3 -field F -v 0 -end \
@@ -14886,6 +15283,8 @@ F13_128c:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 -nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 128 -end \
 		-define P -projective_space -n 3 -field F -v 0 -end \
@@ -14911,6 +15310,8 @@ surface_F_abcd_Eckardt_q31_by_symbolic_object_report:
 	$(ORBITER) -v 7 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 -nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 31 -end \
 		-define P -projective_space -n 3 -field F -end \
@@ -14951,6 +15352,8 @@ surface_11_random_report:
 	$(ORBITER) -v 10 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 -nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 11 -end \
 		-define P -projective_space -n 3 -field F -v 6 -end \
@@ -14967,6 +15370,8 @@ surface_11_1:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 -nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 11 -end \
 		-define P -projective_space -n 3 -field F -v 0 -end \
@@ -14983,6 +15388,8 @@ surface_8_0_recognize_abcd:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 -nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 8 -end \
 		-define P3 -projective_space -n 3 -field F -end \
@@ -15044,6 +15451,8 @@ surface_classify_q4:
 		-end \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 -nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define ro \
 			-poset_classification_report_options \
@@ -15078,6 +15487,8 @@ surface_classify_q4_arc_lifting_two_lines:
 		-define P -projective_space -n 3 -field F -v 0 -end \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 -nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control -poset_classification_control \
 			-problem_label sixarcs_q4 -W \
@@ -15102,6 +15513,8 @@ surface_classify_q7:
 			-xout 3000000 \
 			-yout 3000000 \
 			-y_stretch 0.5 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 7 -end \
 		-define P -projective_space -n 3 -field F -v 0 -end \
@@ -15149,6 +15562,8 @@ Family_general_F31_25_5_5_25_recognize:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 -nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 31 -end \
 		-define P -projective_space -n 3 -field F -v 0 -end \
@@ -15172,6 +15587,8 @@ Family_general_F31_25_5_5_25_recognize:
 		-end \
 		-define Do2 -draw_options \
 			-radius 200 -line_width 0.3 -nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define ro \
 			-poset_classification_report_options \
@@ -15272,6 +15689,8 @@ surface_classify_q7_sweep_Cayley:
 		-end \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 -nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define ro \
 			-poset_classification_report_options \
@@ -15402,6 +15821,8 @@ surface_7_0_make_quartic_curves:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 -nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 7 -end \
 		-define P -projective_space -n 3 -field F -v 0 -end \
@@ -15434,6 +15855,8 @@ surface_9_1_make_quartic_curves:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 -nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 9 -end \
 		-define P -projective_space -n 3 -field F -v 0 -end \
@@ -15466,6 +15889,8 @@ quartic_curve_q9_1_clean2:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 -nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 9 -print_as_exponentials -end \
 		-define P2 -projective_space -n 2 -field F -end \
@@ -15708,7 +16133,9 @@ quartic_curves_q7:
 			-on_arcs Arc_control \
 		-end \
 		-loop L 0 $(NB_CUBIC_SURFACES_Q7) 1 \
-			-define S_%L -cubic_surface -space P -catalogue %L -end \
+			-define S_%L -cubic_surface \
+				-space P -catalogue %L \
+			-end \
 		-end_loop L \
 		-print_symbols \
 		-loop L 0 $(NB_CUBIC_SURFACES_Q7) 1 \
@@ -15837,7 +16264,9 @@ quartic_curve_q9_1:
 		-define P2 -projective_space -n 2 -field F -end \
 		-define P3 -projective_space -n 3 -field F -end \
 		-define S9_1 -cubic_surface -space P3 -catalogue 1 -end \
-		-define C -quartic_curve -space P2 -from_cubic_surface S9_1 0 -end \
+		-define C -quartic_curve \
+			-space P2 -from_cubic_surface S9_1 0 \
+		-end \
 		-with C -do \
 			-quartic_curve_activity \
 				-report \
@@ -16119,7 +16548,10 @@ power_function_2_mod_11:
 
 draw_mod_13:
 	$(ORBITER) -v 2 \
-		-define Do -draw_options -embedded -end \
+		-define Do -draw_options -embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
+		-end \
 		-draw_mod_n \
 			"mod_n=on" \
 			-n 13 \
@@ -16220,7 +16652,9 @@ Chinese_remainders_C2:
 Chinese_remainders_C3:
 	$(ORBITER) -v 2 \
 		-define R -vector -dense "2,3,4" -end \
-		-define M -vector -dense "2147483647,5915587277,3267000013" -end \
+		-define M -vector -dense \
+			"2147483647,5915587277,3267000013" \
+		-end \
 		-Chinese_remainders R M
 
 
@@ -16270,9 +16704,12 @@ representation_on_polynomials_of_degree_3:
 			-representation_on_polynomials R \
 		-end 
 	$(ORBITER) -v 2 \
-		-loop L 0 9 1 -draw_matrix \
-			-input_csv_file PGL_4_3_rep_3_%L.csv \
-			-box_width 40 -bit_depth 24 -partition 3 20 20 -end \
+		-loop L 0 9 1 \
+			-draw_matrix \
+				-input_csv_file PGL_4_3_rep_3_%L.csv \
+				-box_width 40 -bit_depth 24 \
+				-partition 3 20 20 \
+			-end \
 		-end_loop L
 
 
@@ -17017,6 +17454,8 @@ nonlinear_code_n7_d4_classify:
 		-orbiter_path $(ORBITER_EXE_PATH) \
 		-define Do -draw_options \
 			-radius 200 -embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control -poset_classification_control \
 			-problem_label codes_n7_d4 \
@@ -17097,15 +17536,25 @@ Hamming_5_2_graph:
 	$(ORBITER) -v 2 \
 		-define G -graph -Hamming 5 2 -end \
 		-with G -do \
-		-graph_theoretic_activity -export_csv -end \
+			-graph_theoretic_activity \
+			-export_csv \
+		-end \
 		-with G -do \
-		-graph_theoretic_activity -export_graphviz -end \
+			-graph_theoretic_activity \
+			-export_graphviz \
+		-end \
 		-with G -do \
-		-graph_theoretic_activity -save -end
-	$(ORBITER) -v 2 -draw_matrix \
-		-input_csv_file Hamming_5_2.csv \
-		-box_width 8 -bit_depth 24 -partition 4 32 32 -end
+			-graph_theoretic_activity \
+			-save \
+		-end
+	$(ORBITER) -v 2 \
+		-draw_matrix \
+			-input_csv_file Hamming_5_2.csv \
+			-box_width 8 -bit_depth 24 \
+			-partition 3 32 32 \
+		-end
 	dot -Tpng Hamming_5_2.gv >Hamming_5_2.png
+	magick -density 240 Hamming_5_2_draw.bmp Hamming_5_2_draw.png
 
 
 Hamming_5_2_with_5_2_3_code:
@@ -17593,6 +18042,8 @@ Golay24_make_aut_gens:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 2 -end \
 		-define G -linear_group -PGL 12 2 \
@@ -17640,6 +18091,8 @@ M24_elt_2A:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 2 -end \
 		-define G -linear_group -PGL 12 2 \
@@ -17657,6 +18110,8 @@ M24_elt_2B:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 2 -end \
 		-define G -linear_group -PGL 12 2 \
@@ -17883,9 +18338,13 @@ Golay24_2A_fix_weight12_c:
 	$(PDFLATEX) Golay24_2A_fix_weight12_classification.tex
 	$(OPEN) Golay24_2A_fix_weight12_classification.pdf
 	$(ORBITER) -v 2 \
-		-define Do -draw_options -embedded -radius 150 \
+		-define Do -draw_options \
+			-embedded -radius 150 \
 			-nodes_empty \
-			-scale 0.5 -line_width 0.3 -end \
+			-scale 0.5 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
+		-end \
 		-tree_draw \
 			-file Golay24_2A_fix_nauty_log.txt \
 			-draw_options Do \
@@ -18609,6 +19068,8 @@ draw_cyclotomic_mod_51_q16:
 		-define Do -draw_options \
 			-radius 100 \
 			-line_width 1.0 -embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-draw_mod_n \
 			"mod_n=on" \
@@ -18629,6 +19090,8 @@ draw_cyclotomic_mod_21_q8:
 		-define Do -draw_options \
 			-radius 100 \
 			-line_width 1.0 -embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-draw_mod_n \
 			"mod_n=on" \
@@ -18793,7 +19256,11 @@ BCH_15_5:
 
 draw_mod_31:
 	$(ORBITER) -v 2 \
-		-define Do -draw_options -embedded -radius 50 -line_width 0.3 -end \
+		-define Do -draw_options \
+			-embedded -radius 50 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
+		-end \
 		-draw_mod_n \
 			"mod_n=on" \
 			-n 31 \
@@ -18812,7 +19279,11 @@ PR127:
 
 draw_mod_127_power:
 	$(ORBITER) -v 2 \
-		-define Do -draw_options -radius 50 -scale 0.4 -embedded -line_width 0.3 -end \
+		-define Do -draw_options \
+			-radius 50 -scale 0.4 -embedded -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
+		-end \
 		-draw_mod_n \
 			"mod_n=on" \
 			-n 127 \
@@ -18826,7 +19297,11 @@ draw_mod_127_power:
 
 draw_mod_251:
 	$(ORBITER) -v 2 \
-		-define Do -draw_options -nodes_empty -radius 10 -embedded -end \
+		-define Do -draw_options \
+			-nodes_empty -radius 10 -embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
+		-end \
 		-draw_mod_n \
 			"mod_n=on" \
 			-n 251 \
@@ -18842,8 +19317,12 @@ draw_mod_251:
 
 draw_mod_255_cyclotomic_1:
 	$(ORBITER) -v 2 \
-		-define Do -draw_options -nodes_empty -radius 10 \
-			-line_width 0.4 -embedded -end \
+		-define Do -draw_options \
+			-nodes_empty -radius 10 \
+			-line_width 0.4 -embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
+		-end \
 		-draw_mod_n \
 			"mod_n=on" \
 			-n 255 \
@@ -18857,8 +19336,12 @@ draw_mod_255_cyclotomic_1:
 
 draw_mod_255_cyclotomic_3:
 	$(ORBITER) -v 2 \
-		-define Do -draw_options -nodes_empty -radius 10 \
-			-line_width 0.4 -embedded -end \
+		-define Do -draw_options \
+			-nodes_empty -radius 10 \
+			-line_width 0.4 -embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
+		-end \
 		-draw_mod_n \
 			"mod_n=on" \
 			-n 255 \
@@ -18872,8 +19355,12 @@ draw_mod_255_cyclotomic_3:
 
 draw_mod_255_cyclotomic_1_and_3:
 	$(ORBITER) -v 2 \
-		-define Do -draw_options -nodes_empty -radius 10 \
-			-line_width 0.4 -embedded -end \
+		-define Do -draw_options \
+			-nodes_empty -radius 10 \
+			-line_width 0.4 -embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
+		-end \
 		-draw_mod_n \
 			"mod_n=on" \
 			-n 255 \
@@ -18887,8 +19374,12 @@ draw_mod_255_cyclotomic_1_and_3:
 
 draw_mod_63_4_cyclotomic_3_6:
 	$(ORBITER) -v 2 \
-		-define Do -draw_options -radius 20 \
-			-line_width 0.1 -embedded -end \
+		-define Do -draw_options \
+			-radius 20 \
+			-line_width 0.1 -embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
+		-end \
 		-draw_mod_n \
 			"mod_n=on" \
 			-n 63 \
@@ -19457,6 +19948,8 @@ codes_8_4_4:
 		-define Do -draw_options \
 			-embedded -radius 250 \
 			-line_width 1.0 -spanning_tree \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control -poset_classification_control \
 			-problem_label codes_8_4_4 \
@@ -19497,6 +19990,8 @@ codes_14_4_9_3:
 	$(ORBITER) -v 6 \
 		-define Do -draw_options \
 			-embedded -radius 250 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control -poset_classification_control \
 			-problem_label codes_14_4_9_3 \
@@ -19520,6 +20015,8 @@ codes_15_6_6_2:
 	$(ORBITER) -v 6 \
 		-define Do -draw_options \
 			-embedded -radius 250 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control -poset_classification_control \
 			-problem_label codes_15_6_6_2 \
@@ -19540,7 +20037,11 @@ codes_15_6_6_2:
 
 codes_d4:
 	$(ORBITER) -v 3 \
-		-define Do -draw_options -embedded -end \
+		-define Do -draw_options \
+			-embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
+		-end \
 		-define Control -poset_classification_control \
 			-W \
 			-problem_label codes_r4_d4 \
@@ -19556,8 +20057,11 @@ codes_d4:
 codes_24_12_8:
 	$(ORBITER) -v 6 \
 		-orbiter_path $(ORBITER_EXE_PATH) \
-		-define Do -draw_options -embedded -radius 250 \
+		-define Do -draw_options \
+			-embedded -radius 250 \
 			-line_width 1.0 -spanning_tree \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control -poset_classification_control \
 			-problem_label codes_24_12_8 \
@@ -19590,8 +20094,11 @@ codes_24_12_8_draw:
 glynn_arc:
 	$(ORBITER) -v 5 \
 		-orbiter_path $(ORBITER_EXE_PATH) \
-		-define Do -draw_options -embedded -radius 250 \
+		-define Do -draw_options \
+			-embedded -radius 250 \
 			-line_width 1.0 -spanning_tree \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control -poset_classification_control \
 			-problem_label glynn_arc \
@@ -19614,8 +20121,10 @@ five_points_in_general:
 	$(ORBITER) -v 5 \
 		-orbiter_path $(ORBITER_EXE_PATH) \
 		-define Do -draw_options \
-				-embedded -radius 250 \
-				-line_width 1.0 -spanning_tree \
+			-embedded -radius 250 \
+			-line_width 1.0 -spanning_tree \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control -poset_classification_control \
 			-problem_label five_points_in_general \
@@ -19637,8 +20146,10 @@ codes_q13_12_4:
 	$(ORBITER) -v 6 \
 		-orbiter_path $(ORBITER_EXE_PATH) \
 		-define Do -draw_options \
-				-embedded -radius 250 \
-				-line_width 1.0 -spanning_tree \
+			-embedded -radius 250 \
+			-line_width 1.0 -spanning_tree \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control -poset_classification_control \
 			-problem_label codes_q13 \
@@ -19736,11 +20247,14 @@ Char_Sym_6:
 all_subsets_6_3:
 	$(ORBITER) -v 2 -tree_of_all_k_subsets 6 3
 	$(ORBITER) -v 20 \
-		-define Do -draw_options -embedded \
+		-define Do -draw_options \
+			-embedded \
 			-nodes -radius 80 \
 			-xin 5000 -yin 5000 \
 			-xout 1000000 -yout 500000 \
 			-scale 0.5 -line_width 1.0 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-tree_draw \
 			-file all_k_subsets_n6_k3.tree \
@@ -20181,6 +20695,8 @@ Praeger_45_12_3_design_group:
 	$(ORBITER) -v 4 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 81 -compute_related_fields \
 			-override_polynomial 89 \
@@ -20500,11 +21016,14 @@ geo_7_3_orderly:
 
 geo_7_3_orderly_draw:
 	$(ORBITER) -v 20 \
-		-define Do -draw_options -embedded -radius 50 \
+		-define Do -draw_options \
+			-embedded -radius 50 \
 			-xin 10000 -yin 10000 \
 			-xout 1000000 -yout 1000000 \
 			-nodes_empty \
 			-scale 0.5 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-tree_draw \
 			-file 7_3_tree.txt \
@@ -20632,13 +21151,16 @@ geo_10_3_tree:
 			-test Test_lines \
 		-end
 	$(ORBITER) -v 20 \
-		-define Do -draw_options -embedded -radius 40 \
+		-define Do -draw_options \
+			-embedded -radius 40 \
 			-paperheight 220 \
 			-paperwidth 330 \
 			-xin 10000 -yin 10000 \
 			-xout 1000000 -yout 500000 \
 			-scale 2 -line_width 0.3 \
 			-nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-tree_draw \
 			-file 10_3_tree.txt \
@@ -20784,9 +21306,13 @@ geo_15_3_g4:
 			-test Test_lines \
 		-end
 	$(ORBITER) -v 2 \
-		-define Do -draw_options -embedded -radius 50 \
+		-define Do -draw_options \
+			-embedded -radius 50 \
 			-nodes_empty \
-			-scale 0.5 -line_width 0.3 -end \
+			-scale 0.5 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
+		-end \
 		-tree_draw \
 			-file 15_3_g4_tree.txt \
 			-draw_options Do \
@@ -20894,9 +21420,13 @@ geo_15_4:
 			-save_canonical_forms \
 		-end
 	$(ORBITER) -v 2 \
-		-define Do -draw_options -embedded -radius 50 \
+		-define Do -draw_options \
+			-embedded -radius 50 \
 			-nodes_empty \
-			-scale 0.5 -line_width 0.3 -end \
+			-scale 0.5 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
+		-end \
 		-tree_draw \
 			-file 15_4_tree.txt \
 			-draw_options Do \
@@ -20969,11 +21499,15 @@ geo_40_4_g4:
 			-save_canonical_forms \
 		-end
 	$(ORBITER) -v 2 \
-		-define Do -draw_options -embedded -radius 50 \
+		-define Do -draw_options \
+			-embedded -radius 50 \
 			-xin 10000 -yin 10000 \
 			-xout 1000000 -yout 1000000 \
 			-nodes_empty \
-			-scale 0.5 -line_width 0.3 -end \
+			-scale 0.5 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
+		-end \
 		-tree_draw \
 			-file 40_4_g4_tree.txt \
 			-draw_options Do \
@@ -21202,6 +21736,8 @@ subspaces_GOp_6_2:
 			-poset_orbits_x_stretch 750 \
 			-embedded \
 			-poset_type_Asup \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control -poset_classification_control \
 			-problem_label GOp_6_2 -W -depth 6 \
@@ -21236,6 +21772,8 @@ subspaces_GOp_6_2_draw_Asup:
 			-poset_orbits_x_stretch 750 \
 			-embedded \
 			-poset_type_Asup \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control -poset_classification_control \
 			-problem_label GOp_6_2 -W -depth 6 \
@@ -21277,6 +21815,8 @@ subspaces_GOp_6_2_plesken_ring:
 			-poset_orbits_x_stretch 750 \
 			-embedded \
 			-poset_type_Asup \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control -poset_classification_control \
 			-problem_label GOp_6_2 -W -depth 6 \
@@ -21313,6 +21853,8 @@ subspaces_GOp_6_2_plesken_ring_evaluate_join:
 			-poset_orbits_x_stretch 750 \
 			-embedded \
 			-poset_type_Asup \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control -poset_classification_control \
 			-problem_label Op_6_2 -W -depth 6 \
@@ -21370,6 +21912,8 @@ subspaces_GOp_6_2_make_pair_relations:
 			-poset_orbits_x_stretch 750 \
 			-embedded \
 			-poset_type_Asup \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control -poset_classification_control \
 			-problem_label Op_6_2 -W -depth 6 \
@@ -21750,6 +22294,8 @@ Higman_Sims_graph:
 		-orbiter_path $(ORBITER_EXE_PATH) \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define code -vector \
 			-dense \
@@ -22035,7 +22581,10 @@ Cayley_Z11_1mod3_eigenvalues_and_draw:
 		-define Do -draw_options \
 			-xin 20000 \
 			-yin 20000 -embedded \
-			-radius 200 -end \
+			-radius 200 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
+		-end \
 		-define F -finite_field \
 			-q 11 \
 		-end \
@@ -22068,7 +22617,10 @@ Cayley_Sym4_coxeter_draw:
 		-define Do -draw_options \
 			-radius 250 \
 			-embedded \
-			-nodes_empty -end \
+			-nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
+		-end \
 		-define S -vector -dense \
 			"1,0,2,3, 0,2,1,3, 0,1,3,2" -end \
 		-define G -permutation_group \
@@ -22091,6 +22643,8 @@ Cayley_Sym5_coxeter_draw:
 			-node_color 2 \
 			-embedded \
 			-nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define S -vector \
 			-dense \
@@ -22116,6 +22670,8 @@ Cayley_Sym4_star_eigenvalues_and_draw:
 			-xin 10000 -yin 10000 \
 			-embedded \
 			-nodes \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define S -vector -dense "1,0,2,3, 2,1,0,3, 3,1,2,0" -end \
 		-define G -permutation_group -symmetric_group 4 \
@@ -22158,6 +22714,8 @@ small_graph_draw:
 			-xin 20000 -yin 20000 \
 			-xout 500000 -yout 500000 \
 			-embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-with Gamma -do \
 		-graph_theoretic_activity \
@@ -22190,6 +22748,8 @@ small_graph_draw_matrix:
 			-xin 20000 -yin 20000 \
 			-xout 500000 -yout 500000 \
 			-embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-with Gamma -do \
 		-graph_theoretic_activity \
@@ -22579,6 +23139,8 @@ Cayley_Sym5_distance_poset:
 			-xin 1000000 -yin 1000000 \
 			-embedded -radius 10000 \
 			-nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define S -vector \
 			-dense \
@@ -22633,6 +23195,8 @@ test_graph_canonical_form:
 			-yout 250000 \
 			-radius 300 \
 			-scale 0.25 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-with Gamma1 -do \
 		-graph_theoretic_activity \
@@ -22677,6 +23241,8 @@ test_graph_classify:
 			-yout 250000 \
 			-radius 300 \
 			-scale 0.25 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-with Gamma1 -do \
 		-graph_theoretic_activity \
@@ -22721,6 +23287,8 @@ graph_classify_5:
 			-radius 300 -nodes_empty \
 			-line_width 1.5  \
 			-scale 0.1 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define GC -graph_classification \
 			-n 5 \
@@ -22751,6 +23319,8 @@ tournament_classify_4:
 		-define Do -draw_options \
 			-radius 400 \
 			-line_width 2 -scale 0.10 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define GC -graph_classification \
 			-n 4 -tournament \
@@ -22780,6 +23350,8 @@ graph_classify_8_r3:
 		-define Do -draw_options \
 			-radius 400 \
 			-line_width 2 -scale 0.10 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define GC -graph_classification \
 			-n 8 -regular 3 \
@@ -22811,6 +23383,8 @@ Symmetric_4_inversion_graph_recognize:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 250 -embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define GC -graph_classification \
 			-n 4 \
@@ -22838,6 +23412,8 @@ Symmetric_5_inversion_graph_recognize:
 		-orbiter_path $(ORBITER_EXE_PATH) \
 		-define Do -draw_options \
 			-radius 250 -embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define GC -graph_classification \
 			-n 5 \
@@ -23113,8 +23689,11 @@ KM_cyclic_7:
 		-define G -permutation_group -symmetric_group 7 \
 			-subgroup_by_generators "C7" 7 1 gens \
 		-end \
-		-define Do -draw_options -embedded -sideways -radius 50 \
+		-define Do -draw_options \
+			-embedded -sideways -radius 50 \
 			-scale 0.5 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control -poset_classification_control \
 			-problem_label C7 -W -depth 3 \
@@ -23156,8 +23735,11 @@ KM_cyclic_7:
 KM_PGGL_2_32:
 	$(ORBITER) -v 3 \
 		-orbiter_path $(ORBITER_EXE_PATH) \
-		-define Do -draw_options -embedded -sideways -radius 50 \
+		-define Do -draw_options \
+			-embedded -sideways -radius 50 \
 			-scale 0.5 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control -poset_classification_control \
 			-problem_label KM_PGGL_2_32 \
@@ -23213,8 +23795,11 @@ KM_PGGL_2_32_solve:
 KM_PSL_3_5:
 	$(ORBITER) -v 3 \
 		-orbiter_path $(ORBITER_EXE_PATH) \
-		-define Do -draw_options -embedded -sideways \
+		-define Do -draw_options \
+			-embedded -sideways \
 			-radius 50 -scale 0.5 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control -poset_classification_control \
 			-problem_label KM_PSL_3_5 \
@@ -23270,8 +23855,11 @@ C5_KM_2_3:
 		-define G -permutation_group -symmetric_group 15 \
 			-subgroup_by_generators "C5" 5 1 gens \
 		-end \
-		-define Do -draw_options -embedded -sideways -radius 50 \
+		-define Do -draw_options \
+			-embedded -sideways -radius 50 \
 			-scale 0.5 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control -poset_classification_control \
 			-problem_label C5 -W -depth 3 \
@@ -23297,8 +23885,11 @@ C5_KM_1_3:
 		-define G -permutation_group -symmetric_group 15 \
 			-subgroup_by_generators "C5" 5 1 gens \
 		-end \
-		-define Do -draw_options -embedded -sideways -radius 50 \
+		-define Do -draw_options \
+			-embedded -sideways -radius 50 \
 			-scale 0.5 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control -poset_classification_control \
 			-problem_label C5 -W -depth 3 \
@@ -23404,12 +23995,17 @@ Witt_design_on_22_points:
 		-orbiter_path $(ORBITER_EXE_PATH) \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define code -vector \
 			-dense $(GOLAY_24_CODE_PROJECTIVE) \
 		-end \
-		-define Do_embedded -draw_options -embedded -sideways -radius 50 \
+		-define Do_embedded -draw_options \
+			-embedded -sideways -radius 50 \
 			-scale 0.5 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control2 -poset_classification_control \
 			-problem_label M24_pairs -W -depth 2 \
@@ -23583,6 +24179,8 @@ AG_2_3_stab_orb_0_Perm840_res192:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define gens -vector -file Perm_840_res_Set192_gens.csv -end \
 		-define G -permutation_group \
@@ -23731,7 +24329,10 @@ test_14_4:
 
 DD_PP4:
 	$(ORBITER) -v 6 \
-		-define Do -draw_options -end \
+		-define Do -draw_options \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
+		-end \
 		-define pair_search_control -poset_classification_control \
 			-problem_label PP4_pairs -W \
 			-draw_options Do \
@@ -23774,6 +24375,8 @@ DD_PP4_design_orbit:
 	$(ORBITER) -v 4 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define G1 -linear_group -AGL 1 3 \
 			-end \
@@ -23802,6 +24405,8 @@ PG_2_27_special:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 -nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 27 \
 			-override_polynomial 46 \
@@ -23835,6 +24440,8 @@ Praeger_design_45_12_3:
 	$(ORBITER) -v 4 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 81 -compute_related_fields \
 			-override_polynomial 89 \
@@ -23971,9 +24578,13 @@ Praeger_45_12_3_design_c:
 		Praeger_object_0_INP_flag_orbits_draw.png
 	$(OPEN) Praeger_object_0_INP_flag_orbits_draw.png
 	$(ORBITER) -v 2 \
-		-define Do -draw_options -embedded -radius 150 \
+		-define Do -draw_options \
+			-embedded -radius 150 \
 			-nodes_empty \
-			-scale 0.5 -line_width 0.3 -end \
+			-scale 0.5 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
+		-end \
 		-tree_draw \
 			-file praeger_design_nauty_log.txt \
 			-draw_options Do \
@@ -24149,6 +24760,8 @@ classify_spreads_4:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control -poset_classification_control \
 			-W \
@@ -24178,6 +24791,8 @@ classify_spreads_16_4:
 			-nodes_empty \
 			-line_width 0.2 \
 			-embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control -poset_classification_control \
 			-problem_label spreads_16_4 \
@@ -24209,6 +24824,8 @@ classify_spreads_25_starter_lift_case_0:
 			-nodes_empty \
 			-line_width 0.2 \
 			-embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control -poset_classification_control \
 			-W \
@@ -24261,6 +24878,8 @@ classify_spreads_25_starter_lift_all_cases:
 			-nodes_empty \
 			-line_width 0.2 \
 			-embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control -poset_classification_control \
 			-W \
@@ -24313,6 +24932,8 @@ classify_spreads_25_isomorph:
 			-nodes_empty \
 			-line_width 0.2 \
 			-embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control -poset_classification_control \
 			-W \
@@ -24377,6 +24998,8 @@ classify_spreads_27_3_starter:
 			-nodes_empty \
 			-line_width 0.2 \
 			-embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control -poset_classification_control \
 			-W \
@@ -24418,6 +25041,8 @@ classify_spreads_27_starter_lift_all_cases:
 			-nodes_empty \
 			-line_width 0.2 \
 			-embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control -poset_classification_control \
 			-W \
@@ -24467,6 +25092,8 @@ classify_spreads_27_isomorph_and_recognize:
 			-nodes_empty \
 			-line_width 0.2 \
 			-embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define Control -poset_classification_control \
 			-W \
@@ -24720,8 +25347,11 @@ create_translation_plane_9b:
 		-define Orb -orbits -group A \
 			-on_points \
 		-end \
-		-define Do -draw_options -embedded -sideways -radius 50 \
+		-define Do -draw_options \
+			-embedded -sideways -radius 50 \
 			-scale 0.5 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-with Orb -do -orbits_activity \
 			-report Do \
@@ -25071,6 +25701,8 @@ PGL_4_3_classes:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define G -linear_group -PGL 4 3 -end \
 		-with G -do \
@@ -25478,6 +26110,8 @@ BLT_9_deep_search:
 			-xout 3000000 \
 			-yout 3000000 \
 			-y_stretch 0.5 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 9 -end \
 		-define O -orthogonal_space 0 5 F -end \
@@ -26130,6 +26764,8 @@ PG_3_2_test:
 	$(ORBITER) -v 2 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 -nodes_empty \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 2 -end \
 		-define P -projective_space -n 3 -field F -v 0 -end \
@@ -26322,6 +26958,8 @@ BLT_11_0_sorted_draw:
 			-scale 1.4 \
 			-line_width 1.5 \
 			-embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define G -graph \
 			-load \
@@ -26730,7 +27368,10 @@ Klein_cubic_threefold_q3:
 		-define Do -draw_options \
 			-embedded -radius 150 \
 			-nodes_empty \
-			-scale 0.5 -line_width 0.3 -end \
+			-scale 0.5 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
+		-end \
 		-tree_draw \
 			-file Klein_cubic_threefold_nauty_log.txt \
 			-draw_options Do \
@@ -26854,7 +27495,10 @@ Hirschfeld_q4_c:
 		-define Do -draw_options \
 			-embedded -radius 150 \
 			-nodes_empty \
-			-scale 0.5 -line_width 0.3 -end \
+			-scale 0.5 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
+		-end \
 		-tree_draw \
 			-file Hirschfeld_q4_nauty_log.txt \
 			-draw_options Do \
@@ -26872,6 +27516,8 @@ Hirschfeld_stab_group:
 		-orbiter_path $(ORBITER_EXE_PATH) \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define G -linear_group -PGGL 4 4 \
 			-subgroup_by_generators "Hirschfeld_Stab" \
@@ -26889,6 +27535,8 @@ Hirschfeld_stab_subgroup:
 		-orbiter_path $(ORBITER_EXE_PATH) \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define G -linear_group -PGGL 4 4 \
 			-subgroup_by_generators "Hirschfeld_Stab" \
@@ -26910,6 +27558,8 @@ Hirschfeld_stab_orbits:
 		-orbiter_path $(ORBITER_EXE_PATH) \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define G -linear_group -PGGL 4 4 \
 			-subgroup_by_generators "Hirschfeld_Stab" \
@@ -27137,9 +27787,13 @@ hyperoval_16_canonical_form:
 		-end
 	$(OPEN) hyperoval_q16_object_1_TDA_flag_orbits_draw.bmp
 	$(ORBITER) -v 2 \
-		-define Do -draw_options -embedded -radius 50 \
+		-define Do -draw_options \
+			-embedded -radius 50 \
 			-nodes_empty \
-			-scale 0.5 -line_width 0.3 -end \
+			-scale 0.5 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
+		-end \
 		-tree_draw \
 			-file hyperoval_16_nauty_log.txt \
 			-draw_options Do \
@@ -27290,6 +27944,8 @@ Suzuki_8:
 	$(ORBITER) -v 6 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 8 -end \
 		-define gens -vector -field F \
@@ -27768,9 +28424,13 @@ TFC_24_3_c:
 		-end
 	$(OPEN) 24_3_TFC_object_2_TDA_flag_orbits_draw.bmp
 	$(ORBITER) -v 2 \
-		-define Do -draw_options -embedded -radius 150 \
+		-define Do -draw_options \
+			-embedded -radius 150 \
 			-nodes_empty \
-			-scale 0.5 -line_width 0.3 -end \
+			-scale 0.5 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
+		-end \
 		-tree_draw \
 			-file TFC_24_3_nauty_log.txt \
 			-draw_options Do \
@@ -27838,9 +28498,13 @@ geo_40_4_g4_c:
 	$(PDFLATEX) 40_4_g4_classification.tex
 	$(OPEN) 40_4_g4_classification.pdf
 	$(ORBITER) -v 2 \
-		-define Do -draw_options -embedded -radius 150 \
+		-define Do -draw_options \
+			-embedded -radius 150 \
 			-nodes_empty \
-			-scale 0.5 -line_width 0.3 -end \
+			-scale 0.5 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
+		-end \
 		-tree_draw \
 			-file geo_40_4_g4_nauty_log.txt \
 			-draw_options Do \
@@ -28949,7 +29613,10 @@ HJ_group_and_orbits:
 		-end \
 		-define Do -draw_options \
 			-embedded -radius 150 \
-			-scale 0.5 -line_width 0.3 -end \
+			-scale 0.5 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
+		-end \
 		-define ro \
 			-poset_classification_report_options \
 				-draw_poset -type_ordinary \
@@ -29345,7 +30012,10 @@ Edge_curve_17_nauty:
 		-define Do -draw_options \
 			-embedded -radius 150 \
 			-nodes_empty \
-			-scale 0.5 -line_width 0.3 -end \
+			-scale 0.5 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
+		-end \
 		-tree_draw \
 			-file Edge_curve_q17_nauty_log.txt \
 			-draw_options Do \
@@ -29370,6 +30040,8 @@ Edge_curve_17_group:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define G -linear_group -PGL 3 17 \
 		-subgroup_by_generators "Stab_Edge" "24" 3 \
@@ -29446,6 +30118,8 @@ Sym_6:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define G -permutation_group -symmetric_group 6 -end \
 		-with G -do \
@@ -29672,6 +30346,8 @@ Aut_Sym_6_group:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define gens -vector -dense $(AUT_SYM_6_GENS) -end \
 		-define G -permutation_group \
@@ -29714,6 +30390,8 @@ Aut_Sym_6_subgroup_lattice_load_and_draw:
 	$(ORBITER) -v 3 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.5 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define gens -vector -dense $(AUT_SYM_6_GENS) -end \
 		-define G -permutation_group \
@@ -29777,6 +30455,8 @@ PGL_6_2_Wedge_4_2_detached_report.tex:
 	$(ORBITER) -v 4 \
 		-define Do -draw_options \
 			-radius 200 -line_width 0.3 \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define G -linear_group -PGL 4 2 \
 			-wedge_detached \
@@ -29796,6 +30476,8 @@ schreier_tree_graphical_output:
 			-radius 15 -nodes_empty \
 			-line_width 0.5 -y_stretch 0.25 \
 			-embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-define F -finite_field -q 2 -end \
 		-define G -linear_group -PGL 4 F -end \
@@ -31268,6 +31950,8 @@ draw_desargues:
 		-define Do -draw_options \
 			-radius 150 \
 			-line_width 1.0 -embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-draw_mod_n \
 			"desargues=on" \
@@ -31287,6 +31971,8 @@ draw_vector_decomposition:
 			-xout 600000 -yout 600000 \
 			-radius 50 \
 			-line_width 1.0 -embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
 		-end \
 		-draw_mod_n \
 			"vector_decomposition=on" \

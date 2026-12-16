@@ -1903,6 +1903,7 @@ void create_graph::make_orbital_graph(
 	}
 }
 
+
 void create_graph::make_disjoint_sets_graph(
 		std::string &fname, int verbose_level)
 {

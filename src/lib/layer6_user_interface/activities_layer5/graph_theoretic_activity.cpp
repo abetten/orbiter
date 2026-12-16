@@ -1257,7 +1257,7 @@ void graph_theoretic_activity::perform_activity(
 			cout << "graph_theoretic_activity::perform_activity "
 					"before GT.eigenvalues_report" << endl;
 		}
-		GT.eigenvalues_report(CG[0], verbose_level);
+		GT.eigenvalues_report(CG[0], verbose_level - 1);
 		if (f_v) {
 			cout << "graph_theoretic_activity::perform_activity "
 					"after GT.eigenvalues_report" << endl;
@@ -1280,10 +1280,18 @@ void graph_theoretic_activity::perform_activity(
 
 		Draw_options = Get_draw_options(Descr->draw_options);
 
+		if (f_v) {
+			cout << "graph_theoretic_activity::perform_activity "
+					"before CG[0]->draw_on_circle" << endl;
+		}
 		CG[0]->draw_on_circle(
 				fname,
 				Draw_options,
-				verbose_level);
+				verbose_level - 1);
+		if (f_v) {
+			cout << "graph_theoretic_activity::perform_activity "
+					"after CG[0]->draw_on_circle" << endl;
+		}
 	}
 	else if (Descr->f_create_distance_poset) {
 
@@ -1307,7 +1315,7 @@ void graph_theoretic_activity::perform_activity(
 				Distance_information,
 				SoS,
 				Layered_graph,
-				verbose_level);
+				verbose_level - 1);
 		if (f_v) {
 			cout << "graph_theoretic_activity::perform_activity "
 					"after CG[0]->create_distance_poset" << endl;
@@ -1457,74 +1465,6 @@ void graph_theoretic_activity::perform_activity(
 					"after Graph_theory_apps.equitable_partition" << endl;
 		}
 
-
-#if 0
-
-		layer1_foundations::combinatorics::graph_theory::distance_information *Distance_information;
-		layer1_foundations::combinatorics::graph_theory::layered_graph *Layered_graph;
-		other::data_structures::set_partition *Set_partition;
-
-
-		if (f_v) {
-			cout << "graph_theoretic_activity::perform_activity "
-					"before create_distance_poset_and_equitable_partition" << endl;
-		}
-
-		CG[0]->create_distance_poset_and_equitable_partition(
-				vertex,
-				Distance_information,
-				Layered_graph,
-				Set_partition,
-				verbose_level);
-
-		if (f_v) {
-			cout << "graph_theoretic_activity::perform_activity "
-					"after create_distance_poset_and_equitable_partition" << endl;
-		}
-
-
-		if (f_v) {
-			cout << "graph_theoretic_activity::perform_activity "
-					"Set_partition:" << endl;
-			Set_partition->print();
-		}
-
-		int *Types;
-		int nb_rows;
-		int nb_cols;
-
-
-		if (f_v) {
-			cout << "graph_theoretic_activity::perform_activity "
-					"before CG[0]->partition_types" << endl;
-		}
-		CG[0]->partition_types(
-				Set_partition,
-				Types, nb_rows, nb_cols,
-				verbose_level);
-		if (f_v) {
-			cout << "graph_theoretic_activity::perform_activity "
-					"after CG[0]->partition_types" << endl;
-		}
-
-		if (f_v) {
-			cout << "graph_theoretic_activity::perform_activity "
-					"Types:" << endl;
-
-			int i;
-
-
-			for (i = 0; i < Set_partition->nb_classes; i++) {
-				cout << "class " << i << " of size " << Set_partition->Class_size[i] << " Fst = " << Set_partition->Fst[i] << endl;
-				Int_matrix_print(Types + Set_partition->Fst[i] * nb_cols, Set_partition->Class_size[i], nb_cols);
-			}
-		}
-
-
-		FREE_OBJECT(Distance_information);
-		FREE_OBJECT(Layered_graph);
-		FREE_OBJECT(Set_partition);
-#endif
 
 
 	}

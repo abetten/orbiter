@@ -342,7 +342,7 @@ void layered_graph::add_node_data3(
 
 void layered_graph::draw_with_options(
 		std::string &fname,
-		other::graphics::draw_options *O,
+		other::graphics::draw_options *Draw_options,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -357,9 +357,9 @@ void layered_graph::draw_with_options(
 		cout << "layered_graph::draw_with_options "
 				"fname_full = " << fname_full << endl;
 	}
-	if (O == NULL) {
+	if (Draw_options == NULL) {
 		cout << "layered_graph::draw_with_options "
-				"O == NULL" << endl;
+				"Draw_options == NULL" << endl;
 		exit(1);
 	}
 
@@ -367,16 +367,16 @@ void layered_graph::draw_with_options(
 
 
 		if (f_v) {
-			cout << "layered_graph::draw_with_options xin = " << O->xin << endl;
-			cout << "layered_graph::draw_with_options yin = " << O->yin << endl;
-			cout << "layered_graph::draw_with_options xout = " << O->xout << endl;
-			cout << "layered_graph::draw_with_options yout = " << O->yout << endl;
-			cout << "layered_graph::draw_with_options f_embedded = " << O->f_embedded << endl;
+			cout << "layered_graph::draw_with_options xin = " << Draw_options->xin << endl;
+			cout << "layered_graph::draw_with_options yin = " << Draw_options->yin << endl;
+			cout << "layered_graph::draw_with_options xout = " << Draw_options->xout << endl;
+			cout << "layered_graph::draw_with_options yout = " << Draw_options->yout << endl;
+			cout << "layered_graph::draw_with_options f_embedded = " << Draw_options->f_embedded << endl;
 		}
 
 		other::graphics::mp_graphics G;
 
-		G.init(fname_full, O, verbose_level - 1);
+		G.init(fname_full, Draw_options, verbose_level - 1);
 
 
 		G.header();
@@ -388,14 +388,14 @@ void layered_graph::draw_with_options(
 	
 		if (f_v) {
 			cout << "layered_graph::draw" << endl;
-			cout << "f_nodes_empty=" << O->f_nodes_empty << endl;
+			cout << "f_nodes_empty=" << Draw_options->f_nodes_empty << endl;
 		}
 
-		if (O->f_has_draw_begining_callback) {
-			(*O->draw_begining_callback)(
+		if (Draw_options->f_has_draw_begining_callback) {
+			(*Draw_options->draw_begining_callback)(
 					this, &G,
-					O->xin, O->yin, O->f_rotated,
-					O->rad * 4, O->rad * 4);
+					Draw_options->xin, Draw_options->yin, Draw_options->f_rotated,
+					Draw_options->rad * 4, Draw_options->rad * 4);
 		}
 
 
@@ -407,14 +407,14 @@ void layered_graph::draw_with_options(
 			cout << "layered_graph::draw before draw_edges" << endl;
 		}
 
-		draw_edges(O, &G, verbose_level - 2);
+		draw_edges(Draw_options, &G, verbose_level - 2);
 
 		if (f_v) {
 			cout << "layered_graph::draw after draw_edges" << endl;
 		}
 
 
-		if (O->f_no_vertices) {
+		if (Draw_options->f_no_vertices) {
 			if (f_v) {
 				cout << "layered_graph::draw we are not drawing the vertices" << endl;
 			}
@@ -428,7 +428,7 @@ void layered_graph::draw_with_options(
 				cout << "layered_graph::draw before draw_vertices" << endl;
 			}
 
-			draw_vertices(O, &G, verbose_level - 2);
+			draw_vertices(Draw_options, &G, verbose_level - 2);
 
 			if (f_v) {
 				cout << "layered_graph::draw after draw_vertices" << endl;
@@ -436,21 +436,22 @@ void layered_graph::draw_with_options(
 		}
 
 
-		if (O->f_has_draw_ending_callback) {
-			(*O->draw_ending_callback)(this, &G, O->xin, O->yin,
-					O->f_rotated, O->rad * 4, O->rad * 4);
+		if (Draw_options->f_has_draw_ending_callback) {
+			(*Draw_options->draw_ending_callback)(this, &G,
+					Draw_options->xin, Draw_options->yin,
+					Draw_options->f_rotated, Draw_options->rad * 4, Draw_options->rad * 4);
 		}
 
 
 		if (f_v) {
 			cout << "layered_graph::draw before draw_level_info" << endl;
 		}
-		draw_level_info(O, &G, verbose_level - 2);
+		draw_level_info(Draw_options, &G, verbose_level - 2);
 		if (f_v) {
 			cout << "layered_graph::draw after draw_level_info" << endl;
 		}
 
-		if (O->f_corners) {
+		if (Draw_options->f_corners) {
 			double move_out = 0.01;
 
 			G.frame(move_out);
@@ -469,7 +470,7 @@ void layered_graph::draw_with_options(
 }
 
 void layered_graph::draw_edges(
-		other::graphics::draw_options *O,
+		other::graphics::draw_options *Draw_options,
 		other::graphics::mp_graphics *G,
 		int verbose_level)
 {
@@ -478,29 +479,14 @@ void layered_graph::draw_edges(
 	if (f_v) {
 		cout << "layered_graph::draw_edges" << endl;
 	}
-	other::orbiter_kernel_system::numerics Num;
-	other::data_structures::sorting Sorting;
-	int threshold = 50000;
-	int own_id;
-	int x, y, x2, y2;
-	int h, id, l, n;
+
 	int i, j;
-	int Px[10], Py[10];
-	int edge_label = 1;
-	int xoffset = 3 * O->rad / 2;
-	int yoffset = 0;
-	int rad_x_twice, rad_y_twice;
-
-
-
-	rad_x_twice = O->rad >> 3;
-	rad_y_twice = O->rad >> 3;
 
 
 	if (f_v) {
-		if (O->f_select_layers) {
+		if (Draw_options->f_select_layers) {
 			cout << "layered_graph::draw_edges f_select_layers is on : ";
-			Int_vec_print(cout, O->layer_select, O->nb_layer_select);
+			Int_vec_print(cout, Draw_options->layer_select, Draw_options->nb_layer_select);
 			cout << endl;
 		}
 		else {
@@ -512,17 +498,8 @@ void layered_graph::draw_edges(
 	// draw the edges first:
 	for (i = 0; i < nb_layers; i++) {
 
-		if (O->f_select_layers) {
-			int idx;
-			int f_found;
-
-			f_found = Sorting.int_vec_search_linear(
-					O->layer_select,
-					O->nb_layer_select, i, idx);
-			if (!f_found) {
-				continue;
-			}
-
+		if (skip_layer(i, Draw_options)) {
+			continue;
 		}
 
 		if (f_v) {
@@ -532,339 +509,16 @@ void layered_graph::draw_edges(
 		}
 
 		for (j = 0; j < L[i].nb_nodes; j++) {
-			if (f_v) {
-				cout << "layered_graph::draw drawing edges in "
-						"layer " << i << " node " << j
-						<< " neighbors = "
-						<< L[i].Nodes[j].nb_neighbors << endl;
-			}
-			if (f_v) {
-				cout << "Vertex " << i << " " << j << " at ("
-						<< L[i].Nodes[j].x_coordinate << ","
-						<< L[i].y_coordinate << ")" << endl;
-			}
-
-			if (L[i].nb_nodes > threshold) {
-				if (j > 0 && j < L[i].nb_nodes - 1) {
-					if (f_v) {
-						cout << "skipping node " << j << " in layer " << i << endl;
-					}
-					continue;
-				}
-			}
-			coordinates(
-					L[i].Nodes[j].id, O->xin, O->yin,
-					O->f_rotated, O->f_upside_down, x, y);
-
-			//G.circle(x, y, rad);
 
 
-			own_id = L[i].Nodes[j].id;
-
-			int *up;
-			int *down;
-			int *up_color;
-			int *down_color;
-			int nb_up, nb_down;
-
-			up = NEW_int(L[i].Nodes[j].nb_neighbors);
-			down = NEW_int(L[i].Nodes[j].nb_neighbors);
-			up_color = NEW_int(L[i].Nodes[j].nb_neighbors);
-			down_color = NEW_int(L[i].Nodes[j].nb_neighbors);
-			nb_up = 0;
-			nb_down = 0;
-
-			for (h = 0; h < L[i].Nodes[j].nb_neighbors; h++) {
-				id = L[i].Nodes[j].neighbor_list[h];
-				if (f_v) {
-					cout << "layered_graph::draw drawing edges in "
-						"layer " << i << " node " << j << " neighbor = "
-						<< h << " / " << L[i].Nodes[j].nb_neighbors
-						<< " own_id=" << own_id << " id=" << id << endl;
-				}
-				if (id < own_id) {
-					continue;
-				}
-				find_node_by_id(id, l, n);
-				if (f_v) {
-					cout << "is in layer " << l << " mode " << n << endl;
-				}
-				if (O->f_select_layers) {
-					int idx;
-
-					if (!Sorting.int_vec_search_linear(
-							O->layer_select,
-							O->nb_layer_select, l, idx)) {
-						continue;
-					}
-				}
-				if (l < i) {
-					up[nb_up] = id;
-					up_color[nb_up] = L[i].Nodes[j].Edge_color[h];
-					nb_up++;
-					if (f_v) {
-						cout << "added an up link from layer " << i << " to layer " << l << endl;
-					}
-				}
-				else {
-					down[nb_down] = id;
-					down_color[nb_down] = L[i].Nodes[j].Edge_color[h];
-					nb_down++;
-					if (f_v) {
-						cout << "added a down link from layer " << i << " to layer " << l << endl;
-					}
-				}
-			}
+			draw_edges_from_one_node(
+					Draw_options,
+					G,
+					i, j,
+					verbose_level - 1);
 
 
-			if (f_v) {
-				cout << "layered_graph::draw drawing edges, node "
-						<< j << ", nb_up = " << nb_up << endl;
-			}
-			if (nb_up > threshold) {
-				if (f_v) {
-					cout << "layered_graph::draw drawing "
-							"edges nb_up > threshold" << endl;
-				}
-				for (h = 0; h < nb_up; h++) {
 
-					int edge_color;
-
-					id = up[h];
-					edge_color = up_color[h];
-					edge_color++;
-
-#if 0
-					if (edge_color == 0) {
-						edge_color = 1;
-					}
-#endif
-
-					find_node_by_id(id, l, n);
-					coordinates(
-							id, O->xin, O->yin,
-							O->f_rotated, O->f_upside_down,
-							x2, y2);
-					if (h > 0 && h < nb_up - 1) {
-#if 1
-						Px[0] = x;
-						Px[1] = (int)(x + ((double)(x2 - x)) /
-								Num.norm_of_vector_2D(x, x2, y, y2) * rad_x_twice);
-						Py[0] = y;
-						Py[1] = (int)(y + ((double)(y2 - y)) /
-								Num.norm_of_vector_2D(x, x2, y, y2) * rad_y_twice);
-#endif
-					}
-					else {
-						Px[0] = x;
-						Px[1] = x2;
-						Py[0] = y;
-						Py[1] = y2;
-					}
-
-					G->sl_color(edge_color);
-					G->polygon2(Px, Py, 0, 1);
-					G->sl_color(1);
-
-					if (O->f_label_edges) {
-						Px[2] = (Px[0] + Px[1]) >> 1;
-						Py[2] = (Py[0] + Py[1]) >> 1;
-						string s;
-						s = std::to_string(edge_label);
-						G->aligned_text_with_offset(Px[2], Py[2],
-								xoffset, yoffset, "", s);
-						edge_label++;
-					}
-				}
-			}
-			else {
-				for (h = 0; h < nb_up; h++) {
-
-					int edge_color;
-
-
-					id = up[h];
-					edge_color = up_color[h];
-
-					edge_color++;
-#if 0
-					if (edge_color == 0) {
-						edge_color = 1;
-					}
-#endif
-
-					find_node_by_id(id, l, n);
-					coordinates(
-							id, O->xin, O->yin,
-							O->f_rotated, O->f_upside_down,
-							x2, y2);
-					Px[0] = x;
-					Py[0] = y;
-					Px[1] = x2;
-					Py[1] = y2;
-
-					G->sl_color(edge_color);
-					G->polygon2(Px, Py, 0, 1);
-					G->sl_color(1);
-
-					if (O->f_label_edges) {
-						Px[2] = (Px[0] + Px[1]) >> 1;
-						Py[2] = (Py[0] + Py[1]) >> 1;
-						string s;
-						s = std::to_string(edge_label);
-						G->aligned_text_with_offset(Px[2], Py[2],
-								xoffset, yoffset, "", s);
-						edge_label++;
-					}
-					if (l > i) {
-						if (f_v) {
-							cout << "edge " << i << " " << j
-									<< " to " << l << " " << n << endl;
-						}
-					}
-				}
-			}
-
-			if (f_v) {
-				cout << "layered_graph::draw drawing edges, node "
-						<< j << ", nb_down = " << nb_down << endl;
-			}
-			if (nb_down > threshold) {
-				if (f_v) {
-					cout << "layered_graph::draw drawing edges "
-							"nb_down > threshold" << endl;
-				}
-				for (h = 0; h < nb_down; h++) {
-
-					int edge_color;
-
-					id = down[h];
-					edge_color = down_color[h] + 1;
-
-#if 0
-					if (edge_color == 0) {
-						edge_color = 1;
-					}
-#endif
-
-					find_node_by_id(id, l, n);
-					coordinates(
-							id, O->xin, O->yin, O->f_rotated, O->f_upside_down,
-							x2, y2);
-					if (h > 0 && h < nb_down - 1) {
-#if 1
-						Px[0] = x;
-						Px[1] = x + ((double)(x2 - x)) /
-								Num.norm_of_vector_2D(x, x2, y, y2) * rad_x_twice;
-						Py[0] = y;
-						Py[1] = y + ((double)(y2 - y)) /
-								Num.norm_of_vector_2D(x, x2, y, y2) * rad_y_twice;
-#endif
-					}
-					else {
-						Px[0] = x;
-						Px[1] = x2;
-						Py[0] = y;
-						Py[1] = y2;
-					}
-
-					G->sl_color(edge_color);
-					G->polygon2(Px, Py, 0, 1);
-					G->sl_color(1);
-
-					if (O->f_label_edges) {
-						Px[2] = (Px[0] + Px[1]) >> 1;
-						Py[2] = (Py[0] + Py[1]) >> 1;
-						string s;
-						s = std::to_string(edge_label);
-						G->aligned_text_with_offset(
-								Px[2], Py[2],
-								xoffset, yoffset, "", s);
-						edge_label++;
-					}
-					if (l > i) {
-						if (f_v) {
-							cout << "edge " << i << " " << j
-									<< " to " << l << " " << n << endl;
-						}
-					}
-				}
-			}
-			else {
-				for (h = 0; h < nb_down; h++) {
-
-
-					int edge_color;
-
-					id = down[h];
-					edge_color = down_color[h];
-					edge_color++;
-
-#if 0
-					if (edge_color == 0) {
-						edge_color = 1;
-					}
-#endif
-
-					find_node_by_id(id, l, n);
-					coordinates(
-							id, O->xin, O->yin,
-							O->f_rotated, O->f_upside_down,
-							x2, y2);
-					Px[0] = x;
-					Px[1] = x2;
-					Py[0] = y;
-					Py[1] = y2;
-
-
-					G->sl_color(edge_color);
-					G->polygon2(Px, Py, 0, 1);
-					G->sl_color(1);
-
-
-					if (O->f_label_edges) {
-						Px[2] = (Px[0] + Px[1]) >> 1;
-						Py[2] = (Py[0] + Py[1]) >> 1;
-						string s;
-						s = std::to_string(edge_label);
-						G->aligned_text_with_offset(
-								Px[2], Py[2],
-								xoffset, yoffset, "", s);
-						edge_label++;
-					}
-					if (l > i) {
-						if (f_v) {
-							cout << "edge " << i << " " << j
-									<< " to " << l << " " << n << endl;
-						}
-					}
-				}
-			}
-
-			FREE_int(up);
-			FREE_int(down);
-			FREE_int(up_color);
-			FREE_int(down_color);
-
-
-#if 0
-			for (h = 0; h < L[i].Nodes[j].nb_neighbors; h++) {
-				id = L[i].Nodes[j].neighbor_list[h];
-				find_node_by_id(id, l, n);
-				coordinates(id, x_max, y_max, x2, y2);
-				Px[0] = x;
-				Px[1] = x2;
-				Py[0] = y;
-				Py[1] = y2;
-				G.polygon2(Px, Py, 0, 1);
-				if (l > i) {
-					if (f_v) {
-						cout << "edge " << i << " " << j
-								<< " to " << l << " " << n << endl;
-					}
-				}
-			}
-#endif
 
 		}
 	}
@@ -874,9 +528,440 @@ void layered_graph::draw_edges(
 
 }
 
+void layered_graph::draw_edges_from_one_node(
+		other::graphics::draw_options *Draw_options,
+		other::graphics::mp_graphics *G,
+		int i, int j,
+		int verbose_level)
+{
+	int f_v = (verbose_level >= 1);
+
+	if (f_v) {
+		cout << "layered_graph::draw_edges_from_one_node" << endl;
+	}
+
+	if (f_v) {
+		cout << "layered_graph::draw_edges_from_one_node i = " << i << " j=" << j << endl;
+	}
+
+	other::orbiter_kernel_system::numerics Num;
+	other::data_structures::sorting Sorting;
+
+
+
+	int threshold = 50000;
+
+	int own_id;
+	int x, y, x2, y2;
+	int h, id, l, n;
+
+	int Px[10], Py[10];
+
+	int edge_label = 1;
+	int xoffset = 3 * Draw_options->rad / 2;
+	int yoffset = 0;
+	int rad_x_twice, rad_y_twice;
+
+	int edge_color_offset = 0;
+
+	if (Draw_options->f_edge_color_offset) {
+		edge_color_offset = Draw_options->edge_color_offset_value;
+	}
+
+
+	G->sl_color(edge_color_offset);
+
+
+	rad_x_twice = Draw_options->rad >> 3;
+	rad_y_twice = Draw_options->rad >> 3;
+
+
+
+
+	if (f_v) {
+		cout << "layered_graph::draw_edges_from_one_node drawing edges in "
+				"layer " << i << " node " << j
+				<< " neighbors = "
+				<< L[i].Nodes[j].nb_neighbors << endl;
+	}
+	if (f_v) {
+		cout << "Vertex " << i << " " << j << " at ("
+				<< L[i].Nodes[j].x_coordinate << ","
+				<< L[i].y_coordinate << ")" << endl;
+	}
+
+	if (L[i].nb_nodes > threshold) {
+		if (j > 0 && j < L[i].nb_nodes - 1) {
+			if (f_v) {
+				cout << "layered_graph::draw_edges_from_one_node "
+						"skipping node " << j << " in layer " << i << endl;
+			}
+			return;
+		}
+	}
+	get_coordinates(
+			L[i].Nodes[j].id,
+			Draw_options,
+			x, y);
+
+	//G.circle(x, y, rad);
+
+
+	own_id = L[i].Nodes[j].id;
+
+	int *up;
+	int *down;
+	int *up_color;
+	int *down_color;
+	int nb_up, nb_down;
+
+	up = NEW_int(L[i].Nodes[j].nb_neighbors);
+	down = NEW_int(L[i].Nodes[j].nb_neighbors);
+	up_color = NEW_int(L[i].Nodes[j].nb_neighbors);
+	down_color = NEW_int(L[i].Nodes[j].nb_neighbors);
+	nb_up = 0;
+	nb_down = 0;
+
+	for (h = 0; h < L[i].Nodes[j].nb_neighbors; h++) {
+
+		id = L[i].Nodes[j].neighbor_list[h];
+
+		if (f_v) {
+			cout << "layered_graph::draw_edges_from_one_node drawing edges in "
+				"layer " << i << " node " << j << " neighbor = "
+				<< h << " / " << L[i].Nodes[j].nb_neighbors
+				<< " own_id=" << own_id << " id=" << id << endl;
+		}
+		if (id < own_id) {
+			continue;
+		}
+
+		find_node_by_id(id, l, n);
+
+		if (f_v) {
+			cout << "layered_graph::draw_edges_from_one_node "
+					"is in layer " << l << " node " << n << endl;
+		}
+
+		if (skip_layer(l, Draw_options)) {
+			continue;
+		}
+		if (l < i) {
+			up[nb_up] = id;
+			up_color[nb_up] = L[i].Nodes[j].Edge_color[h];
+			nb_up++;
+			if (f_v) {
+				cout << "layered_graph::draw_edges_from_one_node "
+						"added an up link from layer " << i << " to layer " << l << endl;
+			}
+		}
+		else {
+			down[nb_down] = id;
+			down_color[nb_down] = L[i].Nodes[j].Edge_color[h];
+			nb_down++;
+			if (f_v) {
+				cout << "layered_graph::draw_edges_from_one_node "
+						"added a down link from layer " << i << " to layer " << l << endl;
+			}
+		}
+	}
+
+
+	if (f_v) {
+		cout << "layered_graph::draw_edges_from_one_node drawing edges, node "
+				<< j << ", nb_up = " << nb_up << endl;
+	}
+	if (nb_up > threshold) {
+		if (f_v) {
+			cout << "layered_graph::draw_edges_from_one_node drawing "
+					"edges nb_up > threshold" << endl;
+		}
+		for (h = 0; h < nb_up; h++) {
+
+			int edge_color;
+
+			id = up[h];
+			edge_color = up_color[h];
+			edge_color++;
+
+#if 0
+			if (edge_color == 0) {
+				edge_color = 1;
+			}
+#endif
+
+			find_node_by_id(id, l, n);
+			get_coordinates(
+					id,
+					Draw_options,
+					x2, y2);
+			if (h > 0 && h < nb_up - 1) {
+#if 1
+				Px[0] = x;
+				Px[1] = (int)(x + ((double)(x2 - x)) /
+						Num.norm_of_vector_2D(x, x2, y, y2) * rad_x_twice);
+				Py[0] = y;
+				Py[1] = (int)(y + ((double)(y2 - y)) /
+						Num.norm_of_vector_2D(x, x2, y, y2) * rad_y_twice);
+#endif
+			}
+			else {
+				Px[0] = x;
+				Px[1] = x2;
+				Py[0] = y;
+				Py[1] = y2;
+			}
+
+			G->sl_color(edge_color_offset + edge_color);
+			G->polygon2(Px, Py, 0, 1);
+			G->sl_color(1);
+
+			if (Draw_options->f_label_edges) {
+
+				make_edge_label(
+						G,
+						Px, Py, edge_label,
+						xoffset, yoffset);
+
+				edge_label++;
+			}
+		}
+	}
+	else {
+		for (h = 0; h < nb_up; h++) {
+
+			int edge_color;
+
+
+			id = up[h];
+			edge_color = up_color[h];
+
+			//edge_color++;
+#if 0
+			if (edge_color == 0) {
+				edge_color = 1;
+			}
+#endif
+
+			find_node_by_id(id, l, n);
+			get_coordinates(
+					id,
+					Draw_options,
+					x2, y2);
+			Px[0] = x;
+			Py[0] = y;
+			Px[1] = x2;
+			Py[1] = y2;
+
+			G->sl_color(edge_color_offset + edge_color);
+			G->polygon2(Px, Py, 0, 1);
+			G->sl_color(1);
+
+			if (Draw_options->f_label_edges) {
+
+				make_edge_label(
+						G,
+						Px, Py, edge_label,
+						xoffset, yoffset);
+
+
+				edge_label++;
+			}
+			if (l > i) {
+				if (f_v) {
+					cout << "edge " << i << " " << j
+							<< " to " << l << " " << n << endl;
+				}
+			}
+		}
+	}
+
+	if (f_v) {
+		cout << "layered_graph::draw_edges_from_one_node drawing edges, node "
+				<< j << ", nb_down = " << nb_down << endl;
+	}
+	if (nb_down > threshold) {
+		if (f_v) {
+			cout << "layered_graph::draw_edges_from_one_node drawing edges "
+					"nb_down > threshold" << endl;
+		}
+		for (h = 0; h < nb_down; h++) {
+
+			int edge_color;
+
+			id = down[h];
+			edge_color = down_color[h];
+
+#if 0
+			if (edge_color == 0) {
+				edge_color = 1;
+			}
+#endif
+
+			find_node_by_id(id, l, n);
+			get_coordinates(
+					id,
+					Draw_options,
+					x2, y2);
+			if (h > 0 && h < nb_down - 1) {
+#if 1
+				Px[0] = x;
+				Px[1] = x + ((double)(x2 - x)) /
+						Num.norm_of_vector_2D(x, x2, y, y2) * rad_x_twice;
+				Py[0] = y;
+				Py[1] = y + ((double)(y2 - y)) /
+						Num.norm_of_vector_2D(x, x2, y, y2) * rad_y_twice;
+#endif
+			}
+			else {
+				Px[0] = x;
+				Px[1] = x2;
+				Py[0] = y;
+				Py[1] = y2;
+			}
+
+			G->sl_color(edge_color_offset + edge_color);
+			G->polygon2(Px, Py, 0, 1);
+			G->sl_color(1);
+
+			if (Draw_options->f_label_edges) {
+
+				make_edge_label(
+						G,
+						Px, Py, edge_label,
+						xoffset, yoffset);
+
+
+				edge_label++;
+			}
+			if (l > i) {
+				if (f_v) {
+					cout << "layered_graph::draw_edges_from_one_node "
+							"edge " << i << " " << j
+							<< " to " << l << " " << n << endl;
+				}
+			}
+		}
+	}
+	else {
+		for (h = 0; h < nb_down; h++) {
+
+
+			int edge_color;
+
+			id = down[h];
+			edge_color = down_color[h];
+			//edge_color++;
+
+#if 0
+			if (edge_color == 0) {
+				edge_color = 1;
+			}
+#endif
+
+			find_node_by_id(id, l, n);
+			get_coordinates(
+					id,
+					Draw_options,
+					x2, y2);
+			Px[0] = x;
+			Px[1] = x2;
+			Py[0] = y;
+			Py[1] = y2;
+
+
+			G->sl_color(edge_color_offset + edge_color);
+			G->polygon2(Px, Py, 0, 1);
+			G->sl_color(1);
+
+
+			if (Draw_options->f_label_edges) {
+
+				make_edge_label(
+						G,
+						Px, Py, edge_label,
+						xoffset, yoffset);
+
+
+				edge_label++;
+			}
+			if (l > i) {
+				if (f_v) {
+					cout << "edge " << i << " " << j
+							<< " to " << l << " " << n << endl;
+				}
+			}
+		}
+	}
+
+	FREE_int(up);
+	FREE_int(down);
+	FREE_int(up_color);
+	FREE_int(down_color);
+
+
+#if 0
+	for (h = 0; h < L[i].Nodes[j].nb_neighbors; h++) {
+		id = L[i].Nodes[j].neighbor_list[h];
+		find_node_by_id(id, l, n);
+		coordinates(id, x_max, y_max, x2, y2);
+		Px[0] = x;
+		Px[1] = x2;
+		Py[0] = y;
+		Py[1] = y2;
+		G.polygon2(Px, Py, 0, 1);
+		if (l > i) {
+			if (f_v) {
+				cout << "edge " << i << " " << j
+						<< " to " << l << " " << n << endl;
+			}
+		}
+	}
+#endif
+
+	if (f_v) {
+		cout << "layered_graph::draw_edges_from_one_node done" << endl;
+	}
+
+}
+
+void layered_graph::make_edge_label(
+		other::graphics::mp_graphics *G,
+		int *Px, int *Py, int edge_label,
+		int xoffset, int  yoffset)
+{
+	Px[2] = (Px[0] + Px[1]) >> 1;
+	Py[2] = (Py[0] + Py[1]) >> 1;
+
+	string s;
+
+	s = std::to_string(edge_label);
+
+	G->aligned_text_with_offset(Px[2], Py[2],
+			xoffset, yoffset, "", s);
+
+
+}
+int layered_graph::skip_layer(
+		int l,
+		other::graphics::draw_options *Draw_options)
+{
+	other::data_structures::sorting Sorting;
+
+	if (Draw_options->f_select_layers) {
+		int idx;
+
+		if (!Sorting.int_vec_search_linear(
+				Draw_options->layer_select,
+				Draw_options->nb_layer_select, l, idx)) {
+			return true;
+		}
+	}
+	return false;
+}
 
 void layered_graph::draw_vertices(
-		other::graphics::draw_options *O,
+		other::graphics::draw_options *Draw_options,
 		other::graphics::mp_graphics *G,
 		int verbose_level)
 {
@@ -892,14 +977,22 @@ void layered_graph::draw_vertices(
 	int Px[10], Py[10];
 	int threshold = 50000;
 
+#if 0
+	int node_color_offset = 0;
+
+	if (Draw_options->f_node_color_offset) {
+		node_color_offset = Draw_options->node_color_offset_value;
+	}
+#endif
+
 	for (i = 0; i < nb_layers; i++) {
 
-		if (O->f_select_layers) {
+		if (Draw_options->f_select_layers) {
 			int idx;
 
 			if (!Sorting.int_vec_search_linear(
-					O->layer_select,
-					O->nb_layer_select, i, idx)) {
+					Draw_options->layer_select,
+					Draw_options->nb_layer_select, i, idx)) {
 				continue;
 			}
 
@@ -911,13 +1004,19 @@ void layered_graph::draw_vertices(
 		}
 
 		if (L[i].nb_nodes > threshold) {
-			coordinates(L[i].Nodes[0].id, O->xin, O->yin,
-					O->f_rotated, O->f_upside_down,
+			get_coordinates(
+					L[i].Nodes[0].id,
+					Draw_options,
+					//Draw_options->xin, Draw_options->yin,
+					//Draw_options->f_rotated, Draw_options->f_upside_down,
 					x, y);
 			Px[0] = x;
 			Py[0] = y;
-			coordinates(L[i].Nodes[L[i].nb_nodes - 1].id,
-					O->xin, O->yin, O->f_rotated, O->f_upside_down,
+			get_coordinates(
+					L[i].Nodes[L[i].nb_nodes - 1].id,
+					Draw_options,
+					//Draw_options->xin, Draw_options->yin,
+					//Draw_options->f_rotated, Draw_options->f_upside_down,
 					x, y);
 			Px[1] = x;
 			Py[1] = y;
@@ -934,9 +1033,9 @@ void layered_graph::draw_vertices(
 					continue;
 				}
 			}
-			coordinates(
-					L[i].Nodes[j].id, O->xin, O->yin,
-					O->f_rotated, O->f_upside_down,
+			get_coordinates(
+					L[i].Nodes[j].id,
+					Draw_options,
 					x, y);
 
 
@@ -979,26 +1078,26 @@ void layered_graph::draw_vertices(
 				//label.assign("");
 			}
 
-			if (O->f_no_vertices) {
+			if (Draw_options->f_no_vertices) {
 
 			}
 			else {
 				G->nice_circle(
-						x, y, O->rad * /*4 * */ L[i].Nodes[j].radius_factor);
+						x, y, Draw_options->rad * /*4 * */ L[i].Nodes[j].radius_factor);
 
-				if (O->f_nodes_empty) {
+				if (Draw_options->f_nodes_empty) {
 					if (f_v) {
 						cout << "Vertex " << i << " " << j
 								<< " f_nodes_empty is true" << endl;
 					}
 				}
 				else {
-					if (O->f_has_draw_vertex_callback) {
+					if (Draw_options->f_has_draw_vertex_callback) {
 						//cout << "Vertex " << i << " " << j
 						//<< " before (*O->draw_vertex_callback)" << endl;
-						(*O->draw_vertex_callback)(this, G, i, j, x, y,
-								O->rad * /* 4 * */ L[i].Nodes[j].radius_factor,
-								O->rad * /*4 * */ L[i].Nodes[j].radius_factor);
+						(*Draw_options->draw_vertex_callback)(this, G, i, j, x, y,
+								Draw_options->rad * /* 4 * */ L[i].Nodes[j].radius_factor,
+								Draw_options->rad * /*4 * */ L[i].Nodes[j].radius_factor);
 					}
 					else {
 						if (f_v) {
@@ -1023,7 +1122,7 @@ void layered_graph::draw_vertices(
 }
 
 void layered_graph::draw_level_info(
-		other::graphics::draw_options *O,
+		other::graphics::draw_options *Draw_options,
 		other::graphics::mp_graphics *G,
 		int verbose_level)
 {
@@ -1037,43 +1136,52 @@ void layered_graph::draw_level_info(
 	int x, y;
 	int Px[10], Py[10];
 
-	if (O->f_show_level_info) {
+	if (Draw_options->f_show_level_info) {
+
 		// draw depth labels at the side:
-		coordinates(L[0].Nodes[0].id,
-				O->xin, O->yin, O->f_rotated, O->f_upside_down,
+
+		get_coordinates(L[0].Nodes[0].id,
+				Draw_options,
 				x, y);
-		Px[0] = 1 * O->rad;
-		Py[0] = y + 4 * O->rad;
+		Px[0] = 1 * Draw_options->rad;
+		Py[0] = y + 4 * Draw_options->rad;
 		string s;
 		s.assign("Level");
 		G->aligned_text(Px[0], Py[0], "", s);
+
 		for (i = 0; i < nb_layers - 1; i++) {
-			coordinates(L[i].Nodes[0].id,
-					O->xin, O->yin, O->f_rotated, O->f_upside_down,
+			get_coordinates(
+					L[i].Nodes[0].id,
+					Draw_options,
 					x, y);
-			Px[0] = 2 * O->rad;
+			Px[0] = 2 * Draw_options->rad;
 			Py[0] = y;
-			coordinates(L[i + 1].Nodes[0].id,
-					O->xin, O->yin, O->f_rotated, O->f_upside_down,
+			get_coordinates(
+					L[i + 1].Nodes[0].id,
+					Draw_options,
 					x, y);
-			Px[1] = 2 * O->rad;
+			Px[1] = 2 * Draw_options->rad;
 			Py[1] = y;
 			G->polygon2(Px, Py, 0, 1);
 		}
+
 		for (i = 0; i < nb_layers; i++) {
-			coordinates(L[i].Nodes[0].id,
-					O->xin, O->yin, O->f_rotated, O->f_upside_down,
+			get_coordinates(
+					L[i].Nodes[0].id,
+					Draw_options,
 					x, y);
-			Px[0] = 1 * O->rad;
+			Px[0] = 1 * Draw_options->rad;
 			Py[0] = y;
-			Px[1] = 3 * O->rad;
+			Px[1] = 3 * Draw_options->rad;
 			Py[1] = y;
 			G->polygon2(Px, Py, 0, 1);
 		}
+
 		for (i = 0; i < nb_layers; i++) {
 
-			coordinates(L[i].Nodes[0].id,
-					O->xin, O->yin, O->f_rotated, O->f_upside_down,
+			get_coordinates(
+					L[i].Nodes[0].id,
+					Draw_options,
 					x, y);
 			Px[0] = 0;
 			Py[0] = y;
@@ -1120,6 +1228,22 @@ void layered_graph::coordinates_direct(
 	x = (int)(x2 * x_max);
 	y = (int)(y2 * y_max);
 }
+
+void layered_graph::get_coordinates(
+		int id,
+		other::graphics::draw_options *Draw_options,
+		int &x, int &y)
+{
+
+	coordinates(id,
+			Draw_options->xin, Draw_options->yin,
+			Draw_options->f_rotated,
+			Draw_options->f_upside_down,
+			x, y);
+
+
+}
+
 
 void layered_graph::coordinates(
 		int id,
@@ -1350,14 +1474,18 @@ void layered_graph::remove_edge(
 	if (f_v) {
 		cout << "layered_graph::remove_edge" << endl;
 	}
-	if (!L[layer1].Nodes[node1].remove_neighbor(this, L[layer2].Nodes[node2].id, verbose_level - 2)) {
+	if (!L[layer1].Nodes[node1].remove_neighbor(
+			this, L[layer2].Nodes[node2].id, verbose_level - 2)) {
 		cout << "layered_graph::remove_edge could not remove neighbor (1)" << endl;
-		cout << "layer1 = " << layer1 << " node1=" << node1 << " layer2=" << layer2 << " node2=" << node2 << endl;
+		cout << "layer1 = " << layer1 << " node1=" << node1
+				<< " layer2=" << layer2 << " node2=" << node2 << endl;
 		exit(1);
 	}
-	if (!L[layer2].Nodes[node2].remove_neighbor(this, L[layer1].Nodes[node1].id, verbose_level - 2)) {
+	if (!L[layer2].Nodes[node2].remove_neighbor(
+			this, L[layer1].Nodes[node1].id, verbose_level - 2)) {
 		cout << "layered_graph::remove_edge could not remove neighbor (2)" << endl;
-		cout << "layer1 = " << layer1 << " node1=" << node1 << " layer2=" << layer2 << " node2=" << node2 << endl;
+		cout << "layer1 = " << layer1 << " node1=" << node1
+				<< " layer2=" << layer2 << " node2=" << node2 << endl;
 		exit(1);
 	}
 	if (f_v) {
@@ -1375,7 +1503,8 @@ void layered_graph::find_all_paths_between(
 
 	if (f_v) {
 		cout << "layered_graph::find_all_paths_between" << endl;
-		cout << "layer1 = " << layer1 << " node1=" << node1 << " layer2=" << layer2 << " node2=" << node2 << endl;
+		cout << "layer1 = " << layer1 << " node1=" << node1
+				<< " layer2=" << layer2 << " node2=" << node2 << endl;
 	}
 
 	vector<int> Path;
@@ -2028,20 +2157,24 @@ int layered_graph::test_if_almost_distance_regular(
 	f_almost_drg = true;
 
 	for (l = 0; l < nb_layers - 1; l++) {
+
 		if (Nb_types[l] != 1) {
 
 			cout << "layered_graph::test_if_almost_distance_regular "
 					"The graph is not almost distance regular because in layer " << l << " there are too many types" << endl;
 			f_almost_drg = false;
 		}
+
 	}
 
 	if (f_almost_drg) {
+
 		if (Nb_types[nb_layers - 1] == 1) {
 			cout << "layered_graph::test_if_almost_distance_regular "
 					"The graph is not almost distance regular because in layer " << nb_layers - 1 << " there is only type." << endl;
 			f_almost_drg = false;
 		}
+
 	}
 
 	if (f_almost_drg) {

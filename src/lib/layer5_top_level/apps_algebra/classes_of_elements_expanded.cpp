@@ -313,7 +313,8 @@ void classes_of_elements_expanded::report2(
 
 		if (f_v) {
 			cout << "classes_of_elements_expanded::report2 "
-					"reporting class " << idx << " / " << Classes->nb_classes << endl;
+					"reporting class " << idx << " / " << Classes->nb_classes
+					<< " = " << Classes->Conjugacy_class[idx]->class_label() << endl;
 		}
 
 		if (f_v) {

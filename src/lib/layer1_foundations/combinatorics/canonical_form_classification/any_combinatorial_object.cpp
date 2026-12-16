@@ -1520,7 +1520,8 @@ void any_combinatorial_object::init_graph_by_adjacency_matrix(
 
 	int N2;
 
-	N2 = (N * (N - 1)) >> 1;
+	N2 = BINOMIAL2(N);
+	//N2 = (N * (N - 1)) >> 1;
 
 	int nb_edges;
 	int i;
@@ -1626,7 +1627,8 @@ void any_combinatorial_object::init_graph_by_object(
 	int data_sz;
 	int i, j, k;
 
-	N2 = (N * (N - 1)) >> 1;
+	N2 = BINOMIAL2(N);
+	//N2 = (N * (N - 1)) >> 1;
 
 	nb_non_edges = N2 - nb_edges;
 

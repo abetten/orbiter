@@ -541,6 +541,11 @@ void orbiter_session::get_lint_vector_from_label(
 	if (f_v) {
 		cout << "orbiter_session::get_lint_vector_from_label label = " << label << endl;
 	}
+
+	// ToDo this case distinction should be eliminated!
+
+
+
 	if (isalpha(label[0])) {
 		if (f_v) {
 			cout << "orbiter_session::get_lint_vector_from_label "
@@ -612,6 +617,11 @@ void orbiter_session::get_matrix_from_label(
 	if (f_v) {
 		cout << "orbiter_session::get_matrix_from_label" << endl;
 	}
+
+
+	// ToDo this case distinction should be eliminated!
+
+
 	if (isalpha(label[0])) {
 		if (f_v) {
 			cout << "orbiter_session::get_matrix_from_label "

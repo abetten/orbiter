@@ -495,10 +495,19 @@ void modified_group_create::create_restricted_action(
 	long int *points;
 	int nb_points;
 
+	if (f_v) {
+		cout << "modified_group_create::create_restricted_action "
+				"before Get_lint_vector_from_label "
+				"label=" << Descr->restricted_action_set_text << endl;
+	}
 	Get_lint_vector_from_label(
 			Descr->restricted_action_set_text,
 			points, nb_points,
-			0 /* verbose_level */);
+			verbose_level - 1);
+	if (f_v) {
+		cout << "modified_group_create::create_restricted_action "
+				"after Get_lint_vector_from_label" << endl;
+	}
 
 	if (f_v) {
 		cout << "modified_group_create::create_restricted_action "

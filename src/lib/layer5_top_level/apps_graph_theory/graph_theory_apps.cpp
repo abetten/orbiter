@@ -1047,18 +1047,10 @@ void graph_theory_apps::combine_by_starters(
 					"counting solutions, fname_sol = " << fname_sol << endl;
 		}
 
-		//int *M;
-		//int nb_sol, width;
 		int sz1;
 		other::data_structures::set_of_sets *Solutions;
 		int nb_sol, width;
 		std::string col_label;
-
-#if 0
-		Fio.Csv_file_support->int_matrix_read_csv(
-				fname_sol, M,
-				nb_sol, width, verbose_level - 2);
-#endif
 
 		col_label = "Solution";
 
@@ -1094,7 +1086,6 @@ void graph_theory_apps::combine_by_starters(
 			exit(1);
 		}
 
-		//FREE_int(M);
 		FREE_OBJECT(Solutions);
 		FREE_OBJECT(Subgraph);
 		FREE_OBJECT(color_subset);
@@ -1162,18 +1153,11 @@ void graph_theory_apps::combine_by_starters(
 			cout << "fname_sol = " << fname_sol << endl;
 		}
 
-		//int *M;
-		//int nb_sol, width;
 		int a;
 		other::data_structures::set_of_sets *Solutions;
 		int nb_sol, width;
 		std::string col_label;
 
-#if 0
-		Fio.Csv_file_support->int_matrix_read_csv(
-				fname_sol, M,
-				nb_sol, width, verbose_level - 2);
-#endif
 
 		col_label = "Solution";
 
@@ -1221,7 +1205,6 @@ void graph_theory_apps::combine_by_starters(
 
 		}
 #endif
-		//FREE_int(M);
 		FREE_OBJECT(Solutions);
 		FREE_OBJECT(Subgraph);
 		FREE_OBJECT(color_subset);
@@ -1246,11 +1229,6 @@ void graph_theory_apps::combine_by_starters(
 
 	fname_out = CG->label + "_starter_sz_" + std::to_string(starter_size) + "_combined_sol.csv";
 
-#if 0
-	Fio.Csv_file_support->int_matrix_write_csv(
-			fname_out, Sol,
-			nb_sol_total, sz);
-#endif
 
 	std::string *Table;
 	std::string *Headings;

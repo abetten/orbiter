@@ -396,6 +396,12 @@ public:
 	int f_node_color; // Turn on node coloring if the graph has no colors.
 	int node_color_value;
 
+	int f_node_color_offset;
+	int node_color_offset_value;
+
+	int f_edge_color_offset;
+	int edge_color_offset_value;
+
 	int f_select_layers;
 	std::string select_layers; // Draw layers whose index is given in the list $S$ only.
 	int nb_layer_select;
