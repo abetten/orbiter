@@ -901,7 +901,7 @@ void diophant::write_solutions_full_length(
 		std::string &fname, int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "diophant::write_solutions_full_length" << endl;
@@ -934,7 +934,7 @@ void diophant::write_solutions_index_set(
 		std::string &fname, int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "diophant::write_solutions_index_set" << endl;
@@ -974,7 +974,7 @@ void diophant::read_solutions_from_file(
 	int f_v = (verbose_level >= 1);
 	int i, j;
 	vector<int> res;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "diophant::read_solutions_from_file" << endl;
@@ -1527,7 +1527,7 @@ int diophant::solve_all_betten_with_conditions(
 	int f_v = (verbose_level >= 1);
 	int j;
 	vector<int> lo;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 
 	//int maxresults = 10000000;
@@ -1587,7 +1587,7 @@ int diophant::solve_first_betten(
 	int f_vv = (verbose_level >= 2);
 	int k, total_max;
 	algebra::number_theory::number_theory_domain NT;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	if (!f_has_sum) {
 		cout << "diophant::solve_first_betten !f_has_sum" << endl;
@@ -1790,7 +1790,7 @@ int diophant::solve_next_betten(
 		int verbose_level)
 {
 	int j;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 	
 	if (!f_has_sum) {
 		cout << "diophant::solve_next_betten !f_has_sum" << endl;
@@ -2558,7 +2558,7 @@ void diophant::coefficient_values_in_row(
 {
 	int f_v = (verbose_level >= 1);
 	int a, j, k, idx;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "diophant::coefficient_values_in_row" << endl;
@@ -2868,8 +2868,8 @@ void diophant::save_in_general_format(
 {
 	int f_v = (verbose_level >= 1);
 	int i, j, a, d, h, val;
-	other::orbiter_kernel_system::file_io Fio;
-	other::data_structures::string_tools ST;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
+	miscellaneous::data_structures::string_tools ST;
 	
 	if (f_v) {
 		cout << "diophant::save_in_general_format" << endl;
@@ -3573,7 +3573,7 @@ void diophant::project_to_single_equation_and_solve(
 		cout << setw(3) << eqn_idx[i] << " : " << setw(4) << nb_sol_in_eqn[i] << endl;
 	}
 
-	other::data_structures::tally C;
+	miscellaneous::data_structures::tally C;
 
 	C.init_lint(nb_sol_in_eqn, h, false, 0);
 	cout << "number of solutions of individual equations classified:" << endl;
@@ -3723,7 +3723,7 @@ void diophant::read_xml(
 	bool brk;
 	int eqpos, l, M = 0, N = 0, F_has_sum = 0, Sum = 0, i, j, a;
 	char c;
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 
 	if (f_v) {
@@ -3922,7 +3922,7 @@ void diophant::write_gurobi_binary_variables(
 		std::string &fname)
 {
 	int i, j, a;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	{
 		ofstream f(fname);
@@ -3994,8 +3994,8 @@ void diophant::draw_as_bitmap(
 	}
 
 
-	other::l1_interfaces::easy_BMP_interface BMP;
-	other::graphics::draw_bitmap_control Draw_bitmap_control;
+	miscellaneous::l1_interfaces::easy_BMP_interface BMP;
+	miscellaneous::graphics::draw_bitmap_control Draw_bitmap_control;
 
 	Draw_bitmap_control.M = M;
 	Draw_bitmap_control.m = m1;
@@ -4018,7 +4018,7 @@ void diophant::draw_as_bitmap(
 
 void diophant::draw_it(
 		std::string &fname_base,
-		other::graphics::draw_options *Draw_options,
+		miscellaneous::graphics::draw_options *Draw_options,
 		int verbose_level)
 {
 	int f_dots = false;
@@ -4043,7 +4043,7 @@ void diophant::draw_it(
 
 void diophant::draw_partitioned(
 		std::string &fname_base,
-		other::graphics::draw_options *Draw_options,
+		miscellaneous::graphics::draw_options *Draw_options,
 	int f_solution, int *solution, int solution_sz, 
 	int verbose_level)
 {
@@ -4082,7 +4082,7 @@ void diophant::draw_partitioned(
 		}
 	}
 
-	other::data_structures::tally C;
+	miscellaneous::data_structures::tally C;
 
 	C.init(T, m, false, 0);
 	if (f_v) {
@@ -4207,7 +4207,7 @@ int diophant::test_solution(
 	if (false) {
 		Int_vec_print(cout, sol, len);
 		cout << endl;
-		other::data_structures::set_of_sets *S;
+		miscellaneous::data_structures::set_of_sets *S;
 
 		get_columns(sol, len, S, 0 /* verbose_level */);
 		S->print_table();
@@ -4289,7 +4289,7 @@ int diophant::test_solution(
 
 void diophant::get_columns(
 		int *col, int nb_col,
-		other::data_structures::set_of_sets *&S,
+		miscellaneous::data_structures::set_of_sets *&S,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -4298,7 +4298,7 @@ void diophant::get_columns(
 	if (f_v) {
 		cout << "diophant::get_columns" << endl;
 	}
-	S = NEW_OBJECT(other::data_structures::set_of_sets);
+	S = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 
 	S->init_simple(m, nb_col, 0 /* verbose_level */);
 	for (h = 0; h < nb_col; h++) {
@@ -4330,7 +4330,7 @@ void diophant::test_solution_file(
 	int *Sol;
 	int nb_sol, sol_length;
 	int i;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "diophant::test_solution_file" << endl;
@@ -4352,7 +4352,7 @@ void diophant::test_solution_file(
 		Int_vec_print(cout, Y, m);
 		cout << endl;
 
-		other::data_structures::tally C;
+		miscellaneous::data_structures::tally C;
 
 		C.init(Y, m, false, 0);
 		cout << "classification: ";
@@ -4422,7 +4422,7 @@ int diophant::is_of_Steiner_type()
 }
 
 void diophant::make_clique_graph_adjacency_matrix(
-		other::data_structures::bitvector *&Adj,
+		miscellaneous::data_structures::bitvector *&Adj,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -4446,7 +4446,7 @@ void diophant::make_clique_graph_adjacency_matrix(
 	}
 
 
-	Adj = NEW_OBJECT(other::data_structures::bitvector);
+	Adj = NEW_OBJECT(miscellaneous::data_structures::bitvector);
 
 #if 0
 	//length = (L + 7) >> 3;
@@ -4502,7 +4502,7 @@ void diophant::make_clique_graph(
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::data_structures::bitvector *Adj;
+	miscellaneous::data_structures::bitvector *Adj;
 
 	if (f_v) {
 		cout << "diophant::make_clique_graph" << endl;

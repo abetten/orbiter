@@ -228,7 +228,7 @@ void graph_classify::init(
 		verbose_level - 1);
 
 	long int t0;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 	int depth;
 
 	t0 = Os.os_ticks();
@@ -313,7 +313,7 @@ int graph_classify::check_conditions_tournament(
 	int a, a2, swap, swap2, b2, b, i, idx;
 	long int *S_sorted;
 	combinatorics::other_combinatorics::combinatorics_domain Combi;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	
 	if (f_v) {
 		cout << "graph_classify::check_conditions_tournament "
@@ -752,7 +752,7 @@ void graph_classify::list_graphs(
 
 void graph_classify::draw_graphs(
 		int level,
-		other::graphics::draw_options *draw_options,
+		miscellaneous::graphics::draw_options *draw_options,
 	int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -813,7 +813,7 @@ void graph_classify::draw_graphs(
 
 		{
 
-			other::graphics::mp_graphics G;
+			miscellaneous::graphics::mp_graphics G;
 
 			G.init(fname_full, draw_options, verbose_level - 1);
 
@@ -844,7 +844,7 @@ void graph_classify::draw_graphs(
 			G.end_figure();
 			G.footer();
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		cout << "written file " << fname_full
 				<< " of size " << Fio.file_size(fname_full) << endl;
@@ -869,7 +869,7 @@ void graph_classify::draw_graphs(
 
 
 		ofstream fp(fname_list);
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 
 		L.head_easy(fp);
 
@@ -893,7 +893,7 @@ void graph_classify::draw_graphs(
 
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	cout << "written file " << fname_list
 			<< " of size " << Fio.file_size(fname_list) << endl;

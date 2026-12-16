@@ -231,7 +231,7 @@ public:
 			std::string &managed_variables_text,
 			int verbose_level);
 	void collect_terms_and_coefficients(
-			other::data_structures::int_matrix *&I, int *&Coeff,
+			miscellaneous::data_structures::int_matrix *&I, int *&Coeff,
 			int verbose_level);
 	void determinant(
 			formula_vector *A,
@@ -327,13 +327,13 @@ public:
 	int degree;
 
 	int f_Sajeeb;
-	other::l1_interfaces::expression_parser_sajeeb *Expression_parser_sajeeb;
+	miscellaneous::l1_interfaces::expression_parser_sajeeb *Expression_parser_sajeeb;
 
 
 	formula();
 	~formula();
 	void collect_terms_and_coefficients(
-			other::data_structures::int_matrix *&I, int *&Coeff,
+			miscellaneous::data_structures::int_matrix *&I, int *&Coeff,
 			int verbose_level);
 	void simplify(
 			int verbose_level);
@@ -448,7 +448,7 @@ public:
 	void collect_variables(
 			int verbose_level);
 	void collect_monomial_terms(
-			other::data_structures::int_matrix *&I, int *&Coeff,
+			miscellaneous::data_structures::int_matrix *&I, int *&Coeff,
 			int verbose_level);
 	void collect_coefficients_of_equation(
 			ring_theory::homogeneous_polynomial_domain *Poly,
@@ -970,10 +970,10 @@ public:
 			int *exponent_vector, int nb_vars, int coeff,
 			int verbose_level);
 	void collect_monomial_terms(
-			other::data_structures::int_matrix *&I, int *&Coeff,
+			miscellaneous::data_structures::int_matrix *&I, int *&Coeff,
 			int verbose_level);
 	void collect_terms_and_coefficients(
-			other::data_structures::int_matrix *&I, int *&Coeff,
+			miscellaneous::data_structures::int_matrix *&I, int *&Coeff,
 			int verbose_level);
 	void simplify_constants(
 			int verbose_level);
@@ -1105,7 +1105,7 @@ public:
 	void simplify(
 			int verbose_level);
 	void collect_terms_and_coefficients(
-			other::data_structures::int_matrix *&I, int *&Coeff,
+			miscellaneous::data_structures::int_matrix *&I, int *&Coeff,
 			int verbose_level);
 	void print_to_vector(
 			std::vector<std::string> &rep, int f_latex,

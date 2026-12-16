@@ -67,7 +67,7 @@ void graph_classification_activity::perform_activity(int verbose_level)
 			exit(1);
 		}
 
-		other::graphics::draw_options *Draw_options;
+		miscellaneous::graphics::draw_options *Draw_options;
 
 		Draw_options = Get_draw_options(Descr->draw_options_label);
 
@@ -88,7 +88,7 @@ void graph_classification_activity::perform_activity(int verbose_level)
 			exit(1);
 		}
 
-		other::graphics::draw_options *Draw_options;
+		miscellaneous::graphics::draw_options *Draw_options;
 
 		Draw_options = Get_draw_options(Descr->draw_options_label);
 
@@ -117,7 +117,7 @@ void graph_classification_activity::perform_activity(int verbose_level)
 			exit(1);
 		}
 
-		other::graphics::draw_options *Draw_options;
+		miscellaneous::graphics::draw_options *Draw_options;
 
 		Draw_options = Get_draw_options(Descr->draw_options_label);
 
@@ -130,7 +130,7 @@ void graph_classification_activity::perform_activity(int verbose_level)
 	else if (Descr->f_recognize_graphs_from_adjacency_matrix_csv) {
 
 		cout << "f_recognize_graphs_from_adjacency_matrix_csv" << endl;
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 		int *M;
 		int m, n;
 		int h;
@@ -168,11 +168,11 @@ void graph_classification_activity::perform_activity(int verbose_level)
 			cout << h << " : " << Iso_type[h] << endl;
 		}
 
-		other::data_structures::tally By_orbit_number;
+		miscellaneous::data_structures::tally By_orbit_number;
 
 		By_orbit_number.init(Iso_type, m, false, 0);
 
-		other::data_structures::set_of_sets *SoS;
+		miscellaneous::data_structures::set_of_sets *SoS;
 		int *types;
 		int nb_types;
 		int u;

@@ -51,7 +51,7 @@ void poset_classification_activity::init(
 
 void poset_classification_activity::perform_work(
 		int &nb_output,
-		other::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
+		miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -144,7 +144,7 @@ void poset_classification_activity::perform_work(
 	if (Descr->f_write_tree) {
 
 
-		other::graphics::draw_options *Draw_options;
+		miscellaneous::graphics::draw_options *Draw_options;
 
 		Draw_options = Get_draw_options(Descr->write_tree_draw_options);
 
@@ -266,7 +266,7 @@ void poset_classification_activity::perform_work(
 				0 /* verbose_level*/);
 
 		{
-			other::data_structures::spreadsheet *Sp;
+			miscellaneous::data_structures::spreadsheet *Sp;
 
 			Pc_convert_data_structure.make_spreadsheet_of_level_info(
 					Sp, actual_size, verbose_level);
@@ -365,7 +365,7 @@ void poset_classification_activity::perform_work(
 		}
 #endif
 
-		other::graphics::draw_options *Draw_options;
+		miscellaneous::graphics::draw_options *Draw_options;
 
 		Draw_options = Get_draw_options(Descr->draw_poset_draw_options);
 
@@ -386,7 +386,7 @@ void poset_classification_activity::perform_work(
 					"before draw_full_poset" << endl;
 		}
 
-		other::graphics::draw_options *Draw_options;
+		miscellaneous::graphics::draw_options *Draw_options;
 
 		Draw_options = Get_draw_options(Descr->draw_full_poset_draw_options);
 
@@ -431,9 +431,9 @@ void poset_classification_activity::perform_work(
 		}
 
 
-		other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
+		miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
 
-		Symb = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+		Symb = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 		Symb->init_plesken_ring(
 				PC->get_problem_label(), Plesken_ring, verbose_level);
 		if (f_v) {
@@ -594,7 +594,7 @@ void poset_classification_activity::perform_work(
 			Int_matrix_print(M, ol, ol);
 		}
 
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		std::string fname;
 
@@ -638,7 +638,7 @@ void poset_classification_activity::perform_work(
 					"f_export_orbits_long" << endl;
 		}
 
-		other::data_structures::set_of_sets *All_orbits;
+		miscellaneous::data_structures::set_of_sets *All_orbits;
 
 		{
 			int *Nb_orbits;
@@ -671,7 +671,7 @@ void poset_classification_activity::perform_work(
 						"after get_all_orbits_expanded_table" << endl;
 			}
 
-			other::orbiter_kernel_system::file_io Fio;
+			miscellaneous::orbiter_kernel_system::file_io Fio;
 
 			std::string fname;
 
@@ -706,7 +706,7 @@ void poset_classification_activity::perform_work(
 				fname,
 				verbose_level);
 
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 
@@ -744,7 +744,7 @@ void poset_classification_activity::perform_work(
 					"level = " << lvl << " index = " << idx << endl;
 		}
 
-		other::data_structures::lint_matrix *Elements;
+		miscellaneous::data_structures::lint_matrix *Elements;
 
 		if (f_v) {
 			cout << "poset_classification_activity::perform_work "
@@ -758,7 +758,7 @@ void poset_classification_activity::perform_work(
 					"after get_all_orbit_elements" << endl;
 		}
 
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 		std::string fname_prefix, fname;
 
 		fname_prefix = PC->get_problem_label_with_path() + "_orbit_lvl" + std::to_string(lvl) + "_idx" + std::to_string(idx);

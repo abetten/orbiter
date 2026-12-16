@@ -159,7 +159,7 @@ void symbolic_object_builder::init(
 		fname = label + ".tex";
 
 		{
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 			ofstream ost(fname);
 
 			L.head_easy_and_enlarged(ost);
@@ -1271,7 +1271,7 @@ void symbolic_object_builder::do_stack(
 	}
 
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 	std::vector<std::string> variables;
 
 	ST.parse_comma_separated_list(
@@ -1313,7 +1313,7 @@ void symbolic_object_builder::do_stack(
 					<< endl;
 		}
 
-		if (!other::orbiter_kernel_system::Orbiter->Int_vec->is_constant(
+		if (!miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->is_constant(
 				Nb_cols, variables.size())) {
 			cout << "the matrices do not have the same number of columns" << endl;
 			exit(1);
@@ -1380,7 +1380,7 @@ void symbolic_object_builder::do_stack(
 					<< " " << Descr->stack_matrices_label
 					<< endl;
 		}
-		if (!other::orbiter_kernel_system::Orbiter->Int_vec->is_constant(
+		if (!miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->is_constant(
 				Nb_rows, variables.size())) {
 			cout << "the matrices do not have the same number of rows" << endl;
 			exit(1);
@@ -2897,14 +2897,14 @@ void symbolic_object_builder::multiply_terms(
 		Terms[i] = terms[i]->Expression_parser_sajeeb;
 	}
 
-	other::l1_interfaces::expression_parser_sajeeb E;
+	miscellaneous::l1_interfaces::expression_parser_sajeeb E;
 
 	if (f_v) {
 		cout << "symbolic_object_builder::multiply_terms "
 				"before E.multiply" << endl;
 	}
 	E.multiply(
-			(other::l1_interfaces::expression_parser_sajeeb **) Terms,
+			(miscellaneous::l1_interfaces::expression_parser_sajeeb **) Terms,
 			n,
 			stage_counter,
 			verbose_level - 1);

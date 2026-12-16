@@ -83,7 +83,7 @@ void cyclotomic_sets::init(
 	}
 
 
-	S = NEW_OBJECT(other::data_structures::set_of_sets);
+	S = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 
 	if (f_v) {
 		cout << "cyclotomic_sets::init before S->init_simple" << endl;

@@ -387,7 +387,7 @@ void surface_study::study_intersection_points(
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "surface_study::study_intersection_points" << endl;
@@ -437,7 +437,7 @@ void surface_study::study_intersection_points(
 
 	{
 		ofstream fp(fname_intersection_pts_tex);
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 
 		L.head_easy(fp);
 		//latex_head_easy_sideways(fp);
@@ -524,7 +524,7 @@ void surface_study::study_group(
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "surface_study::study_group" << endl;
@@ -745,9 +745,9 @@ void surface_study::study_find_eckardt_points(
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	combinatorics::graph_theory::graph_theory_domain Graph;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "surface_study::study_find_eckardt_points" << endl;
@@ -794,7 +794,7 @@ void surface_study::study_find_eckardt_points(
 
 		{
 		ofstream fp(fname_intersection_pts_tex);
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 
 		L.head_easy(fp);
 		//latex_head_easy_sideways(fp);
@@ -816,7 +816,7 @@ void surface_study::study_find_eckardt_points(
 	}
 
 
-	other::data_structures::tally C;
+	miscellaneous::data_structures::tally C;
 
 	C.init_lint(Intersection_pt, SaS->sz * SaS->sz, false, 0);
 	cout << "classification of points by multiplicity:" << endl;
@@ -915,12 +915,12 @@ void surface_study::study_surface_with_6_eckardt_points(
 
 
 
-	other::orbiter_kernel_system::Orbiter->Lint_vec->take_away(Double_pts, nb_double_pts, triangle, nb_pts_triangle);
-	other::orbiter_kernel_system::Orbiter->Lint_vec->take_away(Double_pts, nb_double_pts, three_points, 3);
+	miscellaneous::orbiter_kernel_system::Orbiter->Lint_vec->take_away(Double_pts, nb_double_pts, triangle, nb_pts_triangle);
+	miscellaneous::orbiter_kernel_system::Orbiter->Lint_vec->take_away(Double_pts, nb_double_pts, three_points, 3);
 
 	cout << "After taking away the triangle points, "
 			"we still have " << nb_double_pts << " double points" << endl;
-	other::orbiter_kernel_system::Orbiter->Lint_vec->print_as_table(cout, Double_pts, nb_double_pts, 10);
+	miscellaneous::orbiter_kernel_system::Orbiter->Lint_vec->print_as_table(cout, Double_pts, nb_double_pts, 10);
 	cout << endl;
 
 
@@ -1618,7 +1618,7 @@ static void move_point_set(
 	long int *data_out;
 	long int *data2;
 	int idx, i;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	//prefix[0] = 0;
 

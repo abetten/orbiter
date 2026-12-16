@@ -636,7 +636,7 @@ void nth_roots::report(
 	int i;
 	string label;
 	combinatorics::coding_theory::cyclic_codes Cyclic_codes;
-	other::l1_interfaces::latex_interface Li;
+	miscellaneous::l1_interfaces::latex_interface Li;
 
 	if (f_v) {
 		cout << "nth_roots::report" << endl;
@@ -763,7 +763,7 @@ void nth_roots::print_irreducible_polynomials_as_makefile_variables(
 	int f_v = (verbose_level >= 1);
 	int i;
 	combinatorics::coding_theory::cyclic_codes Cyclic_codes;
-	other::l1_interfaces::latex_interface Li;
+	miscellaneous::l1_interfaces::latex_interface Li;
 
 	if (f_v) {
 		cout << "nth_roots::print_irreducible_polynomials_as_makefile_variables" << endl;

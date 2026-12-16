@@ -95,7 +95,7 @@ void formula_vector::init_from_text(
 		}
 	}
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 	std::vector<std::string> input;
 
 	ST.parse_comma_separated_list(
@@ -457,7 +457,7 @@ void formula_vector::print_formula(
 		std::ostream &ost, int verbose_level)
 {
 
-	other::data_structures::string_tools String;
+	miscellaneous::data_structures::string_tools String;
 
 	if (f_matrix) {
 		ost << "symbolic matrix of size "
@@ -742,7 +742,7 @@ void formula_vector::print_latex(
 
 		if (len > 1) {
 
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 			int f_brackets = true;
 			int f_enter_math_mode = true;
 
@@ -783,7 +783,7 @@ void formula_vector::print_latex(
 		}
 		else {
 
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 			int f_brackets = false;
 			int f_enter_math_mode = true;
 
@@ -977,7 +977,7 @@ void formula_vector::substitute(
 	if (f_v) {
 		cout << "formula_vector::substitute" << endl;
 	}
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 	std::vector<std::string> variables;
 
 	ST.parse_comma_separated_list(
@@ -1577,7 +1577,7 @@ void formula_vector::characteristic_polynomial(
 
 
 void formula_vector::collect_terms_and_coefficients(
-		other::data_structures::int_matrix *&I, int *&Coeff,
+		miscellaneous::data_structures::int_matrix *&I, int *&Coeff,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -2313,7 +2313,7 @@ void formula_vector::latex_tree(
 	else if (len == 1) {
 		string s;
 		string s2;
-		other::data_structures::string_tools String;
+		miscellaneous::data_structures::string_tools String;
 
 		s = label_txt;
 		s2 = "M_split";

@@ -811,7 +811,7 @@ void quartic_curve_object_properties::compute_singular_points_and_tangent_lines(
 		}
 	}
 
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	int nb_tangent_lines;
 
 	nb_tangent_lines = nb_non_singular_pts;
@@ -839,7 +839,7 @@ void quartic_curve_object_properties::compute_singular_points_and_tangent_lines(
 #endif
 
 
-	other::data_structures::int_matrix *Kernel;
+	miscellaneous::data_structures::int_matrix *Kernel;
 	//int *Kernel;
 	int *w1;
 	int *w2;

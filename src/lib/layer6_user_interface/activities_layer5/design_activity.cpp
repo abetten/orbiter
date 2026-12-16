@@ -170,7 +170,7 @@ void design_activity::perform_activity(
 					"f_export_incidence_matrix_latex" << endl;
 		}
 
-		other::graphics::draw_incidence_structure_description
+		miscellaneous::graphics::draw_incidence_structure_description
 			*Draw_incidence_structure_description;
 
 		Draw_incidence_structure_description =
@@ -317,7 +317,7 @@ void design_activity::perform_activity(
 		string fname;
 
 		fname = Design_object->label_txt + "_one_pt_ext_orb" + std::to_string(orbit_idx) + ".csv";
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		Fio.Csv_file_support->int_matrix_write_csv(
 				fname, Adj, n, n);
@@ -382,7 +382,7 @@ void design_activity::do_extract_solutions_by_index(
 
 	Int_vec_scan(prefix_text, prefix, prefix_sz);
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	int *Sol_idx;
 	int nb_sol;
 	int sol_width = 0;
@@ -437,7 +437,7 @@ void design_activity::do_extract_solutions_by_index(
 
 #endif
 
-		other::data_structures::set_of_sets *SoS;
+		miscellaneous::data_structures::set_of_sets *SoS;
 
 		Fio.Csv_file_support->read_column_as_set_of_sets(
 				fname_in, col_label,
@@ -499,11 +499,11 @@ void design_activity::do_extract_solutions_by_index(
 		sol_width += prefix_sz;
 	}
 	else {
-		other::data_structures::set_of_sets *SoS;
+		miscellaneous::data_structures::set_of_sets *SoS;
 		int underlying_set_size = 0;
 		int i, j;
 
-		SoS = NEW_OBJECT(other::data_structures::set_of_sets);
+		SoS = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 		SoS->init_from_orbiter_file(
 				underlying_set_size,
 				fname_in, verbose_level);

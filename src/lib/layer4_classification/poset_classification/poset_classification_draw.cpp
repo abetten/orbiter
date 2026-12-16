@@ -51,7 +51,7 @@ void poset_classification::draw_poset_fname_base_poset_detailed_lvl(
 void poset_classification::draw_poset_full(
 		std::string &fname_base,
 		int depth, int data,
-		other::graphics::draw_options *LG_Draw_options,
+		miscellaneous::graphics::draw_options *LG_Draw_options,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -181,7 +181,7 @@ void poset_classification::draw_poset_full(
 void poset_classification::draw_poset(
 		std::string &fname_base,
 		int depth, int data,
-		other::graphics::draw_options *LG_Draw_options,
+		miscellaneous::graphics::draw_options *LG_Draw_options,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -308,7 +308,7 @@ void poset_classification::draw_poset(
 void poset_classification::draw_level_graph(
 		std::string &fname_base,
 		int depth, int data, int level,
-		other::graphics::draw_options *LG_Draw_options,
+		miscellaneous::graphics::draw_options *LG_Draw_options,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);

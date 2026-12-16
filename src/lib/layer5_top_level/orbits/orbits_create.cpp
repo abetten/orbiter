@@ -96,7 +96,7 @@ void orbits_create::init(
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (f_v) {
 		cout << "orbits_create::init" << endl;
@@ -422,7 +422,7 @@ void orbits_create::get_generators(
 				"cannot find symbol " << Descr->generators_label << endl;
 		exit(1);
 	}
-	if (user_interface::core_system::The_Orbiter_top_level_session->get_object_type(idx) == layer1_foundations::other::orbiter_kernel_system::symbol_table_object_type::t_any_group) {
+	if (user_interface::core_system::The_Orbiter_top_level_session->get_object_type(idx) == layer1_foundations::miscellaneous::orbiter_kernel_system::symbol_table_object_type::t_any_group) {
 
 		cout << "orbits_create::get_generators "
 				"generators are of type group" << endl;
@@ -430,7 +430,7 @@ void orbits_create::get_generators(
 		f_generators_is_group = true;
 		Generators = Get_any_group(Descr->generators_label);
 	}
-	else if (user_interface::core_system::The_Orbiter_top_level_session->get_object_type(idx) == layer1_foundations::other::orbiter_kernel_system::symbol_table_object_type::t_vector_ge) {
+	else if (user_interface::core_system::The_Orbiter_top_level_session->get_object_type(idx) == layer1_foundations::miscellaneous::orbiter_kernel_system::symbol_table_object_type::t_vector_ge) {
 
 		cout << "orbits_create::get_generators "
 				"generators are of type vector_ge" << endl;

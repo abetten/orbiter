@@ -756,7 +756,7 @@ public:
 
 	combinatorics::canonical_form_classification::classify_using_canonical_forms *Canonical_forms;
 
-	other::l1_interfaces::nauty_interface_control *Nauty_control;
+	miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control;
 
 	int f_print_mod;
 	int print_mod;
@@ -773,7 +773,7 @@ public:
 		int verbose_level);
 	int identify_object(
 			canonical_form_classification::any_combinatorial_object *Any_combo,
-			other::l1_interfaces::nauty_interface_control *Nauty_control,
+			miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 			int &object_idx, uint32_t &hash,
 			int verbose_level);
 	void find_and_add_geo(

@@ -439,7 +439,7 @@ int geo_parameter::input_mode_single(
 	int i, j, l, val, eqpos;
 	bool brk;
 	string str, mapkey, mapval;
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 	
 
 	mode = MODE_SINGLE;
@@ -877,7 +877,7 @@ void geo_parameter::convert_single_to_stack_fuse_simple_pt(
 
 	int I, u, l, i, j, a, sum, s, M, c, e, h, c1, c2, f;
 	tdo_scheme_synthetic G;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 
 	int *class_first, *class_len, nb_classes;
@@ -1090,7 +1090,7 @@ void geo_parameter::convert_single_to_stack_fuse_simple_bt(
 
 	int J, u, l, i, j, a, sum, s, M, c, e, h, c1, c2, f; // L
 	tdo_scheme_synthetic G;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	int *class_first, *class_len, nb_classes;
 	int *block_length;
@@ -1306,7 +1306,7 @@ void geo_parameter::convert_single_to_stack_fuse_double_pt(
 	int I, u, l, i, j, ii, jj, a, sum, s, M, c, e, h, c1, c2, f, d;
 	int fuse_block_first[2], fuse_block_len[2];
 	int *the_fuse[2];
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	
 	tdo_scheme_synthetic G;
 

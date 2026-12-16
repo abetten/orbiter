@@ -41,7 +41,7 @@ distance_information::~distance_information()
 }
 
 void distance_information::init_SoS(
-		other::data_structures::set_of_sets *SoS,
+		miscellaneous::data_structures::set_of_sets *SoS,
 		int nb_nodes_total,
 		int verbose_level)
 {
@@ -52,7 +52,7 @@ void distance_information::init_SoS(
 	}
 
 
-	Set_partition = NEW_OBJECT(other::data_structures::set_partition);
+	Set_partition = NEW_OBJECT(miscellaneous::data_structures::set_partition);
 
 
 	if (f_v) {
@@ -98,7 +98,7 @@ void distance_information::init_layered_graph(
 	}
 
 
-	Set_partition = NEW_OBJECT(other::data_structures::set_partition);
+	Set_partition = NEW_OBJECT(miscellaneous::data_structures::set_partition);
 
 	if (f_v) {
 		cout << "distance_information::init_SoS "

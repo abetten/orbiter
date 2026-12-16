@@ -676,7 +676,7 @@ void polar::dual_polar_graph(
 			f << -1 << endl;
 		}
 
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		if (f_v) {
 			cout << "written file " << fname << " of size "
@@ -944,7 +944,7 @@ void polar::test_if_closed_under_cosets(
 	int *tmp_candidates;
 	int nb_tmp_candidates;
 	geometry::other_geometry::geometry_global Gg;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "polar::test_if_closed_under_cosets for ";

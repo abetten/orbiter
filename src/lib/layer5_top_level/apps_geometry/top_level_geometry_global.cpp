@@ -126,7 +126,7 @@ void top_level_geometry_global::report_decomposition_by_group(
 		Sch2->Forest->get_orbit_in_order(Orb2, 0 /* orbit_idx */, verbose_level);
 
 		int *Inc;
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 		string fname;
 
 		fname = fname_base + "_incma_transitive.csv";
@@ -174,7 +174,7 @@ void top_level_geometry_global::report_decomposition_by_group(
 
 	{
 		geometry::other_geometry::incidence_structure *Inc;
-		other::data_structures::partitionstack *Stack;
+		miscellaneous::data_structures::partitionstack *Stack;
 
 		combinatorics_with_groups::combinatorics_with_action CombiA;
 
@@ -265,7 +265,7 @@ void top_level_geometry_global::report_decomposition_by_group(
 
 	{
 		geometry::other_geometry::incidence_structure *Inc;
-		other::data_structures::partitionstack *Stack;
+		miscellaneous::data_structures::partitionstack *Stack;
 
 		combinatorics_with_groups::combinatorics_with_action CombiA;
 
@@ -365,9 +365,9 @@ void top_level_geometry_global::report_decomposition_by_single_automorphism(
 	groups::schreier *Sch1;
 	groups::schreier *Sch2;
 	geometry::other_geometry::incidence_structure *Inc;
-	other::data_structures::partitionstack *Stack;
-	other::data_structures::partitionstack S1;
-	other::data_structures::partitionstack S2;
+	miscellaneous::data_structures::partitionstack *Stack;
+	miscellaneous::data_structures::partitionstack S1;
+	miscellaneous::data_structures::partitionstack S2;
 
 	Sch1 = NEW_OBJECT(groups::schreier);
 	Sch2 = NEW_OBJECT(groups::schreier);
@@ -466,7 +466,7 @@ void top_level_geometry_global::report_decomposition_by_single_automorphism(
 		Sch2->Forest->get_orbit_in_order(Orb2, 0 /* orbit_idx */, verbose_level);
 
 		int *Inc;
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 		string fname;
 
 		fname = fname_base + "_incma_cyclic.csv";

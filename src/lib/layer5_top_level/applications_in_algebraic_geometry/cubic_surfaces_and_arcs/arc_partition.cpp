@@ -86,7 +86,7 @@ void arc_partition::init(
 			0 /* verbose_level */);
 
 
-	other::orbiter_kernel_system::Orbiter->Lint_vec->complement(The_pair->data, arc_remainder, 6, 2);
+	miscellaneous::orbiter_kernel_system::Orbiter->Lint_vec->complement(The_pair->data, arc_remainder, 6, 2);
 	if (f_v) {
 		cout << "arc_partition::init "
 				"the pair is :";

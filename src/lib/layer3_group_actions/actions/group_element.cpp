@@ -1012,7 +1012,7 @@ void group_element::element_write_file(
 // opens and closes the file
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	{
 		ofstream fp(fname, ios::binary);
@@ -1032,7 +1032,7 @@ void group_element::element_read_file(
 // opens and closes the file
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "group_element::element_read_file: "
@@ -1048,7 +1048,7 @@ void group_element::element_read_file(
 
 void group_element::element_write_to_memory_object(
 		int *Elt,
-		other::orbiter_kernel_system::memory_object *m,
+		miscellaneous::orbiter_kernel_system::memory_object *m,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -1066,7 +1066,7 @@ void group_element::element_write_to_memory_object(
 
 void group_element::element_read_from_memory_object(
 		int *Elt,
-		other::orbiter_kernel_system::memory_object *m,
+		miscellaneous::orbiter_kernel_system::memory_object *m,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -1751,7 +1751,7 @@ int group_element::test_if_set_stabilizes(
 	long int *set1, *set2;
 	int cmp;
 	int f_v = (verbose_level >= 1);
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "group_element::test_if_set_stabilizes" << endl;
@@ -1832,7 +1832,7 @@ void group_element::map_a_set_and_reorder(
 		long int *image_set,
 		int n, int *Elt, int verbose_level)
 {
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	map_a_set(set, image_set, n, Elt, verbose_level);
 	Sorting.lint_vec_heapsort(image_set, n);
@@ -2413,7 +2413,7 @@ int group_element::check_if_in_set_stabilizer(
 	int i, a, b, idx;
 	long int *ordered_set;
 	int f_v = (verbose_level >= 1);
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	ordered_set = NEW_lint(size);
 	Lint_vec_copy(set, ordered_set, size);
@@ -2460,7 +2460,7 @@ void group_element::check_if_in_set_stabilizer_debug(
 
 	int i, a, b, idx;
 	long int *ordered_set;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	ordered_set = NEW_lint(size);
 	Lint_vec_copy(set, ordered_set, size);
@@ -2518,7 +2518,7 @@ int group_element::check_if_transporter_for_set(
 	int f_vv = false; //(verbose_level >= 4);
 	int i, a, b, idx;
 	long int *ordered_set2;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "group_element::check_if_transporter_for_set "
@@ -2883,7 +2883,7 @@ int group_element::test_if_it_fixes_the_polynomial(
 			output, 1, HPD->get_nb_monomials());
 
 
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	int cmp;
 
 	cmp = Sorting.integer_vec_compare(

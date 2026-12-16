@@ -88,7 +88,7 @@ int data_input_stream::count_number_of_objects_to_test(
 	int f_v = (verbose_level >= 1);
 	int input_idx, nb_obj;
 	int nb_objects_to_test;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "data_input_stream::count_number_of_objects_to_test" << endl;
@@ -151,9 +151,9 @@ int data_input_stream::count_number_of_objects_to_test(
 				exit(1);
 			}
 
-			other::data_structures::set_of_sets *SoS;
+			miscellaneous::data_structures::set_of_sets *SoS;
 
-			SoS = NEW_OBJECT(other::data_structures::set_of_sets);
+			SoS = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 
 			int underlying_set_size;
 
@@ -273,9 +273,9 @@ int data_input_stream::count_number_of_objects_to_test(
 				cout << "The file " << fname << " does not exist" << endl;
 				exit(1);
 			}
-			other::data_structures::set_of_sets *SoS;
+			miscellaneous::data_structures::set_of_sets *SoS;
 
-			SoS = NEW_OBJECT(other::data_structures::set_of_sets);
+			SoS = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 
 			int underlying_set_size = 0;
 
@@ -390,8 +390,8 @@ int data_input_stream::count_number_of_objects_to_test(
 			}
 
 
-			other::orbiter_kernel_system::file_io Fio;
-			other::data_structures::set_of_sets *SoS_blocks;
+			miscellaneous::orbiter_kernel_system::file_io Fio;
+			miscellaneous::data_structures::set_of_sets *SoS_blocks;
 
 
 			Fio.Csv_file_support->read_column_as_set_of_sets(
@@ -450,7 +450,7 @@ int data_input_stream::count_number_of_objects_to_test(
 				exit(1);
 			}
 			{
-				other::data_structures::set_of_sets *SoS;
+				miscellaneous::data_structures::set_of_sets *SoS;
 				int nck;
 				combinatorics::other_combinatorics::combinatorics_domain Combi;
 				int N_points, k; // b, partition_class_size;
@@ -461,7 +461,7 @@ int data_input_stream::count_number_of_objects_to_test(
 				//partition_class_size = Descr->Input[input_idx].input_data4;
 
 				nck = Combi.int_n_choose_k(N_points, k);
-				SoS = NEW_OBJECT(other::data_structures::set_of_sets);
+				SoS = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 
 				string col_label;
 
@@ -538,8 +538,8 @@ int data_input_stream::count_number_of_objects_to_test(
             	cout << "orbiter file, fname=" << fname << endl;
             }
 
-            other::data_structures::string_tools ST;
-            other::orbiter_kernel_system::file_io Fio;
+            miscellaneous::data_structures::string_tools ST;
+            miscellaneous::orbiter_kernel_system::file_io Fio;
 
             if (Fio.file_size(fname) <= 0) {
                 cout << "The file " << fname << " does not exist" << endl;
@@ -548,7 +548,7 @@ int data_input_stream::count_number_of_objects_to_test(
 
             //data_structures::string_tools ST;
 
-	        other::data_structures::set_of_sets *SoS;
+            miscellaneous::data_structures::set_of_sets *SoS;
             int nb_sol;
 
 
@@ -640,8 +640,8 @@ int data_input_stream::count_number_of_objects_to_test(
 				cout << "input from parallel search, cases_fname=" << cases_fname << endl;
 			}
 
-			other::data_structures::string_tools ST;
-			other::orbiter_kernel_system::file_io Fio;
+			miscellaneous::data_structures::string_tools ST;
+			miscellaneous::orbiter_kernel_system::file_io Fio;
 			int i;
 
 
@@ -659,11 +659,11 @@ int data_input_stream::count_number_of_objects_to_test(
 					exit(1);
 				}
 
-				other::data_structures::set_of_sets *SoS;
+				miscellaneous::data_structures::set_of_sets *SoS;
 				int underlying_set_size = 0;
 				int nb_sol;
 
-				SoS = NEW_OBJECT(other::data_structures::set_of_sets);
+				SoS = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 				SoS->init_from_orbiter_file(underlying_set_size,
 						fname, 0 /*verbose_level*/);
 				nb_sol = SoS->nb_sets;
@@ -688,19 +688,19 @@ int data_input_stream::count_number_of_objects_to_test(
 				cout << "orbiter file, fname=" << fname << endl;
 			}
 
-			other::data_structures::string_tools ST;
-			other::orbiter_kernel_system::file_io Fio;
+			miscellaneous::data_structures::string_tools ST;
+			miscellaneous::orbiter_kernel_system::file_io Fio;
 
 			if (Fio.file_size(fname) <= 0) {
 				cout << "The file " << fname << " does not exist" << endl;
 				exit(1);
 			}
 
-			other::data_structures::set_of_sets *SoS;
+			miscellaneous::data_structures::set_of_sets *SoS;
 			int underlying_set_size = 0;
 			int nb_sol;
 
-			SoS = NEW_OBJECT(other::data_structures::set_of_sets);
+			SoS = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 			SoS->init_from_orbiter_file(underlying_set_size,
 					fname, 0 /*verbose_level*/);
 			nb_sol = SoS->nb_sets;
@@ -726,8 +726,8 @@ int data_input_stream::count_number_of_objects_to_test(
                 cout << "orbiter file, fname=" << fname << endl;
             }
 
-            other::data_structures::string_tools ST;
-            other::orbiter_kernel_system::file_io Fio;
+            miscellaneous::data_structures::string_tools ST;
+            miscellaneous::orbiter_kernel_system::file_io Fio;
 
             if (Fio.file_size(fname) <= 0) {
                 cout << "The file " << fname << " does not exist" << endl;
@@ -736,7 +736,7 @@ int data_input_stream::count_number_of_objects_to_test(
 
             //data_structures::string_tools ST;
 
-            other::data_structures::set_of_sets *SoS;
+            miscellaneous::data_structures::set_of_sets *SoS;
             int nb_sol;
 
 
@@ -831,7 +831,7 @@ int data_input_stream::count_number_of_objects_to_test(
 
 			fname_in = Descr->Input[input_idx].input_string;
 
-			other::orbiter_kernel_system::file_io Fio;
+			miscellaneous::orbiter_kernel_system::file_io Fio;
 			std::vector<std::string> Lines;
 
 			Fio.read_file_as_array_of_strings(
@@ -927,7 +927,7 @@ void data_input_stream::read_objects(
 		}
 		else if (input_type == t_data_input_stream_file_of_point_set) {
 
-			other::orbiter_kernel_system::file_io Fio;
+			miscellaneous::orbiter_kernel_system::file_io Fio;
 			long int *the_set;
 			int set_size;
 			any_combinatorial_object *Any_combo;
@@ -1028,7 +1028,7 @@ void data_input_stream::read_objects(
 				cout << "input incidence geometries from file "
 						<< Descr->Input[input_idx].input_string << ":" << endl;
 			}
-			other::orbiter_kernel_system::file_io Fio;
+			miscellaneous::orbiter_kernel_system::file_io Fio;
 			int m, n, nb_flags;
 
 			std::vector<std::vector<int> > Geos;
@@ -1084,8 +1084,8 @@ void data_input_stream::read_objects(
 			fname = Descr->Input[input_idx].input_string;
 			col_label = Descr->Input[input_idx].input_string2;
 
-			other::data_structures::string_tools ST;
-            other::orbiter_kernel_system::file_io Fio;
+			miscellaneous::data_structures::string_tools ST;
+			miscellaneous::orbiter_kernel_system::file_io Fio;
 
             if (Fio.file_size(fname) <= 0) {
                 cout << "The file " << fname << " does not exist" << endl;
@@ -1094,7 +1094,7 @@ void data_input_stream::read_objects(
 
             //data_structures::string_tools ST;
 
-	        other::data_structures::set_of_sets *SoS;
+            miscellaneous::data_structures::set_of_sets *SoS;
             int nb_sol;
 
 
@@ -1141,7 +1141,7 @@ void data_input_stream::read_objects(
 				cout << "input incidence geometries from file "
 						<< Descr->Input[input_idx].input_string << " by row ranks:" << endl;
 			}
-			other::orbiter_kernel_system::file_io Fio;
+			miscellaneous::orbiter_kernel_system::file_io Fio;
 			int m, n, r;
 
 			std::vector<std::vector<int> > Geos;
@@ -1212,10 +1212,10 @@ void data_input_stream::read_objects(
 			}
 
 
-			other::orbiter_kernel_system::file_io Fio;
-			other::data_structures::set_of_sets *SoS;
+			miscellaneous::orbiter_kernel_system::file_io Fio;
+			miscellaneous::data_structures::set_of_sets *SoS;
 
-			SoS = NEW_OBJECT(other::data_structures::set_of_sets);
+			SoS = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 
 			//int underlying_set_size = v;
 
@@ -1273,7 +1273,7 @@ void data_input_stream::read_objects(
 
 			q = Descr->Input[input_idx].input_data1;
 
-			other::orbiter_kernel_system::file_io Fio;
+			miscellaneous::orbiter_kernel_system::file_io Fio;
 
 			string fname_spread_table;
 			string fname_solutions;
@@ -1322,8 +1322,8 @@ void data_input_stream::read_objects(
 						<< " spreads" << endl;
 			}
 
-			other::data_structures::set_of_sets *SoS;
-			other::data_structures::set_of_sets *SoS_index;
+			miscellaneous::data_structures::set_of_sets *SoS;
+			miscellaneous::data_structures::set_of_sets *SoS_index;
 			string column_header;
 
 			column_header = "Solution";
@@ -1410,8 +1410,8 @@ void data_input_stream::read_objects(
 			}
 
 
-			other::orbiter_kernel_system::file_io Fio;
-			other::data_structures::set_of_sets *SoS;
+			miscellaneous::orbiter_kernel_system::file_io Fio;
+			miscellaneous::data_structures::set_of_sets *SoS;
 
 			string col_label;
 
@@ -1502,8 +1502,8 @@ void data_input_stream::read_objects(
 			}
 
 
-			other::orbiter_kernel_system::file_io Fio;
-			other::data_structures::set_of_sets *SoS_blocks;
+			miscellaneous::orbiter_kernel_system::file_io Fio;
+			miscellaneous::data_structures::set_of_sets *SoS_blocks;
 
 
 			Fio.Csv_file_support->read_column_as_set_of_sets(
@@ -1565,9 +1565,9 @@ void data_input_stream::read_objects(
 
 		else if (input_type == t_data_input_stream_file_of_packings) {
 
-			other::data_structures::set_of_sets *SoS;
+			miscellaneous::data_structures::set_of_sets *SoS;
 
-			SoS = NEW_OBJECT(other::data_structures::set_of_sets);
+			SoS = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 
 			int underlying_set_size = 0;
 			string col_label;
@@ -1619,9 +1619,9 @@ void data_input_stream::read_objects(
 
 		else if (input_type == t_data_input_stream_file_of_lines) {
 
-			other::data_structures::set_of_sets *SoS;
+			miscellaneous::data_structures::set_of_sets *SoS;
 
-			SoS = NEW_OBJECT(other::data_structures::set_of_sets);
+			SoS = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 
 			int underlying_set_size = 0;
 			string col_label;
@@ -1664,9 +1664,9 @@ void data_input_stream::read_objects(
 
 		else if (input_type == t_data_input_stream_file_of_points) {
 
-			other::data_structures::set_of_sets *SoS;
+			miscellaneous::data_structures::set_of_sets *SoS;
 
-			SoS = NEW_OBJECT(other::data_structures::set_of_sets);
+			SoS = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 
 			int underlying_set_size = 0;
 			string col_label;
@@ -1712,10 +1712,10 @@ void data_input_stream::read_objects(
 						"Reading the file " << Descr->Input[input_idx].input_string << endl;
 			}
 
-			other::orbiter_kernel_system::file_io Fio;
-			other::data_structures::set_of_sets *SoS;
+			miscellaneous::orbiter_kernel_system::file_io Fio;
+			miscellaneous::data_structures::set_of_sets *SoS;
 
-			SoS = NEW_OBJECT(other::data_structures::set_of_sets);
+			SoS = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 
 			Fio.Csv_file_support->read_column_as_set_of_sets(
 					Descr->Input[input_idx].input_string,
@@ -1762,10 +1762,10 @@ void data_input_stream::read_objects(
 				cout << "input from parallel search, cases_fname=" << cases_fname << endl;
 			}
 
-			other::orbiter_kernel_system::file_io Fio;
+			miscellaneous::orbiter_kernel_system::file_io Fio;
 			int c;
 
-			other::data_structures::set_of_sets *Reps;
+			miscellaneous::data_structures::set_of_sets *Reps;
 			string col_label;
 			int prefix_sz;
 
@@ -1791,19 +1791,19 @@ void data_input_stream::read_objects(
 					Lint_vec_print(cout, Reps->Sets[c], prefix_sz);
 				}
 
-				other::data_structures::string_tools ST;
+				miscellaneous::data_structures::string_tools ST;
 
 
 				string fname;
 
 				fname = ST.printf_d(mask, c);
 
-				other::data_structures::set_of_sets *SoS;
+				miscellaneous::data_structures::set_of_sets *SoS;
 				int underlying_set_size = 0;
 				int nb_sol;
 				int sol_width;
 
-				SoS = NEW_OBJECT(other::data_structures::set_of_sets);
+				SoS = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 				SoS->init_from_orbiter_file(underlying_set_size,
 						fname, 0 /*verbose_level*/);
 				nb_sol = SoS->nb_sets;
@@ -1867,19 +1867,19 @@ void data_input_stream::read_objects(
 				cout << "input from orbiter file, fname=" << fname << endl;
 			}
 
-			other::orbiter_kernel_system::file_io Fio;
+			miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
-			other::data_structures::string_tools ST;
+			miscellaneous::data_structures::string_tools ST;
 
 
 
-			other::data_structures::set_of_sets *SoS;
+			miscellaneous::data_structures::set_of_sets *SoS;
 			int underlying_set_size = 0;
 			int nb_sol;
 			//int sol_width;
 
-			SoS = NEW_OBJECT(other::data_structures::set_of_sets);
+			SoS = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 			SoS->init_from_orbiter_file(underlying_set_size,
 					fname, 0 /*verbose_level*/);
 			nb_sol = SoS->nb_sets;
@@ -1920,12 +1920,12 @@ void data_input_stream::read_objects(
 				cout << "input from csv file, fname=" << fname << " column=" << col_label << endl;
 			}
 
-			other::orbiter_kernel_system::file_io Fio;
+			miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
-			other::data_structures::string_tools ST;
+			miscellaneous::data_structures::string_tools ST;
 
-			other::data_structures::set_of_sets *SoS;
+			miscellaneous::data_structures::set_of_sets *SoS;
 			int nb_sol;
 
 
@@ -1994,14 +1994,14 @@ void data_input_stream::read_objects(
 
 			N = Descr->Input[input_idx].input_data1;
 
-			other::orbiter_kernel_system::file_io Fio;
+			miscellaneous::orbiter_kernel_system::file_io Fio;
 
 			if (Fio.file_size(Descr->Input[input_idx].input_string) <= 0) {
 				cout << "The file " << Descr->Input[input_idx].input_string << " does not exist" << endl;
 				exit(1);
 			}
 
-			other::data_structures::set_of_sets *Reps;
+			miscellaneous::data_structures::set_of_sets *Reps;
 
 
 			Fio.Csv_file_support->read_column_as_set_of_sets(
@@ -2166,9 +2166,9 @@ void data_input_stream::read_objects(
 
 			fname_in = Descr->Input[input_idx].input_string;
 
-			other::orbiter_kernel_system::file_io Fio;
+			miscellaneous::orbiter_kernel_system::file_io Fio;
 
-			other::data_structures::string_tools String;
+			miscellaneous::data_structures::string_tools String;
 
 
 			std::vector<std::string> Lines;
@@ -2420,11 +2420,11 @@ void data_input_stream::filter_objects(
 				cout << "input incidence geometries from file "
 						<< fname_in << ":" << endl;
 			}
-			other::orbiter_kernel_system::file_io Fio;
+			miscellaneous::orbiter_kernel_system::file_io Fio;
 			int m, n, nb_flags1;
 
 			string fname_out;
-			other::data_structures::string_tools String;
+			miscellaneous::data_structures::string_tools String;
 
 			fname_out = String.without_extension(
 					fname_in) + "_filtered.inc";

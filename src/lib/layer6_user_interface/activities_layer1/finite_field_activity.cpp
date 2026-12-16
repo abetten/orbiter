@@ -53,7 +53,7 @@ void finite_field_activity::init(
 }
 
 void finite_field_activity::perform_activity(
-		other::orbiter_kernel_system::activity_output *&AO,
+		miscellaneous::orbiter_kernel_system::activity_output *&AO,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -571,7 +571,7 @@ void finite_field_activity::perform_activity(
 			cout << "Vandermonde inverse:" << endl;
 			Int_matrix_print(W_inv, F->q, F->q);
 
-			other::l1_interfaces::latex_interface LI;
+			miscellaneous::l1_interfaces::latex_interface LI;
 
 			cout << "Vandermonde:" << endl;
 
@@ -1163,7 +1163,7 @@ void finite_field_activity::perform_activity(
 		m = Descr->RREF_random_matrix_m;
 		n = Descr->RREF_random_matrix_n;
 
-		other::orbiter_kernel_system::os_interface Os;
+		miscellaneous::orbiter_kernel_system::os_interface Os;
 
 		A = NEW_int(m * n);
 		for (i = 0; i < m * n; i++) {

@@ -33,7 +33,7 @@ void poset_classification_global::generate_source_code(
 	int nb_iso;
 	long int *set;
 	algebra::ring_theory::longinteger_object go;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "poset_classification_global::generate_source_code" << endl;
@@ -52,7 +52,7 @@ void poset_classification_global::generate_source_code(
 	{
 		ofstream fp(fname);
 
-		other::orbiter_kernel_system::os_interface Os;
+		miscellaneous::orbiter_kernel_system::os_interface Os;
 		string str;
 
 		Os.get_date(str);
@@ -205,7 +205,7 @@ void poset_classification_global::generate_history(
 	long int *set;
 	int *Elt;
 	algebra::ring_theory::longinteger_object go;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "poset_classification_global::generate_history" << endl;
@@ -226,7 +226,7 @@ void poset_classification_global::generate_history(
 		ofstream fp(fname);
 		int lvl;
 
-		other::orbiter_kernel_system::os_interface Os;
+		miscellaneous::orbiter_kernel_system::os_interface Os;
 		string str;
 
 		Os.get_date(str);
@@ -483,7 +483,7 @@ void poset_classification_global::generate_history(
 
 				int f;
 				int po, so;
-				other::data_structures::sorting Sorting;
+				miscellaneous::data_structures::sorting Sorting;
 
 				fp << "static int " << PC->get_problem_label()
 						<< "_lvl_" << lvl

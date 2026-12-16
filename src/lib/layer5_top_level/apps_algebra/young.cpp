@@ -576,8 +576,8 @@ void young::young_symmetrizer(
 	}
 
 
-	Row_partition = NEW_OBJECT(other::data_structures::set_of_sets);
-	Col_partition = NEW_OBJECT(other::data_structures::set_of_sets);
+	Row_partition = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
+	Col_partition = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 
 	Row_partition->init_basic_with_Sz_in_int(n, l1, row_parts, 0 /* verbose_level*/);
 	for (i = 0; i < l1; i++) {

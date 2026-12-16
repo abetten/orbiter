@@ -571,7 +571,7 @@ void classification_of_varieties_nauty::handle_one_input_case(
 	}
 
 
-	other::l1_interfaces::nauty_interface_control *Nauty_control;
+	miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control;
 
 
 
@@ -817,7 +817,7 @@ void classification_of_varieties_nauty::write_classification_by_nauty_csv(
 	}
 
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	cout << "written file " << fname << " of size "
 			<< Fio.file_size(fname) << endl;
@@ -890,7 +890,7 @@ void classification_of_varieties_nauty::report(
 
 	{
 		ofstream ost(fname);
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 
 		L.head_easy(ost);
 
@@ -912,7 +912,7 @@ void classification_of_varieties_nauty::report(
 
 
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "Written file " << fname << " of size "
@@ -993,7 +993,7 @@ void classification_of_varieties_nauty::report_iso_types(
 			Ago.push_back(Goi[idx]);
 		}
 
-		other::data_structures::tally_lint T;
+		miscellaneous::data_structures::tally_lint T;
 
 		T.init_vector_lint(
 				Ago,
@@ -1134,7 +1134,7 @@ void classification_of_varieties_nauty::generate_source_code(
 		ofstream f(fname);
 
 
-		other::orbiter_kernel_system::os_interface Os;
+		miscellaneous::orbiter_kernel_system::os_interface Os;
 		string str;
 
 		Os.get_date(str);
@@ -1555,7 +1555,7 @@ void classification_of_varieties_nauty::generate_source_code(
 		}
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "written file " << fname << " of size "

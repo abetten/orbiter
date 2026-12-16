@@ -43,7 +43,7 @@ vector_activity::~vector_activity()
 
 void vector_activity::init(
 		vector_activity_description *Descr,
-		other::data_structures::vector_builder **pVB,
+		miscellaneous::data_structures::vector_builder **pVB,
 		int nb_objects,
 		std::vector<std::string> &with_labels,
 		int verbose_level)
@@ -183,7 +183,7 @@ void vector_activity::perform_activity(
 
 		fname = (*with_labels)[0] + "_m.csv";
 
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 		std::string col_heading;
 
 		col_heading = "Vector";

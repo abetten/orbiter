@@ -60,7 +60,7 @@ void design_create::init(
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (f_v) {
 		cout << "design_create::init" << endl;
@@ -296,8 +296,8 @@ void design_create::init(
 		A2 = AG->A; // ToDo!
 
 
-		other::orbiter_kernel_system::file_io Fio;
-		other::data_structures::set_of_sets *SoS_base_blocks;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
+		miscellaneous::data_structures::set_of_sets *SoS_base_blocks;
 
 		Fio.Csv_file_support->read_column_as_set_of_sets(
 				Descr->list_of_base_blocks_fname,
@@ -326,7 +326,7 @@ void design_create::init(
 		}
 
 
-		other::data_structures::string_tools ST;
+		miscellaneous::data_structures::string_tools ST;
 
 		int *Base_block_selection;
 		int nb_base_blocks;
@@ -545,7 +545,7 @@ void design_create::init(
 		degree = Descr->list_of_blocks_coded_v;
 		Design_object->k = Descr->list_of_blocks_coded_k;
 
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 		int m, n;
 
 		Fio.Csv_file_support->lint_matrix_read_csv(
@@ -611,9 +611,9 @@ void design_create::init(
 
 		degree = Descr->list_of_blocks_from_file_v;
 
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
-		other::data_structures::set_of_sets *SoS;
+		miscellaneous::data_structures::set_of_sets *SoS;
 
 		if (f_v) {
 			cout << "design_create::init "
@@ -1113,7 +1113,7 @@ void design_create::create_design_PG_2_q(
 	}
 
 	combinatorics::other_combinatorics::combinatorics_domain Combi;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	int j;
 	int f_semilinear;
 	//int *block;
@@ -1228,7 +1228,7 @@ int design_create::rank_block_in_PG_2_q(
 		cout << "design_create::rank_block_in_PG_2_q" << endl;
 	}
 	combinatorics::other_combinatorics::combinatorics_domain Combi;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	Sorting.int_vec_heapsort(block, Design_object->k);
 	rk = Combi.rank_k_subset(block, P->Subspaces->N_points, Design_object->k);

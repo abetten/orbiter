@@ -45,9 +45,9 @@ public:
 
 	int nb_rows, nb_cols;
 
-	other::data_structures::bitvector *Canonical_form;
+	miscellaneous::data_structures::bitvector *Canonical_form;
 
-	other::l1_interfaces::nauty_output *NO;
+	miscellaneous::l1_interfaces::nauty_output *NO;
 
 	combinatorics::canonical_form_classification::encoded_combinatorial_object *Enc;
 
@@ -74,7 +74,7 @@ public:
 			int *equation,
 			long int *Pts_on_object,
 			int nb_pts,
-			other::l1_interfaces::nauty_interface_control *Nauty_control,
+			miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 			int verbose_level);
 
 };
@@ -146,7 +146,7 @@ public:
 
 	// for nauty_control:
 	int f_nauty_control;
-	other::l1_interfaces::nauty_interface_control *Nauty_interface_control;
+	miscellaneous::l1_interfaces::nauty_interface_control *Nauty_interface_control;
 
 
 	int f_has_nauty_output;
@@ -191,7 +191,7 @@ private:
 public:
 
 	int f_nauty_control;
-	other::l1_interfaces::nauty_interface_control *Nauty_interface_control;
+	miscellaneous::l1_interfaces::nauty_interface_control *Nauty_interface_control;
 
 	projective_geometry::ring_with_action *Ring_with_action;
 
@@ -227,7 +227,7 @@ public:
 			canonical_form::variety_object_with_action **Input_Vo,
 			std::string &fname_base_out,
 			int f_nauty_control,
-			other::l1_interfaces::nauty_interface_control *Nauty_interface_control,
+			miscellaneous::l1_interfaces::nauty_interface_control *Nauty_interface_control,
 			int verbose_level);
 	void create_action_on_polynomials(
 			int verbose_level);
@@ -264,7 +264,7 @@ public:
 	void compute_stabilizer_of_quartic_curve(
 			applications_in_algebraic_geometry::quartic_curves::quartic_curve_from_surface
 				*Quartic_curve_from_surface,
-				other::l1_interfaces::nauty_interface_control *Nauty_control,
+				miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 				automorphism_group_of_variety *&Aut_of_variety,
 				int verbose_level);
 	void find_isomorphism_between_set_of_rational_points(
@@ -464,7 +464,7 @@ public:
 	std::string label;
 	std::string label_tex;
 
-	other::l1_interfaces::nauty_output *NO;
+	miscellaneous::l1_interfaces::nauty_output *NO;
 
 	int f_projective_space;
 	projective_geometry::projective_space_with_action *PA;
@@ -488,7 +488,7 @@ public:
 	~combinatorial_object_with_properties();
 	void init(
 			combinatorics::canonical_form_classification::any_combinatorial_object *Any_Combo,
-			other::l1_interfaces::nauty_output *NO,
+			miscellaneous::l1_interfaces::nauty_output *NO,
 			int f_projective_space,
 			projective_geometry::projective_space_with_action *PA,
 			int max_TDO_depth,
@@ -653,20 +653,20 @@ public:
 	//"NO_cl",
 	//"NO_stats"
 	void read_all_varieties_from_spreadsheet(
-			other::data_structures::spreadsheet *S,
+			miscellaneous::data_structures::spreadsheet *S,
 			int *Carry_through,
 			int nb_carry_through,
 			int file_cnt, int &counter,
 			int verbose_level);
 	// increases counter
 	void find_columns(
-			other::data_structures::spreadsheet *S,
+			miscellaneous::data_structures::spreadsheet *S,
 			int verbose_level);
 	void prepare_input_of_variety_type_from_spreadsheet(
 			int row, int counter,
 			int *Carry_through,
 			int nb_carry_trough,
-			other::data_structures::spreadsheet *S,
+			miscellaneous::data_structures::spreadsheet *S,
 			variety_object_with_action *&Vo,
 			int verbose_level);
 
@@ -833,14 +833,14 @@ public:
 			variety_object_with_action *Vo,
 			int verbose_level);
 	void compute_canonical_form_nauty(
-			other::l1_interfaces::nauty_interface_control *Nauty_control,
+			miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 			int &f_found_canonical_form,
 			int &idx_canonical_form,
 			int &idx_equation,
 			int &f_found_eqn,
 			int verbose_level);
 	void classify_using_set_of_rational_points(
-			other::l1_interfaces::nauty_interface_control *Nauty_control,
+			miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 			int &f_found_canonical_form,
 			int &idx_canonical_form,
 			int &idx_equation,
@@ -981,9 +981,9 @@ public:
 	// proprietary objects:
 
 	int nb_rows, nb_cols;
-	other::data_structures::bitvector *Canonical_form;
+	miscellaneous::data_structures::bitvector *Canonical_form;
 
-	other::l1_interfaces::nauty_output *NO;
+	miscellaneous::l1_interfaces::nauty_output *NO;
 
 
 	groups::strong_generators *Set_stab;
@@ -1006,7 +1006,7 @@ public:
 			int verbose_level);
 	void compute_canonical_form_of_variety(
 			variety_object_with_action *Variety_object_with_action,
-			other::l1_interfaces::nauty_interface_control *Nauty_control,
+			miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 			int verbose_level);
 	// Computes the canonical labeling of the graph associated with
 	// the set of rational points of the variety.

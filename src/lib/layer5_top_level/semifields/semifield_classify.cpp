@@ -507,7 +507,7 @@ void semifield_classify::report(
 		std::ostream &ost, int level,
 		semifield_level_two *L2,
 		semifield_lifting *L3,
-		other::graphics::draw_options *draw_options,
+		miscellaneous::graphics::draw_options *draw_options,
 	int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -581,7 +581,7 @@ void semifield_classify::report(
 				Go[i] = L2->Flag_orbit_stabilizer[i].group_order_as_lint();
 			}
 			{
-				other::data_structures::tally C;
+				miscellaneous::data_structures::tally C;
 
 				C.init_lint(Go, L2->nb_flag_orbits, false, 0);
 				C.print_file_tex(ost, true /* f_backwards */);
@@ -594,7 +594,7 @@ void semifield_classify::report(
 		ost << "\\hline" << endl;
 		ost << 2 << " & " << L2->nb_orbits << " & ";
 		{
-			other::data_structures::tally C;
+			miscellaneous::data_structures::tally C;
 
 			C.init_lint(L2->Go, L2->nb_orbits, false, 0);
 			C.print_file_tex(ost, true /* f_backwards */);
@@ -635,7 +635,7 @@ void semifield_classify::report(
 				cout << "f != L3->nb_flag_orbits" << endl;
 			}
 			{
-				other::data_structures::tally C;
+				miscellaneous::data_structures::tally C;
 
 				C.init_lint(Go, L3->nb_flag_orbits, false, 0);
 				C.print_file_tex_we_are_in_math_mode(ost, true /* f_backwards */);
@@ -657,7 +657,7 @@ void semifield_classify::report(
 				Go[i] = go.as_lint();
 			}
 
-			other::data_structures::tally C;
+			miscellaneous::data_structures::tally C;
 
 			C.init_lint(Go, L3->nb_orbits, false, 0);
 			C.print_file_tex_we_are_in_math_mode(ost, true /* f_backwards */);
@@ -753,9 +753,9 @@ void semifield_classify::compute_orbits(
 		int depth, int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 	int t0 = Os.os_ticks();
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "semifield_classify::compute_orbits "

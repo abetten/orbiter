@@ -153,7 +153,7 @@ void representatives::write_fusion(
 // (i.e., if fusion[i] == i) then the identity element is written.
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "representatives::write_fusion" << endl;
@@ -207,7 +207,7 @@ void representatives::read_fusion(
 {
 	int f_v = (verbose_level >= 1);
 	int a, b, i;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "representatives::read_fusion nb_objects="
@@ -269,7 +269,7 @@ void representatives::write_representatives_and_stabilizers(
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "representatives::write_representatives_and_stabilizers" << endl;

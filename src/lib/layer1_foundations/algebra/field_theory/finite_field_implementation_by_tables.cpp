@@ -1225,7 +1225,7 @@ void finite_field_implementation_by_tables::addition_table_reordered_save_csv(
 	}
 	int i, j, a, b, c;
 	int *M;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	M = NEW_int(F->q * F->q);
 	for (i = 0; i < F->q; i++) {
@@ -1259,7 +1259,7 @@ void finite_field_implementation_by_tables::multiplication_table_reordered_save_
 	}
 	int i, j, a, b, c;
 	int *M;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	M = NEW_int(F->q * F->q);
 	for (i = 0; i < F->q; i++) {

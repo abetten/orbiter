@@ -51,7 +51,7 @@ void projective_space_global::analyze_del_Pezzo_surface(
 	}
 	user_interface::core_system::The_Orbiter_top_level_session->Orbiter_session->Orbiter_symbol_table->get_object(idx);
 
-	if (user_interface::core_system::The_Orbiter_top_level_session->Orbiter_session->Orbiter_symbol_table->Table[idx].type != other::orbiter_kernel_system::t_object) {
+	if (user_interface::core_system::The_Orbiter_top_level_session->Orbiter_session->Orbiter_symbol_table->Table[idx].type != miscellaneous::orbiter_kernel_system::t_object) {
 		cout << "symbol table entry must be of type t_object" << endl;
 		exit(1);
 	}

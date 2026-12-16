@@ -224,7 +224,7 @@ void orthogonal_space_with_action::init_group(
 }
 
 void orthogonal_space_with_action::report(
-		other::graphics::draw_options *Draw_options,
+		miscellaneous::graphics::draw_options *Draw_options,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -236,8 +236,8 @@ void orthogonal_space_with_action::report(
 	{
 		string fname_report;
 		fname_report = O->label_txt + "_report.tex";
-		other::l1_interfaces::latex_interface L;
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::l1_interfaces::latex_interface L;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		{
 			ofstream ost(fname_report);
@@ -264,7 +264,7 @@ void orthogonal_space_with_action::report(
 
 void orthogonal_space_with_action::report2(
 		std::ostream &ost,
-		other::graphics::draw_options *Draw_options,
+		miscellaneous::graphics::draw_options *Draw_options,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);

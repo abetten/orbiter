@@ -264,10 +264,10 @@ public:
 	void export_tree_as_layered_graph_to_file(
 			std::string &fname,
 			int verbose_level);
-	other::data_structures::bitvector *compute_bitvector(
+	miscellaneous::data_structures::bitvector *compute_bitvector(
 			int verbose_level);
 	void add_to_existing_bitvector(
-			other::data_structures::bitvector *B,
+			miscellaneous::data_structures::bitvector *B,
 			int verbose_level);
 
 };
@@ -476,7 +476,7 @@ public:
 			std::string &fname_base,
 		int verbose_level);
 	void make_table_of_shortest_words(
-			other::data_structures::set_of_sets *SoS,
+			miscellaneous::data_structures::set_of_sets *SoS,
 			std::string &fname_base,
 			int verbose_level);
 	void add_edges(

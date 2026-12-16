@@ -134,7 +134,7 @@ void group_diagram::init(
 
 	fname = label + "_position.csv";
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	std::string col_heading;
 

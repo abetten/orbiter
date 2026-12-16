@@ -178,7 +178,7 @@ void boolean_function_classify::search_for_bent_functions(
 	uint32_t h;
 	geometry::other_geometry::geometry_global Gg;
 	algebra::ring_theory::longinteger_domain D;
-	other::data_structures::data_structures_global Data;
+	miscellaneous::data_structures::data_structures_global Data;
 
 #if 0
 	vector<int> orbit_first;
@@ -488,7 +488,7 @@ void boolean_function_classify::print_orbits_sorted()
 		cout << "Orbit " << h << " / " << orbit_first.size() << " has length " << len << ":" << endl;
 		groups::strong_generators *Stab_gens;
 
-		other::data_structures::int_matrix *M;
+		miscellaneous::data_structures::int_matrix *M;
 
 		export_orbit(h,
 				M,
@@ -555,7 +555,7 @@ void boolean_function_classify::print_orbit_reps_with_minimum_weight()
 		cout << "Orbit " << h << " / " << orbit_first.size() << " has length " << len << ":" << endl;
 		groups::strong_generators *Stab_gens;
 
-		other::data_structures::int_matrix *M;
+		miscellaneous::data_structures::int_matrix *M;
 
 		export_orbit(h,
 				M,
@@ -622,7 +622,7 @@ void boolean_function_classify::print_orbit_reps_with_minimum_weight()
 
 void boolean_function_classify::export_orbit(
 		int idx,
-		other::data_structures::int_matrix *&M,
+		miscellaneous::data_structures::int_matrix *&M,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -646,7 +646,7 @@ void boolean_function_classify::export_orbit(
 				<< " has length " << len << ":" << endl;
 	}
 
-	M = NEW_OBJECT(other::data_structures::int_matrix);
+	M = NEW_OBJECT(miscellaneous::data_structures::int_matrix);
 
 	int nb_monomials;
 

@@ -210,7 +210,7 @@ void spread_activity::report(
 	{
 		ofstream ost(fname);
 
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 
 		L.head(ost,
 				false /* f_book*/,
@@ -272,7 +272,7 @@ void spread_activity::report2(
 	int sz, i, k, k2;
 	k = Spread_create->k;
 	k2 = k * k;
-	other::l1_interfaces::latex_interface Li;
+	miscellaneous::l1_interfaces::latex_interface Li;
 
 	if (f_v) {
 		cout << "spread_activity::report2 "
@@ -535,7 +535,7 @@ void spread_activity::report2(
 						type, 0 /* verbose_level*/);
 						// type[N_planes]
 
-				other::data_structures::tally T;
+				miscellaneous::data_structures::tally T;
 
 				T.init(type, nb_planes, false, 0);
 

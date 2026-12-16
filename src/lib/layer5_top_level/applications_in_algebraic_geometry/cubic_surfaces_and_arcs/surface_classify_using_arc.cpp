@@ -217,7 +217,7 @@ void surface_classify_using_arc::classify_surfaces_through_arcs_and_trihedral_pa
 
 
 void surface_classify_using_arc::report(
-		other::graphics::draw_options *Opt,
+		miscellaneous::graphics::draw_options *Opt,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -244,7 +244,7 @@ void surface_classify_using_arc::report(
 
 
 		ofstream fp(fname_arc_lifting);
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 
 
 		L.head(fp,
@@ -266,7 +266,7 @@ void surface_classify_using_arc::report(
 
 	} // fp
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	cout << "Written file " << fname_arc_lifting << " of size "
 			<< Fio.file_size(fname_arc_lifting) << endl;
@@ -280,7 +280,7 @@ void surface_classify_using_arc::report(
 
 void surface_classify_using_arc::report2(
 		std::ostream &ost,
-		other::graphics::draw_options *Opt,
+		miscellaneous::graphics::draw_options *Opt,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -486,7 +486,7 @@ void surface_classify_using_arc::report_decomposition_matrix(
 		std::ostream &ost, int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	if (f_v) {
 		cout << "surface_classify_using_arc::report_decomposition_matrix" << endl;
@@ -512,7 +512,7 @@ void surface_classify_using_arc::report_decomposition_matrix(
 			Six_arcs->nb_arcs_not_on_conic, nb_surfaces, 25);
 	//fp << "$$" << endl;
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	string fname_decomposition;
 
 	fname_decomposition = "surfaces_q" + std::to_string(Surf_A->PA->F->q) + "_decomposition_matrix.csv";

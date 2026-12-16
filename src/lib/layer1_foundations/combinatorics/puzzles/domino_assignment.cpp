@@ -671,7 +671,7 @@ void domino_assignment::draw_domino_matrix(
 		std::string &fname,
 		int depth,
 		int f_has_cost, int cost,
-		other::graphics::draw_options *Draw_options,
+		miscellaneous::graphics::draw_options *Draw_options,
 		int verbose_level)
 {
 	compute_domino_matrix(depth);
@@ -690,7 +690,7 @@ void domino_assignment::draw_domino_matrix2(
 	int f_has_cost, int cost,
 	int f_frame, int f_grid, int f_B, int *B,
 	int f_numbers, int f_gray,
-	other::graphics::draw_options *Draw_options,
+	miscellaneous::graphics::draw_options *Draw_options,
 	int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -748,7 +748,7 @@ void domino_assignment::draw_domino_matrix2(
 		//double scale = 0.2;
 		//double line_width = 0.75;
 
-		other::graphics::mp_graphics G;
+		miscellaneous::graphics::mp_graphics G;
 
 
 		G.init(
@@ -782,7 +782,7 @@ void domino_assignment::draw_domino_matrix2(
 		G.footer();
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "Written file " << fname_full << " of size "
@@ -796,7 +796,7 @@ void domino_assignment::read_photo(
 	int f_v = (verbose_level >= 1);
 	int *R, *B, *G, r, g, b, m, n, i, j; // c
 	double *dphoto;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "domino_assignment::read_photo" << endl;
@@ -959,7 +959,7 @@ void domino_assignment::do_flip_recorded(
 {
 	int f_v = (verbose_level >= 1);
 	int assi_before[5];
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "domino_assignment::do_flip_recorded f2=" << f2 << endl;
@@ -1050,7 +1050,7 @@ void domino_assignment::flip_randomized(
 	int f_v = (verbose_level >= 1);
 	int f_vv = (verbose_level >= 2);
 	int f1, f2, i;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	f1 = Os.random_integer(tot_dom * 2);//number of flips,
 
@@ -1084,7 +1084,7 @@ void domino_assignment::do_swap_recorded(
 {
 	int f_v = (verbose_level >= 1);
 	int assi_before[10];
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "domino_assignment::do_swap_recorded" << endl;
@@ -1281,7 +1281,7 @@ void domino_assignment::swap_randomized(
 	int f_v = (verbose_level >= 1);
 	int f_vv = (verbose_level >= 2);
 	int s1, s2, r1, i;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	if (f_v) {
 		cout << "domino_assignment::swap_randomized" << endl;
@@ -1997,7 +1997,7 @@ void domino_assignment::rotate_randomized(
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 	int ro, r1, i;
 
 	if (f_v) {
@@ -2134,7 +2134,7 @@ void domino_assignment::shift_once_randomized(
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 	int ro;
 
 	if (f_v) {
@@ -2152,7 +2152,7 @@ void domino_assignment::shift_randomized(
 {
 	int f_v = (verbose_level >= 1);
 	int ro, r1, i;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	if (f_v) {
 		cout << "domino_assignment::shift_randomized" << endl;

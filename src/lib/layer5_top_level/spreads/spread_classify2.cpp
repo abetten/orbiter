@@ -45,11 +45,11 @@ void spread_classify::print_isomorphism_type(
 	fname_klein = Iso->prefix + "_" + std::to_string(iso_cnt) + "_klein.tex";
 
 	
-	int save_longinteger_f_print_scientific = other::orbiter_kernel_system::Orbiter->longinteger_f_print_scientific;
-	other::orbiter_kernel_system::Orbiter->longinteger_f_print_scientific = false;
+	int save_longinteger_f_print_scientific = miscellaneous::orbiter_kernel_system::Orbiter->longinteger_f_print_scientific;
+	miscellaneous::orbiter_kernel_system::Orbiter->longinteger_f_print_scientific = false;
 	{
 		ofstream file(fname);
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 
 		string title, author, extra_praeamble;
 
@@ -76,10 +76,10 @@ void spread_classify::print_isomorphism_type(
 	
 		L.foot(file);
 
-		other::orbiter_kernel_system::Orbiter->longinteger_f_print_scientific = save_longinteger_f_print_scientific;
+		miscellaneous::orbiter_kernel_system::Orbiter->longinteger_f_print_scientific = save_longinteger_f_print_scientific;
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "spread_classify::print_isomorphism_type written file "
@@ -110,7 +110,7 @@ void spread_classify::print_isomorphism_type2(
 	string symbol_for_print;
 
 	algebra::number_theory::number_theory_domain NT;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "spread_classify::print_isomorphism_type2" << endl;
@@ -133,7 +133,7 @@ void spread_classify::print_isomorphism_type2(
 	
 	Stab->group_order(so);
 
-	other::data_structures::tally C;
+	miscellaneous::data_structures::tally C;
 
 
 	C.init(Orb.Forest->orbit_len, Orb.Forest->nb_orbits, false, 0);
@@ -151,7 +151,7 @@ void spread_classify::print_isomorphism_type2(
 	
 
 	if (SD->k == 2) {
-		other::data_structures::tally *C;
+		miscellaneous::data_structures::tally *C;
 
 		klein(
 				//ost, /*file_klein,*/
@@ -284,7 +284,7 @@ void spread_classify::save_klein_invariants(
 	//long int **Pts_on_plane;
 	//int *nb_pts_on_plane;
 	//int nb_planes;
-	other::data_structures::set_of_sets *Intersections;
+	miscellaneous::data_structures::set_of_sets *Intersections;
 	int i, j;
 
 	if (f_v) {
@@ -347,14 +347,14 @@ void spread_classify::save_klein_invariants(
 void spread_classify::klein(
 	int iso_cnt,
 	long int *data, int data_size,
-	other::data_structures::tally *&C,
+	miscellaneous::data_structures::tally *&C,
 	int verbose_level)
 // Called from print_isomorphism_type if k == 2
 {
 	int f_v = (verbose_level >= 1);
 	algebra::ring_theory::longinteger_object *R;
 
-	other::data_structures::set_of_sets *Intersections;
+	miscellaneous::data_structures::set_of_sets *Intersections;
 
 
 	int set_size = data_size;
@@ -368,7 +368,7 @@ void spread_classify::klein(
 
 	int f_second = false;
 
-	C = NEW_OBJECT(other::data_structures::tally);
+	C = NEW_OBJECT(miscellaneous::data_structures::tally);
 
 	//C->init(nb_pts_on_plane, nb_planes, f_second, 0);
 	C->init_lint(Intersections->Set_size, Intersections->nb_sets, f_second, 0);
@@ -574,7 +574,7 @@ void spread_classify::report2(
 		int f_12pt = false;
 		int f_enlarged_page = true;
 		int f_pagenumbers = true;
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 
 		title = "$" + std::to_string(SD->k - 1) + "$-Spreads of "
 				"PG($" + std::to_string(2 * SD->k - 1) + "," + std::to_string(SD->q) + "$)";
@@ -592,7 +592,7 @@ void spread_classify::report2(
 		L.foot(f);
 
 	}
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	cout << "Written file " << fname << " of size "
 			<< Fio.file_size(fname) << endl;
@@ -610,7 +610,7 @@ void spread_classify::report3(
 	}
 
 	int target_size = SD->order + 1;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	ost << "\\chapter{Summary}" << endl << endl;
 	ost << "There are " << Iso.Folding->Reps->count << " spreads." << endl << endl;
@@ -659,7 +659,7 @@ void spread_classify::report3(
 	}
 
 
-	other::data_structures::tally C_ago;
+	miscellaneous::data_structures::tally C_ago;
 
 	C_ago.init(Ago_int, Iso.Folding->Reps->count, false, 0);
 	cout << "Classification by ago:" << endl;
@@ -849,7 +849,7 @@ void spread_classify::report3(
 		ost << "With " << Orb.Forest->nb_orbits
 				<< " orbits on the subspaces\\\\" << endl;
 
-		other::data_structures::tally C_ol;
+		miscellaneous::data_structures::tally C_ol;
 
 		C_ol.init(Orb.Forest->orbit_len, Orb.Forest->nb_orbits, false, 0);
 
@@ -911,7 +911,7 @@ void spread_classify::report3(
 
 		if (SD->k == 2) {
 
-			other::data_structures::tally *C;
+			miscellaneous::data_structures::tally *C;
 
 			if (f_v) {
 				cout << "spread_classify::report3 "
@@ -1110,7 +1110,7 @@ void spread_classify::all_cooperstein_thas_quotients(
 
 		f << -1 << endl;
 	}
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	cout << "Written file " << fname << " of size "
 			<< Fio.file_size(fname) << endl;
@@ -1147,8 +1147,8 @@ void spread_classify::cooperstein_thas_quotients(
 	geometry::projective_geometry::grassmann *Gr;
 	algebra::ring_theory::longinteger_domain Dom;
 	algebra::number_theory::number_theory_domain NT;
-	other::data_structures::sorting Sorting;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::data_structures::sorting Sorting;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 
@@ -1280,7 +1280,7 @@ void spread_classify::cooperstein_thas_quotients(
 			// delete column 'pivot' in the k x n matrix M.
 			// Afterwards, the matrix is k x (n - 1)
 
-			other::orbiter_kernel_system::Orbiter->Int_vec->matrix_delete_column_in_place(M, k, n, pivot);
+			miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->matrix_delete_column_in_place(M, k, n, pivot);
 #endif
 
 			if (f_vv) {
@@ -1390,7 +1390,7 @@ void spread_classify::orbit_info_short(
 
 	ost << " & " << Orb.Forest->nb_orbits << " & ";
 
-	other::data_structures::tally C_ol;
+	miscellaneous::data_structures::tally C_ol;
 
 	C_ol.init(Orb.Forest->orbit_len, Orb.Forest->nb_orbits, false, 0);
 

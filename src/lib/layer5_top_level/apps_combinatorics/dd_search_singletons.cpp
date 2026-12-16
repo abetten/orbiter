@@ -73,7 +73,7 @@ void dd_search_singletons::search_case_singletons(
 	}
 
 
-	Live_points = NEW_OBJECT(other::data_structures::set_of_sets);
+	Live_points = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 
 	Live_points->init_basic_constant_size(
 			DD->nb_live_points,

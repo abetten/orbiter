@@ -307,7 +307,7 @@ void surface_domain::substitute_semilinear(
 
 void surface_domain::list_starter_configurations(
 	long int *Lines, int nb_lines,
-	other::data_structures::set_of_sets *line_intersections,
+	miscellaneous::data_structures::set_of_sets *line_intersections,
 	int *&Table, int &N,
 	int verbose_level)
 // Goes over all lines of the surface which intersect at least 5 others.
@@ -404,7 +404,7 @@ void surface_domain::list_starter_configurations(
 
 void surface_domain::create_starter_configuration(
 	int line_idx, int subset_idx, 
-	other::data_structures::set_of_sets *line_neighbors,
+	miscellaneous::data_structures::set_of_sets *line_neighbors,
 	long int *Lines, long int *S,
 	int verbose_level)
 // output S[6]
@@ -533,7 +533,7 @@ void surface_domain::save_lines_in_three_kinds(
 	long int *Lines,
 	long int *Lines_klein, int nb_lines)
 {
-	other::data_structures::spreadsheet *Sp;
+	miscellaneous::data_structures::spreadsheet *Sp;
 	
 	make_spreadsheet_of_lines_in_three_kinds(Sp, 
 		Lines_wedge, Lines, Lines_klein, nb_lines,
@@ -1143,7 +1143,7 @@ void surface_domain::pick_double_six(
 	long int New_lines[27];
 
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 	std::vector<std::string> array_of_strings;
 
 

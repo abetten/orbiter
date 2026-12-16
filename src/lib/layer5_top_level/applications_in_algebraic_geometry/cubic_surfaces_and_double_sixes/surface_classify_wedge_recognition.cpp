@@ -112,7 +112,7 @@ int surface_classify_wedge::isomorphism_test_pairwise(
 	int f_v = (verbose_level >= 1);
 	int *Elt1, *Elt2, *Elt3;
 	int ret;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "surface_classify_wedge::isomorphism_test_pairwise" << endl;
@@ -493,7 +493,7 @@ void surface_classify_wedge::sweep_Cayley(
 
 	fname = "Cayley_q" + std::to_string(q) + ".csv";
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	std::string headings1;
 
@@ -572,7 +572,7 @@ void surface_classify_wedge::sweep_Sylvester(
 
 	std::map<std::string, std::string> symbol_table;
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 
 	if (options.length()) {
@@ -979,7 +979,7 @@ void surface_classify_wedge::sweep_Sylvester(
 
 	fname = "Sylvester_q" + std::to_string(q) + ".csv";
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	std::string headings1;
 
@@ -1171,7 +1171,7 @@ void surface_classify_wedge::Sylvester_pentahedral_form_after_sweep(
 	//fname = "Sylvester_q" + std::to_string(q) + ".csv";
 	fname = "Sylvester_reverse_q" + std::to_string(q) + ".csv";
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	std::string *col_labels;
 	std::string *Table_reverse;
 	int m, nb_cols2;
@@ -1459,7 +1459,7 @@ void surface_classify_wedge::identify_general_abcd_and_print_table(
 	int h = 0;
 	int nb_lines, iso, nb_e;
 	combinatorics::knowledge_base::knowledge_base K;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	int nb_rows, nb_cols;

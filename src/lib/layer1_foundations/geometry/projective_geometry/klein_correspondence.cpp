@@ -377,7 +377,7 @@ void klein_correspondence::plane_intersections(
 	//long int **&Pts_on_plane,
 	//int *&nb_pts_on_plane,
 	//int &nb_planes,
-	other::data_structures::set_of_sets *&Intersections,
+	miscellaneous::data_structures::set_of_sets *&Intersections,
 	int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -414,7 +414,7 @@ void klein_correspondence::plane_intersections(
 	}
 
 
-	Intersections = NEW_OBJECT(other::data_structures::set_of_sets);
+	Intersections = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 
 	if (f_v) {
 		cout << "klein_correspondence::plane_intersections "
@@ -907,7 +907,7 @@ void klein_correspondence::identify_external_lines_and_spreads(
 	int *basis_elliptic_quadric;
 	int *basis;
 	int *basis_external_line;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	spread_to_external_line_idx = NEW_lint(T->nb_spreads);
 	external_line_to_spread = NEW_lint(External_lines.size());

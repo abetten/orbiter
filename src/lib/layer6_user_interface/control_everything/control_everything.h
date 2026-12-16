@@ -172,44 +172,44 @@ public:
 	void worker(
 			std::vector<std::string> &with_labels,
 			int &nb_output,
-			other::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
+			miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
 			int verbose_level);
 	void print();
 	void do_finite_field_activity(
-			other::orbiter_kernel_system::activity_output *&AO,
+			miscellaneous::orbiter_kernel_system::activity_output *&AO,
 			int verbose_level);
 	void do_ring_theoretic_activity(
 			int &nb_output,
-			other::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
+			miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
 			int verbose_level);
 	void do_projective_space_activity(
 			int &nb_output,
-			other::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
+			miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
 			int verbose_level);
 	void do_orthogonal_space_activity(
 			int verbose_level);
 	void do_group_theoretic_activity(
 			int &nb_output,
-			other::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
+			miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
 			int verbose_level);
 	void do_coding_theoretic_activity(
 			int verbose_level);
 	void do_cubic_surface_activity(
 			int &nb_output,
-			other::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
-			other::orbiter_kernel_system::activity_output *&AO,
+			miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
+			miscellaneous::orbiter_kernel_system::activity_output *&AO,
 			int verbose_level);
 	void do_quartic_curve_activity(
 			int &nb_output,
-			other::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
-			other::orbiter_kernel_system::activity_output *&AO,
+			miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
+			miscellaneous::orbiter_kernel_system::activity_output *&AO,
 			int verbose_level);
 	void do_blt_set_activity(
 			int verbose_level);
 	void do_combinatorial_object_activity(
 			int &nb_output,
-			other::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
-			other::orbiter_kernel_system::activity_output *&AO,
+			miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
+			miscellaneous::orbiter_kernel_system::activity_output *&AO,
 			int verbose_level);
 	void do_graph_theoretic_activity(
 			int verbose_level);
@@ -237,7 +237,7 @@ public:
 			int verbose_level);
 	void do_BLT_set_classify_activity(
 			int &nb_output,
-			other::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
+			miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
 			int verbose_level);
 	void do_spread_classify_activity(
 			int verbose_level);
@@ -249,27 +249,27 @@ public:
 			int verbose_level);
 	void do_orbits_activity(
 			int &nb_output,
-			other::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
+			miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
 			int verbose_level);
 	void do_variety_activity(
 			int verbose_level);
 	void do_vector_activity(
 			std::vector<std::string> &with_labels,
 			int &nb_output,
-			other::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
+			miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
 			int verbose_level);
 	void do_vector_ge_activity(
 			std::vector<std::string> &with_labels,
 			int &nb_output,
-			other::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
+			miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
 			int verbose_level);
 	void do_combo_activity(
 			int &nb_output,
-			other::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
+			miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
 			int verbose_level);
 	void do_plesken_ring_activity(
 			int &nb_output,
-			other::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
+			miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
 			int verbose_level);
 
 };

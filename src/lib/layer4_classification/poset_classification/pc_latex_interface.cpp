@@ -98,15 +98,15 @@ void pc_latex_interface::report(
 
 	string fname_report;
 	fname_report = PC->get_problem_label_with_path() + "_poset.tex";
-	other::l1_interfaces::latex_interface L;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::l1_interfaces::latex_interface L;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	{
 		ofstream ost(fname_report);
 		L.head_easy(ost);
 
 
-		other::graphics::draw_options *Draw_options;
+		miscellaneous::graphics::draw_options *Draw_options;
 
 		if (!Opt->f_draw_options) {
 			cout << "pc_latex_interface::report "
@@ -183,7 +183,7 @@ void pc_latex_interface::report2(
 			cout << "pc_latex_interface::report2 f_draw_poset" << endl;
 		}
 
-		other::graphics::draw_options *Draw_options;
+		miscellaneous::graphics::draw_options *Draw_options;
 
 
 		if (!Opt->f_draw_options) {
@@ -425,7 +425,7 @@ void pc_latex_interface::report_number_of_orbits_at_level(
 
 		ost << i << " & " << N[i] << " & ";
 
-		other::data_structures::tally T;
+		miscellaneous::data_structures::tally T;
 
 		T.init_lint(Ago, nb, false, 0);
 		T.print_file_tex_we_are_in_math_mode(ost, true /* f_backwards */);
@@ -496,7 +496,7 @@ void pc_latex_interface::report_orbits_summary(
 	poset_orbit_node *O;
 	algebra::ring_theory::longinteger_object stab_order, orbit_length;
 	data_structures_groups::schreier_vector *Schreier_vector;
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	int depth;
 
@@ -763,9 +763,9 @@ void pc_latex_interface::report_poset_of_orbits(
 	string cmd;
 
 
-	if (other::orbiter_kernel_system::Orbiter->f_orbiter_path) {
+	if (miscellaneous::orbiter_kernel_system::Orbiter->f_orbiter_path) {
 
-		cmd.assign(other::orbiter_kernel_system::Orbiter->orbiter_path);
+		cmd.assign(miscellaneous::orbiter_kernel_system::Orbiter->orbiter_path);
 
 	}
 	else {
@@ -783,7 +783,7 @@ void pc_latex_interface::report_poset_of_orbits(
 		exit(1);
 	}
 
-	other::graphics::draw_options *Draw_options;
+	miscellaneous::graphics::draw_options *Draw_options;
 
 
 	Draw_options = Get_draw_options(Opt->draw_options_label);
@@ -857,7 +857,7 @@ void pc_latex_interface::report_orbit(
 	string s;
 	long int *rep = NULL;
 	data_structures_groups::schreier_vector *Schreier_vector;
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 	long int so;
 
 	rep = NEW_lint(PC->get_depth() + 1);
@@ -1063,7 +1063,7 @@ void pc_latex_interface::report_orbit(
 			exit(1);
 		}
 
-		other::data_structures::tally T;
+		miscellaneous::data_structures::tally T;
 
 		T.init(orbit_length, nb_o, false, 0);
 		ost << "Orbit type of flag orbits: \\\\" << endl;
@@ -1254,7 +1254,7 @@ void pc_latex_interface::print_data_structure_tex(
 	set = NEW_lint(depth);
 	{
 		ofstream fp(fname);
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 
 		L.head_easy(fp);
 

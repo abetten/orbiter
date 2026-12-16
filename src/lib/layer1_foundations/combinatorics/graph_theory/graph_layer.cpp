@@ -163,7 +163,7 @@ void graph_layer::scale_x_coordinates(
 
 
 void graph_layer::write_memory_object(
-		other::orbiter_kernel_system::memory_object *m,
+		miscellaneous::orbiter_kernel_system::memory_object *m,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -204,7 +204,7 @@ void graph_layer::write_memory_object(
 }
 
 void graph_layer::read_memory_object(
-		other::orbiter_kernel_system::memory_object *m,
+		miscellaneous::orbiter_kernel_system::memory_object *m,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);

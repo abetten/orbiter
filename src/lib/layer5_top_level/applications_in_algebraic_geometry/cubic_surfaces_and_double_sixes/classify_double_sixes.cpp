@@ -413,7 +413,7 @@ void classify_double_sixes::upstep(
 	int f, po, so;
 	int *f_processed;
 	int nb_processed;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "classify_double_sixes::upstep" << endl;
@@ -814,7 +814,7 @@ void classify_double_sixes::identify_double_six(
 	long int five_lines[5];
 	long int five_lines_out_as_neighbors[5];
 	int po;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "classify_double_sixes::identify_double_six" << endl;
@@ -887,7 +887,7 @@ void classify_double_sixes::identify_double_six(
 }
 
 void classify_double_sixes::make_spreadsheet_of_fiveplusone_configurations(
-		other::data_structures::spreadsheet *&Sp,
+		miscellaneous::data_structures::spreadsheet *&Sp,
 	int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -972,7 +972,7 @@ void classify_double_sixes::make_spreadsheet_of_fiveplusone_configurations(
 #endif
 
 
-	Sp = NEW_OBJECT(other::data_structures::spreadsheet);
+	Sp = NEW_OBJECT(miscellaneous::data_structures::spreadsheet);
 #if 0
 	if (f_with_fusion) {
 		Sp->init_empty_table(nb + 1, 7);

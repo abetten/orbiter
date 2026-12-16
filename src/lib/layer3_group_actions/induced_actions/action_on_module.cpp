@@ -172,7 +172,7 @@ void action_on_module::init_action_on_module(
 #endif
 
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 
 	if (ST.stringcmp(module_type, "on_tritangent_planes") == 0) {

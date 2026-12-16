@@ -65,7 +65,7 @@ void linear_complex::init(
 				"after compute_neighbors" << endl;
 	}
 	{
-		other::data_structures::spreadsheet *Sp;
+		miscellaneous::data_structures::spreadsheet *Sp;
 		if (f_v) {
 			cout << "linear_complex::init "
 					"before make_spreadsheet_of_neighbors" << endl;
@@ -96,7 +96,7 @@ void linear_complex::compute_neighbors(
 {
 	int f_v = (verbose_level >= 1);
 	long int i, a, b, c;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "linear_complex::compute_neighbors" << endl;
@@ -238,7 +238,7 @@ void linear_complex::compute_neighbors(
 }
 
 void linear_complex::make_spreadsheet_of_neighbors(
-		other::data_structures::spreadsheet *&Sp, int verbose_level)
+		miscellaneous::data_structures::spreadsheet *&Sp, int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
 	string fname_csv;

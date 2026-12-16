@@ -132,7 +132,7 @@ void magma_interface::centralizer_of_element(
 
 		{
 			ofstream ost(fname);
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			L.head(ost,
 					false /* f_book*/,
@@ -161,7 +161,7 @@ void magma_interface::centralizer_of_element(
 			L.foot(ost);
 
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		if (f_v) {
 			cout << "written file " << fname << " of size "
@@ -188,7 +188,7 @@ void magma_interface::centralizer_using_MAGMA(
 	int f_v = (verbose_level >= 1);
 	string fname_magma;
 	string fname_output;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "magma_interface::centralizer_using_MAGMA" << endl;
@@ -300,7 +300,7 @@ void magma_interface::centralizer_using_magma2(
 	if (f_v) {
 		cout << "magma_interface::centralizer_using_magma2" << endl;
 	}
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	groups::strong_generators *G_gen;
 
 	G_gen = NEW_OBJECT(groups::strong_generators);
@@ -337,13 +337,13 @@ void magma_interface::centralizer_using_magma2(
 			<< " of size " << Fio.file_size(fname_magma) << endl;
 
 
-	other::l1_interfaces::interface_magma_low Magma;
+	miscellaneous::l1_interfaces::interface_magma_low Magma;
 
 	Magma.run_magma_file(fname_magma, verbose_level);
 	if (Fio.file_size(fname_output) == 0) {
 		cout << "please run magma on the file " << fname_magma << endl;
 		cout << "for instance, try" << endl;
-		cout << other::orbiter_kernel_system::Orbiter->magma_path << "magma " << fname_magma << endl;
+		cout << miscellaneous::orbiter_kernel_system::Orbiter->magma_path << "magma " << fname_magma << endl;
 		exit(1);
 	}
 
@@ -467,7 +467,7 @@ void magma_interface::normalizer_of_cyclic_subgroup(
 
 		{
 			ofstream ost(fname);
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			L.head(ost,
 					false /* f_book*/,
@@ -501,7 +501,7 @@ void magma_interface::normalizer_of_cyclic_subgroup(
 			L.foot(ost);
 
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		if (f_v) {
 			cout << "written file " << fname << " of size "
@@ -583,7 +583,7 @@ void magma_interface::normalizer_using_MAGMA(
 	int f_v = (verbose_level >= 1);
 	string fname_magma;
 	string fname_output;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "magma_interface::normalizer_using_MAGMA" << endl;
@@ -633,12 +633,12 @@ void magma_interface::normalizer_using_MAGMA(
 
 	if (Fio.file_size(fname_output) <= 0) {
 
-		other::l1_interfaces::interface_magma_low Magma;
+		miscellaneous::l1_interfaces::interface_magma_low Magma;
 
 		Magma.run_magma_file(fname_magma, verbose_level);
 		cout << "please run magma on the file " << fname_magma << endl;
 		cout << "for instance, try" << endl;
-		cout << other::orbiter_kernel_system::Orbiter->magma_path
+		cout << miscellaneous::orbiter_kernel_system::Orbiter->magma_path
 				<< "magma " << fname_magma << endl;
 		exit(1);
 	}
@@ -772,15 +772,15 @@ void magma_interface::conjugacy_classes_using_MAGMA(
 
 
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
-	other::l1_interfaces::interface_magma_low Magma;
+	miscellaneous::l1_interfaces::interface_magma_low Magma;
 
 	Magma.run_magma_file(fname_magma, verbose_level);
 	if (Fio.file_size(fname_output) == 0) {
 		cout << "please run magma on the file " << fname_magma << endl;
 		cout << "for instance, try" << endl;
-		cout << other::orbiter_kernel_system::Orbiter->magma_path << "magma " << fname_magma << endl;
+		cout << miscellaneous::orbiter_kernel_system::Orbiter->magma_path << "magma " << fname_magma << endl;
 		exit(1);
 	}
 
@@ -876,7 +876,7 @@ void magma_interface::get_conjugacy_classes_and_normalizers(
 	string prefix;
 	string fname_magma;
 	string fname_output;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	if (f_v) {
@@ -918,7 +918,7 @@ void magma_interface::get_conjugacy_classes_and_normalizers(
 
 		cout << "please run magma on the file " << fname_magma << endl;
 		cout << "for instance, try" << endl;
-		cout << other::orbiter_kernel_system::Orbiter->magma_path << "magma " << fname_magma << endl;
+		cout << miscellaneous::orbiter_kernel_system::Orbiter->magma_path << "magma " << fname_magma << endl;
 		exit(1);
 
 	}
@@ -1021,14 +1021,14 @@ void magma_interface::conjugacy_classes_and_normalizers_using_MAGMA(
 	}
 
 
-	other::orbiter_kernel_system::file_io Fio;
-	other::l1_interfaces::interface_magma_low Magma;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
+	miscellaneous::l1_interfaces::interface_magma_low Magma;
 
 	Magma.run_magma_file(fname_magma, verbose_level);
 	if (Fio.file_size(fname_output) <= 0) {
 		cout << "please run magma on the file " << fname_magma << endl;
 		cout << "for instance, try" << endl;
-		cout << other::orbiter_kernel_system::Orbiter->magma_path << "magma " << fname_magma << endl;
+		cout << miscellaneous::orbiter_kernel_system::Orbiter->magma_path << "magma " << fname_magma << endl;
 		exit(1);
 	}
 
@@ -1424,7 +1424,7 @@ void magma_interface::get_subgroup_lattice(
 	string prefix;
 	string fname_magma;
 	string fname_output;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	if (f_v) {
@@ -1468,7 +1468,7 @@ void magma_interface::get_subgroup_lattice(
 
 		cout << "please run magma on the file " << fname_magma << endl;
 		cout << "for instance, try" << endl;
-		cout << other::orbiter_kernel_system::Orbiter->magma_path << "magma " << fname_magma << endl;
+		cout << miscellaneous::orbiter_kernel_system::Orbiter->magma_path << "magma " << fname_magma << endl;
 		exit(1);
 
 	}
@@ -1576,8 +1576,8 @@ void magma_interface::subgroup_lattice_using_MAGMA(
 	}
 
 
-	other::orbiter_kernel_system::file_io Fio;
-	other::l1_interfaces::interface_magma_low Magma;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
+	miscellaneous::l1_interfaces::interface_magma_low Magma;
 
 	if (f_v) {
 		cout << "magma_interface::subgroup_lattice_using_MAGMA "
@@ -1587,7 +1587,7 @@ void magma_interface::subgroup_lattice_using_MAGMA(
 	if (Fio.file_size(fname_output) <= 0) {
 		cout << "please run magma on the file " << fname_magma << endl;
 		cout << "for instance, try" << endl;
-		cout << other::orbiter_kernel_system::Orbiter->magma_path << "magma " << fname_magma << endl;
+		cout << miscellaneous::orbiter_kernel_system::Orbiter->magma_path << "magma " << fname_magma << endl;
 		exit(1);
 	}
 
@@ -1772,7 +1772,7 @@ void magma_interface::find_subgroups_using_MAGMA(
 	int f_v = (verbose_level >= 1);
 	string fname_magma;
 	string fname_output;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "magma_interface::find_subgroups_using_MAGMA" << endl;
@@ -1821,7 +1821,7 @@ void magma_interface::read_subgroups_magma(
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	int u, h, j;
 
 	if (f_v) {
@@ -1957,7 +1957,7 @@ void magma_interface::find_subgroups_using_MAGMA2(
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	int n;
 
 	if (f_v) {
@@ -2048,13 +2048,13 @@ void magma_interface::find_subgroups_using_MAGMA2(
 	cout << "Written file " << fname_magma
 			<< " of size " << Fio.file_size(fname_magma) << endl;
 
-	other::l1_interfaces::interface_magma_low Magma;
+	miscellaneous::l1_interfaces::interface_magma_low Magma;
 
 	Magma.run_magma_file(fname_magma, verbose_level);
 	if (Fio.file_size(fname_output) == 0) {
 		cout << "please run magma on the file " << fname_magma << endl;
 		cout << "for instance, try" << endl;
-		cout << other::orbiter_kernel_system::Orbiter->magma_path << "magma " << fname_magma << endl;
+		cout << miscellaneous::orbiter_kernel_system::Orbiter->magma_path << "magma " << fname_magma << endl;
 		exit(1);
 	}
 
@@ -2231,7 +2231,7 @@ void magma_interface::normalizer_in_Sym_n(
 	string fname_output;
 	int i;
 	combinatorics::other_combinatorics::combinatorics_domain Combi;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	fname_magma = fname_base + ".magma";
 	fname_output = fname_base + ".txt";
@@ -2264,7 +2264,7 @@ void magma_interface::normalizer_in_Sym_n(
 		fp << "UnsetOutputFile();" << endl;
 	}
 
-	other::l1_interfaces::interface_magma_low Magma;
+	miscellaneous::l1_interfaces::interface_magma_low Magma;
 
 	if (f_v) {
 		cout << "fname_output = " << fname_output << endl;
@@ -2279,7 +2279,7 @@ void magma_interface::normalizer_in_Sym_n(
 		if (Fio.file_size(fname_output) == 0) {
 			cout << "please run magma on the file " << fname_magma << endl;
 			cout << "for instance, try" << endl;
-			cout << other::orbiter_kernel_system::Orbiter->magma_path << "magma " << fname_magma << endl;
+			cout << miscellaneous::orbiter_kernel_system::Orbiter->magma_path << "magma " << fname_magma << endl;
 			exit(1);
 		}
 	}
@@ -2628,7 +2628,7 @@ void magma_interface::export_permutation_group_to_magma(
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "magma_interface::export_permutation_group_to_magma" << endl;
@@ -2659,7 +2659,7 @@ void magma_interface::export_permutation_group_to_magma2(
 {
 	int f_v = (verbose_level >= 1);
 	int i;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "magma_interface::export_permutation_group_to_magma2" << endl;
@@ -2691,7 +2691,7 @@ void magma_interface::export_group_to_magma_and_copy_to_latex(
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	if (f_v) {
@@ -2753,7 +2753,7 @@ void magma_interface::write_as_magma_permutation_group(
 	int *Elt2;
 	int *Table;
 	combinatorics::other_combinatorics::combinatorics_domain Combi;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "magma_interface::write_as_magma_permutation_group" << endl;

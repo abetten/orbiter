@@ -803,7 +803,7 @@ void isomorph_global::compute_down_orbits_for_isomorphism_type(
 	int id, rep, first; //, c;
 	long int data[1000];
 	combinatorics::other_combinatorics::combinatorics_domain Combi;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "isomorph_global::compute_down_orbits_for_isomorphism_type "

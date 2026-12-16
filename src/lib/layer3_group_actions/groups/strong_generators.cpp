@@ -1639,7 +1639,7 @@ void strong_generators::print_generators_in_source_code_to_file(
 
 	int i;
 	algebra::ring_theory::longinteger_object go;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	{
 		ofstream f(fname);
@@ -2285,7 +2285,7 @@ void strong_generators::print_elements_latex_ost_with_point_labels(
 		nb_fix_points[i] = cycle_type[0];
 		ost << "The element has " << nb_fix_points[i] << " fix points.\\\\" << endl;
 	}
-	other::data_structures::tally C;
+	miscellaneous::data_structures::tally C;
 
 	C.init(nb_fix_points, m, false, 0);
 	ost << "The distribution of the number of fix points is $";
@@ -2516,9 +2516,9 @@ void strong_generators::orbits_on_set_with_given_action_after_restriction(
 				"after Orb->init" << endl;
 	}
 
-	other::data_structures::tally *Classify_orbits_by_length;
+	miscellaneous::data_structures::tally *Classify_orbits_by_length;
 
-	Classify_orbits_by_length = NEW_OBJECT(other::data_structures::tally);
+	Classify_orbits_by_length = NEW_OBJECT(miscellaneous::data_structures::tally);
 	Classify_orbits_by_length->init(Orb->Sch->Forest->orbit_len, Orb->Sch->Forest->nb_orbits, false, 0);
 	Classify_orbits_by_length->print_bare_stringstream(orbit_type, true /* f_backwards */);
 
@@ -2599,13 +2599,13 @@ void strong_generators::extract_orbit_on_set_with_given_action_after_restriction
 				"after Orb->init" << endl;
 	}
 
-	other::data_structures::tally *Classify_orbits_by_length;
-	other::data_structures::set_of_sets *SoS;
+	miscellaneous::data_structures::tally *Classify_orbits_by_length;
+	miscellaneous::data_structures::set_of_sets *SoS;
 	int *types;
 	int nb_types;
 	int idx, orb_idx, len;
 
-	Classify_orbits_by_length = NEW_OBJECT(other::data_structures::tally);
+	Classify_orbits_by_length = NEW_OBJECT(miscellaneous::data_structures::tally);
 	Classify_orbits_by_length->init(Orb->Sch->Forest->orbit_len, Orb->Sch->Forest->nb_orbits, false, 0);
 
 	SoS = Classify_orbits_by_length->get_set_partition_and_types(types,
@@ -2728,13 +2728,13 @@ void strong_generators::extract_specific_orbit_on_set_with_given_action_after_re
 				"after Orb->init" << endl;
 	}
 
-	other::data_structures::tally *Classify_orbits_by_length;
-	other::data_structures::set_of_sets *SoS;
+	miscellaneous::data_structures::tally *Classify_orbits_by_length;
+	miscellaneous::data_structures::set_of_sets *SoS;
 	int *types;
 	int nb_types;
 	int idx, orb_idx, len;
 
-	Classify_orbits_by_length = NEW_OBJECT(other::data_structures::tally);
+	Classify_orbits_by_length = NEW_OBJECT(miscellaneous::data_structures::tally);
 
 	Classify_orbits_by_length->init(
 			Orb->Sch->Forest->orbit_len,
@@ -3015,7 +3015,7 @@ void strong_generators::orbits_light(
 {
 	int f_v = (verbose_level >= 1);	
 	int f_vv = false; //(verbose_level >= 2);	
-	other::data_structures::bitvector *Has_been_reached;
+	miscellaneous::data_structures::bitvector *Has_been_reached;
 	int Orbit_allocated;
 	int Orbit_len;
 	int *Orbit;
@@ -3026,7 +3026,7 @@ void strong_generators::orbits_light(
 	int Orbit_reps_allocated;
 	int nb_reached;
 	int *Generator_idx;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "strong_generators::orbits_light "
@@ -3050,7 +3050,7 @@ void strong_generators::orbits_light(
 	for (pt = 0; pt < A_given->degree; pt++) {
 		Generator_idx[pt] = -1;
 	}
-	Has_been_reached = NEW_OBJECT(other::data_structures::bitvector);
+	Has_been_reached = NEW_OBJECT(miscellaneous::data_structures::bitvector);
 	Has_been_reached->allocate(A_given->degree);
 
 	nb_reached = 0;
@@ -3343,7 +3343,7 @@ void strong_generators::write_file(
 		std::string &fname, int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	
 	if (f_v) {
 		cout << "strong_generators::write_file" << endl;
@@ -3367,7 +3367,7 @@ void strong_generators::read_file(
 		std::string &fname, int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "strong_generators::read_file reading "
@@ -3408,7 +3408,7 @@ void strong_generators::compute_ascii_coding(
 	int f_v = (verbose_level >= 1);
 	int sz, i, j;
 	char *p, *p0;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	if (f_v) {
 		cout << "strong_generators::compute_ascii_coding" << endl;
@@ -3457,7 +3457,7 @@ void strong_generators::decode_ascii_coding(
 	const char *p, *p0;
 	actions::action *A_save;
 	int *base1;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	if (f_v) {
 		cout << "strong_generators::decode_ascii_coding" << endl;
@@ -4229,7 +4229,7 @@ void strong_generators::export_to_orbiter_as_bsgs(
 	int f_v = (verbose_level >= 1);
 	int i, j;
 	long int a;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	algebra::ring_theory::longinteger_object go;
 
 	if (f_v) {
@@ -4366,7 +4366,7 @@ void strong_generators::report_group(
 
 		{
 			ofstream ost(fname);
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			L.head(ost,
 					false /* f_book*/,
@@ -4394,7 +4394,7 @@ void strong_generators::report_group(
 			L.foot(ost);
 
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		cout << "written file " << fname << " of size "
 				<< Fio.file_size(fname) << endl;

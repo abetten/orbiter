@@ -241,7 +241,7 @@ public:
 			int *perm, long int degree, int *cycle_partition, int &cycle_partition_len);
 	void cycle_decomposition(
 			int *perm, long int n,
-			other::data_structures::set_of_sets *&SoS,
+			miscellaneous::data_structures::set_of_sets *&SoS,
 			int verbose_level);
 	int perm_order(
 			int *a, long int n);

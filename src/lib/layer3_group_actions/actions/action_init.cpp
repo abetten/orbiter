@@ -568,7 +568,8 @@ groups::sims *action::create_sims_for_centralizer_of_matrix(
 		cout << "action::create_sims_for_centralizer_of_matrix "
 				"The type of the matrix under "
 				"consideration is:" << endl;
-		Int_matrix_print(R1->type_coding->M,
+		Int_matrix_print(
+				R1->type_coding->M,
 				R1->type_coding->m, R1->type_coding->n);
 	}
 

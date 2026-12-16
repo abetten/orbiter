@@ -96,7 +96,7 @@ void dd_lifting::perform_lifting(
 		cout << "dd_lifting::perform_lifting starter_file = " << starter_file << endl;
 	}
 
-	ODF = NEW_OBJECT(other::orbiter_kernel_system::orbiter_data_file);
+	ODF = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_data_file);
 
 	if (f_v) {
 		cout << "dd_lifting::perform_lifting "

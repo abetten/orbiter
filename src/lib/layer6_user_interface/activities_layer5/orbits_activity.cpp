@@ -56,7 +56,7 @@ void orbits_activity::init(
 
 void orbits_activity::perform_activity(
 		int &nb_output,
-		other::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
+		miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -131,7 +131,7 @@ void orbits_activity::perform_activity(
 			cout << "orbits_activity::perform_activity f_draw_tree" << endl;
 		}
 
-		other::graphics::draw_options *Draw_options;
+		miscellaneous::graphics::draw_options *Draw_options;
 
 		Draw_options = Get_draw_options(Descr->draw_tree_draw_options);
 
@@ -440,7 +440,7 @@ void orbits_activity::do_report(
 
 		{
 			ofstream fp(fname);
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			//latex_head_easy(fp);
 			L.head(fp,
@@ -764,7 +764,7 @@ void orbits_activity::do_export(
 
 	if (fname.length()) {
 
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		if (f_v) {
 			cout << "orbits_activity::do_export "
@@ -1098,7 +1098,7 @@ void orbits_activity::do_export_levels(
 		string fname_tree_mask;
 
 		fname_tree_mask = "orbit_" + OC->Group->A->label + "_orbit_" + std::to_string(orbit_idx);
-		other::data_structures::set_of_sets *SoS;
+		miscellaneous::data_structures::set_of_sets *SoS;
 
 		OC->Orb->Sch->Forest->get_orbit_by_levels(
 				orbit_idx,
@@ -1106,7 +1106,7 @@ void orbits_activity::do_export_levels(
 				verbose_level);
 
 
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		std::string fname_layers;
 
@@ -1274,7 +1274,7 @@ void orbits_activity::do_export_levels(
 
 
 void orbits_activity::do_draw_tree(
-		other::graphics::draw_options *Draw_options,
+		miscellaneous::graphics::draw_options *Draw_options,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -1327,7 +1327,7 @@ void orbits_activity::do_draw_tree(
 					"after OC->Orb->Sch->Forest->get_orbit_in_order" << endl;
 		}
 
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		string fname_full;
 
@@ -2037,7 +2037,7 @@ void orbits_activity::do_transporter(
 					"after OC->On_polynomials->export_something" << endl;
 		}
 
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		cout << "orbits_activity::do_transporter "
 				"Written file " << fname << " of size "
@@ -2123,7 +2123,7 @@ void orbits_activity::do_schreier_poset(
 void orbits_activity::do_poset_classification_activity(
 		std::string &activity_label,
 		int &nb_output,
-		other::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
+		miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);

@@ -79,7 +79,7 @@ void syntax_tree::init(
 		}
 
 		syntax_tree::managed_variables_text.assign(managed_variables_text);
-		other::data_structures::string_tools ST;
+		miscellaneous::data_structures::string_tools ST;
 
 
 		ST.parse_comma_separated_list(
@@ -250,7 +250,7 @@ void syntax_tree::simplify(
 }
 
 void syntax_tree::collect_terms_and_coefficients(
-		other::data_structures::int_matrix *&I, int *&Coeff,
+		miscellaneous::data_structures::int_matrix *&I, int *&Coeff,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -814,7 +814,7 @@ int syntax_tree::compare_nodes(
 
 			if (Node1->T->f_text && Node2->T->f_text) {
 
-				other::data_structures::string_tools ST;
+				miscellaneous::data_structures::string_tools ST;
 
 				ret = ST.compare_string_string(
 						Node1->T->value_text,
@@ -1106,7 +1106,7 @@ int syntax_tree::find_variable(
 		std::string &var,
 		int verbose_level)
 {
-	other::data_structures::string_tools String;
+	miscellaneous::data_structures::string_tools String;
 
 
 	int i, cmp, idx;
@@ -1132,7 +1132,7 @@ int syntax_tree::find_managed_variable(
 		std::string &var,
 		int verbose_level)
 {
-	other::data_structures::string_tools String;
+	miscellaneous::data_structures::string_tools String;
 
 
 	if (!f_has_managed_variables) {
@@ -1159,7 +1159,7 @@ void syntax_tree::add_variable(
 	if (f_v) {
 		cout << "syntax_tree::add_variable var=" << var << endl;
 	}
-	other::data_structures::string_tools String;
+	miscellaneous::data_structures::string_tools String;
 	int cmp;
 	std::vector<std::string>::iterator it;
 	int idx;

@@ -201,7 +201,7 @@ void variety_object::init(
 		int nb_pts;
 
 		Lint_vec_scan(Descr->points_txt, Pts, nb_pts);
-		Point_sets = NEW_OBJECT(other::data_structures::set_of_sets);
+		Point_sets = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 		Point_sets->init_single(
 				Projective_space->Subspaces->N_points /* underlying_set_size */,
 				Pts, nb_pts, 0 /* verbose_level*/);
@@ -233,7 +233,7 @@ void variety_object::init(
 		Lint_vec_scan(Descr->bitangents_txt, Bitangents, nb_bitangents);
 
 
-		Line_sets = NEW_OBJECT(other::data_structures::set_of_sets);
+		Line_sets = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 
 		Line_sets->init_single(
 				Projective_space->Subspaces->N_points /* underlying_set_size */,
@@ -746,7 +746,7 @@ void variety_object::init_equation_and_points_and_lines_and_labels(
 		cout << "variety_object::init_equation_and_points_and_lines_and_labels "
 				"before Point_sets->init_single" << endl;
 	}
-	Point_sets = NEW_OBJECT(other::data_structures::set_of_sets);
+	Point_sets = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 	Point_sets->init_single(
 			Projective_space->Subspaces->N_points /* underlying_set_size */,
 			Pts, nb_pts, 0 /* verbose_level*/);
@@ -765,7 +765,7 @@ void variety_object::init_equation_and_points_and_lines_and_labels(
 		cout << "variety_object::init_equation_and_points_and_lines_and_labels "
 				"before Line_sets->init_single" << endl;
 	}
-	Line_sets = NEW_OBJECT(other::data_structures::set_of_sets);
+	Line_sets = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 
 	Line_sets->init_single(
 			Projective_space->Subspaces->N_points /* underlying_set_size */,
@@ -790,8 +790,8 @@ void variety_object::init_set_of_sets(
 		geometry::projective_geometry::projective_space *Projective_space,
 		algebra::ring_theory::homogeneous_polynomial_domain *Ring,
 		int *equation,
-		other::data_structures::set_of_sets *Point_sets,
-		other::data_structures::set_of_sets *Line_sets,
+		miscellaneous::data_structures::set_of_sets *Point_sets,
+		miscellaneous::data_structures::set_of_sets *Line_sets,
 		int verbose_level)
 // takes a copy of Point_sets and Line_sets.
 {
@@ -862,7 +862,7 @@ void variety_object::enumerate_points(
 				"has " << nb_pts << " points" << endl;
 	}
 
-	Point_sets = NEW_OBJECT(other::data_structures::set_of_sets);
+	Point_sets = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 
 	if (f_v) {
 		cout << "variety_object::enumerate_points "
@@ -1034,7 +1034,7 @@ void variety_object::enumerate_points_and_lines(
 	if (Variety_object->Point_sets) {
 		FREE_OBJECT(Variety_object->Point_sets);
 	}
-	Variety_object->Point_sets = NEW_OBJECT(other::data_structures::set_of_sets);
+	Variety_object->Point_sets = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 
 	Variety_object->Point_sets->init_single(
 			Variety_object->Projective_space->Subspaces->N_points /* underlying_set_size */,
@@ -1045,7 +1045,7 @@ void variety_object::enumerate_points_and_lines(
 	if (Variety_object->Line_sets) {
 		FREE_OBJECT(Variety_object->Line_sets);
 	}
-	Variety_object->Line_sets = NEW_OBJECT(other::data_structures::set_of_sets);
+	Variety_object->Line_sets = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 
 	Variety_object->Line_sets->init_single(
 			Variety_object->Projective_space->Subspaces->N_lines /* underlying_set_size */,
@@ -1136,7 +1136,7 @@ void variety_object::enumerate_lines(
 	}
 
 #if 0
-	Line_sets = NEW_OBJECT(other::data_structures::set_of_sets);
+	Line_sets = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 
 	Line_sets->init_single(
 			Projective_space->Subspaces->N_lines /* underlying_set_size */,
@@ -1161,7 +1161,7 @@ void variety_object::set_lines(
 		cout << "variety_object::set_lines" << endl;
 	}
 
-	Line_sets = NEW_OBJECT(other::data_structures::set_of_sets);
+	Line_sets = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 
 	Line_sets->init_single(
 			Projective_space->Subspaces->N_lines /* underlying_set_size */,
@@ -1237,7 +1237,7 @@ void variety_object::set_line(
 int variety_object::find_point(
 		long int P, int &idx)
 {
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (Point_sets == NULL) {
 		cout << "variety_object::find_point Point_sets == NULL" << endl;
@@ -1257,7 +1257,7 @@ int variety_object::find_point(
 int variety_object::find_line(
 		long int P, int &idx)
 {
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (Line_sets == NULL) {
 		cout << "variety_object::find_point Line_sets == NULL" << endl;
@@ -1390,7 +1390,7 @@ std::string variety_object::stringify_points()
 
 	if (Point_sets) {
 
-		other::data_structures::sorting Sorting;
+		miscellaneous::data_structures::sorting Sorting;
 		Sorting.lint_vec_heapsort(Point_sets->Sets[0], Point_sets->Set_size[0]);
 		s = Lint_vec_stringify(
 			Point_sets->Sets[0],
@@ -1405,7 +1405,7 @@ std::string variety_object::stringify_lines()
 
 	if (Line_sets) {
 
-		other::data_structures::sorting Sorting;
+		miscellaneous::data_structures::sorting Sorting;
 		Sorting.lint_vec_heapsort(Line_sets->Sets[0], Line_sets->Set_size[0]);
 
 		s = Lint_vec_stringify(
@@ -1508,7 +1508,7 @@ void variety_object::report_equation2(
 int variety_object::find_point(
 		long int P, int &idx)
 {
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (Sorting.lint_vec_search(
 			Point_sets->Sets[0], Point_sets->Set_size[0], P,
@@ -1557,7 +1557,7 @@ void variety_object::identify_lines(
 {
 	int f_v = (verbose_level >= 1);
 	int i, idx;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "variety_object::identify_lines" << endl;

@@ -71,7 +71,7 @@ void design_theory_global::make_Baker_elliptic_semiplane_1978_incma(
 		cout << "design_theory_global::make_Baker_elliptic_semiplane_1978_incma" << endl;
 	}
 
-	other::data_structures::string_tools String;
+	miscellaneous::data_structures::string_tools String;
 
 	string input;
 

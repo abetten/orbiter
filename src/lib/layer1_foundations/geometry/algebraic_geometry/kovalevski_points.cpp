@@ -166,7 +166,7 @@ void kovalevski_points::compute_Kovalevski_points(
 				"compute_points_on_lines" << endl;
 	}
 
-	Bitangent_line_type = NEW_OBJECT(other::data_structures::tally);
+	Bitangent_line_type = NEW_OBJECT(miscellaneous::data_structures::tally);
 	Bitangent_line_type->init_lint(
 			pts_on_lines->Set_size,
 			pts_on_lines->nb_sets, false, 0);
@@ -198,7 +198,7 @@ void kovalevski_points::compute_Kovalevski_points(
 		lines_on_point->print_table();
 	}
 
-	Point_type = NEW_OBJECT(other::data_structures::tally);
+	Point_type = NEW_OBJECT(miscellaneous::data_structures::tally);
 	Point_type->init_lint(
 			lines_on_point->Set_size,
 			lines_on_point->nb_sets, false, 0);
@@ -276,7 +276,7 @@ void kovalevski_points::compute_Kovalevski_points(
 		lines_on_point->print_table();
 	}
 
-	Point_off_type = NEW_OBJECT(other::data_structures::tally);
+	Point_off_type = NEW_OBJECT(miscellaneous::data_structures::tally);
 	Point_off_type->init_lint(
 			lines_on_points_off->Set_size,
 			lines_on_points_off->nb_sets,
@@ -322,7 +322,7 @@ void kovalevski_points::compute_Kovalevski_points(
 	Kovalevski_points_sorted = NEW_lint(nb_Kovalevski);
 	Lint_vec_copy(Kovalevski_points, Kovalevski_points_sorted, nb_Kovalevski);
 
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	Sorting.lint_vec_heapsort(
 			Kovalevski_points_sorted, nb_Kovalevski);
@@ -449,7 +449,7 @@ void kovalevski_points::compute_off_points_on_lines(
 void kovalevski_points::compute_points_on_lines_worker(
 		long int *Pts, int nb_points,
 		long int *Lines, int nb_lines,
-		other::data_structures::set_of_sets *&pts_on_lines,
+		miscellaneous::data_structures::set_of_sets *&pts_on_lines,
 		int *&f_is_on_line,
 		int verbose_level)
 // compute pts_on_lines and f_is_on_line[nb_points].
@@ -471,7 +471,7 @@ void kovalevski_points::compute_points_on_lines_worker(
 	f_is_on_line = NEW_int(nb_points);
 	Int_vec_zero(f_is_on_line, nb_points);
 
-	pts_on_lines = NEW_OBJECT(other::data_structures::set_of_sets);
+	pts_on_lines = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 
 	pts_on_lines->init_basic_constant_size(
 			nb_points,
@@ -514,7 +514,7 @@ void kovalevski_points::compute_points_on_lines_worker(
 
 void kovalevski_points::compute_contact_multiplicity(
 		long int *Lines, int nb_lines,
-		other::data_structures::set_of_sets *Pts_on_lines,
+		miscellaneous::data_structures::set_of_sets *Pts_on_lines,
 		int verbose_level)
 // Pts_on_lines are the points of contact with the quartic curve for each line.
 // Pts_on_lines is pts_on_lines
@@ -661,7 +661,7 @@ void kovalevski_points::get_incidence_structure_by_flags(
 		cout << "kovalevski_points::get_incidence_structure_by_flags" << endl;
 	}
 
-	other::data_structures::set_of_sets *SoS;
+	miscellaneous::data_structures::set_of_sets *SoS;
 
 	get_incidence_structure(
 			SoS,
@@ -738,7 +738,7 @@ void kovalevski_points::get_incidence_structure_by_flags(
 }
 
 void kovalevski_points::get_incidence_structure(
-		other::data_structures::set_of_sets *&SoS,
+		miscellaneous::data_structures::set_of_sets *&SoS,
 		int verbose_level)
 // Turns lines_on_points_off into set of sets indexed by Kovalevski points
 {
@@ -770,7 +770,7 @@ void kovalevski_points::get_incidence_structure(
 		}
 	}
 
-	SoS = NEW_OBJECT(other::data_structures::set_of_sets);
+	SoS = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 
 	SoS->init(underlying_set_size,
 			nb_sets, Pts, Sz,
@@ -852,7 +852,7 @@ void kovalevski_points::print_all_points(
 
 
 #if 0
-	other::data_structures::set_of_sets *SoS;
+	miscellaneous::data_structures::set_of_sets *SoS;
 
 	get_incidence_structure(
 			SoS,
@@ -935,7 +935,7 @@ void kovalevski_points::report_bitangent_line_type(
 		std::ostream &ost)
 {
 	if (QO->f_has_bitangents) {
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 		int i;
 		long int a;
 		int v[3];
@@ -996,7 +996,7 @@ void kovalevski_points::print_lines_and_points_of_contact(
 	int i, j;
 	//int verbose_level = 1;
 	long int a;
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 	int w[3];
 
 	ost << "The lines and their points of contact are:\\\\" << endl;

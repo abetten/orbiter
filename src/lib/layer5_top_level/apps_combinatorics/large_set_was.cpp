@@ -347,7 +347,7 @@ void large_set_was::do_normalizer_on_orbits_of_a_given_length_single_orbit(
 
 	{
 		long int *Orbits_under_N;
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 		string fname_out;
 		int i, a, l;
 
@@ -578,7 +578,7 @@ void large_set_was::create_graph_on_orbits_of_length_based_on_N_orbits(
 			verbose_level);
 
 
-		other::data_structures::string_tools ST;
+		miscellaneous::data_structures::string_tools ST;
 
 
 		std::string fname;
@@ -659,7 +659,7 @@ void large_set_was::read_solution_file(
 	}
 	int i, j, a, b, l, h;
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	int nb_solutions;
 	long int *Solutions;
 	int solution_size;
@@ -717,9 +717,9 @@ void large_set_was::read_solution_file(
 		}
 	}
 	{
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 		string fname_out;
-		other::data_structures::string_tools ST;
+		miscellaneous::data_structures::string_tools ST;
 
 		fname_out.assign(solution_file_name);
 		ST.replace_extension_with(fname_out, "_packings_design_indices.csv");
@@ -752,9 +752,9 @@ void large_set_was::read_solution_file(
 	}
 
 	{
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 		string fname_out;
-		other::data_structures::string_tools ST;
+		miscellaneous::data_structures::string_tools ST;
 
 		fname_out.assign(solution_file_name);
 		ST.replace_extension_with(fname_out, "_packings_explicit.csv");
@@ -827,7 +827,7 @@ int large_set_was::normalizer_orbits_check_conditions(
 	int f_v = (verbose_level >= 1);
 	int idx, i;
 	long int a, b;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "large_set_was::normalizer_orbits_check_conditions "

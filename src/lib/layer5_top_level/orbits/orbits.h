@@ -852,7 +852,7 @@ public:
 			int verbose_level);
 	void perform_work(
 			int &nb_output,
-			other::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
+			miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
 			int verbose_level);
 
 

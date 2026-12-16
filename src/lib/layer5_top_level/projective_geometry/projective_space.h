@@ -191,14 +191,14 @@ public:
 			int verbose_level);
 #endif
 	void cheat_sheet(
-			other::graphics::draw_options *O,
+			miscellaneous::graphics::draw_options *O,
 			int verbose_level);
 	void print_points(
 			long int *Pts, int nb_pts,
 			int verbose_level);
 	void report(
 			std::ostream &ost,
-			other::graphics::draw_options *Draw_options,
+			miscellaneous::graphics::draw_options *Draw_options,
 			int verbose_level);
 	void do_spread_classify(
 			int k,
@@ -257,26 +257,26 @@ public:
 			int verbose_level);
 	void nauty_interface(
 			canonical_form::variety_object_with_action *Variety_object_with_action,
-			other::l1_interfaces::nauty_interface_control *Nauty_control,
+			miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 			groups::strong_generators *&Set_stab,
-			other::data_structures::bitvector *&Canonical_form,
-			other::l1_interfaces::nauty_output *&NO,
+			miscellaneous::data_structures::bitvector *&Canonical_form,
+			miscellaneous::l1_interfaces::nauty_output *&NO,
 			int verbose_level);
 	// called from variety_stabilizer_compute::compute_canonical_form_of_variety
 	void nauty_interface_with_precomputed_data(
 			canonical_form::variety_object_with_action *Variety_object_with_action,
-			other::l1_interfaces::nauty_interface_control *Nauty_control,
+			miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 			groups::strong_generators *&Set_stab,
-			other::data_structures::bitvector *&Canonical_form,
-			other::l1_interfaces::nauty_output *&NO,
+			miscellaneous::data_structures::bitvector *&Canonical_form,
+			miscellaneous::l1_interfaces::nauty_output *&NO,
 			int verbose_level);
 	// Nauty interface with precomputed data
 	void nauty_interface_from_scratch(
 			canonical_form::variety_object_with_action *Variety_object_with_action,
-			other::l1_interfaces::nauty_interface_control *Nauty_control,
+			miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 			groups::strong_generators *&Set_stab,
-			other::data_structures::bitvector *&Canonical_form,
-			other::l1_interfaces::nauty_output *&NO,
+			miscellaneous::data_structures::bitvector *&Canonical_form,
+			miscellaneous::l1_interfaces::nauty_output *&NO,
 			int verbose_level);
 	// Nauty interface without precomputed data
 

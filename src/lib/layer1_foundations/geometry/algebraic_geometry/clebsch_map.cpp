@@ -472,7 +472,7 @@ void clebsch_map::clebsch_map_print_fibers()
 
 	cout << "clebsch_map::clebsch_map_print_fibers" << endl;
 	{
-		other::data_structures::tally_lint C2;
+		miscellaneous::data_structures::tally_lint C2;
 
 		C2.init(Clebsch_map, SO->Variety_object->Point_sets->Set_size[0], true, 0);
 		cout << "clebsch_map::clebsch_map_print_fibers The fibers "
@@ -533,7 +533,7 @@ void clebsch_map::clebsch_map_find_arc_and_lines(
 	}
 
 	{
-		other::data_structures::tally_lint C2;
+		miscellaneous::data_structures::tally_lint C2;
 
 		C2.init(Clebsch_map, SO->Variety_object->Point_sets->Set_size[0], true, 0);
 		if (f_v) {
@@ -710,7 +710,7 @@ void clebsch_map::clebsch_map_find_arc_and_lines(
 void clebsch_map::report(
 		std::ostream &ost, int verbose_level)
 {
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	int h;
 

@@ -243,7 +243,7 @@ void schlaefli_double_six::create_half_double_sixes(
 	int set[6];
 	int size_complement;
 	combinatorics::other_combinatorics::combinatorics_domain Combi;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "schlaefli_double_six::create_half_double_sixes" << endl;
@@ -345,7 +345,7 @@ int schlaefli_double_six::find_half_double_six(
 		long int *half_double_six)
 {
 	int i;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	Sorting.lint_vec_heapsort(half_double_six, 6);
 	for (i = 0; i < 72; i++) {
@@ -539,7 +539,7 @@ void schlaefli_double_six::write_double_sixes(
 		cout << "schlaefli_double_six::write_double_sixes" << endl;
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	string fname;
 
 	fname = prefix + "_single_sixes_char_vec.csv";
@@ -564,7 +564,7 @@ void schlaefli_double_six::write_double_sixes(
 void schlaefli_double_six::print_half_double_sixes_numerically(
 		std::ostream &ost)
 {
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	ost << "The half double sixes are:\\\\" << endl;
 	ost << "$$" << endl;

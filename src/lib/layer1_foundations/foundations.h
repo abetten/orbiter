@@ -679,9 +679,9 @@ namespace geometry {
 
 }
 
-//! other things at level 1
+//! miscellaneous things at level 1
 
-namespace other {
+namespace miscellaneous {
 
 
 	//! basic data structures used throughout the project
@@ -920,34 +920,34 @@ namespace other {
 
 
 #ifdef MEMORY_DEBUG
-#define NEW_int(n) other::orbiter_kernel_system::Orbiter->global_mem_object_registry->allocate_int(n, __FILE__, __LINE__)
-#define NEW_int_with_tracking(n, file, line) other::orbiter_kernel_system::Orbiter->global_mem_object_registry->allocate_int(n, file, line)
-#define NEW_pint(n) other::orbiter_kernel_system::Orbiter->global_mem_object_registry->allocate_pint(n, __FILE__, __LINE__)
-#define NEW_lint(n) other::orbiter_kernel_system::Orbiter->global_mem_object_registry->allocate_lint(n, __FILE__, __LINE__)
-#define NEW_plint(n) other::orbiter_kernel_system::Orbiter->global_mem_object_registry->allocate_plint(n, __FILE__, __LINE__)
-#define NEW_ppint(n) other::orbiter_kernel_system::Orbiter->global_mem_object_registry->allocate_ppint(n, __FILE__, __LINE__)
-#define NEW_pplint(n) other::orbiter_kernel_system::Orbiter->global_mem_object_registry->allocate_pplint(n, __FILE__, __LINE__)
-#define NEW_char(n) other::orbiter_kernel_system::Orbiter->global_mem_object_registry->allocate_char(n, __FILE__, __LINE__)
-#define NEW_char_with_tracking(n, file, line) other::orbiter_kernel_system::Orbiter->global_mem_object_registry->allocate_char(n, file, line)
-#define NEW_uchar(n) other::orbiter_kernel_system::Orbiter->global_mem_object_registry->allocate_uchar(n, __FILE__, __LINE__)
-#define NEW_pchar(n) other::orbiter_kernel_system::Orbiter->global_mem_object_registry->allocate_pchar(n, __FILE__, __LINE__)
-#define NEW_puchar(n) other::orbiter_kernel_system::Orbiter->global_mem_object_registry->allocate_puchar(n, __FILE__, __LINE__)
-#define NEW_pvoid(n) other::orbiter_kernel_system::Orbiter->global_mem_object_registry->allocate_pvoid(n, __FILE__, __LINE__)
-#define NEW_OBJECT(type) (type *)other::orbiter_kernel_system::Orbiter->global_mem_object_registry->allocate_OBJECT(new type, (std::size_t) sizeof(type), #type, __FILE__, __LINE__)
-#define NEW_OBJECTS(type, n) (type *)other::orbiter_kernel_system::Orbiter->global_mem_object_registry->allocate_OBJECTS(new type[n], n, (std::size_t) sizeof(type), #type, __FILE__, __LINE__)
-#define FREE_int(p) other::orbiter_kernel_system::Orbiter->global_mem_object_registry->free_int(p, __FILE__, __LINE__)
-#define FREE_pint(p) other::orbiter_kernel_system::Orbiter->global_mem_object_registry->free_pint(p, __FILE__, __LINE__)
-#define FREE_lint(p) other::orbiter_kernel_system::Orbiter->global_mem_object_registry->free_lint(p, __FILE__, __LINE__)
-#define FREE_plint(p) other::orbiter_kernel_system::Orbiter->global_mem_object_registry->free_plint(p, __FILE__, __LINE__)
-#define FREE_ppint(p) other::orbiter_kernel_system::Orbiter->global_mem_object_registry->free_ppint(p, __FILE__, __LINE__)
-#define FREE_pplint(p) other::orbiter_kernel_system::Orbiter->global_mem_object_registry->free_pplint(p, __FILE__, __LINE__)
-#define FREE_char(p) other::orbiter_kernel_system::Orbiter->global_mem_object_registry->free_char(p, __FILE__, __LINE__)
-#define FREE_uchar(p) other::orbiter_kernel_system::Orbiter->global_mem_object_registry->free_uchar(p, __FILE__, __LINE__)
-#define FREE_pchar(p) other::orbiter_kernel_system::Orbiter->global_mem_object_registry->free_pchar(p, __FILE__, __LINE__)
-#define FREE_puchar(p) other::orbiter_kernel_system::Orbiter->global_mem_object_registry->free_puchar(p, __FILE__, __LINE__)
-#define FREE_pvoid(p) other::orbiter_kernel_system::Orbiter->global_mem_object_registry->free_pvoid(p, __FILE__, __LINE__)
-#define FREE_OBJECT(p) {other::orbiter_kernel_system::Orbiter->global_mem_object_registry->free_OBJECT(p, __FILE__, __LINE__); delete p;}
-#define FREE_OBJECTS(p) {other::orbiter_kernel_system::Orbiter->global_mem_object_registry->free_OBJECTS(p, __FILE__, __LINE__); delete [] p;}
+#define NEW_int(n) miscellaneous::orbiter_kernel_system::Orbiter->global_mem_object_registry->allocate_int(n, __FILE__, __LINE__)
+#define NEW_int_with_tracking(n, file, line) miscellaneous::orbiter_kernel_system::Orbiter->global_mem_object_registry->allocate_int(n, file, line)
+#define NEW_pint(n) miscellaneous::orbiter_kernel_system::Orbiter->global_mem_object_registry->allocate_pint(n, __FILE__, __LINE__)
+#define NEW_lint(n) miscellaneous::orbiter_kernel_system::Orbiter->global_mem_object_registry->allocate_lint(n, __FILE__, __LINE__)
+#define NEW_plint(n) miscellaneous::orbiter_kernel_system::Orbiter->global_mem_object_registry->allocate_plint(n, __FILE__, __LINE__)
+#define NEW_ppint(n) miscellaneous::orbiter_kernel_system::Orbiter->global_mem_object_registry->allocate_ppint(n, __FILE__, __LINE__)
+#define NEW_pplint(n) miscellaneous::orbiter_kernel_system::Orbiter->global_mem_object_registry->allocate_pplint(n, __FILE__, __LINE__)
+#define NEW_char(n) miscellaneous::orbiter_kernel_system::Orbiter->global_mem_object_registry->allocate_char(n, __FILE__, __LINE__)
+#define NEW_char_with_tracking(n, file, line) miscellaneous::orbiter_kernel_system::Orbiter->global_mem_object_registry->allocate_char(n, file, line)
+#define NEW_uchar(n) miscellaneous::orbiter_kernel_system::Orbiter->global_mem_object_registry->allocate_uchar(n, __FILE__, __LINE__)
+#define NEW_pchar(n) miscellaneous::orbiter_kernel_system::Orbiter->global_mem_object_registry->allocate_pchar(n, __FILE__, __LINE__)
+#define NEW_puchar(n) miscellaneous::orbiter_kernel_system::Orbiter->global_mem_object_registry->allocate_puchar(n, __FILE__, __LINE__)
+#define NEW_pvoid(n) miscellaneous::orbiter_kernel_system::Orbiter->global_mem_object_registry->allocate_pvoid(n, __FILE__, __LINE__)
+#define NEW_OBJECT(type) (type *)miscellaneous::orbiter_kernel_system::Orbiter->global_mem_object_registry->allocate_OBJECT(new type, (std::size_t) sizeof(type), #type, __FILE__, __LINE__)
+#define NEW_OBJECTS(type, n) (type *)miscellaneous::orbiter_kernel_system::Orbiter->global_mem_object_registry->allocate_OBJECTS(new type[n], n, (std::size_t) sizeof(type), #type, __FILE__, __LINE__)
+#define FREE_int(p) miscellaneous::orbiter_kernel_system::Orbiter->global_mem_object_registry->free_int(p, __FILE__, __LINE__)
+#define FREE_pint(p) miscellaneous::orbiter_kernel_system::Orbiter->global_mem_object_registry->free_pint(p, __FILE__, __LINE__)
+#define FREE_lint(p) miscellaneous::orbiter_kernel_system::Orbiter->global_mem_object_registry->free_lint(p, __FILE__, __LINE__)
+#define FREE_plint(p) miscellaneous::orbiter_kernel_system::Orbiter->global_mem_object_registry->free_plint(p, __FILE__, __LINE__)
+#define FREE_ppint(p) miscellaneous::orbiter_kernel_system::Orbiter->global_mem_object_registry->free_ppint(p, __FILE__, __LINE__)
+#define FREE_pplint(p) miscellaneous::orbiter_kernel_system::Orbiter->global_mem_object_registry->free_pplint(p, __FILE__, __LINE__)
+#define FREE_char(p) miscellaneous::orbiter_kernel_system::Orbiter->global_mem_object_registry->free_char(p, __FILE__, __LINE__)
+#define FREE_uchar(p) miscellaneous::orbiter_kernel_system::Orbiter->global_mem_object_registry->free_uchar(p, __FILE__, __LINE__)
+#define FREE_pchar(p) miscellaneous::orbiter_kernel_system::Orbiter->global_mem_object_registry->free_pchar(p, __FILE__, __LINE__)
+#define FREE_puchar(p) miscellaneous::orbiter_kernel_system::Orbiter->global_mem_object_registry->free_puchar(p, __FILE__, __LINE__)
+#define FREE_pvoid(p) miscellaneous::orbiter_kernel_system::Orbiter->global_mem_object_registry->free_pvoid(p, __FILE__, __LINE__)
+#define FREE_OBJECT(p) {miscellaneous::orbiter_kernel_system::Orbiter->global_mem_object_registry->free_OBJECT(p, __FILE__, __LINE__); delete p;}
+#define FREE_OBJECTS(p) {miscellaneous::orbiter_kernel_system::Orbiter->global_mem_object_registry->free_OBJECTS(p, __FILE__, __LINE__); delete [] p;}
 #else
 
 #if 0
@@ -981,192 +981,192 @@ namespace other {
 #define FREE_OBJECTS(p) delete [] p
 #endif
 
-#define NEW_int(n) { new int[n]; other::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_new++;}
-#define NEW_int_with_tracking(n, file, line) { new int[n]; other::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_new++;}
-#define NEW_pint(n) { new pint[n]; other::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_new++;}
-#define NEW_lint(n) { new long int[n]; other::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_new++;}
-#define NEW_lint(n) { new (long int *)[n]; other::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_new++;}
-#define NEW_ppint(n) { new ppint[n]; other::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_new++;}
-#define NEW_pplint(n) { new pplint[n]; other::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_new++;}
-#define NEW_char(n) { new char[n]; other::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_new++;}
-#define NEW_char_with_tracking(n, file, line) { new char[n]; other::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_new++;}
-#define NEW_uchar(n) { new uchar[n]; other::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_new++;}
-#define NEW_pchar(n) { new pchar[n]; other::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_new++;}
-#define NEW_puchar(n) { new puchar[n]; other::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_new++;}
-#define NEW_pvoid(n) { new pvoid[n]; other::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_new++;}
-#define NEW_OBJECT(type) { new type; other::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_new++;}
-#define NEW_OBJECTS(type, n) { new type[n]; other::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_new++;}
-#define FREE_int(p) { delete [] p; other::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_free++;}
-#define FREE_pint(p) { delete [] p; other::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_free++;}
-#define FREE_lint(p) { delete [] p; other::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_free++;}
-#define FREE_plint(p) { delete [] p; other::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_free++;}
-#define FREE_ppint(p) { delete [] p; other::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_free++;}
-#define FREE_pplint(p) { delete [] p; other::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_free++;}
-#define FREE_char(p) { delete [] p; other::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_free++;}
-#define FREE_uchar(p) { delete [] p; other::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_free++;}
-#define FREE_pchar(p) { delete [] p; other::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_free++;}
-#define FREE_puchar(p) { delete [] p; other::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_free++;}
-#define FREE_pvoid(p) { delete [] p; other::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_free++;}
-#define FREE_OBJECT(p) { delete p; other::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_free++;}
-#define FREE_OBJECTS(p) { delete [] p; other::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_free++;}
+#define NEW_int(n) { new int[n]; miscellaneous::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_new++;}
+#define NEW_int_with_tracking(n, file, line) { new int[n]; miscellaneous::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_new++;}
+#define NEW_pint(n) { new pint[n]; miscellaneous::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_new++;}
+#define NEW_lint(n) { new long int[n]; miscellaneous::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_new++;}
+#define NEW_lint(n) { new (long int *)[n]; miscellaneous::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_new++;}
+#define NEW_ppint(n) { new ppint[n]; miscellaneous::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_new++;}
+#define NEW_pplint(n) { new pplint[n]; miscellaneous::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_new++;}
+#define NEW_char(n) { new char[n]; miscellaneous::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_new++;}
+#define NEW_char_with_tracking(n, file, line) { new char[n]; miscellaneous::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_new++;}
+#define NEW_uchar(n) { new uchar[n]; miscellaneous::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_new++;}
+#define NEW_pchar(n) { new pchar[n]; miscellaneous::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_new++;}
+#define NEW_puchar(n) { new puchar[n]; miscellaneous::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_new++;}
+#define NEW_pvoid(n) { new pvoid[n]; miscellaneous::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_new++;}
+#define NEW_OBJECT(type) { new type; miscellaneous::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_new++;}
+#define NEW_OBJECTS(type, n) { new type[n]; miscellaneous::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_new++;}
+#define FREE_int(p) { delete [] p; miscellaneous::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_free++;}
+#define FREE_pint(p) { delete [] p; miscellaneous::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_free++;}
+#define FREE_lint(p) { delete [] p; miscellaneous::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_free++;}
+#define FREE_plint(p) { delete [] p; miscellaneous::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_free++;}
+#define FREE_ppint(p) { delete [] p; miscellaneous::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_free++;}
+#define FREE_pplint(p) { delete [] p; miscellaneous::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_free++;}
+#define FREE_char(p) { delete [] p; miscellaneous::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_free++;}
+#define FREE_uchar(p) { delete [] p; miscellaneous::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_free++;}
+#define FREE_pchar(p) { delete [] p; miscellaneous::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_free++;}
+#define FREE_puchar(p) { delete [] p; miscellaneous::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_free++;}
+#define FREE_pvoid(p) { delete [] p; miscellaneous::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_free++;}
+#define FREE_OBJECT(p) { delete p; miscellaneous::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_free++;}
+#define FREE_OBJECTS(p) { delete [] p; miscellaneous::orbiter_kernel_system::Orbiter->Action_pointer_stats->mem_nb_free++;}
 
 
 #endif
 
 
-#define Int_vec_print_as_polynomial_in_algebraic_notation(A, B, C) other::orbiter_kernel_system::Orbiter->Int_vec->print_as_polynomial_in_algebraic_notation(A, B, C)
+#define Int_vec_print_as_polynomial_in_algebraic_notation(A, B, C) miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->print_as_polynomial_in_algebraic_notation(A, B, C)
 
-#define Int_vec_print(A, B, C) other::orbiter_kernel_system::Orbiter->Int_vec->print(A, B, C)
-#define Int_vec_stl_print(A, B) other::orbiter_kernel_system::Orbiter->Int_vec->print_stl(A, B)
-#define Lint_vec_print(A, B, C) other::orbiter_kernel_system::Orbiter->Lint_vec->print(A, B, C)
-#define Lint_vec_stl_print(A, B) other::orbiter_kernel_system::Orbiter->Lint_vec->print_stl(A, B)
-#define Int_vec_print_fully(A, B, C) other::orbiter_kernel_system::Orbiter->Int_vec->print_fully(A, B, C)
-#define Int_vec_stl_print_fully(A, B) other::orbiter_kernel_system::Orbiter->Int_vec->print_stl_fully(A, B)
-#define Lint_vec_print_fully(A, B, C) other::orbiter_kernel_system::Orbiter->Lint_vec->print_fully(A, B, C)
-#define Lint_vec_stl_print_fully(A, B) other::orbiter_kernel_system::Orbiter->Lint_vec->print_stl_fully(A, B)
-#define Int_vec_print_bare_fully(A, B, C) other::orbiter_kernel_system::Orbiter->Int_vec->print_bare_fully(A, B, C)
+#define Int_vec_print(A, B, C) miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->print(A, B, C)
+#define Int_vec_stl_print(A, B) miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->print_stl(A, B)
+#define Lint_vec_print(A, B, C) miscellaneous::orbiter_kernel_system::Orbiter->Lint_vec->print(A, B, C)
+#define Lint_vec_stl_print(A, B) miscellaneous::orbiter_kernel_system::Orbiter->Lint_vec->print_stl(A, B)
+#define Int_vec_print_fully(A, B, C) miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->print_fully(A, B, C)
+#define Int_vec_stl_print_fully(A, B) miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->print_stl_fully(A, B)
+#define Lint_vec_print_fully(A, B, C) miscellaneous::orbiter_kernel_system::Orbiter->Lint_vec->print_fully(A, B, C)
+#define Lint_vec_stl_print_fully(A, B) miscellaneous::orbiter_kernel_system::Orbiter->Lint_vec->print_stl_fully(A, B)
+#define Int_vec_print_bare_fully(A, B, C) miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->print_bare_fully(A, B, C)
 
-#define Int_vec_print_integer_matrix(A,B,C,D) other::orbiter_kernel_system::Orbiter->Int_vec->print_integer_matrix(A, B, C, D)
-#define Int_vec_print_integer_matrix_width(A,B,C,D,E,F) other::orbiter_kernel_system::Orbiter->Int_vec->print_integer_matrix_width(A, B, C, D, E, F)
-#define Int_vec_print_integer_matrix_width_easy(A,B,C,D,E) other::orbiter_kernel_system::Orbiter->Int_vec->print_integer_matrix_width_easy(A, B, C, D, E)
-#define Int_matrix_print_width(A,B,C,D,E) other::orbiter_kernel_system::Orbiter->Int_vec->print_integer_matrix_width(A, B, C, D, D, E)
+#define Int_vec_print_integer_matrix(A,B,C,D) miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->print_integer_matrix(A, B, C, D)
+#define Int_vec_print_integer_matrix_width(A,B,C,D,E,F) miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->print_integer_matrix_width(A, B, C, D, E, F)
+#define Int_vec_print_integer_matrix_width_easy(A,B,C,D,E) miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->print_integer_matrix_width_easy(A, B, C, D, E)
+#define Int_matrix_print_width(A,B,C,D,E) miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->print_integer_matrix_width(A, B, C, D, D, E)
 
-#define Int_vec_copy(from, to, len) other::orbiter_kernel_system::Orbiter->Int_vec->copy(from, to, len)
-#define Lint_vec_copy(from, to, len) other::orbiter_kernel_system::Orbiter->Lint_vec->copy(from, to, len)
+#define Int_vec_copy(from, to, len) miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->copy(from, to, len)
+#define Lint_vec_copy(from, to, len) miscellaneous::orbiter_kernel_system::Orbiter->Lint_vec->copy(from, to, len)
 
-#define Int_vec_print_to_str(A, B, C) other::orbiter_kernel_system::Orbiter->Int_vec->print_to_str(A, B, C)
-#define Lint_vec_print_to_str(A, B, C) other::orbiter_kernel_system::Orbiter->Lint_vec->print_to_str(A, B, C)
-
-
-#define Int_vec_print_bare_str(A, B, C) other::orbiter_kernel_system::Orbiter->Int_vec->print_bare_str(A, B, C)
+#define Int_vec_print_to_str(A, B, C) miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->print_to_str(A, B, C)
+#define Lint_vec_print_to_str(A, B, C) miscellaneous::orbiter_kernel_system::Orbiter->Lint_vec->print_to_str(A, B, C)
 
 
-#define Int_vec_print_GAP(A, B, C) other::orbiter_kernel_system::Orbiter->Int_vec->print_GAP(A, B, C)
-#define Lint_vec_print_GAP(A, B, C) other::orbiter_kernel_system::Orbiter->Lint_vec->print_GAP(A, B, C)
+#define Int_vec_print_bare_str(A, B, C) miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->print_bare_str(A, B, C)
 
 
-#define Int_matrix_print(A, B, C) other::orbiter_kernel_system::Orbiter->Int_vec->matrix_print(A, B, C)
-#define Lint_matrix_print(A, B, C) other::orbiter_kernel_system::Orbiter->Lint_vec->matrix_print(A, B, C)
-
-#define Int_matrix_print_comma_separated(A, B, C) other::orbiter_kernel_system::Orbiter->Int_vec->matrix_print_comma_separated(A, B, C)
-
-#define Int_matrix_print_nonzero_entries(A, B, C) other::orbiter_kernel_system::Orbiter->Int_vec->matrix_print_nonzero_entries(A, B, C)
-#define Lint_matrix_print_nonzero_entries(A, B, C) other::orbiter_kernel_system::Orbiter->Lint_vec->matrix_print_nonzero_entries(A, B, C)
-
-#define Int_matrix_print_ost(A, B, C, D) other::orbiter_kernel_system::Orbiter->Int_vec->matrix_print_ost(A, B, C, D)
-
-#define Int_matrix_print_bitwise(A, B, C) other::orbiter_kernel_system::Orbiter->Int_vec->matrix_print_bitwise(A, B, C)
-
-#define Make_block_matrix_2x2(Mtx,k,A,B,C,D) other::orbiter_kernel_system::Orbiter->Int_vec->matrix_make_block_matrix_2x2(Mtx, k, A, B, C, D)
+#define Int_vec_print_GAP(A, B, C) miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->print_GAP(A, B, C)
+#define Lint_vec_print_GAP(A, B, C) miscellaneous::orbiter_kernel_system::Orbiter->Lint_vec->print_GAP(A, B, C)
 
 
+#define Int_matrix_print(A, B, C) miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->matrix_print(A, B, C)
+#define Lint_matrix_print(A, B, C) miscellaneous::orbiter_kernel_system::Orbiter->Lint_vec->matrix_print(A, B, C)
 
-#define Int_vec_zero(A, B) other::orbiter_kernel_system::Orbiter->Int_vec->zero(A, B);
-#define Lint_vec_zero(A, B) other::orbiter_kernel_system::Orbiter->Lint_vec->zero(A, B)
+#define Int_matrix_print_comma_separated(A, B, C) miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->matrix_print_comma_separated(A, B, C)
 
+#define Int_matrix_print_nonzero_entries(A, B, C) miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->matrix_print_nonzero_entries(A, B, C)
+#define Lint_matrix_print_nonzero_entries(A, B, C) miscellaneous::orbiter_kernel_system::Orbiter->Lint_vec->matrix_print_nonzero_entries(A, B, C)
 
-#define Int_vec_is_zero(A, B) other::orbiter_kernel_system::Orbiter->Int_vec->is_zero(A, B)
+#define Int_matrix_print_ost(A, B, C, D) miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->matrix_print_ost(A, B, C, D)
 
-#define Int_vec_scan(A, B, C) other::orbiter_kernel_system::Orbiter->Int_vec->scan(A, B, C)
-#define Lint_vec_scan(A, B, C) other::orbiter_kernel_system::Orbiter->Lint_vec->scan(A, B, C)
+#define Int_matrix_print_bitwise(A, B, C) miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->matrix_print_bitwise(A, B, C)
 
-
-#define Int_vec_copy_to_lint(A, B, C) other::orbiter_kernel_system::Orbiter->Int_vec->copy_to_lint(A, B, C)
-#define Lint_vec_copy_to_int(A, B, C) other::orbiter_kernel_system::Orbiter->Lint_vec->copy_to_int(A, B, C)
-
-
-#define Int_vec_print_integer_matrix_in_C_source(A, B, C, D) other::orbiter_kernel_system::Orbiter->Int_vec->print_integer_matrix_in_C_source(A, B, C, D)
-
-#define Int_vec_apply_lint(A, B, C, D) other::orbiter_kernel_system::Orbiter->Int_vec->apply_lint(A, B, C, D)
-#define Lint_vec_apply(from, through, to, len) other::orbiter_kernel_system::Orbiter->Lint_vec->apply(from, through, to, len)
+#define Make_block_matrix_2x2(Mtx,k,A,B,C,D) miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->matrix_make_block_matrix_2x2(Mtx, k, A, B, C, D)
 
 
 
-#define Int_vec_one(A, B) other::orbiter_kernel_system::Orbiter->Int_vec->one(A, B)
-#define Lint_vec_one(A, B) other::orbiter_kernel_system::Orbiter->Lint_vec->one(A, B)
-
-#define Int_vec_mone(A, B) other::orbiter_kernel_system::Orbiter->Int_vec->mone(A, B)
-#define Lint_vec_mone(A, B) other::orbiter_kernel_system::Orbiter->Lint_vec->mone(A, B)
-
-#define Int_vec_of_Hamming_weight_one(V, IDX, LEN) other::orbiter_kernel_system::Orbiter->Int_vec->is_Hamming_weight_one(V, IDX, LEN)
+#define Int_vec_zero(A, B) miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->zero(A, B);
+#define Lint_vec_zero(A, B) miscellaneous::orbiter_kernel_system::Orbiter->Lint_vec->zero(A, B)
 
 
-#define Int_vec_print_Cpp(A, B, C) other::orbiter_kernel_system::Orbiter->Int_vec->print_Cpp(A, B, C)
+#define Int_vec_is_zero(A, B) miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->is_zero(A, B)
 
-#define Int_vec_complement(A, B, C) other::orbiter_kernel_system::Orbiter->Int_vec->complement(A, B, C)
-#define Int_vec_complement_to(A, B, C, D) other::orbiter_kernel_system::Orbiter->Int_vec->complement(A, B, C, D)
-
-#define Lint_vec_complement_to(A, B, C, D) other::orbiter_kernel_system::Orbiter->Lint_vec->complement(A, B, C, D)
-
-#define Int_vec_sum(v, len) other::orbiter_kernel_system::Orbiter->Int_vec->sum(v, len)
-#define Lint_vec_sum(v, len) other::orbiter_kernel_system::Orbiter->Lint_vec->sum(v, len)
-
-#define Int_vec_maximum(v, len) other::orbiter_kernel_system::Orbiter->Int_vec->maximum(v, len)
-#define Lint_vec_maximum(v, len) other::orbiter_kernel_system::Orbiter->Lint_vec->maximum(v, len)
-#define Int_vec_minimum(v, len) other::orbiter_kernel_system::Orbiter->Int_vec->minimum(v, len)
-#define Lint_vec_minimum(v, len) other::orbiter_kernel_system::Orbiter->Lint_vec->minimum(v, len)
+#define Int_vec_scan(A, B, C) miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->scan(A, B, C)
+#define Lint_vec_scan(A, B, C) miscellaneous::orbiter_kernel_system::Orbiter->Lint_vec->scan(A, B, C)
 
 
-#define Int_vec_set_print(A, B, C) other::orbiter_kernel_system::Orbiter->Int_vec->set_print(A, B, C)
-#define Lint_vec_set_print(A, B, C) other::orbiter_kernel_system::Orbiter->Lint_vec->set_print(A, B, C)
+#define Int_vec_copy_to_lint(A, B, C) miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->copy_to_lint(A, B, C)
+#define Lint_vec_copy_to_int(A, B, C) miscellaneous::orbiter_kernel_system::Orbiter->Lint_vec->copy_to_int(A, B, C)
 
 
-#define Int_vec_print_classified_str(A, B, C, D) other::orbiter_kernel_system::Orbiter->Int_vec->print_classified_str(A, B, C, D)
+#define Int_vec_print_integer_matrix_in_C_source(A, B, C, D) miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->print_integer_matrix_in_C_source(A, B, C, D)
 
-#define Int_vec_distribution(A, B, C, D, E) other::orbiter_kernel_system::Orbiter->Int_vec->distribution(A, B, C, D, E)
-
-#define Int_vec_find_first_nonzero_entry(A, B) other::orbiter_kernel_system::Orbiter->Int_vec->find_first_nonzero_entry(A, B)
-
-
-#define Int_vec_compare(p, q, len) other::orbiter_kernel_system::Orbiter->Int_vec->compare(p, q, len)
-#define Lint_vec_compare(p, q, len) other::orbiter_kernel_system::Orbiter->Lint_vec->compare(p, q, len)
-
-#define Int_vec_create_string_with_quotes(str, v, len) other::orbiter_kernel_system::Orbiter->Int_vec->create_string_with_quotes(str, v, len)
-#define Lint_vec_create_string_with_quotes(str, v, len) other::orbiter_kernel_system::Orbiter->Lint_vec->create_string_with_quotes(str, v, len)
-
-#define Int_vec_stringify(v, len) other::orbiter_kernel_system::Orbiter->Int_vec->stringify(v, len)
-#define Lint_vec_stringify(v, len) other::orbiter_kernel_system::Orbiter->Lint_vec->stringify(v, len)
-#define Int_vec_stl_stringify(v) other::orbiter_kernel_system::Orbiter->Int_vec->stringify_stl(v)
-#define Lint_vec_stl_stringify(v) other::orbiter_kernel_system::Orbiter->Lint_vec->stringify_stl(v)
-
-#define Int_vec_heapsort(v, len) other::orbiter_kernel_system::Orbiter->Int_vec->heapsort(v, len)
-#define Lint_vec_heapsort(v, len) other::orbiter_kernel_system::Orbiter->Lint_vec->heapsort(v, len)
-
-
-#define Int_vec_content_analysis(v, len, verbose_level) other::orbiter_kernel_system::Orbiter->Int_vec->content_analysis(v, len, verbose_level)
-#define Int_vec_content(v, len, SoS, types, nb_types, verbose_level) other::orbiter_kernel_system::Orbiter->Int_vec->content(v, len, SoS, types, nb_types, verbose_level)
-
-#define Get_vector(A) other::orbiter_kernel_system::Orbiter->get_object_of_type_vector(A)
-#define Has_text(A) other::orbiter_kernel_system::Orbiter->is_text_available(A)
-#define Get_text(A) other::orbiter_kernel_system::Orbiter->get_text(A)
-#define Get_string(A) other::orbiter_kernel_system::Orbiter->get_string(A)
-#define Get_int_vector_from_label(A, B, C, D) other::orbiter_kernel_system::Orbiter->get_int_vector_from_label(A, B, C, D)
-#define Get_lint_vector_from_label(A, B, C, D) other::orbiter_kernel_system::Orbiter->get_lint_vector_from_label(A, B, C, D)
-#define Get_matrix(label, A, m, n) other::orbiter_kernel_system::Orbiter->get_matrix_from_label(label, A, m, n)
-#define Get_ring(label) other::orbiter_kernel_system::Orbiter->get_object_of_type_polynomial_ring(label)
-#define Get_finite_field(label) other::orbiter_kernel_system::Orbiter->get_object_of_type_finite_field(label)
-#define Get_symbol(label) other::orbiter_kernel_system::Orbiter->get_object_of_type_symbolic_object(label)
-#define Find_symbol(label) other::orbiter_kernel_system::Orbiter->find_object_of_type_symbolic_object(label)
-#define Get_crc_code(A) other::orbiter_kernel_system::Orbiter->get_object_of_type_crc_code(A)
-#define Get_projective_space_low_level(A) other::orbiter_kernel_system::Orbiter->get_projective_space_low_level(A)
-#define Get_geometry_builder(A) other::orbiter_kernel_system::Orbiter->get_geometry_builder(A)
-#define Get_graph(A) other::orbiter_kernel_system::Orbiter->get_object_of_type_graph(A)
-#define Get_design(A) other::orbiter_kernel_system::Orbiter->get_object_of_type_design(A)
-#define Get_draw_options(A) other::orbiter_kernel_system::Orbiter->get_draw_options(A)
-#define Get_draw_incidence_structure_options(A) other::orbiter_kernel_system::Orbiter->get_draw_incidence_structure_options(A)
-#define Get_any_group_opaque(A) other::orbiter_kernel_system::Orbiter->get_any_group_opaque(A)
-#define Get_isomorph_arguments_opaque(A) other::orbiter_kernel_system::Orbiter->get_isomorph_arguments_opaque(A)
-#define Get_geometric_object(A) other::orbiter_kernel_system::Orbiter->get_geometric_object(A)
-#define Get_classify_cubic_surfaces_opaque() other::orbiter_kernel_system::Orbiter->get_classify_cubic_surfaces_opaque(A)
+#define Int_vec_apply_lint(A, B, C, D) miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->apply_lint(A, B, C, D)
+#define Lint_vec_apply(from, through, to, len) miscellaneous::orbiter_kernel_system::Orbiter->Lint_vec->apply(from, through, to, len)
 
 
 
-#define Global_export(ptr, v) other::orbiter_kernel_system::Orbiter->do_export(ptr, v)
-#define Global_import(v) other::orbiter_kernel_system::Orbiter->do_import(v)
+#define Int_vec_one(A, B) miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->one(A, B)
+#define Lint_vec_one(A, B) miscellaneous::orbiter_kernel_system::Orbiter->Lint_vec->one(A, B)
+
+#define Int_vec_mone(A, B) miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->mone(A, B)
+#define Lint_vec_mone(A, B) miscellaneous::orbiter_kernel_system::Orbiter->Lint_vec->mone(A, B)
+
+#define Int_vec_of_Hamming_weight_one(V, IDX, LEN) miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->is_Hamming_weight_one(V, IDX, LEN)
 
 
-#define Record_birth() other::orbiter_kernel_system::Orbiter->record_birth(__func__)
-#define Record_death() other::orbiter_kernel_system::Orbiter->record_death(__func__)
+#define Int_vec_print_Cpp(A, B, C) miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->print_Cpp(A, B, C)
+
+#define Int_vec_complement(A, B, C) miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->complement(A, B, C)
+#define Int_vec_complement_to(A, B, C, D) miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->complement(A, B, C, D)
+
+#define Lint_vec_complement_to(A, B, C, D) miscellaneous::orbiter_kernel_system::Orbiter->Lint_vec->complement(A, B, C, D)
+
+#define Int_vec_sum(v, len) miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->sum(v, len)
+#define Lint_vec_sum(v, len) miscellaneous::orbiter_kernel_system::Orbiter->Lint_vec->sum(v, len)
+
+#define Int_vec_maximum(v, len) miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->maximum(v, len)
+#define Lint_vec_maximum(v, len) miscellaneous::orbiter_kernel_system::Orbiter->Lint_vec->maximum(v, len)
+#define Int_vec_minimum(v, len) miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->minimum(v, len)
+#define Lint_vec_minimum(v, len) miscellaneous::orbiter_kernel_system::Orbiter->Lint_vec->minimum(v, len)
+
+
+#define Int_vec_set_print(A, B, C) miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->set_print(A, B, C)
+#define Lint_vec_set_print(A, B, C) miscellaneous::orbiter_kernel_system::Orbiter->Lint_vec->set_print(A, B, C)
+
+
+#define Int_vec_print_classified_str(A, B, C, D) miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->print_classified_str(A, B, C, D)
+
+#define Int_vec_distribution(A, B, C, D, E) miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->distribution(A, B, C, D, E)
+
+#define Int_vec_find_first_nonzero_entry(A, B) miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->find_first_nonzero_entry(A, B)
+
+
+#define Int_vec_compare(p, q, len) miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->compare(p, q, len)
+#define Lint_vec_compare(p, q, len) miscellaneous::orbiter_kernel_system::Orbiter->Lint_vec->compare(p, q, len)
+
+#define Int_vec_create_string_with_quotes(str, v, len) miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->create_string_with_quotes(str, v, len)
+#define Lint_vec_create_string_with_quotes(str, v, len) miscellaneous::orbiter_kernel_system::Orbiter->Lint_vec->create_string_with_quotes(str, v, len)
+
+#define Int_vec_stringify(v, len) miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->stringify(v, len)
+#define Lint_vec_stringify(v, len) miscellaneous::orbiter_kernel_system::Orbiter->Lint_vec->stringify(v, len)
+#define Int_vec_stl_stringify(v) miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->stringify_stl(v)
+#define Lint_vec_stl_stringify(v) miscellaneous::orbiter_kernel_system::Orbiter->Lint_vec->stringify_stl(v)
+
+#define Int_vec_heapsort(v, len) miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->heapsort(v, len)
+#define Lint_vec_heapsort(v, len) miscellaneous::orbiter_kernel_system::Orbiter->Lint_vec->heapsort(v, len)
+
+
+#define Int_vec_content_analysis(v, len, verbose_level) miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->content_analysis(v, len, verbose_level)
+#define Int_vec_content(v, len, SoS, types, nb_types, verbose_level) miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->content(v, len, SoS, types, nb_types, verbose_level)
+
+#define Get_vector(A) miscellaneous::orbiter_kernel_system::Orbiter->get_object_of_type_vector(A)
+#define Has_text(A) miscellaneous::orbiter_kernel_system::Orbiter->is_text_available(A)
+#define Get_text(A) miscellaneous::orbiter_kernel_system::Orbiter->get_text(A)
+#define Get_string(A) miscellaneous::orbiter_kernel_system::Orbiter->get_string(A)
+#define Get_int_vector_from_label(A, B, C, D) miscellaneous::orbiter_kernel_system::Orbiter->get_int_vector_from_label(A, B, C, D)
+#define Get_lint_vector_from_label(A, B, C, D) miscellaneous::orbiter_kernel_system::Orbiter->get_lint_vector_from_label(A, B, C, D)
+#define Get_matrix(label, A, m, n) miscellaneous::orbiter_kernel_system::Orbiter->get_matrix_from_label(label, A, m, n)
+#define Get_ring(label) miscellaneous::orbiter_kernel_system::Orbiter->get_object_of_type_polynomial_ring(label)
+#define Get_finite_field(label) miscellaneous::orbiter_kernel_system::Orbiter->get_object_of_type_finite_field(label)
+#define Get_symbol(label) miscellaneous::orbiter_kernel_system::Orbiter->get_object_of_type_symbolic_object(label)
+#define Find_symbol(label) miscellaneous::orbiter_kernel_system::Orbiter->find_object_of_type_symbolic_object(label)
+#define Get_crc_code(A) miscellaneous::orbiter_kernel_system::Orbiter->get_object_of_type_crc_code(A)
+#define Get_projective_space_low_level(A) miscellaneous::orbiter_kernel_system::Orbiter->get_projective_space_low_level(A)
+#define Get_geometry_builder(A) miscellaneous::orbiter_kernel_system::Orbiter->get_geometry_builder(A)
+#define Get_graph(A) miscellaneous::orbiter_kernel_system::Orbiter->get_object_of_type_graph(A)
+#define Get_design(A) miscellaneous::orbiter_kernel_system::Orbiter->get_object_of_type_design(A)
+#define Get_draw_options(A) miscellaneous::orbiter_kernel_system::Orbiter->get_draw_options(A)
+#define Get_draw_incidence_structure_options(A) miscellaneous::orbiter_kernel_system::Orbiter->get_draw_incidence_structure_options(A)
+#define Get_any_group_opaque(A) miscellaneous::orbiter_kernel_system::Orbiter->get_any_group_opaque(A)
+#define Get_isomorph_arguments_opaque(A) miscellaneous::orbiter_kernel_system::Orbiter->get_isomorph_arguments_opaque(A)
+#define Get_geometric_object(A) miscellaneous::orbiter_kernel_system::Orbiter->get_geometric_object(A)
+#define Get_classify_cubic_surfaces_opaque() miscellaneous::orbiter_kernel_system::Orbiter->get_classify_cubic_surfaces_opaque(A)
+
+
+
+#define Global_export(ptr, v) miscellaneous::orbiter_kernel_system::Orbiter->do_export(ptr, v)
+#define Global_import(v) miscellaneous::orbiter_kernel_system::Orbiter->do_import(v)
+
+
+#define Record_birth() miscellaneous::orbiter_kernel_system::Orbiter->record_birth(__func__)
+#define Record_death() miscellaneous::orbiter_kernel_system::Orbiter->record_death(__func__)
 
 
 
@@ -1283,11 +1283,11 @@ enum CRC_type {
 
 
 
-#include "other/data_structures/data_structures.h"
-#include "other/graphics/graphics.h"
-#include "other/l1_interfaces/l1_interfaces.h"
-#include "other/orbiter_kernel_system/orbiter_kernel_system.h"
-#include "other/polish/polish.h"
+#include "miscellaneous/data_structures/data_structures.h"
+#include "miscellaneous/graphics/graphics.h"
+#include "miscellaneous/l1_interfaces/l1_interfaces.h"
+#include "miscellaneous/orbiter_kernel_system/orbiter_kernel_system.h"
+#include "miscellaneous/polish/polish.h"
 
 
 

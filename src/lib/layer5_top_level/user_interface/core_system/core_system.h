@@ -31,7 +31,7 @@ class orbiter_top_level_session {
 
 public:
 
-	other::orbiter_kernel_system::orbiter_session *Orbiter_session;
+	miscellaneous::orbiter_kernel_system::orbiter_session *Orbiter_session;
 
 	orbiter_top_level_session();
 	~orbiter_top_level_session();
@@ -39,7 +39,7 @@ public:
 			int verbose_level);
 	void *get_object(
 			int idx);
-	layer1_foundations::other::orbiter_kernel_system::symbol_table_object_type get_object_type(
+	layer1_foundations::miscellaneous::orbiter_kernel_system::symbol_table_object_type get_object_type(
 			int idx);
 	int find_symbol(
 			std::string &label);
@@ -48,7 +48,7 @@ public:
 	void print_symbol_table();
 	void add_symbol_table_entry(
 			std::string &label,
-			other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb,
+			miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb,
 			int verbose_level);
 	groups::any_group *get_any_group(
 			std::string &label);
@@ -119,7 +119,7 @@ public:
 
 
 void free_symbol_table_entry_callback(
-		other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb, int verbose_level);
+		miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb, int verbose_level);
 geometry::projective_geometry::projective_space *get_projective_space_low_level_function(
 		void *ptr);
 
@@ -273,15 +273,15 @@ public:
 	// set and vector:
 
 	int f_set;
-	other::data_structures::set_builder_description
+	miscellaneous::data_structures::set_builder_description
 		*Set_builder_description;
 
 	int f_vector;
-	other::data_structures::vector_builder_description
+	miscellaneous::data_structures::vector_builder_description
 		*Vector_builder_description;
 
 	int f_text;
-	other::data_structures::text_builder_description
+	miscellaneous::data_structures::text_builder_description
 		*Text_builder_description;
 
 
@@ -318,10 +318,10 @@ public:
 		*Poset_classification_report_options;
 
 	int f_draw_options;
-	other::graphics::draw_options *Draw_options;
+	miscellaneous::graphics::draw_options *Draw_options;
 
 	int f_draw_incidence_structure_options;
-	other::graphics::draw_incidence_structure_description
+	miscellaneous::graphics::draw_incidence_structure_description
 		*Draw_incidence_structure_description;
 
 
@@ -421,11 +421,11 @@ public:
 			int verbose_level);
 	void definition_of_vector(
 			std::string &label,
-			other::data_structures::vector_builder_description *Descr,
+			miscellaneous::data_structures::vector_builder_description *Descr,
 			int verbose_level);
 	void definition_of_text(
 			std::string &label,
-			other::data_structures::text_builder_description *Descr,
+			miscellaneous::data_structures::text_builder_description *Descr,
 			int verbose_level);
 	void definition_of_symbolic_object(
 			std::string &label,

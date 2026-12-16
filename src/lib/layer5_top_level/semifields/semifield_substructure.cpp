@@ -149,7 +149,7 @@ void semifield_substructure::compute_cases(
 		sum += Need_orbits_len[i];
 	}
 	{
-		other::data_structures::tally C;
+		miscellaneous::data_structures::tally C;
 
 		C.init(Need_orbits_len,
 				nb_non_unique_cases_with_non_trivial_group, false,
@@ -347,7 +347,7 @@ void semifield_substructure::compute_flag_orbits(
 	int f_vv = (verbose_level >= 2);
 	//int f_vvv = (verbose_level >= 3);
 	int o, idx, h, fst, g;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "semifield_substructure::compute_flag_orbits" << endl;
@@ -520,7 +520,7 @@ void semifield_substructure::do_classify(
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	if (f_v) {
 		cout << "semifield_substructure::do_classify" << endl;
@@ -796,7 +796,7 @@ void semifield_substructure::loop_over_all_subspaces(
 	int f_skip;
 	int trace_po;
 	int ret;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 
 #if 0
@@ -1240,7 +1240,7 @@ void semifield_substructure::all_two_dimensional_subspaces(
 	int rk, i;
 	int k, k2;
 	int trace_po;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 
 
@@ -1340,7 +1340,7 @@ int semifield_substructure::identify(
 	int f_skip;
 	//int trace_po;
 	int ret;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	int solution_idx;
 
 
@@ -1627,7 +1627,7 @@ int semifield_substructure::find_semifield_in_table(
 {
 	int f_v = (verbose_level >= 1);
 	int fst, len, g;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 
 	if (f_v) {

@@ -61,7 +61,7 @@ void tdo_refinement::init(
 		tdo_refinement_description *Descr, int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	if (f_v) {
 		cout << "tdo_refinement::init" << endl;
@@ -103,7 +103,7 @@ void tdo_refinement::main_loop(
 			"opening file " << Descr->fname_in << " for reading" << endl;
 	}
 	ifstream f(Descr->fname_in);
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	fname.assign(Descr->fname_in);
 	ST.chop_off_extension(fname);
@@ -209,10 +209,10 @@ void tdo_refinement::create_all_refinements(
 	int f_vvv = (verbose_level >= 3);
 
 	//tdo_scheme_synthetic G;
-	//other::data_structures::partitionstack P;
+	//miscellaneous::data_structures::partitionstack P;
 
 	Tdo_scheme_synthetic = NEW_OBJECT(tdo_scheme_synthetic);
-	//P = NEW_OBJECT(other::data_structures::partitionstack);
+	//P = NEW_OBJECT(miscellaneous::data_structures::partitionstack);
 
 
 

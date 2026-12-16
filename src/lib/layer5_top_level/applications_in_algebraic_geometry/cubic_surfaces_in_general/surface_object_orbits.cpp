@@ -1038,7 +1038,7 @@ void surface_object_orbits::report_orbits_on_lines(
 		cout << "surface_object_orbits::report_orbits_on_lines" << endl;
 	}
 
-	other::data_structures::set_of_sets *SoS_Orbits_on_lines;
+	miscellaneous::data_structures::set_of_sets *SoS_Orbits_on_lines;
 
 	SoS_Orbits_on_lines = Orbits_on_lines->Forest->get_set_of_sets(verbose_level);
 
@@ -1047,7 +1047,7 @@ void surface_object_orbits::report_orbits_on_lines(
 	//SoS_Orbits_on_lines->print_table_tex(ost);
 
 	{
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 		int i, j, idx, len;
 
 		//cout << "set of sets with " << nb_sets << " sets :" << endl;
@@ -1097,7 +1097,7 @@ void surface_object_orbits::report_orbits_on_points(
 		cout << "surface_object_orbits::report_orbits_on_points" << endl;
 	}
 
-	other::data_structures::set_of_sets *SoS_Orbits_on_points;
+	miscellaneous::data_structures::set_of_sets *SoS_Orbits_on_points;
 
 	SoS_Orbits_on_points = Orbits_on_points->Forest->get_set_of_sets(verbose_level);
 
@@ -1122,7 +1122,7 @@ void surface_object_orbits::report_orbits_on_Eckardt_points(
 		cout << "surface_object_orbits::report_orbits_on_Eckardt_points" << endl;
 	}
 
-	other::data_structures::set_of_sets *SoS_Orbits_on_Eckardt_points;
+	miscellaneous::data_structures::set_of_sets *SoS_Orbits_on_Eckardt_points;
 
 	SoS_Orbits_on_Eckardt_points = Orbits_on_Eckardt_points->Forest->get_set_of_sets(verbose_level);
 
@@ -1151,7 +1151,7 @@ void surface_object_orbits::report_orbits_on_Double_points(
 		cout << "surface_object_orbits::report_orbits_on_Double_points" << endl;
 	}
 
-	other::data_structures::set_of_sets *SoS_Orbits_on_Double_points;
+	miscellaneous::data_structures::set_of_sets *SoS_Orbits_on_Double_points;
 
 	SoS_Orbits_on_Double_points = Orbits_on_Double_points->Forest->get_set_of_sets(verbose_level);
 
@@ -1180,7 +1180,7 @@ void surface_object_orbits::report_orbits_on_Single_points(
 		cout << "surface_object_orbits::report_orbits_on_Single_points" << endl;
 	}
 
-	other::data_structures::set_of_sets *SoS_Orbits_on_Single_points;
+	miscellaneous::data_structures::set_of_sets *SoS_Orbits_on_Single_points;
 
 	SoS_Orbits_on_Single_points = Orbits_on_Single_points->Forest->get_set_of_sets(verbose_level);
 
@@ -1209,7 +1209,7 @@ void surface_object_orbits::report_orbits_on_Zero_points(
 		cout << "surface_object_orbits::report_orbits_on_Zero_points" << endl;
 	}
 
-	other::data_structures::set_of_sets *SoS_Orbits_on_points_not_on_lines;
+	miscellaneous::data_structures::set_of_sets *SoS_Orbits_on_points_not_on_lines;
 
 	SoS_Orbits_on_points_not_on_lines = Orbits_on_points_not_on_lines->Forest->get_set_of_sets(verbose_level);
 
@@ -1239,7 +1239,7 @@ void surface_object_orbits::report_orbits_on_Hesse_planes(
 		cout << "surface_object_with_group::report_orbits_on_Hesse_planes" << endl;
 	}
 
-	other::data_structures::set_of_sets *SoS_Orbits_on_Hesse_planes;
+	miscellaneous::data_structures::set_of_sets *SoS_Orbits_on_Hesse_planes;
 
 	SoS_Orbits_on_Hesse_planes = Orbits_on_Hesse_planes->Forest->get_set_of_sets(verbose_level);
 
@@ -1264,7 +1264,7 @@ void surface_object_orbits::report_orbits_on_axes(
 		cout << "surface_object_orbits::report_orbits_on_axes" << endl;
 	}
 
-	other::data_structures::set_of_sets *SoS_Orbits_on_axes;
+	miscellaneous::data_structures::set_of_sets *SoS_Orbits_on_axes;
 
 	SoS_Orbits_on_axes = Orbits_on_axes->Forest->get_set_of_sets(verbose_level);
 
@@ -1289,7 +1289,7 @@ void surface_object_orbits::report_orbits_on_Single_Sixes(
 		cout << "surface_object_orbits::report_orbits_on_Single_Sixes" << endl;
 	}
 
-	other::data_structures::set_of_sets *SoS_Orbits_on_single_sixes;
+	miscellaneous::data_structures::set_of_sets *SoS_Orbits_on_single_sixes;
 
 	SoS_Orbits_on_single_sixes = Orbits_on_single_sixes->Forest->get_set_of_sets(verbose_level);
 
@@ -1314,7 +1314,7 @@ void surface_object_orbits::report_orbits_on_Double_Sixes(
 		cout << "surface_object_orbits::report_orbits_on_Double_Sixes" << endl;
 	}
 
-	other::data_structures::set_of_sets *SoS_Orbits_on_double_sixes;
+	miscellaneous::data_structures::set_of_sets *SoS_Orbits_on_double_sixes;
 
 	SoS_Orbits_on_double_sixes = Orbits_on_double_sixes->Forest->get_set_of_sets(verbose_level);
 
@@ -1339,7 +1339,7 @@ void surface_object_orbits::report_orbits_on_tritangent_planes(
 		cout << "surface_object_orbits::report_orbits_on_tritangent_planes" << endl;
 	}
 
-	other::data_structures::set_of_sets *SoS_Orbits_on_tritangent_planes;
+	miscellaneous::data_structures::set_of_sets *SoS_Orbits_on_tritangent_planes;
 
 	SoS_Orbits_on_tritangent_planes = Orbits_on_tritangent_planes->Forest->get_set_of_sets(verbose_level);
 
@@ -1348,7 +1348,7 @@ void surface_object_orbits::report_orbits_on_tritangent_planes(
 	//SoS_Orbits_on_tritangent_planes->print_table_tex(ost);
 
 	{
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 		int i, j, idx, len;
 
 		//cout << "set of sets with " << nb_sets << " sets :" << endl;
@@ -1407,7 +1407,7 @@ void surface_object_orbits::report_orbits_on_trihedral_pairs(
 		cout << "surface_object_orbits::report_orbits_on_trihedral_pairs" << endl;
 	}
 
-	other::data_structures::set_of_sets *SoS_Orbits_on_trihedral_pairs;
+	miscellaneous::data_structures::set_of_sets *SoS_Orbits_on_trihedral_pairs;
 
 	SoS_Orbits_on_trihedral_pairs = Orbits_on_trihedral_pairs->Forest->get_set_of_sets(verbose_level);
 
@@ -1709,7 +1709,7 @@ void surface_object_orbits::print_automorphism_group(
 
 
 	algebra::ring_theory::longinteger_object go;
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	SOG->Aut_gens->group_order(go);
 
@@ -1738,7 +1738,7 @@ void surface_object_orbits::print_automorphism_group(
 void surface_object_orbits::print_orbits_of_automorphism_group(
 	std::ostream &ost,
 	int f_print_orbits, std::string &fname_mask,
-	other::graphics::draw_options *Opt,
+	miscellaneous::graphics::draw_options *Opt,
 	int max_nb_elements_printed,
 	int verbose_level)
 // called from surface_object_with_group::cheat_sheet
@@ -1751,7 +1751,7 @@ void surface_object_orbits::print_orbits_of_automorphism_group(
 
 
 	algebra::ring_theory::longinteger_object go;
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	ost << "\\subsection*{Orbits on Eckardt points}" << endl;
 	Orbits_on_Eckardt_points->print_and_list_orbits_with_original_labels_tex(ost);
@@ -1891,7 +1891,7 @@ void surface_object_orbits::print_orbits_of_automorphism_group(
 void surface_object_orbits::print_orbits_on_schlaefli_related_things(
 	std::ostream &ost,
 	int f_print_orbits, std::string &fname_mask,
-	other::graphics::draw_options *Opt,
+	miscellaneous::graphics::draw_options *Opt,
 	int max_nb_elements_printed,
 	int verbose_level)
 {
@@ -2020,8 +2020,8 @@ void surface_object_orbits::cheat_sheet_basic(
 		std::ostream &ost, int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::file_io Fio;
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	if (f_v) {
 		cout << "surface_object_orbits::cheat_sheet_basic" << endl;
@@ -2104,11 +2104,11 @@ void surface_object_orbits::cheat_sheet_group_elements(
 				"verbose_level = " << verbose_level << endl;
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
-	other::data_structures::spreadsheet S;
+	miscellaneous::data_structures::spreadsheet S;
 
 	S.read_spreadsheet(fname_csv, 0 /*verbose_level*/);
 
@@ -2245,9 +2245,9 @@ void surface_object_orbits::cheat_sheet_group_elements(
 		for (j = 0; j < nb_col; j++) {
 
 			string s;
-			other::data_structures::tally *Classify_orbits_by_length;
+			miscellaneous::data_structures::tally *Classify_orbits_by_length;
 
-			Classify_orbits_by_length = NEW_OBJECT(other::data_structures::tally);
+			Classify_orbits_by_length = NEW_OBJECT(miscellaneous::data_structures::tally);
 
 			Classify_orbits_by_length->init(Orbits[j]->Forest->orbit_len, Orbits[j]->Forest->nb_orbits, false, 0);
 
@@ -2339,7 +2339,7 @@ void surface_object_orbits::print_automorphism_group_generators(
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "surface_object_orbits::print_automorphism_group_generators" << endl;

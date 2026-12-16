@@ -305,7 +305,7 @@ public:
 		//long int **&Pts_on_plane,
 		//int *&nb_pts_on_plane,
 		//int &nb_planes,
-		other::data_structures::set_of_sets *&Intersections,
+			miscellaneous::data_structures::set_of_sets *&Intersections,
 		int verbose_level);
 	long int point_on_quadric_embedded_in_P5(
 			long int pt);
@@ -528,7 +528,7 @@ public:
 	projective_space *P;
 
 private:
-	other::data_structures::bitmatrix *Bitmatrix;
+	miscellaneous::data_structures::bitmatrix *Bitmatrix;
 
 	int *Lines; // [N_lines * k] = points on line
 	int *Lines_on_point; // [N_points * r]
@@ -547,7 +547,7 @@ public:
 	~projective_space_implementation();
 	void init(
 			projective_space *P, int verbose_level);
-	other::data_structures::bitmatrix *get_Bitmatrix();
+	miscellaneous::data_structures::bitmatrix *get_Bitmatrix();
 	int has_lines();
 	int has_lines_on_point();
 	int find_point_on_line(
@@ -718,7 +718,7 @@ public:
 		int threshold,
 		int *&intersection_type, int &highest_intersection_number,
 		int f_save_largest_sets,
-		other::data_structures::set_of_sets *&largest_sets,
+		miscellaneous::data_structures::set_of_sets *&largest_sets,
 		int verbose_level);
 	void determine_nonconical_six_subsets(
 		long int *set, int set_size,
@@ -768,20 +768,20 @@ public:
 	void init(
 			projective_space *P, int verbose_level);
 	void create_latex_report(
-			other::graphics::draw_options *O,
+			miscellaneous::graphics::draw_options *O,
 			int verbose_level);
 	void report_summary(
 			std::ostream &ost);
 	void report(
 			std::ostream &ost,
-			other::graphics::draw_options *O,
+			miscellaneous::graphics::draw_options *O,
 			int verbose_level);
 	void report_polynomial_rings(
 			std::ostream &ost,
 			int verbose_level);
 	void create_drawing_of_plane(
 			std::ostream &ost,
-			other::graphics::draw_options *Draw_options,
+			miscellaneous::graphics::draw_options *Draw_options,
 			int verbose_level);
 	void report_subspaces_of_dimension(
 			std::ostream &ost,
@@ -917,7 +917,7 @@ public:
 			int pt, int line, int a);
 	void make_incidence_structure_and_partition(
 		other_geometry::incidence_structure *&Inc,
-		other::data_structures::partitionstack *&Stack,
+		miscellaneous::data_structures::partitionstack *&Stack,
 		int verbose_level);
 	void incma_for_type_ij(
 		int row_type, int col_type,
@@ -940,7 +940,7 @@ public:
 	void incidence_and_stack_for_type_ij(
 		int row_type, int col_type,
 		other_geometry::incidence_structure *&Inc,
-		other::data_structures::partitionstack *&Stack,
+		miscellaneous::data_structures::partitionstack *&Stack,
 		int verbose_level);
 	long int nb_rk_k_subspaces_as_lint(
 			int k);
@@ -1036,16 +1036,16 @@ public:
 	void make_fname_incidence_matrix_csv(
 			std::string &fname);
 	void compute_decomposition(
-			other::data_structures::partitionstack *S1,
-			other::data_structures::partitionstack *S2,
+			miscellaneous::data_structures::partitionstack *S1,
+			miscellaneous::data_structures::partitionstack *S2,
 			other_geometry::incidence_structure *&Inc,
-			other::data_structures::partitionstack *&Stack,
+			miscellaneous::data_structures::partitionstack *&Stack,
 			int verbose_level);
 	void compute_decomposition_based_on_tally(
-			other::data_structures::tally *T1,
-			other::data_structures::tally *T2,
+			miscellaneous::data_structures::tally *T1,
+			miscellaneous::data_structures::tally *T2,
 			other_geometry::incidence_structure *&Inc,
-			other::data_structures::partitionstack *&Stack,
+			miscellaneous::data_structures::partitionstack *&Stack,
 			int verbose_level);
 	void polarity_rank_k_subspace(
 			int k,
@@ -1180,7 +1180,7 @@ public:
 		grassmann *G,
 		long int *set, int set_size,
 		algebra::ring_theory::longinteger_object *&R,
-		other::data_structures::set_of_sets &SoS,
+		miscellaneous::data_structures::set_of_sets &SoS,
 		int verbose_level);
 	void plane_intersection_type_fast(
 		grassmann *G,

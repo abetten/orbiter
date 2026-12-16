@@ -1560,7 +1560,7 @@ void semifield_level_two::compute_candidates_at_level_two_case(
 	long int r;
 	algebra::number_theory::number_theory_domain NT;
 	geometry::other_geometry::geometry_global Gg;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	N = NT.i_power_j(q, k);
 	N1 = NT.i_power_j(q, 2);
@@ -1747,7 +1747,7 @@ int semifield_level_two::test_if_file_exists_candidates_at_level_two_case(
 {
 	string fname;
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	SC->make_fname_candidates_at_level_two_orbit(fname, orbit);
 	if (Fio.file_size(fname) > 0) {
@@ -1771,7 +1771,7 @@ int semifield_level_two::test_if_txt_file_exists_candidates_at_level_two_case(
 {
 	string fname;
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	SC->make_fname_candidates_at_level_two_orbit_txt(fname, orbit);
 	if (Fio.file_size(fname) > 0) {
@@ -1796,7 +1796,7 @@ void semifield_level_two::find_all_candidates_at_level_two(
 {
 	int f_v = (verbose_level >= 1);
 	int orbit;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "semifield_level_two::find_all_candidates_at_level_two" << endl;
@@ -1928,7 +1928,7 @@ void semifield_level_two::read_candidates_at_level_two_case(
 {
 	int f_v = (verbose_level >= 1);
 	string fname;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "semifield_level_two::read_candidates_at_level_two_case" << endl;
@@ -1968,7 +1968,7 @@ void semifield_level_two::read_candidates_at_level_two_case_txt_file(
 {
 	int f_v = (verbose_level >= 1);
 	string fname;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "semifield_level_two::read_candidates_at_level_"
@@ -2011,7 +2011,7 @@ void semifield_level_two::write_candidates_at_level_two_case(
 {
 	int f_v = (verbose_level >= 1);
 	string fname;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "semifield_level_two::write_candidates_"
@@ -2037,7 +2037,7 @@ void semifield_level_two::write_candidates_at_level_two_case(
 }
 
 void semifield_level_two::read_candidates_at_level_two_by_type(
-		other::data_structures::set_of_sets_lint *&Candidates_by_type,
+		miscellaneous::data_structures::set_of_sets_lint *&Candidates_by_type,
 		int orbit,
 		int verbose_level)
 {
@@ -2048,7 +2048,7 @@ void semifield_level_two::read_candidates_at_level_two_by_type(
 				"two_by_type" << endl;
 	}
 
-	Candidates_by_type = NEW_OBJECT(other::data_structures::set_of_sets_lint);
+	Candidates_by_type = NEW_OBJECT(miscellaneous::data_structures::set_of_sets_lint);
 
 	long int **Set;
 	int *Set_sz;
@@ -2056,7 +2056,7 @@ void semifield_level_two::read_candidates_at_level_two_by_type(
 	int /*window_bottom,*/ window_size;
 	int h;
 	algebra::number_theory::number_theory_domain NT;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	//window_bottom = k - 1;
 	window_size = k - 2;
@@ -2375,7 +2375,7 @@ void semifield_level_two::write_level_info_file(
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "semifield_level_two::write_level_info_file" << endl;
@@ -2429,7 +2429,7 @@ void semifield_level_two::read_level_info_file(
 	long int *M;
 	int m, n, i;
 	//int tmp;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "semifield_level_two::read_level_info_file" << endl;

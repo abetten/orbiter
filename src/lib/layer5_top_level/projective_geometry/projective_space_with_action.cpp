@@ -553,7 +553,7 @@ void projective_space_with_action::do_cheat_sheet_for_decomposition_by_element_P
 
 		{
 			ofstream ost(fname_tex);
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			L.head(ost,
 					false /* f_book*/,
@@ -607,7 +607,7 @@ void projective_space_with_action::do_cheat_sheet_for_decomposition_by_element_P
 			L.foot(ost);
 
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		if (f_v) {
 			cout << "written file " << fname_tex << " of size "
@@ -668,7 +668,7 @@ void projective_space_with_action::do_cheat_sheet_for_decomposition_by_subgroup(
 
 		{
 			ofstream ost(fname);
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			L.head(ost,
 					false /* f_book*/,
@@ -697,7 +697,7 @@ void projective_space_with_action::do_cheat_sheet_for_decomposition_by_subgroup(
 			L.foot(ost);
 
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		if (f_v) {
 			cout << "written file " << fname << " of size "
@@ -860,7 +860,7 @@ void projective_space_with_action::canonical_form_of_code(
 
 
 void projective_space_with_action::cheat_sheet(
-		other::graphics::draw_options *O,
+		miscellaneous::graphics::draw_options *O,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -884,7 +884,7 @@ void projective_space_with_action::cheat_sheet(
 
 		{
 			ofstream ost(fname);
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			L.head(ost,
 					false /* f_book*/,
@@ -954,7 +954,7 @@ void projective_space_with_action::cheat_sheet(
 			L.foot(ost);
 
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		if (f_v) {
 			cout << "written file " << fname << " of size "
@@ -996,7 +996,7 @@ void projective_space_with_action::print_points(
 
 		{
 			ofstream ost(fname);
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			L.head(ost,
 					false /* f_book*/,
@@ -1035,7 +1035,7 @@ void projective_space_with_action::print_points(
 			L.foot(ost);
 
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		if (f_v) {
 			cout << "written file " << fname << " of size "
@@ -1054,7 +1054,7 @@ void projective_space_with_action::print_points(
 
 void projective_space_with_action::report(
 		std::ostream &ost,
-		other::graphics::draw_options *Draw_options,
+		miscellaneous::graphics::draw_options *Draw_options,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -1379,7 +1379,7 @@ void projective_space_with_action::report_fixed_objects(
 		ofstream fp(fname_latex);
 		string title, author, extra_praeamble;
 
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 
 		title = "Fixed Objects";
 		author = "";
@@ -1410,7 +1410,7 @@ void projective_space_with_action::report_fixed_objects(
 
 		L.foot(fp);
 	}
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	cout << "Written file " << fname_latex << " of size "
 			<< Fio.file_size(fname_latex) << endl;

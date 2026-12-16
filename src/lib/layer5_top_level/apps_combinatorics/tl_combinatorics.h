@@ -76,7 +76,7 @@ public:
 	void print_orbit_reps_with_minimum_weight();
 	void export_orbit(
 			int idx,
-			other::data_structures::int_matrix *&M,
+			miscellaneous::data_structures::int_matrix *&M,
 			int verbose_level);
 
 };
@@ -159,7 +159,7 @@ public:
 			orbits::orbits_create *Orb,
 			int sz,
 			int f_filter_by_Steiner_property,
-			other::orbiter_kernel_system::activity_output *&AO,
+			miscellaneous::orbiter_kernel_system::activity_output *&AO,
 			int verbose_level);
 	void do_compute_frequency_graph(
 			combinatorics::graph_theory::colored_graph *CG,
@@ -174,7 +174,7 @@ public:
 			int verbose_level);
 	void draw_incidence_matrices(
 			std::string &prefix,
-			other::graphics::draw_incidence_structure_description *Draw_incidence_structure_description,
+			miscellaneous::graphics::draw_incidence_structure_description *Draw_incidence_structure_description,
 			int verbose_level);
 	void unpack_from_restricted_action(
 			std::string &prefix,
@@ -244,7 +244,7 @@ public:
 			int verbose_level);
 	void span_base_blocks(
 			groups::any_group *AG,
-			other::data_structures::set_of_sets *SoS_base_blocks,
+			miscellaneous::data_structures::set_of_sets *SoS_base_blocks,
 			int *Base_block_selection, int nb_base_blocks,
 			int &v, int &b, int &k,
 			long int *&Blocks,
@@ -295,7 +295,7 @@ public:
 	long int nb_nodes_total;
 
 
-	other::orbiter_kernel_system::orbiter_data_file *ODF;
+	miscellaneous::orbiter_kernel_system::orbiter_data_file *ODF;
 
 
 	dd_lifting();
@@ -332,7 +332,7 @@ public:
 	int orbit_idx;
 	int target_depth;
 	int level;
-	other::data_structures::set_of_sets *Live_points;
+	miscellaneous::data_structures::set_of_sets *Live_points;
 	long int *chosen_set; // [target_depth]
 	int *index; // [target_depth]
 	long int nb_nodes;
@@ -971,7 +971,7 @@ class hadamard_classify {
 public:
 	int n;
 	int N, N2;
-	other::data_structures::bitvector *Bitvec;
+	miscellaneous::data_structures::bitvector *Bitvec;
 	combinatorics::graph_theory::colored_graph *CG;
 
 	actions::action *A;
@@ -1150,7 +1150,7 @@ public:
 	actions::action *A_on_designs;
 
 
-	other::data_structures::bitvector *Bitvec;
+	miscellaneous::data_structures::bitvector *Bitvec;
 	int *degree;
 
 	layer4_classification::poset_classification::poset_classification_control *Control;
@@ -1359,7 +1359,7 @@ public:
 
 	layer4_classification::poset_classification::poset_classification *PC;
 
-	other::data_structures::lint_matrix **Matrix_stack;
+	miscellaneous::data_structures::lint_matrix **Matrix_stack;
 	int matrix_stack_size; // PC->get_depth()
 
 
@@ -1381,11 +1381,11 @@ public:
 			int *A, int *B, int n,
 			int verbose_level);
 	void do_report(
-			other::graphics::draw_options *Draw_options,
+			miscellaneous::graphics::draw_options *Draw_options,
 			int verbose_level);
 	void do_report2(
 			std::ostream &ost,
-			other::graphics::draw_options *Draw_options,
+			miscellaneous::graphics::draw_options *Draw_options,
 			int verbose_level);
 	void row_sum(
 			int *M, int *v);

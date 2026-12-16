@@ -224,7 +224,7 @@ void classify_five_plus_one::classify_partial_ovoids(
 	int schreier_depth = 10000;
 	int f_use_invariant_subset_if_available = true;
 	int f_debug = false;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 	int t0 = Os.os_ticks();
 
 
@@ -279,7 +279,7 @@ int classify_five_plus_one::line_to_neighbor(
 	int f_v = (verbose_level >= 1);
 	int idx;
 	long int point_rk;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "classify_five_plus_one::line_to_neighbor" << endl;
@@ -391,7 +391,7 @@ void classify_five_plus_one::identify_five_plus_one(
 	long int W1[5];
 	long int W2[5];
 	long int N1[5];
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "classify_five_plus_one::identify_five_plus_one" << endl;
@@ -482,7 +482,7 @@ void classify_five_plus_one::identify_five_plus_one(
 
 void classify_five_plus_one::report(
 		std::ostream &ost,
-		other::graphics::draw_options
+		miscellaneous::graphics::draw_options
 			*draw_options,
 			layer4_classification::poset_classification::poset_classification_report_options
 			*Opt,

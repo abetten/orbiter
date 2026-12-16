@@ -151,7 +151,7 @@ void orbit_transversal::read_from_file(
 	int *Casenumbers;
 	int nb_cases, nb_cases_mod;
 	int i;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "orbit_transversal::read_from_file "
@@ -250,7 +250,7 @@ void orbit_transversal::read_from_file_one_case_only(
 	int *Casenumbers;
 	int nb_cases; //, nb_cases_mod;
 	int i;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "orbit_transversal::read_from_file_one_case_only "
@@ -313,7 +313,7 @@ void orbit_transversal::read_from_file_one_case_only(
 	}
 }
 
-other::data_structures::tally *orbit_transversal::get_ago_distribution(
+miscellaneous::data_structures::tally *orbit_transversal::get_ago_distribution(
 		long int *&ago,
 		int verbose_level)
 {
@@ -331,8 +331,8 @@ other::data_structures::tally *orbit_transversal::get_ago_distribution(
 	for (i = 0; i < nb_orbits; i++) {
 		ago[i] = Reps[i].group_order_as_lint();
 	}
-	other::data_structures::tally *C;
-	C = NEW_OBJECT(other::data_structures::tally);
+	miscellaneous::data_structures::tally *C;
+	C = NEW_OBJECT(miscellaneous::data_structures::tally);
 	C->init_lint(ago, nb_orbits, false, 0);
 	if (f_v) {
 		cout << "orbit_transversal::get_ago_distribution done" << endl;
@@ -343,7 +343,7 @@ other::data_structures::tally *orbit_transversal::get_ago_distribution(
 void orbit_transversal::report_ago_distribution(
 		std::ostream &ost)
 {
-	other::data_structures::tally *C;
+	miscellaneous::data_structures::tally *C;
 	long int *Ago;
 	int i, f, l, a;
 

@@ -81,7 +81,7 @@ void number_theoretic_transform::init(
 	int nb_m1, nb_a1;
 	int nb_m2, nb_a2;
 
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 
 	if (f_v) {
@@ -131,7 +131,7 @@ void number_theoretic_transform::init(
 
 	for (h = k; h >= 1; h--) {
 		string fname;
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		fname = "Fourier_q" + std::to_string(q) + "_N" + std::to_string(N[h]) + ".csv";
 
@@ -334,7 +334,7 @@ void number_theoretic_transform::init(
 	Int_matrix_print(Pr[k - 1], N[k], N[k]);
 	cout << endl;
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	string fname_F;
 	string fname_Fv;
@@ -630,7 +630,7 @@ void number_theoretic_transform::write_code(
 		int verbose_level)
 {
 	int f_v = (verbose_level = 1);
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "number_theoretic_transform::write_code" << endl;
@@ -937,7 +937,7 @@ void number_theoretic_transform::write_code_header(
 		std::ostream &ost, std::string &fname_code, int verbose_level)
 {
 	string str;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	Os.get_date(str);
 
@@ -1002,7 +1002,7 @@ void number_theoretic_transform::make_level(
 {
 	int f_v = (verbose_level = 1);
 	int i;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "number_theoretic_transform::make_level s=" << s << endl;

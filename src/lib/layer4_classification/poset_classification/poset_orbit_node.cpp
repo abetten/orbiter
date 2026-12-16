@@ -1141,7 +1141,7 @@ void poset_orbit_node::reconstruct_extensions_from_sv(
 	int *ancestor;
 	int *depth;
 	int *orbit_reps;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 
 	if (f_v) {

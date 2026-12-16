@@ -420,7 +420,7 @@ void packing_was::init_N(
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (f_v) {
 		cout << "packing_was::init_N" << endl;
@@ -825,7 +825,7 @@ void packing_was::compute_H_orbits_on_spreads(
 // and writes to file fname_orbits
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "packing_was::compute_H_orbits_on_spreads" << endl;
@@ -894,7 +894,7 @@ void packing_was::test_orbits_on_spreads(
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "packing_was::test_orbits_on_spreads "
@@ -1005,7 +1005,7 @@ void packing_was::reduce_spreads(
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "packing_was::reduce_spreads " << endl;
@@ -1127,7 +1127,7 @@ void packing_was::compute_H_orbits_on_reduced_spreads(
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "packing_was::compute_H_orbits_on_reduced_spreads" << endl;
@@ -1567,7 +1567,7 @@ void packing_was::classify_orbit_invariant(
 				"Classify_spread_invariant_by_orbit_length[i].init" << endl;
 	}
 	nb_sets = Orbit_invariant->nb_sets;
-	Classify_spread_invariant_by_orbit_length = NEW_OBJECTS(other::data_structures::tally, nb_sets);
+	Classify_spread_invariant_by_orbit_length = NEW_OBJECTS(miscellaneous::data_structures::tally, nb_sets);
 
 	for (i = 0; i < nb_sets; i++) {
 		Classify_spread_invariant_by_orbit_length[i].init_lint(
@@ -1630,7 +1630,7 @@ void packing_was::report_orbit_invariant(
 
 			//P->F->matrix_inverse(B, Bv, 6, 0 /* verbose_level */);
 
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 			algebra::field_theory::finite_field *Fq3;
 			algebra::number_theory::number_theory_domain NT;
 
@@ -1765,7 +1765,7 @@ void packing_was::report2(
 void packing_was::report(
 		int verbose_level)
 {
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	{
 		string fname, title, author, extra_praeamble;
@@ -1778,7 +1778,7 @@ void packing_was::report(
 
 		{
 			ofstream fp(fname);
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			//latex_head_easy(fp);
 			L.head(fp,
@@ -1835,7 +1835,7 @@ void packing_was::report_line_orbits_under_H(
 	//Line_orbits_under_H->report_classified_orbits_by_lengths(ost);
 	int i, j, h;
 	long int a, b;
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 
 
@@ -1977,14 +1977,14 @@ void packing_was::export_reduced_spread_orbits_csv(
 		cout << "packing_was::export_reduced_spread_orbits_csv" << endl;
 	}
 	//reduced_spread_orbits_under_H->report_classified_orbits_by_lengths(ost);
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 	int type_idx;
 	string fname;
 
 
 	for (type_idx = 0; type_idx < reduced_spread_orbits_under_H->Classify_orbits_by_length->Set_partition->nb_sets; type_idx++) {
 
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 		int nb_orbits;
@@ -2025,7 +2025,7 @@ void packing_was::report_reduced_spread_orbits(
 	//ost << "\\noindent" << endl;
 
 	//reduced_spread_orbits_under_H->report_classified_orbits_by_lengths(ost);
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 	int type_idx;
 
 

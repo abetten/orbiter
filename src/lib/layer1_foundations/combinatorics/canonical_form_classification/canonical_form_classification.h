@@ -75,7 +75,7 @@ public:
 		int design_sz;
 
 		// for t_PAC = packing, uses SoS
-		other::data_structures::set_of_sets *SoS;
+		miscellaneous::data_structures::set_of_sets *SoS;
 		long int *original_data; // [SoS->nb_sets]
 		// SoS is used by t_PAC
 
@@ -85,7 +85,7 @@ public:
 		int m, n, max_val;
 
 
-	other::data_structures::tally *C;
+		miscellaneous::data_structures::tally *C;
 	// used to determine multiplicities in the set of points
 
 
@@ -155,7 +155,7 @@ public:
 			int q,
 			int verbose_level);
 	void init_packing_from_set_of_sets(
-			other::data_structures::set_of_sets *SoS,
+			miscellaneous::data_structures::set_of_sets *SoS,
 			int verbose_level);
 	void init_packing_from_spread_table(
 		long int *data,
@@ -163,7 +163,7 @@ public:
 		int q,
 		int verbose_level);
 	void init_design_from_block_orbits(
-			other::data_structures::set_of_sets *Block_orbits,
+			miscellaneous::data_structures::set_of_sets *Block_orbits,
 			long int *Solution, int width,
 			int k,
 			int verbose_level);
@@ -236,7 +236,7 @@ public:
 			int verbose_level);
 	void canonical_form_given_canonical_labeling(
 			int *canonical_labeling,
-			other::data_structures::bitvector *&B,
+			miscellaneous::data_structures::bitvector *&B,
 			int verbose_level);
 	void encode_incma(
 			encoded_combinatorial_object *&Enc,
@@ -309,7 +309,7 @@ public:
 	// nauty related stuff:
 
 	int f_nauty_control;
-	other::l1_interfaces::nauty_interface_control *Nauty_control;
+	miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control;
 
 
 
@@ -370,10 +370,10 @@ public:
 
 	any_combinatorial_object **OWCF_transversal; // [nb_orbits]
 
-	other::l1_interfaces::nauty_output **NO_transversal; // [nb_orbits]
+	miscellaneous::l1_interfaces::nauty_output **NO_transversal; // [nb_orbits]
 
 
-	other::data_structures::tally *T_Ago;
+	miscellaneous::data_structures::tally *T_Ago;
 
 #endif
 
@@ -391,14 +391,14 @@ public:
 	void process_any_object(
 			combinatorics::canonical_form_classification::any_combinatorial_object *OwCF,
 			int input_idx, long int &ago, int &f_reject,
-			other::l1_interfaces::nauty_output *&NO,
+			miscellaneous::l1_interfaces::nauty_output *&NO,
 			combinatorics::canonical_form_classification::encoded_combinatorial_object *&Enc,
 			int verbose_level);
 	int process_object(
 			combinatorics::canonical_form_classification::any_combinatorial_object *OwCF,
 		long int &ago,
 		int &iso_idx_if_found,
-		other::l1_interfaces::nauty_output *&NO,
+		miscellaneous::l1_interfaces::nauty_output *&NO,
 		combinatorics::canonical_form_classification::encoded_combinatorial_object *&Enc,
 		int verbose_level);
 	// returns f_found, which is true if the object is already in the list
@@ -536,7 +536,7 @@ public:
 	// C_type_of, perm, perm_inv are computed in finalize()
 	// after the classification
 
-	other::data_structures::tally *C_type_of;
+	miscellaneous::data_structures::tally *C_type_of;
 
 		// the classification of type_of[N]
 		// this will be computed in finalize()
@@ -556,7 +556,7 @@ public:
 	int search(
 			uchar *data, int &idx, int verbose_level);
 	void canonical_form_search_and_add_if_new(
-			other::data_structures::bitvector *Canonical_form,
+			miscellaneous::data_structures::bitvector *Canonical_form,
 			void *extra_data, int &f_found, int &idx_of_canonical_form,
 			int verbose_level);
 	// if f_found is true: idx_of_canonical_form is where the canonical form was found.
@@ -607,7 +607,7 @@ public:
 	// the orbit transversal:
 
 
-	std::vector<other::data_structures::bitvector *> Bitvector_array;
+	std::vector<miscellaneous::data_structures::bitvector *> Bitvector_array;
 
 		// The canonical forms of the isomorphism types
 		// in the order that they are encountered.
@@ -647,36 +647,36 @@ public:
 	~classify_using_canonical_forms();
 	void orderly_test(
 			any_combinatorial_object *OwCF,
-			other::l1_interfaces::nauty_interface_control *Nauty_control,
+			miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 			int &f_accept, int verbose_level);
 	void save_to_csv(
 			std::string &fname_base,
 			int f_identify_duals_if_possible,
-			other::l1_interfaces::nauty_interface_control *Nauty_control,
+			miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 			int verbose_level);
 	void make_table_of_strings(
 			std::string *&Col_headings,
 			std::string *&Table, int &nb_rows, int &nb_cols,
 			int f_identify_duals_if_possible,
-			other::l1_interfaces::nauty_interface_control *Nauty_control,
+			miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 			int verbose_level);
 	// assumes that the Objects are of type any_combinatorial_object
 	void find_object(
 			any_combinatorial_object *OwCF,
-			other::l1_interfaces::nauty_interface_control *Nauty_control,
+			miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 			int &f_found, int &idx,
-			other::l1_interfaces::nauty_output *&NO,
-			other::data_structures::bitvector *&Canonical_form,
+			miscellaneous::l1_interfaces::nauty_output *&NO,
+			miscellaneous::data_structures::bitvector *&Canonical_form,
 			int verbose_level);
 		// if f_found is true, Bitvector_array[idx] agrees with the given object
 	void add_object(
 			any_combinatorial_object *OwCF,
-			other::l1_interfaces::nauty_interface_control *Nauty_control,
+			miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 			int &f_new_object,
 			int verbose_level);
 	int identify_object(
 			any_combinatorial_object *Any_combo,
-			other::l1_interfaces::nauty_interface_control *Nauty_control,
+			miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 			int &object_idx, uint32_t &hash, int verbose_level);
 	// Does not destroy Any_combo
 
@@ -851,7 +851,7 @@ public:
 
 	long int *Ago; // [nb_input]
 	int *F_reject; // [nb_input]
-	other::l1_interfaces::nauty_output **NO; // [nb_input]
+	miscellaneous::l1_interfaces::nauty_output **NO; // [nb_input]
 	any_combinatorial_object **OWCF; // [nb_input]
 		// = IS->Objects[input_idx]
 
@@ -876,7 +876,7 @@ public:
 
 
 
-	other::data_structures::tally *T_Ago;
+	miscellaneous::data_structures::tally *T_Ago;
 	// stats of Ago_transversal, computed in after_classification()
 
 
@@ -997,7 +997,7 @@ public:
 			int verbose_level);
 	void init_canonical_form(
 			encoded_combinatorial_object *Enc,
-			other::l1_interfaces::nauty_output *NO,
+			miscellaneous::l1_interfaces::nauty_output *NO,
 			int verbose_level);
 	void print_incma();
 	void save_incma(
@@ -1007,7 +1007,7 @@ public:
 			int *canonical_labeling,
 			int *&Incma_out, int verbose_level);
 	void compute_canonical_form(
-			other::data_structures::bitvector *&Canonical_form,
+			miscellaneous::data_structures::bitvector *&Canonical_form,
 			int *canonical_labeling, int verbose_level);
 	void incidence_matrix_projective_space_top_left(
 			geometry::projective_geometry::projective_space *P,
@@ -1017,7 +1017,7 @@ public:
 			int verbose_level);
 	void canonical_form_given_canonical_labeling(
 			int *canonical_labeling,
-			other::data_structures::bitvector *&B,
+			miscellaneous::data_structures::bitvector *&B,
 			int verbose_level);
 	void latex_set_system_by_rows_and_columns(
 			std::ostream &ost,
@@ -1033,12 +1033,12 @@ public:
 			int verbose_level);
 	void latex_incma(
 			std::ostream &ost,
-			other::graphics::draw_incidence_structure_description
+			miscellaneous::graphics::draw_incidence_structure_description
 				*Draw_incidence_structure_description,
 			int verbose_level);
 	void latex_TDA_incidence_matrix(
 			std::ostream &ost,
-			other::graphics::draw_incidence_structure_description
+			miscellaneous::graphics::draw_incidence_structure_description
 				*Draw_incidence_structure_description,
 			int nb_orbits, int *orbit_first, int *orbit_len, int *orbit,
 			int verbose_level);
@@ -1048,25 +1048,25 @@ public:
 			int verbose_level);
 	void latex_TDA_with_labels(
 			std::ostream &ost,
-			other::graphics::draw_incidence_structure_description *Draw_options,
+			miscellaneous::graphics::draw_incidence_structure_description *Draw_options,
 			int nb_orbits, int *orbit_first, int *orbit_len, int *orbit,
 			int verbose_level);
 	void latex_canonical_form(
 			std::ostream &ost,
-			other::graphics::draw_incidence_structure_description *Draw_options,
-			other::l1_interfaces::nauty_output *NO,
+			miscellaneous::graphics::draw_incidence_structure_description *Draw_options,
+			miscellaneous::l1_interfaces::nauty_output *NO,
 			int verbose_level);
 	void apply_canonical_labeling(
 			int *&Inc2,
-			other::l1_interfaces::nauty_output *NO);
+			miscellaneous::l1_interfaces::nauty_output *NO);
 	void apply_canonical_labeling_and_get_flags(
 			int *&Inc2,
 			int *&Flags, int &nb_flags_counted,
-			other::l1_interfaces::nauty_output *NO);
+			miscellaneous::l1_interfaces::nauty_output *NO);
 	void latex_canonical_form_with_labels(
 			std::ostream &ost,
-			other::graphics::draw_incidence_structure_description *Draw_options,
-			other::l1_interfaces::nauty_output *NO,
+			miscellaneous::graphics::draw_incidence_structure_description *Draw_options,
+			miscellaneous::l1_interfaces::nauty_output *NO,
 			std::string *row_labels,
 			std::string *col_labels,
 			int verbose_level);

@@ -86,7 +86,7 @@ void classes_of_elements_expanded::init(
 	int i;
 
 	Idx = NEW_int(Classes->nb_classes);
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	nb_idx = 0;
 	for (i = 0; i < Classes->nb_classes; i++) {
@@ -189,7 +189,7 @@ void classes_of_elements_expanded::init(
 }
 
 
-other::data_structures::set_of_sets_lint *classes_of_elements_expanded::get_classes_as_set_of_sets(
+miscellaneous::data_structures::set_of_sets_lint *classes_of_elements_expanded::get_classes_as_set_of_sets(
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -198,9 +198,9 @@ other::data_structures::set_of_sets_lint *classes_of_elements_expanded::get_clas
 		cout << "classes_of_elements_expanded::get_classes_as_set_of_sets" << endl;
 	}
 
-	other::data_structures::set_of_sets_lint *SoS;
+	miscellaneous::data_structures::set_of_sets_lint *SoS;
 
-	SoS = NEW_OBJECT(other::data_structures::set_of_sets_lint);
+	SoS = NEW_OBJECT(miscellaneous::data_structures::set_of_sets_lint);
 
 	int *Size;
 	int i;
@@ -250,7 +250,7 @@ void classes_of_elements_expanded::report(
 
 		{
 			ofstream ost(fname);
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			L.head(ost,
 					false /* f_book*/,
@@ -280,7 +280,7 @@ void classes_of_elements_expanded::report(
 			L.foot(ost);
 
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		cout << "written file " << fname << " of size "
 				<< Fio.file_size(fname) << endl;
@@ -413,7 +413,7 @@ int classes_of_elements_expanded::find_element(
 		cout << "classes_of_elements_expanded::find_element" << endl;
 	}
 
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 
 	int f_found;

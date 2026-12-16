@@ -270,7 +270,7 @@ int W3q::find_line(
 		int line)
 {
 	int idx;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (!Sorting.int_vec_search(Lines, nb_lines, line, idx)) {
 		cout << "W3q::find_line could not find the line" << endl;

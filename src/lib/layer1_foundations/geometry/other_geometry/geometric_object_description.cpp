@@ -140,7 +140,7 @@ int geometric_object_description::read_arguments(
 	int verbose_level)
 {
 	int i;
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 	int f_v = (verbose_level >= 1);
 
 	if (f_v) {
@@ -415,7 +415,7 @@ int geometric_object_description::read_arguments(
 			variety_label_tex.assign(argv[++i]);
 
 
-			other::orbiter_kernel_system::os_interface Os;
+			miscellaneous::orbiter_kernel_system::os_interface Os;
 
 			i++;
 			Os.get_string_from_command_line(variety_coeffs, argc, argv, i, verbose_level);
@@ -445,7 +445,7 @@ int geometric_object_description::read_arguments(
 			int j;
 
 
-			other::orbiter_kernel_system::os_interface Os;
+			miscellaneous::orbiter_kernel_system::os_interface Os;
 
 			i++;
 
@@ -487,7 +487,7 @@ int geometric_object_description::read_arguments(
 
 			int j;
 
-			other::orbiter_kernel_system::os_interface Os;
+			miscellaneous::orbiter_kernel_system::os_interface Os;
 
 			i++;
 

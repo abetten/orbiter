@@ -89,8 +89,8 @@ void orthogonal_plane_invariant::init(
 	int q;
 	algebra::number_theory::number_theory_domain NT;
 	combinatorics::other_combinatorics::combinatorics_domain Combi;
-	other::data_structures::sorting Sorting;
-	other::data_structures::algorithms Algo;
+	miscellaneous::data_structures::sorting Sorting;
+	miscellaneous::data_structures::algorithms Algo;
 
 
 	base_col = NEW_int(n);

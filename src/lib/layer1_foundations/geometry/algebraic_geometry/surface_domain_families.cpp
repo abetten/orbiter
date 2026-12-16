@@ -1180,7 +1180,7 @@ surface_object *surface_domain::create_Eckardt_surface(
 	long int Lines27[27];
 	int i, rk, nb;
 	geometry::other_geometry::geometry_global Gg;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "surface_domain::create_Eckardt_surface" << endl;
@@ -1417,7 +1417,7 @@ int surface_domain::test_Eckardt_form_alpha_beta(
 	if (f_v) {
 		cout << "surface_domain::test_Eckardt_form_alpha_beta" << endl;
 	}
-	if (!other::orbiter_kernel_system::Orbiter->Int_vec->is_constant_on_subset(coeff,
+	if (!miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->is_constant_on_subset(coeff,
 		zeroes, sizeof(zeroes) / sizeof(int), a)) {
 		cout << "surface_domain::test_Eckardt_form_alpha_beta "
 				"not constant on zero set" << endl;
@@ -1433,14 +1433,14 @@ int surface_domain::test_Eckardt_form_alpha_beta(
 				"not normalized" << endl;
 		exit(1);
 	}
-	if (!other::orbiter_kernel_system::Orbiter->Int_vec->is_constant_on_subset(coeff,
+	if (!miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->is_constant_on_subset(coeff,
 		alphas, sizeof(alphas) / sizeof(int), a)) {
 		cout << "surface_domain::test_Eckardt_form_alpha_beta "
 				"not constant on alpha set" << endl;
 		return false;
 	}
 	alpha = a;
-	if (!other::orbiter_kernel_system::Orbiter->Int_vec->is_constant_on_subset(coeff,
+	if (!miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->is_constant_on_subset(coeff,
 		betas, sizeof(betas) / sizeof(int), a)) {
 		cout << "surface_domain::test_Eckardt_form_alpha_beta "
 				"not constant on beta set" << endl;

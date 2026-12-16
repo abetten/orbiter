@@ -35,7 +35,7 @@ void graph_theory_subgraph_search::find_subgraph(
 {
 	int f_v = (verbose_level >= 1);
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (f_v) {
 		cout << "graph_theory_subgraph_search::find_subgraph" << endl;
@@ -55,7 +55,7 @@ void graph_theory_subgraph_search::find_subgraph(
 					"after find_subgraph_E6" << endl;
 		}
 
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 		std::string fname;
 
 		fname = CG[0]->label + "_all_" + subgraph_label + ".csv";
@@ -120,7 +120,7 @@ void graph_theory_subgraph_search::find_subgraph(
 						"Number of subgraphs of type An = " << Solutions.size() << endl;
 			}
 
-			other::orbiter_kernel_system::file_io Fio;
+			miscellaneous::orbiter_kernel_system::file_io Fio;
 			std::string fname;
 
 			fname = CG[0]->label + "_all_" + subgraph_label + ".csv";
@@ -183,7 +183,7 @@ void graph_theory_subgraph_search::find_subgraph(
 						"Number of subgraphs of type Dn = " << Solutions.size() << endl;
 			}
 
-			other::orbiter_kernel_system::file_io Fio;
+			miscellaneous::orbiter_kernel_system::file_io Fio;
 			std::string fname;
 
 			fname = CG[0]->label + "_all_" + subgraph_label + ".csv";
@@ -225,7 +225,7 @@ void graph_theory_subgraph_search::find_subgraph_An(
 {
 	int f_v = (verbose_level >= 1);
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (f_v) {
 		cout << "graph_theory_subgraph_search::find_subgraph_An" << endl;
@@ -460,7 +460,7 @@ void graph_theory_subgraph_search::find_subgraph_Dn(
 {
 	int f_v = (verbose_level >= 1);
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (f_v) {
 		cout << "graph_theory_subgraph_search::find_subgraph_Dn" << endl;

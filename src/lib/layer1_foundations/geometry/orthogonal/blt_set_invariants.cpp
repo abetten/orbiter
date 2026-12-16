@@ -100,9 +100,9 @@ void blt_set_invariants::compute(
 
 	algebra::ring_theory::longinteger_object *R;
 
-	Sos = NEW_OBJECT(other::data_structures::set_of_sets);
-	Sos2 = NEW_OBJECT(other::data_structures::set_of_sets);
-	Sos3 = NEW_OBJECT(other::data_structures::set_of_sets);
+	Sos = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
+	Sos2 = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
+	Sos3 = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 	D2 = NEW_OBJECT(combinatorics::tactical_decompositions::decomposition);
 	D3 = NEW_OBJECT(combinatorics::tactical_decompositions::decomposition);
 
@@ -188,7 +188,7 @@ void blt_set_invariants::latex(
 		std::ostream &ost, int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "blt_set_invariants::latex" << endl;

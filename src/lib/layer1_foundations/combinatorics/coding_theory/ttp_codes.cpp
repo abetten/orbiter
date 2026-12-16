@@ -1997,7 +1997,7 @@ void ttp_codes::choose_abcd_at_random(
 		algebra::field_theory::finite_field &F,
 		int Q, int &a, int &b, int &c, int &d)
 {
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	while (true) {
 		a = Os.random_integer(Q);

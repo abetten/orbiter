@@ -120,7 +120,7 @@ void matrix_group::init_projective_group(
 	degree = Gg.nb_PG_elements(n - 1, F->q);
 
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	ST.name_of_group_projective(
 			label,
@@ -212,7 +212,7 @@ void matrix_group::init_affine_group(
 		offset_frobenius = 0;
 	}
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	ST.name_of_group_affine(
 			label,
@@ -303,7 +303,7 @@ void matrix_group::init_general_linear_group(
 		offset_frobenius = 0;
 	}
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	ST.name_of_group_general_linear(
 			label,

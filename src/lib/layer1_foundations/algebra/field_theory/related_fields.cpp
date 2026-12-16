@@ -223,7 +223,7 @@ int related_fields::position_of_subfield(
 		int order_of_subfield)
 {
 	number_theory::number_theory_domain NT;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	int p;
 	int e;

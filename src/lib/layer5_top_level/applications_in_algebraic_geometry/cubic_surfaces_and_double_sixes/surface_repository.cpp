@@ -305,7 +305,7 @@ void surface_repository::generate_source_code(
 	{
 		ofstream f(fname);
 
-		other::orbiter_kernel_system::os_interface Os;
+		miscellaneous::orbiter_kernel_system::os_interface Os;
 		string str;
 
 		Os.get_date(str);
@@ -632,7 +632,7 @@ void surface_repository::generate_source_code(
 		}
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	cout << "written file " << fname << " of size "
 			<< Fio.file_size(fname) << endl;
@@ -645,7 +645,7 @@ void surface_repository::report_surface(
 		std::ostream &ost,
 		int orbit_index,
 		int f_print_orbits, std::string &fname_mask,
-		other::graphics::draw_options *draw_options,
+		miscellaneous::graphics::draw_options *draw_options,
 		int max_nb_elements_printed,
 		int verbose_level)
 {

@@ -536,7 +536,7 @@ void vector_ge::report_elements(
 
 	std::map<std::string, std::string> symbol_table;
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	int f_dense = false;
 	int f_permutation = false;
@@ -635,7 +635,7 @@ void vector_ge::report_elements(
 
 
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	int *Elt;
@@ -649,7 +649,7 @@ void vector_ge::report_elements(
 
 	{
 		ofstream ost(fname);
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 		L.head_easy(ost);
 
 
@@ -758,7 +758,7 @@ void vector_ge::report_elements(
 
 				Order[i] = ord;
 			}
-			other::data_structures::tally T;
+			miscellaneous::data_structures::tally T;
 
 			T.init(Order, len, false, 0 /*verbose_level*/);
 
@@ -802,7 +802,7 @@ void vector_ge::report_elements_coded(
 		cout << "vector_ge::report_elements_coded" << endl;
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	int *Elt;
@@ -816,7 +816,7 @@ void vector_ge::report_elements_coded(
 
 	{
 		ofstream ost(fname_out);
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 		L.head_easy(ost);
 
 
@@ -1176,7 +1176,7 @@ void vector_ge::print_for_make_element(
 
 
 void vector_ge::write_to_memory_object(
-		other::orbiter_kernel_system::memory_object *m, int verbose_level)
+		miscellaneous::orbiter_kernel_system::memory_object *m, int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
 	int i;
@@ -1191,7 +1191,7 @@ void vector_ge::write_to_memory_object(
 }
 
 void vector_ge::read_from_memory_object(
-		other::orbiter_kernel_system::memory_object *m, int verbose_level)
+		miscellaneous::orbiter_kernel_system::memory_object *m, int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
 	int i, l;
@@ -1260,7 +1260,7 @@ void vector_ge::write_to_csv_file_coded(
 			Table[i * A->make_element_size + j] = ith(i)[j];
 		}
 	}
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	Fio.Csv_file_support->int_matrix_write_csv(
 			fname, Table, len, A->make_element_size);
@@ -1308,7 +1308,7 @@ void vector_ge::save_csv(
 		Table[nb_cols * i + 1] = "\"" + Int_vec_stringify(data, A->make_element_size) + "\"";
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	Fio.Csv_file_support->write_table_of_strings_with_col_headings(
 			fname,
@@ -1337,7 +1337,7 @@ void vector_ge::export_inversion_graphs(
 		cout << "vector_ge::export_inversion_graphs" << endl;
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	int h;
 	int *Elt;
 	int *perm;
@@ -1416,8 +1416,8 @@ void vector_ge::read_column_csv(
 		cout << "vector_ge::read_column_csv" << endl;
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
-	other::data_structures::spreadsheet S;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
+	miscellaneous::data_structures::spreadsheet S;
 	int n, i, me_sz;
 
 
@@ -1470,8 +1470,8 @@ void vector_ge::read_column_csv_using_column_label(
 	}
 
 
-	other::orbiter_kernel_system::file_io Fio;
-	other::data_structures::spreadsheet S;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
+	miscellaneous::data_structures::spreadsheet S;
 	int n, i, me_sz;
 
 

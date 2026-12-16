@@ -728,7 +728,7 @@ public:
 	algebra::expression_parser::symbolic_object_builder *Formula;
 
 	int object_in_codomain_idx;
-	other::orbiter_kernel_system::symbol_table_object_type object_in_codomain_type;
+	miscellaneous::orbiter_kernel_system::symbol_table_object_type object_in_codomain_type;
 
 	applications_in_algebraic_geometry::cubic_surfaces_in_general::surface_create
 		*object_in_codomain_cubic_surface;
@@ -847,21 +847,21 @@ public:
 	void print(
 			std::ostream &ost, long int *S, int len);
 	void make_graphs(
-			other::orbiter_kernel_system::orbiter_data_file *ODF,
+			miscellaneous::orbiter_kernel_system::orbiter_data_file *ODF,
 			std::string &prefix,
 			int f_split, int split_r, int split_m,
 			int f_lexorder_test,
 			std::string &fname_mask,
 			int verbose_level);
 	void make_one_graph(
-			other::orbiter_kernel_system::orbiter_data_file *ODF,
+			miscellaneous::orbiter_kernel_system::orbiter_data_file *ODF,
 			std::string &prefix,
 			int orbit_idx,
 			int f_lexorder_test,
 			combinatorics::graph_theory::colored_graph *&CG,
 			int verbose_level);
 	void create_graph(
-			other::orbiter_kernel_system::orbiter_data_file *ODF,
+			miscellaneous::orbiter_kernel_system::orbiter_data_file *ODF,
 		int orbit_idx,
 		long int *candidates, int nb_candidates,
 		combinatorics::graph_theory::colored_graph *&CG,
@@ -1004,12 +1004,12 @@ public:
 	layer3_group_actions::combinatorics_with_groups::poset_with_group_action *Poset;
 	layer4_classification::poset_classification::poset_classification *gen;
 
-	other::data_structures::fancy_set *Line_intersections; // [Inc->nb_cols]
+	miscellaneous::data_structures::fancy_set *Line_intersections; // [Inc->nb_cols]
 	long int *blocking_set;
 	int blocking_set_len;
 	int *sz; // [Inc->nb_cols]
 	
-	other::data_structures::fancy_set *active_set;
+	miscellaneous::data_structures::fancy_set *active_set;
 	int *sz_active_set; // [Inc->nb_cols + 1]
 
 	std::deque<std::vector<int> > solutions;
@@ -1151,7 +1151,7 @@ public:
 		int verbose_level);
 	void report(
 			int f_poset_classify, int poset_classify_depth,
-			other::graphics::draw_options *draw_options,
+			miscellaneous::graphics::draw_options *draw_options,
 			int verbose_level);
 };
 

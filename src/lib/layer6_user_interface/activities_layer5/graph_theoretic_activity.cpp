@@ -458,7 +458,7 @@ void graph_theoretic_activity::perform_activity(
 	if (f_v) {
 		cout << "graph_theoretic_activity::perform_activity" << endl;
 	}
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (Descr->f_find_cliques) {
 		if (f_v) {
@@ -795,7 +795,7 @@ void graph_theoretic_activity::perform_activity(
 
 		// M will be of size (k_max + 1) * N where N = nb_points * nb_points
 
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 		string fname2;
 
 		fname2.assign(CG[0]->label);
@@ -814,7 +814,7 @@ void graph_theoretic_activity::perform_activity(
 					<< Fio.file_size(fname2) << endl;
 		}
 
-		other::orbiter_kernel_system::numerics Num;
+		miscellaneous::orbiter_kernel_system::numerics Num;
 		double *A;
 		int i;
 
@@ -859,7 +859,7 @@ void graph_theoretic_activity::perform_activity(
 				D,
 				verbose_level);
 
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 		string fname2;
 
 		fname2.assign(CG[0]->label);
@@ -887,11 +887,11 @@ void graph_theoretic_activity::perform_activity(
 			cout << "splitting by file " << Descr->split_by_file << endl;
 		}
 
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 		long int *Split;
 		int m, n;
 		int a, c;
-		other::data_structures::string_tools ST;
+		miscellaneous::data_structures::string_tools ST;
 
 
 		Fio.Csv_file_support->lint_matrix_read_csv(
@@ -907,8 +907,8 @@ void graph_theoretic_activity::perform_activity(
 			a = Split[2 * c + 0];
 
 			combinatorics::graph_theory::colored_graph *Subgraph;
-			other::data_structures::fancy_set *color_subset;
-			other::data_structures::fancy_set *vertex_subset;
+			miscellaneous::data_structures::fancy_set *color_subset;
+			miscellaneous::data_structures::fancy_set *vertex_subset;
 
 			Subgraph = CG[0]->compute_neighborhood_subgraph(a,
 					vertex_subset, color_subset,
@@ -931,8 +931,8 @@ void graph_theoretic_activity::perform_activity(
 			cout << "splitting by file " << Descr->split_by_starters_fname_reps
 					<< " column " << Descr->split_by_starters_col_label << endl;
 		}
-		other::orbiter_kernel_system::file_io Fio;
-		other::data_structures::set_of_sets *Reps;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
+		miscellaneous::data_structures::set_of_sets *Reps;
 		//string_tools ST;
 		int c;
 
@@ -954,8 +954,8 @@ void graph_theoretic_activity::perform_activity(
 			}
 
 			combinatorics::graph_theory::colored_graph *Subgraph;
-			other::data_structures::fancy_set *color_subset;
-			other::data_structures::fancy_set *vertex_subset;
+			miscellaneous::data_structures::fancy_set *color_subset;
+			miscellaneous::data_structures::fancy_set *vertex_subset;
 
 
 			Subgraph = CG[0]->compute_neighborhood_subgraph_based_on_subset(
@@ -1013,8 +1013,8 @@ void graph_theoretic_activity::perform_activity(
 		Lint_vec_scan(Descr->split_by_clique_set, set, sz);
 
 		combinatorics::graph_theory::colored_graph *Subgraph;
-		other::data_structures::fancy_set *color_subset;
-		other::data_structures::fancy_set *vertex_subset;
+		miscellaneous::data_structures::fancy_set *color_subset;
+		miscellaneous::data_structures::fancy_set *vertex_subset;
 
 
 		Subgraph = CG[0]->compute_neighborhood_subgraph_based_on_subset(
@@ -1044,7 +1044,7 @@ void graph_theoretic_activity::perform_activity(
 
 	else if (Descr->f_save) {
 
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 		string fname;
 
 		fname = CG[0]->label + ".colored_graph";
@@ -1276,7 +1276,7 @@ void graph_theoretic_activity::perform_activity(
 
 		fname = CG[0]->label + "_draw.mp";
 
-		other::graphics::draw_options *Draw_options;
+		miscellaneous::graphics::draw_options *Draw_options;
 
 		Draw_options = Get_draw_options(Descr->draw_options);
 
@@ -1304,7 +1304,7 @@ void graph_theoretic_activity::perform_activity(
 
 		layer1_foundations::combinatorics::graph_theory::layered_graph *Layered_graph;
 		layer1_foundations::combinatorics::graph_theory::distance_information *Distance_information;
-		other::data_structures::set_of_sets *SoS;
+		miscellaneous::data_structures::set_of_sets *SoS;
 
 		if (f_v) {
 			cout << "graph_theoretic_activity::perform_activity "
@@ -1332,7 +1332,7 @@ void graph_theoretic_activity::perform_activity(
 
 		Layered_graph->place(0 /*verbose_level*/);
 
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 		std::string fname;
 
 		fname = CG[0]->label + "_distance_poset.layered_graph";
@@ -1403,7 +1403,7 @@ void graph_theoretic_activity::perform_activity(
 		int nb_layers;
 		int *NABC_last_layer;
 		int nb_types;
-		other::data_structures::tally_vector_data *T;
+		miscellaneous::data_structures::tally_vector_data *T;
 
 		CG[0]->test_if_almost_distance_regular_assuming_vertex_transitive(
 				Descr->test_if_almost_distance_regular_vertex,

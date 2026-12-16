@@ -149,7 +149,7 @@ int main(int argc, const char** argv) {
     //orbiter::layer5_applications::user_interface::orbiter_top_level_session Top_level_session;
     //orbiter::layer5_applications::user_interface::The_Orbiter_top_level_session = &Top_level_session;
 
-	orbiter::layer1_foundations::other::orbiter_kernel_system::orbiter_session Orbiter_session;
+	orbiter::layer1_foundations::miscellaneous::orbiter_kernel_system::orbiter_session Orbiter_session;
 
 
     //std::string *Argv;

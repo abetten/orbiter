@@ -68,9 +68,9 @@ void quartic_curve_object_with_group::export_something(
 		cout << "quartic_curve_object_with_group::export_something" << endl;
 	}
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 	string fname;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (ST.stringcmp(what, "points") == 0) {
 
@@ -235,7 +235,7 @@ void quartic_curve_object_with_group::export_data(
 
 		}
 
-		other::data_structures::sorting Sorting;
+		miscellaneous::data_structures::sorting Sorting;
 		Sorting.lint_vec_heapsort(Points_on_Klein_quadric, nb_lines);
 
 

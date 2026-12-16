@@ -208,7 +208,7 @@ long int colored_graph::hash()
 			}
 		}
 	}
-	hash = other::orbiter_kernel_system::Orbiter->Int_vec->hash(adj, N, 1);
+	hash = miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->hash(adj, N, 1);
 	return hash;
 }
 
@@ -365,7 +365,7 @@ colored_graph *colored_graph::sort_by_color_classes(
 		exit(1);
 	}
 
-	other::data_structures::tally C;
+	miscellaneous::data_structures::tally C;
 
 	C.init(point_color, nb_points, false, 0);
 	if (f_v) {
@@ -456,7 +456,7 @@ colored_graph *colored_graph::subgraph_by_color_classes(
 		exit(1);
 	}
 
-	other::data_structures::tally C;
+	miscellaneous::data_structures::tally C;
 
 	C.init(point_color, nb_points, false, 0);
 	if (f_v) {
@@ -538,7 +538,7 @@ colored_graph *colored_graph::subgraph_by_color_classes_with_condition(
 		exit(1);
 	}
 
-	other::data_structures::tally C;
+	miscellaneous::data_structures::tally C;
 
 	C.init(point_color, nb_points, false, 0);
 	if (f_v) {
@@ -648,7 +648,7 @@ void colored_graph::print()
 
 	cout << "adjacency list: " << str << endl;
 
-	other::data_structures::tally C;
+	miscellaneous::data_structures::tally C;
 
 	C.init(point_color, nb_points, true, 0);
 
@@ -784,7 +784,7 @@ void colored_graph::init_with_point_labels(
 		int nb_points,
 		int nb_colors, int nb_colors_per_vertex,
 		int *colors,
-		other::data_structures::bitvector *Bitvec,
+		miscellaneous::data_structures::bitvector *Bitvec,
 		int f_ownership_of_bitvec,
 		long int *point_labels,
 		std::string &label,
@@ -857,7 +857,7 @@ void colored_graph::init_basic(
 
 	L = ((long int) nb_points * (long int) (nb_points - 1)) >> 1;
 
-	Bitvec = NEW_OBJECT(other::data_structures::bitvector);
+	Bitvec = NEW_OBJECT(miscellaneous::data_structures::bitvector);
 	Bitvec->allocate(L);
 	colored_graph::f_ownership_of_bitvec = true;
 
@@ -880,7 +880,7 @@ void colored_graph::init_basic(
 
 void colored_graph::init_from_bitvector(
 		int nb_points, int nb_colors, int nb_colors_per_vertex,
-	int *colors, other::data_structures::bitvector *Bitvec,
+	int *colors, miscellaneous::data_structures::bitvector *Bitvec,
 	int f_ownership_of_bitvec,
 	std::string &label, std::string &label_tex,
 	int verbose_level)
@@ -938,7 +938,7 @@ void colored_graph::init_from_bitvector(
 
 void colored_graph::init_no_colors(
 		int nb_points,
-		other::data_structures::bitvector *Bitvec,
+		miscellaneous::data_structures::bitvector *Bitvec,
 		int f_ownership_of_bitvec,
 		std::string &label, std::string &label_tex,
 		int verbose_level)
@@ -984,7 +984,7 @@ void colored_graph::init_adjacency(
 	}
 	L = ((long int) nb_points * (long int) (nb_points - 1)) >> 1;
 
-	Bitvec = NEW_OBJECT(other::data_structures::bitvector);
+	Bitvec = NEW_OBJECT(miscellaneous::data_structures::bitvector);
 	Bitvec->allocate(L);
 	k = 0;
 	for (i = 0; i < nb_points; i++) {
@@ -1028,7 +1028,7 @@ void colored_graph::init_adjacency_upper_triangle(
 	L = ((long int) nb_points * (long int) (nb_points - 1)) >> 1;
 
 
-	Bitvec = NEW_OBJECT(other::data_structures::bitvector);
+	Bitvec = NEW_OBJECT(miscellaneous::data_structures::bitvector);
 	Bitvec->allocate(L);
 
 	k = 0;
@@ -1141,7 +1141,7 @@ void colored_graph::save(
 {
 	int f_v = (verbose_level >= 1);
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "colored_graph::save" << endl;
@@ -1195,7 +1195,7 @@ void colored_graph::save_DIMACS(
 
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "colored_graph::save_DIMACS written file " << fname
@@ -1226,8 +1226,8 @@ void colored_graph::load(
 	}
 
 	//graph_theory_domain Graph;
-	other::orbiter_kernel_system::file_io Fio;
-	other::data_structures::string_tools ST;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (f_v) {
 		cout << "colored_graph::load "
@@ -1259,7 +1259,7 @@ void colored_graph::load(
 
 void colored_graph::draw_on_circle(
 		std::string &fname,
-		other::graphics::draw_options *Draw_options,
+		miscellaneous::graphics::draw_options *Draw_options,
 	int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -1269,12 +1269,12 @@ void colored_graph::draw_on_circle(
 	}
 	string fname_full;
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	
 	fname_full = fname + ".mp";
 
 	{
-		other::graphics::mp_graphics G;
+		miscellaneous::graphics::mp_graphics G;
 		int factor_1000 = 1000;
 
 		G.init(fname, Draw_options, verbose_level - 1);
@@ -1296,8 +1296,8 @@ void colored_graph::draw_on_circle(
 }
 
 void colored_graph::draw_on_circle_2(
-		other::graphics::mp_graphics &G,
-		other::graphics::draw_options *Draw_options)
+		miscellaneous::graphics::mp_graphics &G,
+		miscellaneous::graphics::draw_options *Draw_options)
 {
 	int n = nb_points;
 	int i, j;
@@ -1306,7 +1306,7 @@ void colored_graph::draw_on_circle_2(
 	double phi = 360. / (double) n;
 	double rad1 = 5000; // a big circle for the vertices
 	double rad2 = 7000; // a bigger circle for the labels
-	other::orbiter_kernel_system::numerics Num;
+	miscellaneous::orbiter_kernel_system::numerics Num;
 	
 	Px = NEW_int(n);
 	Py = NEW_int(n);
@@ -1434,7 +1434,7 @@ void colored_graph::draw_on_circle_2(
 }
 
 void colored_graph::create_bitmatrix(
-		other::data_structures::bitmatrix *&Bitmatrix,
+		miscellaneous::data_structures::bitmatrix *&Bitmatrix,
 	int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -1444,7 +1444,7 @@ void colored_graph::create_bitmatrix(
 	}
 	long int i, j, k;
 
-	Bitmatrix = NEW_OBJECT(other::data_structures::bitmatrix);
+	Bitmatrix = NEW_OBJECT(miscellaneous::data_structures::bitmatrix);
 	Bitmatrix->init(nb_points, nb_points, verbose_level);
 	k = 0;
 	for (i = 0; i < nb_points; i++) {
@@ -1465,7 +1465,7 @@ void colored_graph::create_bitmatrix(
 
 void colored_graph::draw(
 		std::string &fname,
-		other::graphics::draw_options *Draw_options,
+		miscellaneous::graphics::draw_options *Draw_options,
 	int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -1474,7 +1474,7 @@ void colored_graph::draw(
 		cout << "colored_graph::draw" << endl;
 	}
 	int f_dots = false;
-	other::data_structures::bitmatrix *Bitmatrix;
+	miscellaneous::data_structures::bitmatrix *Bitmatrix;
 	combinatorics::other_combinatorics::combinatorics_domain Combi;
 	graph_theory_domain Graph;
 	
@@ -1505,7 +1505,7 @@ void colored_graph::draw(
 
 void colored_graph::draw_Levi(
 		std::string &fname,
-		other::graphics::draw_options *Draw_options,
+		miscellaneous::graphics::draw_options *Draw_options,
 	int f_partition, int nb_row_parts, int *row_part_first, 
 	int nb_col_parts, int *col_part_first, 
 	int m, int n, int f_draw_labels, 
@@ -1513,7 +1513,7 @@ void colored_graph::draw_Levi(
 {
 	int f_v = (verbose_level >= 1);
 	int f_dots = false;
-	other::data_structures::bitmatrix *Bitmatrix;
+	miscellaneous::data_structures::bitmatrix *Bitmatrix;
 	long int len, i, j, k;
 	combinatorics::other_combinatorics::combinatorics_domain Combi;
 	graph_theory_domain Graph;
@@ -1536,7 +1536,7 @@ void colored_graph::draw_Levi(
 	if (f_v) {
 		cout << "colored_graph::draw_Levi len = " << len << endl;
 	}
-	Bitmatrix = NEW_OBJECT(other::data_structures::bitmatrix);
+	Bitmatrix = NEW_OBJECT(miscellaneous::data_structures::bitmatrix);
 	Bitmatrix->init(m + n, m + n, verbose_level);
 	for (i = 0; i < m; i++) {
 		for (j = 0; j < n; j++) {
@@ -1588,7 +1588,7 @@ void colored_graph::draw_Levi(
 
 void colored_graph::draw_with_a_given_partition(
 		std::string &fname,
-		other::graphics::draw_options *Draw_options,
+		miscellaneous::graphics::draw_options *Draw_options,
 		int *parts, int nb_parts,
 		int verbose_level)
 {
@@ -1596,7 +1596,7 @@ void colored_graph::draw_with_a_given_partition(
 	int f_dots = false;
 	int f_row_grid = false;
 	int f_col_grid = false;
-	other::data_structures::bitmatrix *Bitmatrix;
+	miscellaneous::data_structures::bitmatrix *Bitmatrix;
 	int i;
 	int *P;
 	combinatorics::other_combinatorics::combinatorics_domain Combi;
@@ -1638,13 +1638,13 @@ void colored_graph::draw_with_a_given_partition(
 
 void colored_graph::draw_partitioned(
 		std::string &fname,
-		other::graphics::draw_options *Draw_options,
+		miscellaneous::graphics::draw_options *Draw_options,
 	int f_labels,
 	int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
 	int f_dots = false;
-	other::data_structures::bitmatrix *Bitmatrix;
+	miscellaneous::data_structures::bitmatrix *Bitmatrix;
 	long int len, i, j, k;
 	combinatorics::other_combinatorics::combinatorics_domain Combi;
 	graph_theory_domain Graph;
@@ -1661,7 +1661,7 @@ void colored_graph::draw_partitioned(
 	}
 
 
-	other::data_structures::tally C;
+	miscellaneous::data_structures::tally C;
 
 	C.init(point_color, nb_points, false, 0);
 	if (f_v) {
@@ -1670,7 +1670,7 @@ void colored_graph::draw_partitioned(
 	}
 
 
-	Bitmatrix = NEW_OBJECT(other::data_structures::bitmatrix);
+	Bitmatrix = NEW_OBJECT(miscellaneous::data_structures::bitmatrix);
 	Bitmatrix->init(nb_points, nb_points, verbose_level);
 	k = 0;
 	for (i = 0; i < nb_points; i++) {
@@ -1721,8 +1721,8 @@ void colored_graph::draw_partitioned(
 
 colored_graph *colored_graph::compute_neighborhood_subgraph(
 	int pt,
-	other::data_structures::fancy_set *&vertex_subset,
-	other::data_structures::fancy_set *&color_subset,
+	miscellaneous::data_structures::fancy_set *&vertex_subset,
+	miscellaneous::data_structures::fancy_set *&color_subset,
 	int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -1733,8 +1733,8 @@ colored_graph *colored_graph::compute_neighborhood_subgraph(
 	long int *point_labels;
 	int c, idx;
 	int nb_points_subgraph;
-	other::data_structures::bitvector *Bitvec;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::bitvector *Bitvec;
+	miscellaneous::data_structures::sorting Sorting;
 	long int *subgraph_user_data;
 
 	if (f_v) {
@@ -1746,8 +1746,8 @@ colored_graph *colored_graph::compute_neighborhood_subgraph(
 				<< nb_colors << " colors" << endl;
 	}
 	S = NEW_OBJECT(colored_graph);
-	vertex_subset = NEW_OBJECT(other::data_structures::fancy_set);
-	color_subset = NEW_OBJECT(other::data_structures::fancy_set);
+	vertex_subset = NEW_OBJECT(miscellaneous::data_structures::fancy_set);
+	color_subset = NEW_OBJECT(miscellaneous::data_structures::fancy_set);
 	point_labels = NEW_lint(nb_points);
 
 	// new user data = old user data plus the label of the point pt:
@@ -1799,7 +1799,7 @@ colored_graph *colored_graph::compute_neighborhood_subgraph(
 		}
 	}
 	
-	Bitvec = NEW_OBJECT(other::data_structures::bitvector);
+	Bitvec = NEW_OBJECT(miscellaneous::data_structures::bitvector);
 
 	l = ((long int) nb_points_subgraph * (long int) (nb_points_subgraph - 1)) >> 1;
 
@@ -1852,8 +1852,8 @@ colored_graph *colored_graph::compute_neighborhood_subgraph(
 
 colored_graph *colored_graph::compute_neighborhood_subgraph_based_on_subset(
 	long int *subset, int subset_sz,
-	other::data_structures::fancy_set *&vertex_subset,
-	other::data_structures::fancy_set *&color_subset,
+	miscellaneous::data_structures::fancy_set *&vertex_subset,
+	miscellaneous::data_structures::fancy_set *&color_subset,
 	int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -1864,8 +1864,8 @@ colored_graph *colored_graph::compute_neighborhood_subgraph_based_on_subset(
 	long int *point_labels;
 	int c, idx;
 	int nb_points_subgraph;
-	other::data_structures::bitvector *Bitvec;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::bitvector *Bitvec;
+	miscellaneous::data_structures::sorting Sorting;
 	long int *subgraph_user_data;
 
 	if (f_v) {
@@ -1879,8 +1879,8 @@ colored_graph *colored_graph::compute_neighborhood_subgraph_based_on_subset(
 				<< nb_colors << " colors" << endl;
 	}
 	S = NEW_OBJECT(colored_graph);
-	vertex_subset = NEW_OBJECT(other::data_structures::fancy_set);
-	color_subset = NEW_OBJECT(other::data_structures::fancy_set);
+	vertex_subset = NEW_OBJECT(miscellaneous::data_structures::fancy_set);
+	color_subset = NEW_OBJECT(miscellaneous::data_structures::fancy_set);
 	point_labels = NEW_lint(nb_points);
 
 	// new user data = old user data plus the label of the point pt:
@@ -1943,7 +1943,7 @@ colored_graph *colored_graph::compute_neighborhood_subgraph_based_on_subset(
 		}
 	}
 
-	Bitvec = NEW_OBJECT(other::data_structures::bitvector);
+	Bitvec = NEW_OBJECT(miscellaneous::data_structures::bitvector);
 
 	l = ((long int) nb_points_subgraph * (long int) (nb_points_subgraph - 1)) >> 1;
 
@@ -1997,7 +1997,7 @@ colored_graph *colored_graph::compute_neighborhood_subgraph_based_on_subset(
 
 void colored_graph::common_neighbors(
 	int *Pts, int nb_pts,
-	other::data_structures::fancy_set *&vertex_subset,
+	miscellaneous::data_structures::fancy_set *&vertex_subset,
 	int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -2012,7 +2012,7 @@ void colored_graph::common_neighbors(
 		cout << "The graph has " << nb_points << " vertices and "
 				<< nb_colors << " colors" << endl;
 	}
-	vertex_subset = NEW_OBJECT(other::data_structures::fancy_set);
+	vertex_subset = NEW_OBJECT(miscellaneous::data_structures::fancy_set);
 
 	vertex_subset->init(nb_points, 0 /* verbose_level */);
 
@@ -2044,7 +2044,7 @@ void colored_graph::export_to_magma(
 		cout << "colored_graph::export_to_magma" << endl;
 	}
 
-	other::l1_interfaces::interface_magma_low Interface;
+	miscellaneous::l1_interfaces::interface_magma_low Interface;
 
 	if (f_v) {
 		cout << "colored_graph::export_to_magma "
@@ -2070,7 +2070,7 @@ void colored_graph::export_to_maple(
 	int f_v = (verbose_level >= 1);
 	int i, j, h;
 	int nb_edges;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "colored_graph::export_to_maple" << endl;
@@ -2138,7 +2138,7 @@ void colored_graph::export_to_file(
 {
 	int f_v = (verbose_level >= 1);
 	int i, j;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "colored_graph::export_to_file" << endl;
@@ -2189,7 +2189,7 @@ void colored_graph::export_to_text(
 {
 	int f_v = (verbose_level >= 1);
 	int i, j;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "colored_graph::export_to_text" << endl;
@@ -2238,7 +2238,7 @@ void colored_graph::export_laplacian_to_file(
 {
 	int f_v = (verbose_level >= 1);
 	int i, j, d;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "colored_graph::export_laplacian_to_file" << endl;
@@ -2301,7 +2301,7 @@ void colored_graph::export_to_file_matlab(
 {
 	int f_v = (verbose_level >= 1);
 	int i, j;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "colored_graph::export_to_file_matlab" << endl;
@@ -2348,7 +2348,7 @@ void colored_graph::export_to_csv(
 	int f_v = (verbose_level >= 1);
 	int i, j;
 	int *M;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "colored_graph::export_to_csv" << endl;
@@ -2384,8 +2384,8 @@ void colored_graph::export_to_graphviz(
 	int f_v = (verbose_level >= 1);
 	int i, j;
 	int *M;
-	other::orbiter_kernel_system::file_io Fio;
-	other::data_structures::string_tools ST;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (f_v) {
 		cout << "colored_graph::export_to_graphviz" << endl;
@@ -2541,7 +2541,7 @@ void colored_graph::find_subgraph_E6(
 {
 	int f_v = (verbose_level >= 1);
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (f_v) {
 		cout << "colored_graph::find_subgraph_E6" << endl;
@@ -2709,7 +2709,7 @@ void colored_graph::find_subgraph_An(
 {
 	int f_v = (verbose_level >= 1);
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (f_v) {
 		cout << "colored_graph::find_subgraph_An" << endl;
@@ -2942,7 +2942,7 @@ void colored_graph::write_solutions_to_csv_file(
 	}
 
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "colored_graph::write_solutions_to_csv_file "
@@ -3614,7 +3614,7 @@ void colored_graph::properties(
 #endif
 
 #if 0
-	other::data_structures::tally T;
+	miscellaneous::data_structures::tally T;
 
 	T.init(Degree, nb_points, false, 0);
 	cout << "Degree type: ";
@@ -3643,7 +3643,7 @@ int colored_graph::is_regular(
 	}
 	int f_is_regular;
 
-	other::data_structures::tally T;
+	miscellaneous::data_structures::tally T;
 
 	T.init(Degree, nb_points, false, 0);
 	if (f_v) {
@@ -4071,7 +4071,7 @@ void colored_graph::eigenvalues(
 		Int_matrix_print(Adj, nb_points, nb_points);
 	}
 
-	other::l1_interfaces::eigen_interface Eigen;
+	miscellaneous::l1_interfaces::eigen_interface Eigen;
 
 	Eigen.orbiter_eigenvalues(Adj, nb_points, E, verbose_level - 2);
 
@@ -4122,7 +4122,7 @@ void colored_graph::Laplace_eigenvalues(
 
 	L = new double[nb_points];
 
-	other::l1_interfaces::eigen_interface Eigen;
+	miscellaneous::l1_interfaces::eigen_interface Eigen;
 
 	Eigen.orbiter_eigenvalues(Adj, nb_points, L, verbose_level - 2);
 
@@ -4195,7 +4195,7 @@ void colored_graph::distance_from_vertex(
 void colored_graph::create_distance_poset(
 		int given_vertex,
 		layer1_foundations::combinatorics::graph_theory::distance_information *&Distance_information,
-		other::data_structures::set_of_sets *&SoS,
+		miscellaneous::data_structures::set_of_sets *&SoS,
 		layer1_foundations::combinatorics::graph_theory::layered_graph *&Layered_graph,
 		int verbose_level)
 {
@@ -4228,9 +4228,9 @@ void colored_graph::create_distance_poset(
 		cout << endl;
 	}
 
-	other::data_structures::tally *Tally;
+	miscellaneous::data_structures::tally *Tally;
 
-	Tally = NEW_OBJECT(other::data_structures::tally);
+	Tally = NEW_OBJECT(miscellaneous::data_structures::tally);
 
 	Tally->init(
 			Distance,
@@ -4238,7 +4238,7 @@ void colored_graph::create_distance_poset(
 			false /* f_second */,
 			0 /* verbose_level */);
 
-	//other::data_structures::set_of_sets *SoS;
+	//miscellaneous::data_structures::set_of_sets *SoS;
 	int *types;
 	int nb_types;
 
@@ -4303,7 +4303,7 @@ void colored_graph::create_distance_poset_and_equitable_partition(
 		int given_vertex,
 		layer1_foundations::combinatorics::graph_theory::distance_information *&Distance_information,
 		layer1_foundations::combinatorics::graph_theory::layered_graph *&Layered_graph,
-		other::data_structures::set_partition *&Set_partition,
+		miscellaneous::data_structures::set_partition *&Set_partition,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -4314,7 +4314,7 @@ void colored_graph::create_distance_poset_and_equitable_partition(
 	}
 
 
-	other::data_structures::set_of_sets *SoS;
+	miscellaneous::data_structures::set_of_sets *SoS;
 
 	create_distance_poset(
 			given_vertex,
@@ -4330,7 +4330,7 @@ void colored_graph::create_distance_poset_and_equitable_partition(
 	}
 
 
-	Set_partition = NEW_OBJECT(other::data_structures::set_partition);
+	Set_partition = NEW_OBJECT(miscellaneous::data_structures::set_partition);
 
 	Set_partition->init_SoS(
 				SoS,
@@ -4340,7 +4340,7 @@ void colored_graph::create_distance_poset_and_equitable_partition(
 	int nb_layers;
 	int *NABC_last_layer;
 	int nb_types;
-	other::data_structures::tally_vector_data *T;
+	miscellaneous::data_structures::tally_vector_data *T;
 
 
 	if (!Layered_graph->test_if_almost_distance_regular(
@@ -4384,7 +4384,7 @@ void colored_graph::create_distance_poset_and_equitable_partition(
 
 
 void colored_graph::partition_types(
-		other::data_structures::set_partition *Set_partition,
+		miscellaneous::data_structures::set_partition *Set_partition,
 		int *&Types, int &nb_rows, int &nb_cols,
 		int verbose_level)
 {
@@ -4450,7 +4450,7 @@ void colored_graph::partition_types(
 layer1_foundations::combinatorics::graph_theory::layered_graph
 	*colored_graph::create_layered_graph(
 			layer1_foundations::combinatorics::graph_theory::distance_information *Distance_information,
-			other::data_structures::set_of_sets *SoS,
+			miscellaneous::data_structures::set_of_sets *SoS,
 			int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -4565,7 +4565,7 @@ void colored_graph::test_if_distance_regular_assuming_vertex_transitive(
 
 	layer1_foundations::combinatorics::graph_theory::distance_information *Distance_information;
 	layer1_foundations::combinatorics::graph_theory::layered_graph *Layered_graph;
-	other::data_structures::set_of_sets *SoS;
+	miscellaneous::data_structures::set_of_sets *SoS;
 
 	if (f_v) {
 		cout << "colored_graph::test_if_distance_regular_assuming_vertex_transitive "
@@ -4636,7 +4636,7 @@ void colored_graph::test_if_almost_distance_regular_assuming_vertex_transitive(
 		int &f_almost_drg,
 		int *&ABC_by_layer, int &nb_layers,
 		int *&NABC_last_layer, int &nb_types,
-		other::data_structures::tally_vector_data *&T,
+		miscellaneous::data_structures::tally_vector_data *&T,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -4651,7 +4651,7 @@ void colored_graph::test_if_almost_distance_regular_assuming_vertex_transitive(
 
 	layer1_foundations::combinatorics::graph_theory::distance_information *Distance_information;
 	layer1_foundations::combinatorics::graph_theory::layered_graph *Layered_graph;
-	other::data_structures::set_of_sets *SoS;
+	miscellaneous::data_structures::set_of_sets *SoS;
 
 	if (f_v) {
 		cout << "colored_graph::test_if_almost_distance_regular_assuming_vertex_transitive "
@@ -4724,7 +4724,7 @@ void colored_graph::create_distance_poset_and_equitable_partition(
 		int vertex,
 		layer1_foundations::combinatorics::graph_theory::distance_information *&Distance_information,
 		layer1_foundations::combinatorics::graph_theory::layered_graph *&Layered_graph,
-		other::data_structures::set_partition *&Set_partition,
+		miscellaneous::data_structures::set_partition *&Set_partition,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);

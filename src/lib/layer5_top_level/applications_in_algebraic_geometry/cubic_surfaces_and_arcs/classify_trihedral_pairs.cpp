@@ -422,7 +422,7 @@ void classify_trihedral_pairs::early_test_func_type1(
 	long int a, rk; //, idx; //, f_bad, rk0, ;
 	long int Lines[9];
 	long int Lines2[9];
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 		
 	if (f_v) {
 		cout << "classify_trihedral_pairs::early_test_func_type1 "
@@ -598,7 +598,7 @@ void classify_trihedral_pairs::early_test_func_type2(
 	//int M2[12];
 	//int M3[16];
 	//int base_cols[4];
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "classify_trihedral_pairs::early_test_func_type2 "

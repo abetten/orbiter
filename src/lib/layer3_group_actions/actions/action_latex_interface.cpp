@@ -44,7 +44,7 @@ void action_latex_interface::report(
 		std::ostream &ost,
 		int f_sims, groups::sims *S,
 		int f_strong_gens, groups::strong_generators *SG,
-		other::graphics::draw_options *LG_Draw_options,
+		miscellaneous::graphics::draw_options *LG_Draw_options,
 		int verbose_level)
 // reports the sims object from the arguments
 {
@@ -704,7 +704,7 @@ void action_latex_interface::write_set_of_elements_latex_file(
 
 		string author, extra_praeamble;
 
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 
 		L.head(ost,
 				false /* f_book*/,
@@ -731,7 +731,7 @@ void action_latex_interface::write_set_of_elements_latex_file(
 
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	cout << "Written file " << fname << " of size " << Fio.file_size(fname) << endl;
 
@@ -929,7 +929,7 @@ void action_latex_interface::report(
 		actions::action *A,
 		groups::strong_generators *Strong_gens,
 		groups::sims *Sims,
-		other::graphics::draw_options *LG_Draw_options,
+		miscellaneous::graphics::draw_options *LG_Draw_options,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -1222,7 +1222,7 @@ void action_latex_interface::report_group_table(
 		std::string &label_tex,
 		actions::action *A,
 		groups::strong_generators *Strong_gens,
-		other::graphics::draw_options *LG_Draw_options,
+		miscellaneous::graphics::draw_options *LG_Draw_options,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -1256,7 +1256,7 @@ void action_latex_interface::report_group_table(
 
 	int *Table;
 	long int n;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	string fname_group_table;
 	H->create_group_table(Table, n, verbose_level);
 
@@ -1270,7 +1270,7 @@ void action_latex_interface::report_group_table(
 			<< Fio.file_size(fname_group_table) << endl;
 
 	{
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 
 		ost << "\\begin{sidewaystable}" << endl;
 		ost << "$$" << endl;
@@ -1319,7 +1319,7 @@ void action_latex_interface::report_group_table(
 		fname2 = A->label + "_group_table_order_" + std::to_string(n);
 
 		{
-			other::graphics::mp_graphics G;
+			miscellaneous::graphics::mp_graphics G;
 
 			G.init(fname2, LG_Draw_options, verbose_level);
 

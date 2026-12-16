@@ -1146,7 +1146,7 @@ int poset_orbit_node::downstep_get_invariant_subset(
 	int f_vv = (verbose_level >= 2);
 	int ret = false;
 	int i;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	
 
 	n = -1;

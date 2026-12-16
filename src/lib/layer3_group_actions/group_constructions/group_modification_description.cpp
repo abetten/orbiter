@@ -110,7 +110,7 @@ int group_modification_description::read_arguments(
 {
 	int f_v = (verbose_level > 1);
 	int i;
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (f_v) {
 		cout << "group_modification_description::read_arguments" << endl;
@@ -288,7 +288,7 @@ int group_modification_description::read_arguments(
 				cout << "-nauty_control " << endl;
 			}
 			f_nauty_control = true;
-			Nauty_interface_control = NEW_OBJECT(other::l1_interfaces::nauty_interface_control);
+			Nauty_interface_control = NEW_OBJECT(miscellaneous::l1_interfaces::nauty_interface_control);
 
 			i += Nauty_interface_control->parse_arguments(
 					argc - (i + 1), argv + i + 1,

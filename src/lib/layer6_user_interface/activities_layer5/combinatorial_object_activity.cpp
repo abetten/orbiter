@@ -85,7 +85,7 @@ void combinatorial_object_activity::init_combo(
 }
 
 void combinatorial_object_activity::perform_activity(
-		other::orbiter_kernel_system::activity_output *&AO,
+		miscellaneous::orbiter_kernel_system::activity_output *&AO,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -127,7 +127,7 @@ void combinatorial_object_activity::perform_activity(
 
 
 void combinatorial_object_activity::perform_activity_geometric_object(
-		other::orbiter_kernel_system::activity_output *&AO,
+		miscellaneous::orbiter_kernel_system::activity_output *&AO,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -165,7 +165,7 @@ void combinatorial_object_activity::perform_activity_geometric_object(
 			cout << endl;
 		}
 
-		other::data_structures::tally T;
+		miscellaneous::data_structures::tally T;
 
 		T.init(type, P->Subspaces->N_lines, false, 0);
 
@@ -363,7 +363,7 @@ void combinatorial_object_activity::perform_activity_geometric_object(
 	}
 	else if (Descr->f_save) {
 
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 		string fname;
 
 		fname = GOC->label_txt + ".txt";
@@ -423,7 +423,7 @@ void combinatorial_object_activity::perform_activity_geometric_object(
 
 
 void combinatorial_object_activity::perform_activity_combo(
-		other::orbiter_kernel_system::activity_output *&AO,
+		miscellaneous::orbiter_kernel_system::activity_output *&AO,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -542,7 +542,7 @@ void combinatorial_object_activity::perform_activity_combo(
 
 
 		nb_output = 1;
-		Output = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+		Output = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 
 		string output_label;
 
@@ -603,7 +603,7 @@ void combinatorial_object_activity::perform_activity_combo(
 					"f_draw_incidence_matrices" << endl;
 		}
 
-		other::graphics::draw_incidence_structure_description *Draw_incidence_structure_description;
+		miscellaneous::graphics::draw_incidence_structure_description *Draw_incidence_structure_description;
 
 		Draw_incidence_structure_description =
 				Get_draw_incidence_structure_options(Descr->draw_incidence_matrices_options_label);
@@ -872,10 +872,10 @@ void combinatorial_object_activity::perform_activity_combo(
 		if (Combo->IS->Descr->nb_inputs == 1) {
 			if (Combo->IS->Descr->Input[0].input_type == t_data_input_stream_file_of_points_csv) {
 
-				other::orbiter_kernel_system::file_io Fio;
+				miscellaneous::orbiter_kernel_system::file_io Fio;
 
-				other::data_structures::spreadsheet S;
-				other::data_structures::string_tools ST;
+				miscellaneous::data_structures::spreadsheet S;
+				miscellaneous::data_structures::string_tools ST;
 				int nb_sets;
 
 				string fname_in;
@@ -997,10 +997,10 @@ void combinatorial_object_activity::perform_activity_combo(
 		if (Combo->IS->Descr->nb_inputs == 1) {
 			if (Combo->IS->Descr->Input[0].input_type == t_data_input_stream_file_of_points_csv) {
 
-				other::orbiter_kernel_system::file_io Fio;
+				miscellaneous::orbiter_kernel_system::file_io Fio;
 
-				other::data_structures::spreadsheet S;
-				other::data_structures::string_tools ST;
+				miscellaneous::data_structures::spreadsheet S;
+				miscellaneous::data_structures::string_tools ST;
 				int nb_sets;
 
 				string fname_in;

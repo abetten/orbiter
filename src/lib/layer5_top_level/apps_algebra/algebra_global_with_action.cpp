@@ -855,7 +855,7 @@ void algebra_global_with_action::group_of_automorphisms_by_images_of_generators(
 			Strong_gens->print_generators_gap(
 					ost, verbose_level);
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		if (f_v) {
 			cout << "algebra_global_with_action::group_of_automorphisms_by_images_of_generators "
@@ -1206,7 +1206,7 @@ void algebra_global_with_action::create_permutation(
 				perm, go, cycles, nb_cycles);
 		cout << "The cycle type is: ";
 
-		other::data_structures::tally T;
+		miscellaneous::data_structures::tally T;
 
 		T.init(cycles,
 				nb_cycles, false /* f_second */, 0 /* verbose_level*/);
@@ -1367,7 +1367,7 @@ void algebra_global_with_action::create_flag_transitive_incidence_structure(
 				"go_Q = " << go_Q << endl;
 	}
 
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	long int *Elements_P;
 	long int *Elements_Q;
@@ -1460,10 +1460,10 @@ void algebra_global_with_action::create_flag_transitive_incidence_structure(
 				"sz2 = " << sz2 << endl;
 	}
 
-	other::data_structures::set_of_sets *SoS;
+	miscellaneous::data_structures::set_of_sets *SoS;
 
 
-	SoS = NEW_OBJECT(other::data_structures::set_of_sets);
+	SoS = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 
 	int *Intersection;
 	int j;
@@ -1531,7 +1531,7 @@ void algebra_global_with_action::create_flag_transitive_incidence_structure(
 
 	FREE_lint(v3);
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	string fname;
 
@@ -1875,8 +1875,8 @@ void algebra_global_with_action::identify_groups_from_csv_file(
 	}
 
 
-	other::orbiter_kernel_system::file_io Fio;
-	other::data_structures::set_of_sets *SoS;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
+	miscellaneous::data_structures::set_of_sets *SoS;
 
 	//SoS = NEW_OBJECT(other::data_structures::set_of_sets);
 
@@ -1897,7 +1897,7 @@ void algebra_global_with_action::identify_groups_from_csv_file(
 				"after Fio.Csv_file_support->read_column_as_set_of_sets" << endl;
 	}
 
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 
 	std::string *Table;
@@ -2106,7 +2106,7 @@ void algebra_global_with_action::element_ranks_in_overgroup(
 		Elements_P[i] = rk;
 	}
 
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	Sorting.lint_vec_heapsort(Elements_P, go_P);
 
@@ -2303,7 +2303,7 @@ void algebra_global_with_action::find_permutation_subgroup(
 
 	fname = AG->label + "_permutation_subgroup_generators.csv";
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 #if 0
 	int f_override_action = false;
@@ -2463,7 +2463,7 @@ void algebra_global_with_action::conjugacy_classes_based_on_normal_forms(
 	int f_v = (verbose_level >= 1);
 	string prefix;
 	string fname_output;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	int d;
 	algebra::field_theory::finite_field *F;
 
@@ -2559,14 +2559,14 @@ void algebra_global_with_action::conjugacy_classes_based_on_normal_forms(
 
 	}
 
-	other::data_structures::tally T_order;
+	miscellaneous::data_structures::tally T_order;
 
 	T_order.init(Order, Rational_normal_form->nb_classes, false, 0);
 
 
 	{
 		ofstream ost(fname_output);
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 
 		L.head_easy(ost);
 		//C.report(fp, verbose_level);

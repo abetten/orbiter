@@ -133,7 +133,7 @@ int andre_construction_line_element::rank(
 	int i, j, a, rk, idx;
 	other_geometry::geometry_global Gg;
 	combinatorics::other_combinatorics::combinatorics_domain Combi;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "andre_construction_line_element::rank" << endl;

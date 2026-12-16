@@ -55,7 +55,7 @@ void subgroup::init_from_sims(
 	int f_v = (verbose_level >= 1);
 	int *Elt;
 	long int i, rk;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "subgroup::init_from_sims" << endl;
@@ -214,7 +214,7 @@ int subgroup::contains_this_element(
 		int elt)
 {
 	int idx;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	
 	if (Sorting.int_vec_search(Elements, group_order, elt, idx)) {
 		return true;
@@ -264,8 +264,8 @@ uint32_t subgroup::compute_hash()
 // performs a sort of the group elements before hashing
 {
 	uint32_t hash;
-	other::data_structures::sorting Sorting;
-	other::data_structures::data_structures_global Data;
+	miscellaneous::data_structures::sorting Sorting;
+	miscellaneous::data_structures::data_structures_global Data;
 
 	Sorting.int_vec_heapsort(Elements, group_order);
 	hash = Data.int_vec_hash(Elements, group_order);
@@ -276,7 +276,7 @@ uint32_t subgroup::compute_hash()
 int subgroup::is_subgroup_of(
 		subgroup *Subgroup2)
 {
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	int ret;
 
 	ret = Sorting.int_vec_is_subset_of(

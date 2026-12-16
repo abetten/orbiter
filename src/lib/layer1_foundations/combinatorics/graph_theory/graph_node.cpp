@@ -156,7 +156,7 @@ void graph_node::add_data3(
 }
 
 void graph_node::write_memory_object(
-		other::orbiter_kernel_system::memory_object *m, int verbose_level)
+		miscellaneous::orbiter_kernel_system::memory_object *m, int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
 	int i;
@@ -198,7 +198,7 @@ void graph_node::write_memory_object(
 }
 
 void graph_node::read_memory_object(
-		other::orbiter_kernel_system::memory_object *m, int verbose_level)
+		miscellaneous::orbiter_kernel_system::memory_object *m, int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
 	int i;

@@ -332,7 +332,7 @@ void elliptic_curve::save_incidence_matrix(
 	int f_v = (verbose_level >= 1);
 	int *M;
 	int i, x, y, z;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "elliptic_curve::save_incidence_matrix" << endl;
@@ -366,7 +366,7 @@ void elliptic_curve::save_incidence_matrix(
 
 void elliptic_curve::draw_grid(
 		std::string &fname,
-		other::graphics::draw_options *Draw_options,
+		miscellaneous::graphics::draw_options *Draw_options,
 		int f_with_grid, int f_with_points, int point_density,
 		int f_path, int start_idx, int nb_steps,
 		int verbose_level)
@@ -382,7 +382,7 @@ void elliptic_curve::draw_grid(
 
 	{
 
-		other::graphics::mp_graphics G;
+		miscellaneous::graphics::mp_graphics G;
 
 		G.init(fname_full, Draw_options, verbose_level - 1);
 
@@ -397,7 +397,7 @@ void elliptic_curve::draw_grid(
 		G.end_figure();
 		G.footer();
 	}
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	cout << "written file " << fname_full << " of size "
 			<< Fio.file_size(fname_full) << endl;
@@ -409,7 +409,7 @@ void elliptic_curve::draw_grid(
 
 
 void elliptic_curve::draw_grid2(
-		other::graphics::mp_graphics &G,
+		miscellaneous::graphics::mp_graphics &G,
 		int f_with_grid, int f_with_points, int point_density,
 		int f_path, int start_idx, int nb_steps,
 		int verbose_level)
@@ -725,7 +725,7 @@ void elliptic_curve::compute_addition_table(
 
 void elliptic_curve::print_addition_table()
 {
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	Int_matrix_print(A, nb, nb);
 	L.int_matrix_print_tex(cout, A, nb, nb);
@@ -866,7 +866,7 @@ void elliptic_curve::latex_points_with_order(
 	vector<int> Ord;
 	int *p;
 	int i;
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	order_of_all_points(Ord);
 	p = NEW_int(Ord.size());
@@ -900,7 +900,7 @@ void elliptic_curve::latex_order_of_all_points(
 	vector<int> Ord;
 	int *p;
 	int i;
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	order_of_all_points(Ord);
 	p = NEW_int(Ord.size());

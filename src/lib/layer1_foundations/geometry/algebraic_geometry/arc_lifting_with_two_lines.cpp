@@ -926,7 +926,7 @@ void arc_lifting_with_two_lines::latex_matrix(
 		int *M, int m, int n,
 		std::ostream &ost)
 {
-	other::l1_interfaces::latex_interface Li;
+	miscellaneous::l1_interfaces::latex_interface Li;
 
 	ost << "$=";
 	ost << "\\left[" << endl;

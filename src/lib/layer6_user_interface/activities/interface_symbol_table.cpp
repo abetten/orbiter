@@ -70,7 +70,7 @@ void interface_symbol_table::print_help(
 		int argc,
 		std::string *argv, int i, int verbose_level)
 {
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (ST.stringcmp(argv[i], "-define") == 0) {
 		cout << "-define <string : label> description -end" << endl;
@@ -90,7 +90,7 @@ int interface_symbol_table::recognize_keyword(
 		int argc,
 		std::string *argv, int i, int verbose_level)
 {
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (i >= argc) {
 		return false;
@@ -115,7 +115,7 @@ void interface_symbol_table::read_arguments(
 {
 	int f_v = (verbose_level >= 1);
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (f_v) {
 		cout << "interface_symbol_table::read_arguments" << endl;
@@ -150,7 +150,7 @@ void interface_symbol_table::read_arguments(
 		f_assign = true;
 
 		string s;
-		other::data_structures::string_tools ST;
+		miscellaneous::data_structures::string_tools ST;
 
 		s.assign(argv[++i]);
 		assign_labels.push_back(s);
@@ -222,7 +222,7 @@ void interface_symbol_table::read_with(
 
 	f_with = true;
 	string s;
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	s.assign(argv[++i]);
 	with_labels.push_back(s);
@@ -268,7 +268,7 @@ void interface_symbol_table::read_from(
 
 	f_with = true;
 	string s;
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	s.assign(argv[++i]);
 	with_labels.push_back(s);
@@ -332,7 +332,7 @@ void interface_symbol_table::worker(
 		}
 
 		int nb_output;
-		other::orbiter_kernel_system::orbiter_symbol_table_entry *Output;
+		miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Output;
 
 		if (f_v) {
 			cout << "interface_symbol_table::worker "
@@ -395,7 +395,7 @@ void interface_symbol_table::worker(
 
 void interface_symbol_table::do_assignment(
 		int &nb_output,
-		other::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
+		miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);

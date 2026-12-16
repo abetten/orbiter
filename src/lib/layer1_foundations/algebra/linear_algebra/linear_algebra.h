@@ -28,7 +28,7 @@ public:
 
 
 	algebra::field_theory::finite_field *F;
-	other::data_structures::int_matrix *type_coding;
+	miscellaneous::data_structures::int_matrix *type_coding;
 		// l x 3
 		// where l is the sum of Select_polynomial[i] for i = 0 .. nb_irred - 1
 	algebra::ring_theory::longinteger_object *centralizer_order;
@@ -674,7 +674,7 @@ public:
 	void matrix_get_kernel_as_int_matrix(
 			int *M, int m, int n,
 		int *base_cols, int nb_base_cols,
-		other::data_structures::int_matrix *kernel,
+		miscellaneous::data_structures::int_matrix *kernel,
 		int verbose_level);
 	void matrix_get_kernel(
 			int *M, int m, int n,
@@ -693,9 +693,9 @@ public:
 		int *B, int *K, int *base_cols,
 		int verbose_level);
 	void subspace_intersection(
-			other::data_structures::int_matrix *U,
-			other::data_structures::int_matrix *V,
-			other::data_structures::int_matrix *&UcapV,
+			miscellaneous::data_structures::int_matrix *U,
+			miscellaneous::data_structures::int_matrix *V,
+			miscellaneous::data_structures::int_matrix *&UcapV,
 			int verbose_level);
 	int intersect_subspaces(
 			int n, int k1, int *A, int k2, int *B,
@@ -757,20 +757,20 @@ public:
 			int *V, int *U, int n, int k, int d,
 		int verbose_level);
 	void choose_vector_in_here_but_not_in_here_column_spaces(
-			other::data_structures::int_matrix *V,
-			other::data_structures::int_matrix *W,
+			miscellaneous::data_structures::int_matrix *V,
+			miscellaneous::data_structures::int_matrix *W,
 		int *v, int verbose_level);
 	void choose_vector_in_here_but_not_in_here_or_here_column_spaces(
-			other::data_structures::int_matrix *V,
-			other::data_structures::int_matrix *W1,
-			other::data_structures::int_matrix *W2, int *v,
+			miscellaneous::data_structures::int_matrix *V,
+			miscellaneous::data_structures::int_matrix *W1,
+			miscellaneous::data_structures::int_matrix *W2, int *v,
 		int verbose_level);
 	int
 	choose_vector_in_here_but_not_in_here_or_here_column_spaces_coset(
 		int &coset,
-		other::data_structures::int_matrix *V,
-		other::data_structures::int_matrix *W1,
-		other::data_structures::int_matrix *W2, int *v,
+		miscellaneous::data_structures::int_matrix *V,
+		miscellaneous::data_structures::int_matrix *W1,
+		miscellaneous::data_structures::int_matrix *W2, int *v,
 		int verbose_level);
 
 	void invert_matrix(
@@ -838,7 +838,7 @@ public:
 	int b0;
 	int b1;
 
-	other::data_structures::int_matrix *K;
+	miscellaneous::data_structures::int_matrix *K;
 	int cnt;
 	int *dual_part;
 	int *part;

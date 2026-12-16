@@ -187,7 +187,7 @@ void flag_orbit_folding::isomorph_testing(
 	groups::sims *Stab;
 	algebra::ring_theory::longinteger_object go;
 	int f_eof;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "flag_orbit_folding::isomorph_testing" << endl;
@@ -500,7 +500,7 @@ int flag_orbit_folding::next_subset(
 	int f_is_minimal;
 	int i;
 	combinatorics::other_combinatorics::combinatorics_domain Combi;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	f_continue = false;
 
@@ -935,7 +935,7 @@ void flag_orbit_folding::print_statistics_iso_test(
 	int nb, N;
 	double f1; //, f2;
 	combinatorics::other_combinatorics::combinatorics_domain Combi;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	t1 = Os.os_ticks();
 	dt = t1 - t0;
@@ -1014,7 +1014,7 @@ int flag_orbit_folding::identify_database_is_open(
 	//database DD1, DD2;
 	long int data0[1000];
 	int orbit_no0, id0, f;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "flag_orbit_folding::identify_database_is_open" << endl;
@@ -1997,7 +1997,7 @@ void flag_orbit_folding::make_set_smaller(
 	int i, j;
 	long int n, m, a, b;
 	//int set1[1000];
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "iso_node " << iso_nodes
@@ -2133,7 +2133,7 @@ int flag_orbit_folding::trace_set_recursion(
 	int f_vv = (verbose_level >= 2);
 	long int pt, pt0;
 	int ret;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	f_failure_to_find_point = false;
 	if (f_v) {
@@ -2660,7 +2660,7 @@ int flag_orbit_folding::handle_extension_database(
 	int i, pt0, pt, /*orbit_len,*/ t = 0, d = 0;
 	int pos, ref, nb_strong_generators, nb_extensions;
 	int nb_fusion, next_node_global;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 
 	if (f_v) {
@@ -2836,7 +2836,7 @@ int flag_orbit_folding::handle_extension_tree(
 	int f_vv = (verbose_level >= 2);
 	poset_classification::poset_orbit_node *O = Iso->Sub->gen->get_node(cur_node_global);
 	int pt0, current_extension, t, d, next_node_global;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	f_failure_to_find_point = false;
 	if (f_v) {
@@ -3083,7 +3083,7 @@ void flag_orbit_folding::apply_isomorphism_tree(
 
 #if 1
 	poset_classification::poset_orbit_node *O = Iso->Sub->gen->get_node(cur_node_global);
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	Iso->Sub->gen->get_A()->Group_element->element_retrieve(
 			O->get_E(current_extension)->get_data(),
 			apply_isomorphism_tree_tmp_Elt, false);
@@ -3151,7 +3151,7 @@ void flag_orbit_folding::skip_through_event_file(
 	char token[1000];
 	int l, j, case_no;
 	char *p_buf;
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	cout << "flag_orbit_folding::skip_through_event_file" << endl;
 
@@ -3210,7 +3210,7 @@ void flag_orbit_folding::skip_through_event_file1(
 	char *p_buf;
 	char token[1000];
 	char buf[MY_BUFSIZE];
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 
 	while (true) {
@@ -3312,7 +3312,7 @@ void flag_orbit_folding::event_file_completed_cases(
 	char token[1000];
 	ifstream f(event_file_name);
 	char buf[MY_BUFSIZE];
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	nb_completed_cases = 0;
 	while (true) {
@@ -3353,7 +3353,7 @@ void flag_orbit_folding::event_file_read_case(
 	char token[1000];
 	char buf[MY_BUFSIZE];
 	ifstream f(event_file_name);
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	while (true) {
 
@@ -3398,7 +3398,7 @@ void flag_orbit_folding::event_file_read_case1(
 	char *p_buf;
 	char token[1000];
 	char buf[MY_BUFSIZE];
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 
 	while (true) {
@@ -3468,7 +3468,7 @@ int flag_orbit_folding::next_subset_play_back(
 	char buf[MY_BUFSIZE];
 	int rank;
 	combinatorics::other_combinatorics::combinatorics_domain Combi;
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	f_eof = false;
 	if (play_back_file->eof()) {
@@ -3626,7 +3626,7 @@ void flag_orbit_folding::write_classification_matrix(
 		cout << endl;
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	string fname;
 
 	fname = Iso->prefix + "_flag_orbit_links.csv";
@@ -3670,7 +3670,7 @@ void flag_orbit_folding::write_classification_graph(int verbose_level)
 	int *Nb;
 	int *Fst;
 	int i, j, f, l, d;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "flag_orbit_folding::write_classification_graph" << endl;
@@ -3779,7 +3779,7 @@ void flag_orbit_folding::decomposition_matrix(
 	//int f_vv = (verbose_level >= 2);
 	int m, n, i, j, a, b, f, l;
 	int *M;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "flag_orbit_folding::decomposition_matrix" << endl;
@@ -3895,7 +3895,7 @@ void flag_orbit_folding::probe(
 	long int data[1000];
 	int i, id;
 	combinatorics::other_combinatorics::combinatorics_domain Combi;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "flag_orbit_folding::probe for flag orbit " << flag_orbit
@@ -4001,7 +4001,7 @@ void flag_orbit_folding::test_compute_stabilizer(
 	int orbit_no;
 	groups::sims *Stab;
 	int k;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	if (f_v) {
 		cout << "flag_orbit_folding::test_compute_stabilizer" << endl;
@@ -4146,7 +4146,7 @@ int flag_orbit_folding::test_edge(
 	int r, r0, id, id0;
 	long int data1[1000];
 	long int data2[1000];
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "flag_orbit_folding::test_edge" << endl;
@@ -4328,7 +4328,7 @@ void flag_orbit_folding::compute_stabilizer(
 	long int *sets;
 	int j, first, f, l, c, first_orbit_this_case, orb_no;
 	algebra::ring_theory::longinteger_object go, so, so1;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 
 	first = Iso->Lifting->flag_orbit_solution_first[current_flag_orbit];

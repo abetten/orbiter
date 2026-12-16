@@ -54,7 +54,7 @@ matrix_block_data::~matrix_block_data()
 
 void matrix_block_data::allocate(int k)
 {
-	K = NEW_OBJECTS(other::data_structures::int_matrix, k);
+	K = NEW_OBJECTS(miscellaneous::data_structures::int_matrix, k);
 	dual_part = NEW_int(k);
 	part = NEW_int(k);
 }

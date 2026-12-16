@@ -1550,7 +1550,7 @@ void surface_with_action::sweep_general(
 	}
 
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 	std::map<std::string, std::string> options;
 
 	ST.parse_value_pairs(
@@ -1702,7 +1702,7 @@ void surface_with_action::sweep_general(
 
 		ost_csv << "END" << endl;
 	}
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	cout << "Written file " << sweep_fname_csv << " of size "
 			<< Fio.file_size(sweep_fname_csv) << endl;
 

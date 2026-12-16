@@ -634,10 +634,10 @@ std::string group_theory_global::order_invariant(
 				"after order_of_all_elements" << endl;
 	}
 
-	other::data_structures::tally *C;
+	miscellaneous::data_structures::tally *C;
 	int f_second = false;
 
-	C = NEW_OBJECT(other::data_structures::tally);
+	C = NEW_OBJECT(miscellaneous::data_structures::tally);
 	C->init(order_table, go, f_second, 0);
 	if (f_v) {
 		cout << "group_theory_global::order_invariant: "
@@ -909,7 +909,7 @@ void group_theory_global::find_standard_generators_M24(
 
 
 
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 
 
@@ -1408,7 +1408,7 @@ void group_theory_global::permutation_representation_of_element(
 
 		{
 			ofstream ost(fname);
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			L.head(ost,
 					false /* f_book*/,
@@ -1444,7 +1444,7 @@ void group_theory_global::permutation_representation_of_element(
 			L.foot(ost);
 
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		if (f_v) {
 			cout << "written file " << fname << " of size "
@@ -1581,7 +1581,7 @@ void group_theory_global::representation_on_polynomials(
 
 	for (i = 0; i < nb_gens; i++) {
 		string fname;
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		fname = LG->label + "_rep_" + std::to_string(degree_of_poly) + "_" + std::to_string(i) + ".csv";
 
@@ -2029,7 +2029,7 @@ geometry::algebraic_geometry::variety_object *group_theory_global::variety_apply
 					"before sorting points" << endl;
 		}
 
-		other::data_structures::sorting Sorting;
+		miscellaneous::data_structures::sorting Sorting;
 
 		Sorting.lint_vec_heapsort(Points_out, nb_points);
 

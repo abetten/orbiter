@@ -303,7 +303,7 @@ void encoded_combinatorial_object::create_Levi_graph(
 
 void encoded_combinatorial_object::init_canonical_form(
 		encoded_combinatorial_object *Enc,
-		other::l1_interfaces::nauty_output *NO,
+		miscellaneous::l1_interfaces::nauty_output *NO,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -331,7 +331,7 @@ void encoded_combinatorial_object::print_incma()
 	cout << "encoded_combinatorial_object::print_incma" << endl;
 
 	if (nb_rows < 20 && nb_cols < 20) {
-		other::orbiter_kernel_system::Orbiter->Int_vec->matrix_print_tight(Incma, nb_rows, nb_cols);
+		miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->matrix_print_tight(Incma, nb_rows, nb_cols);
 	}
 	else {
 		cout << "too large to print (see encoded_combinatorial_object::print_incma for threshold constants)" << endl;
@@ -346,7 +346,7 @@ void encoded_combinatorial_object::save_incma(
 	if (f_v) {
 		cout << "encoded_combinatorial_object::save_incma" << endl;
 	}
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	string fname_incma;
 	string fname_partition;
 
@@ -427,7 +427,7 @@ void encoded_combinatorial_object::compute_canonical_incma(
 }
 
 void encoded_combinatorial_object::compute_canonical_form(
-		other::data_structures::bitvector *&Canonical_form,
+		miscellaneous::data_structures::bitvector *&Canonical_form,
 		int *canonical_labeling, int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -445,7 +445,7 @@ void encoded_combinatorial_object::compute_canonical_form(
 			Incma_out, verbose_level);
 
 
-	Canonical_form = NEW_OBJECT(other::data_structures::bitvector);
+	Canonical_form = NEW_OBJECT(miscellaneous::data_structures::bitvector);
 	Canonical_form->allocate(L);
 	for (i = 0; i < nb_rows; i++) {
 		for (j = 0; j < nb_cols; j++) {
@@ -619,7 +619,7 @@ void encoded_combinatorial_object::extended_incidence_matrix_projective_space_to
 
 void encoded_combinatorial_object::canonical_form_given_canonical_labeling(
 		int *canonical_labeling,
-		other::data_structures::bitvector *&B,
+		miscellaneous::data_structures::bitvector *&B,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -689,7 +689,7 @@ void encoded_combinatorial_object::latex_set_system_by_columns(
 		return;
 	}
 
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 	int i, j;
 	int *Block;
 	int sz;
@@ -743,7 +743,7 @@ void encoded_combinatorial_object::latex_set_system_by_rows(
 		return;
 	}
 
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 	int i, j;
 	int *Block;
 	int sz;
@@ -780,7 +780,7 @@ void encoded_combinatorial_object::latex_incma_as_01_matrix(
 		std::ostream &ost,
 		int verbose_level)
 {
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	ost << "$$" << endl;
 	L.print_integer_matrix_tex(
@@ -792,7 +792,7 @@ void encoded_combinatorial_object::latex_incma_as_01_matrix(
 
 void encoded_combinatorial_object::latex_incma(
 		std::ostream &ost,
-		other::graphics::draw_incidence_structure_description
+		miscellaneous::graphics::draw_incidence_structure_description
 			*Draw_incidence_structure_description,
 		int verbose_level)
 {
@@ -804,7 +804,7 @@ void encoded_combinatorial_object::latex_incma(
 
 	ost << "\\subsubsection*{encoded\\_combinatorial\\_object::latex\\_incma}" << endl;
 
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	int *Vi;
 	int *Bj;
@@ -873,7 +873,7 @@ void encoded_combinatorial_object::latex_incma(
 
 void encoded_combinatorial_object::latex_TDA_incidence_matrix(
 		std::ostream &ost,
-		other::graphics::draw_incidence_structure_description
+		miscellaneous::graphics::draw_incidence_structure_description
 			*Draw_incidence_structure_description,
 		int nb_orbits, int *orbit_first, int *orbit_len, int *orbit,
 		int verbose_level)
@@ -887,7 +887,7 @@ void encoded_combinatorial_object::latex_TDA_incidence_matrix(
 	ost << "\\subsubsection*{encoded\\_combinatorial\\_object::latex\\_TDA\\_incidence\\_matrix}" << endl;
 
 
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	int *Vi;
 	int *Bj;
@@ -1001,7 +1001,7 @@ void encoded_combinatorial_object::compute_labels(
 
 void encoded_combinatorial_object::latex_TDA_with_labels(
 		std::ostream &ost,
-		other::graphics::draw_incidence_structure_description *Draw_options,
+		miscellaneous::graphics::draw_incidence_structure_description *Draw_options,
 		int nb_orbits, int *orbit_first, int *orbit_len, int *orbit,
 		int verbose_level)
 {
@@ -1014,7 +1014,7 @@ void encoded_combinatorial_object::latex_TDA_with_labels(
 	ost << "\\subsubsection*{encoded\\_combinatorial\\_object::latex\\_TDA\\_with\\_labels}" << endl;
 
 
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	int *Vi;
 	int *Bj;
@@ -1124,8 +1124,8 @@ void encoded_combinatorial_object::latex_TDA_with_labels(
 
 void encoded_combinatorial_object::latex_canonical_form(
 		std::ostream &ost,
-		other::graphics::draw_incidence_structure_description *Draw_options,
-		other::l1_interfaces::nauty_output *NO,
+		miscellaneous::graphics::draw_incidence_structure_description *Draw_options,
+		miscellaneous::l1_interfaces::nauty_output *NO,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -1137,7 +1137,7 @@ void encoded_combinatorial_object::latex_canonical_form(
 	ost << "\\subsubsection*{encoded\\_combinatorial\\_object::latex\\_canonical\\_form}" << endl;
 
 
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	int *Vi;
 	int *Bj;
@@ -1257,7 +1257,7 @@ void encoded_combinatorial_object::latex_canonical_form(
 
 void encoded_combinatorial_object::apply_canonical_labeling(
 		int *&Inc2,
-		other::l1_interfaces::nauty_output *NO)
+		miscellaneous::l1_interfaces::nauty_output *NO)
 {
 	int i, j, i0, j0;
 
@@ -1279,7 +1279,7 @@ void encoded_combinatorial_object::apply_canonical_labeling(
 void encoded_combinatorial_object::apply_canonical_labeling_and_get_flags(
 		int *&Inc2,
 		int *&Flags, int &nb_flags_counted,
-		other::l1_interfaces::nauty_output *NO)
+		miscellaneous::l1_interfaces::nauty_output *NO)
 {
 	int i, j;
 
@@ -1303,8 +1303,8 @@ void encoded_combinatorial_object::apply_canonical_labeling_and_get_flags(
 
 void encoded_combinatorial_object::latex_canonical_form_with_labels(
 		std::ostream &ost,
-		other::graphics::draw_incidence_structure_description *Draw_options,
-		other::l1_interfaces::nauty_output *NO,
+		miscellaneous::graphics::draw_incidence_structure_description *Draw_options,
+		miscellaneous::l1_interfaces::nauty_output *NO,
 		std::string *row_labels,
 		std::string *col_labels,
 		int verbose_level)
@@ -1318,7 +1318,7 @@ void encoded_combinatorial_object::latex_canonical_form_with_labels(
 	ost << "\\subsubsection*{encoded\\_combinatorial\\_object::latex\\_canonical\\_form\\_with\\_labels}" << endl;
 
 
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	int *Vi;
 	int *Bj;

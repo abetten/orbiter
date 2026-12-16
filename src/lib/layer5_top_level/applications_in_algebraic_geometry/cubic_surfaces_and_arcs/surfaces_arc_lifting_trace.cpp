@@ -489,7 +489,7 @@ void surfaces_arc_lifting_trace::compute_beta1(
 	}
 	int i;
 
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	long int P6_orbit_rep[6];
 	int idx;
 

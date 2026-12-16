@@ -46,7 +46,7 @@ void orbiter_execute_command_line(
 	}
 
 	std::string *Argv;
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 	int i;
 
 	//cout << "before ST.convert_arguments_and_add_sentinel, argc=" << argc << endl;
@@ -160,7 +160,7 @@ void orbiter_handle_everything(
 	else {
 		if (The_Orbiter_top_level_session->Orbiter_session->f_seed &&
 				!The_Orbiter_top_level_session->Orbiter_session->f_parse_commands_only) {
-			other::orbiter_kernel_system::os_interface Os;
+			miscellaneous::orbiter_kernel_system::os_interface Os;
 
 			if (f_v) {
 				cout << "seeding random number generator with "
@@ -170,7 +170,7 @@ void orbiter_handle_everything(
 			Os.random_integer(1000);
 		}
 		if (The_Orbiter_top_level_session->Orbiter_session->f_memory_debug) {
-			other::orbiter_kernel_system::Orbiter->f_memory_debug = true;
+			miscellaneous::orbiter_kernel_system::Orbiter->f_memory_debug = true;
 		}
 
 		// main dispatch:

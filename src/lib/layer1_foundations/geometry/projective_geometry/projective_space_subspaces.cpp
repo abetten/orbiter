@@ -835,7 +835,7 @@ void projective_space_subspaces::incidence_m_ii(
 
 void projective_space_subspaces::make_incidence_structure_and_partition(
 	other_geometry::incidence_structure *&Inc,
-	other::data_structures::partitionstack *&Stack,
+	miscellaneous::data_structures::partitionstack *&Stack,
 	int verbose_level)
 // points vs lines
 {
@@ -889,7 +889,7 @@ void projective_space_subspaces::make_incidence_structure_and_partition(
 	FREE_int(M);
 
 
-	Stack = NEW_OBJECT(other::data_structures::partitionstack);
+	Stack = NEW_OBJECT(miscellaneous::data_structures::partitionstack);
 	Stack->allocate(N_points + N_lines, 0 /* verbose_level */);
 	Stack->subset_contiguous(N_points, N_lines);
 	Stack->split_cell(0 /* verbose_level */);
@@ -1139,7 +1139,7 @@ void projective_space_subspaces::points_covered_by_plane(
 void projective_space_subspaces::incidence_and_stack_for_type_ij(
 	int row_type, int col_type,
 	other_geometry::incidence_structure *&Inc,
-	other::data_structures::partitionstack *&Stack,
+	miscellaneous::data_structures::partitionstack *&Stack,
 	int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -1168,7 +1168,7 @@ void projective_space_subspaces::incidence_and_stack_for_type_ij(
 	FREE_int(Incma);
 
 
-	Stack = NEW_OBJECT(other::data_structures::partitionstack);
+	Stack = NEW_OBJECT(miscellaneous::data_structures::partitionstack);
 	Stack->allocate(nb_rows + nb_cols, 0 /* verbose_level */);
 	Stack->subset_contiguous(nb_rows, nb_cols);
 	Stack->split_cell(0 /* verbose_level */);
@@ -1568,7 +1568,7 @@ void projective_space_subspaces::line_intersection_type_through_hyperplane(
 	int nb_pts_in_hyperplane;
 	int idx;
 	other_geometry::geometry_global Gg;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "projective_space_subspaces::line_intersection_type_through_hyperplane "
@@ -2065,7 +2065,7 @@ void projective_space_subspaces::export_lines_to_csv(
 	int nb_cols = 2;
 	string *Table;
 
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 
 	int i;
@@ -2094,7 +2094,7 @@ void projective_space_subspaces::export_lines_to_csv(
 
 
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	string output_fname_csv;
 
@@ -2141,7 +2141,7 @@ void projective_space_subspaces::export_incidence_matrix_to_csv(
 
 	int i, j, k;
 	int *T;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	T = NEW_int(N_points * N_lines);
 	for (i = 0; i < N_points; i++) {
@@ -2192,7 +2192,7 @@ void projective_space_subspaces::export_restricted_incidence_matrix_to_csv(
 
 	int i, j, k, ii, jj;
 	int *T;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	T = NEW_int(nb_rows * nb_cols);
 	for (i = 0; i < nb_rows; i++) {
@@ -2235,10 +2235,10 @@ void projective_space_subspaces::make_fname_incidence_matrix_csv(
 
 
 void projective_space_subspaces::compute_decomposition(
-		other::data_structures::partitionstack *S1,
-		other::data_structures::partitionstack *S2,
+		miscellaneous::data_structures::partitionstack *S1,
+		miscellaneous::data_structures::partitionstack *S2,
 		other_geometry::incidence_structure *&Inc,
-		other::data_structures::partitionstack *&Stack,
+		miscellaneous::data_structures::partitionstack *&Stack,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -2293,10 +2293,10 @@ void projective_space_subspaces::compute_decomposition(
 }
 
 void projective_space_subspaces::compute_decomposition_based_on_tally(
-		other::data_structures::tally *T1,
-		other::data_structures::tally *T2,
+		miscellaneous::data_structures::tally *T1,
+		miscellaneous::data_structures::tally *T2,
 		other_geometry::incidence_structure *&Inc,
-		other::data_structures::partitionstack *&Stack,
+		miscellaneous::data_structures::partitionstack *&Stack,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -2574,7 +2574,7 @@ void projective_space_subspaces::plane_intersection(
 	int *Coords;
 	int base_cols[3];
 	int coefficients[3];
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "projective_space_subspaces::plane_intersection" << endl;
@@ -2647,7 +2647,7 @@ void projective_space_subspaces::line_intersection(
 	int *Basis;
 	int *Basis_save;
 	int *Coords;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "projective_space_subspaces::line_intersection" << endl;

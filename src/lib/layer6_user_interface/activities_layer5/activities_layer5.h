@@ -230,7 +230,7 @@ public:
 			int verbose_level);
 	void perform_activity(
 			int &nb_output,
-			other::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
+			miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
 			int verbose_level);
 
 };
@@ -693,7 +693,7 @@ public:
 	layer5_applications::apps_combinatorics::combinatorial_object_stream *Combo;
 
 	int nb_output;
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Output;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Output;
 
 
 	combinatorial_object_activity();
@@ -707,13 +707,13 @@ public:
 			layer5_applications::apps_combinatorics::combinatorial_object_stream *Combo,
 			int verbose_level);
 	void perform_activity(
-			other::orbiter_kernel_system::activity_output *&AO,
+			miscellaneous::orbiter_kernel_system::activity_output *&AO,
 			int verbose_level);
 	void perform_activity_geometric_object(
-			other::orbiter_kernel_system::activity_output *&AO,
+			miscellaneous::orbiter_kernel_system::activity_output *&AO,
 			int verbose_level);
 	void perform_activity_combo(
-			other::orbiter_kernel_system::activity_output *&AO,
+			miscellaneous::orbiter_kernel_system::activity_output *&AO,
 			int verbose_level);
 
 };
@@ -766,7 +766,7 @@ public:
 	int nb_objects;
 
 	int nb_output;
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Output;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Output;
 
 
 	combo_activity();
@@ -777,7 +777,7 @@ public:
 			int nb_objects,
 			int verbose_level);
 	void perform_activity(
-			other::orbiter_kernel_system::activity_output *&AO,
+			miscellaneous::orbiter_kernel_system::activity_output *&AO,
 			int verbose_level);
 
 };
@@ -870,12 +870,12 @@ public:
 				*Cubic_surface_activity_description,
 				layer5_applications::applications_in_algebraic_geometry::cubic_surfaces_in_general::surface_create *SC, int verbose_level);
 	void perform_activity(
-			other::orbiter_kernel_system::activity_output *&AO,
+			miscellaneous::orbiter_kernel_system::activity_output *&AO,
 			int verbose_level);
 	void recognize_Fabcd(
 			std::string &classification_of_arcs_label,
 			int &a, int &b, int &c, int &d,
-			other::orbiter_kernel_system::activity_output *&AO,
+			miscellaneous::orbiter_kernel_system::activity_output *&AO,
 			int verbose_level);
 
 };
@@ -1045,7 +1045,7 @@ public:
 
 	int f_draw_options;
 	std::string draw_options_label;
-	//other::graphics::layered_graph_draw_options *draw_options;
+	//miscellaneous::graphics::layered_graph_draw_options *draw_options;
 
 	int f_recognize_graphs_from_adjacency_matrix_csv;
 	std::string recognize_graphs_from_adjacency_matrix_csv_fname;
@@ -1679,7 +1679,7 @@ public:
 
 
 	int nb_output;
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Output;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Output;
 
 
 	group_theoretic_activity();
@@ -1932,7 +1932,7 @@ public:
 			int verbose_level);
 	void perform_activity(
 			int &nb_output,
-			other::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
+			miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
 			int verbose_level);
 	void do_report(
 			std::string &options,
@@ -1946,7 +1946,7 @@ public:
 	void do_export_levels(
 			int orbit_idx, int verbose_level);
 	void do_draw_tree(
-			other::graphics::draw_options *Draw_options,
+			miscellaneous::graphics::draw_options *Draw_options,
 			int verbose_level);
 	void do_stabilizer(
 			int verbose_level);
@@ -1965,7 +1965,7 @@ public:
 	void do_poset_classification_activity(
 			std::string &activity_label,
 			int &nb_output,
-			other::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
+			miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
 			int verbose_level);
 
 };
@@ -2304,7 +2304,7 @@ public:
 			int verbose_level);
 	void perform_activity(
 			int &nb_output,
-			other::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
+			miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
 			int verbose_level);
 
 
@@ -2332,7 +2332,7 @@ public:
 
 
 	int nb_output;
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Output;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Output;
 
 
 	polynomial_ring_activity();
@@ -2637,7 +2637,7 @@ public:
 
 
 	int nb_output;
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Output;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Output;
 
 
 
@@ -2721,7 +2721,7 @@ public:
 				*Quartic_curve_activity_description,
 				layer5_applications::applications_in_algebraic_geometry::quartic_curves::quartic_curve_create *QC, int verbose_level);
 	void perform_activity(
-			other::orbiter_kernel_system::activity_output *&AO,
+			miscellaneous::orbiter_kernel_system::activity_output *&AO,
 			int verbose_level);
 
 };
@@ -3072,7 +3072,7 @@ public:
 
 
 	int f_nauty_control;
-	other::l1_interfaces::nauty_interface_control *Nauty_interface_control;
+	miscellaneous::l1_interfaces::nauty_interface_control *Nauty_interface_control;
 
 
 	int f_report;
@@ -3132,19 +3132,19 @@ public:
 			int f_has_output_fname_base,
 			std::string &output_fname_base,
 			int f_nauty_control,
-			other::l1_interfaces::nauty_interface_control *Nauty_interface_control,
+			miscellaneous::l1_interfaces::nauty_interface_control *Nauty_interface_control,
 			int verbose_level);
 	void do_test_isomorphism(
 			int f_has_output_fname_base,
 			std::string &output_fname_base,
 			int f_nauty_control,
-			other::l1_interfaces::nauty_interface_control *Nauty_interface_control,
+			miscellaneous::l1_interfaces::nauty_interface_control *Nauty_interface_control,
 			int verbose_level);
 	void do_compute_set_stabilizer(
 			int f_has_output_fname_base,
 			std::string &output_fname_base,
 			int f_nauty_control,
-			other::l1_interfaces::nauty_interface_control *Nauty_interface_control,
+			miscellaneous::l1_interfaces::nauty_interface_control *Nauty_interface_control,
 			int verbose_level);
 	void do_apply_transformation_to_self(
 			int f_inverse,
@@ -3222,10 +3222,10 @@ public:
 
 	std::vector<std::string> *with_labels;
 
-	other::data_structures::vector_builder **pVB; // [nb_objects]
+	miscellaneous::data_structures::vector_builder **pVB; // [nb_objects]
 
 	int nb_output;
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Output; // [nb_output]
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Output; // [nb_output]
 
 
 
@@ -3233,7 +3233,7 @@ public:
 	~vector_activity();
 	void init(
 			vector_activity_description *Descr,
-			other::data_structures::vector_builder **pVB,
+			miscellaneous::data_structures::vector_builder **pVB,
 			int nb_objects,
 			std::vector<std::string> &with_labels,
 			int verbose_level);
@@ -3339,7 +3339,7 @@ public:
 	data_structures_groups::vector_ge **vec; // [nb_objects]
 
 	int nb_output;
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Output; // [nb_output]
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Output; // [nb_output]
 
 	vector_ge_activity();
 	~vector_ge_activity();

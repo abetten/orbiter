@@ -89,7 +89,7 @@ long int action_on_set_partitions::compute_image(
 	int f_v = (verbose_level >= 1);
 	int i, b;
 	combinatorics::other_combinatorics::combinatorics_domain Combi;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "action_on_set_partitions::compute_image "

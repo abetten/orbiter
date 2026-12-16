@@ -226,7 +226,7 @@ void canonical_form_classifier::init_variety_object_with_action_directly(
 		canonical_form::variety_object_with_action **Input_Vo,
 		std::string &fname_base_out,
 		int f_nauty_control,
-		other::l1_interfaces::nauty_interface_control *Nauty_interface_control,
+		miscellaneous::l1_interfaces::nauty_interface_control *Nauty_interface_control,
 		int verbose_level)
 // Prepare the projective space and the ring,
 // Create the action_on_homogeneous_polynomials
@@ -505,7 +505,7 @@ void canonical_form_classifier::init_skip(
 			skip_vector, skip_sz,
 			0 /* verbose_level */);
 
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	Sorting.int_vec_heapsort(skip_vector, skip_sz);
 	if (f_v) {
@@ -524,7 +524,7 @@ void canonical_form_classifier::init_skip(
 int canonical_form_classifier::skip_this_one(
 		int counter)
 {
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	int idx;
 
 	if (f_has_skip) {

@@ -924,7 +924,7 @@ void gl_classes::identify2(
 				"k = " << k << " q = " << q << endl;
 	}
 
-	nb_irreds = other::orbiter_kernel_system::Orbiter->Int_vec->count_number_of_nonzero_entries(
+	nb_irreds = miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->count_number_of_nonzero_entries(
 			Mult, Table_of_polynomials->nb_irred);
 
 	// nb_irreds is the number of distinct irreducible factors
@@ -1219,7 +1219,7 @@ int gl_classes::identify_partition(
 {
 	int f_v = (verbose_level >= 1);
 	int i;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "gl_classes::identify_partition" << endl;
@@ -1332,9 +1332,9 @@ void gl_classes::choose_basis_for_rational_normal_form_block(
 				cout << "gl_classes::choose_basis_for_rational_normal_form_block f=" << f << " af=" << af << " e=" << e << endl;
 			}
 
-			other::data_structures::int_matrix *Forbidden_subspace;
+			miscellaneous::data_structures::int_matrix *Forbidden_subspace;
 		
-			Forbidden_subspace = NEW_OBJECT(other::data_structures::int_matrix);
+			Forbidden_subspace = NEW_OBJECT(miscellaneous::data_structures::int_matrix);
 
 			Forbidden_subspace->allocate(k, b - B0);
 
@@ -1351,9 +1351,9 @@ void gl_classes::choose_basis_for_rational_normal_form_block(
 						v, verbose_level - 1);
 			}
 			else {
-				other::data_structures::int_matrix *Dummy_subspace;
+				miscellaneous::data_structures::int_matrix *Dummy_subspace;
 					
-				Dummy_subspace = NEW_OBJECT(other::data_structures::int_matrix);
+				Dummy_subspace = NEW_OBJECT(miscellaneous::data_structures::int_matrix);
 
 				Dummy_subspace->allocate(k, 0);
 					
@@ -1627,7 +1627,7 @@ void gl_classes::centralizer_generators(
 				"k = " << k << " q = " << q << endl;
 	}
 
-	nb_irreds = other::orbiter_kernel_system::Orbiter->Int_vec->count_number_of_nonzero_entries(
+	nb_irreds = miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->count_number_of_nonzero_entries(
 			Mult, Table_of_polynomials->nb_irred);
 
 	Irreds = NEW_int(nb_irreds);
@@ -1894,9 +1894,9 @@ int gl_classes::choose_basis_for_rational_normal_form_coset(
 				cout << "gl_classes::choose_basis_for_rational_normal_form_coset f=" << f << " af=" << af << " e=" << e << endl;
 			}
 
-			other::data_structures::int_matrix *Forbidden_subspace;
+			miscellaneous::data_structures::int_matrix *Forbidden_subspace;
 		
-			Forbidden_subspace = NEW_OBJECT(other::data_structures::int_matrix);
+			Forbidden_subspace = NEW_OBJECT(miscellaneous::data_structures::int_matrix);
 
 			Forbidden_subspace->allocate(k, b - B0);
 
@@ -1923,9 +1923,9 @@ int gl_classes::choose_basis_for_rational_normal_form_coset(
 				}
 			}
 			else {
-				other::data_structures::int_matrix *Dummy_subspace;
+				miscellaneous::data_structures::int_matrix *Dummy_subspace;
 					
-				Dummy_subspace = NEW_OBJECT(other::data_structures::int_matrix);
+				Dummy_subspace = NEW_OBJECT(miscellaneous::data_structures::int_matrix);
 
 				Dummy_subspace->allocate(k, 0);
 					
@@ -2023,7 +2023,7 @@ int gl_classes::find_class_rep(
 {
 	int f_v = (verbose_level >= 1);
 	int m, i;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "gl_classes::find_class_rep" << endl;

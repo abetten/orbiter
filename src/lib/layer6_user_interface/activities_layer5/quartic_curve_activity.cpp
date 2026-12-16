@@ -52,7 +52,7 @@ void quartic_curve_activity::init(
 }
 
 void quartic_curve_activity::perform_activity(
-		other::orbiter_kernel_system::activity_output *&AO,
+		miscellaneous::orbiter_kernel_system::activity_output *&AO,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -306,7 +306,7 @@ void quartic_curve_activity::perform_activity(
 		if (f_v) {
 			cout << "cubic_surface_activity::recognize_Fabcd allocating activity_output" << endl;
 		}
-		AO = NEW_OBJECT(other::orbiter_kernel_system::activity_output);
+		AO = NEW_OBJECT(miscellaneous::orbiter_kernel_system::activity_output);
 
 
 		AO->fname_base = "quartic_curve";

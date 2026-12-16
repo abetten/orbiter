@@ -252,7 +252,7 @@ void gen_geo::generate_geometries_and_process(
 			cout << "gen_geo::generate_geometries_and_process after it->write_inc_file" << endl;
 		}
 
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		cout << "gen_geo::generate_geometries_and_process "
 				"Written file " << fname << " of size " << Fio.file_size(fname) << endl;
@@ -266,7 +266,7 @@ void gen_geo::generate_geometries_and_process(
 		fname = inc_file_name + ".sage";
 		it->write_sage_file(fname, verbose_level);
 
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		cout << "gen_geo::generate_geometries_and_process "
 				"Written file " << fname << " of size " << Fio.file_size(fname) << endl;
@@ -283,7 +283,7 @@ void gen_geo::generate_geometries_and_process(
 
 		fname = inc_file_name + "_canonical_forms.csv";
 
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		cout << "gen_geo::generate_geometries_and_process "
 				"Written file " << fname << " of size " << Fio.file_size(fname) << endl;
@@ -299,7 +299,7 @@ void gen_geo::generate_geometries_and_process(
 			fname = inc_file_name + ".blocks_long";
 			it->write_blocks_file_long(fname, verbose_level);
 
-			other::orbiter_kernel_system::file_io Fio;
+			miscellaneous::orbiter_kernel_system::file_io Fio;
 
 			cout << "gen_geo::generate_geometries_and_process "
 					"Written file " << fname << " of size " << Fio.file_size(fname) << endl;
@@ -318,7 +318,7 @@ void gen_geo::generate_geometries_and_process(
 				fname = inc_file_name + ".blocks";
 				it->write_blocks_file(fname, verbose_level);
 
-				other::orbiter_kernel_system::file_io Fio;
+				miscellaneous::orbiter_kernel_system::file_io Fio;
 
 				cout << "gen_geo::generate_geometries_and_process "
 						"Written file " << fname << " of size " << Fio.file_size(fname) << endl;

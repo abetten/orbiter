@@ -805,7 +805,7 @@ int translation_plane_via_andre_model::check_subplane(
 					"check_subplane h != len2" << endl;
 			exit(1);
 		}
-		other::data_structures::tally C;
+		miscellaneous::data_structures::tally C;
 
 		C.init(L, len2, false, 0);
 
@@ -914,7 +914,7 @@ void translation_plane_via_andre_model::create_latex_report(
 
 		{
 			ofstream ost(fname);
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			L.head(ost,
 					false /* f_book*/,
@@ -942,7 +942,7 @@ void translation_plane_via_andre_model::create_latex_report(
 			L.foot(ost);
 
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		cout << "written file " << fname << " of size "
 				<< Fio.file_size(fname) << endl;
@@ -996,7 +996,7 @@ void translation_plane_via_andre_model::export_incma(
 		cout << "translation_plane_via_andre_model::export_incma" << endl;
 	}
 	string fname;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	fname = label_txt + "_incma.csv";
 	Fio.Csv_file_support->int_matrix_write_csv(

@@ -157,7 +157,7 @@ void orbits_global::compute_orbit_of_set(
 		cout << "orbits_global::compute_orbit_of_set "
 				"Writing orbit to file " << fname_csv << endl;
 	}
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	std::string *sTable;
@@ -1398,7 +1398,7 @@ void orbits_global::linear_codes_with_bounded_minimum_distance(
 	}
 
 	int t0;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 	int depth;
 
 	t0 = Os.os_ticks();
@@ -1775,7 +1775,7 @@ void orbits_global::conjugacy_class_of(
 
 	orbits_schreier::orbit_of_sets Orb;
 	long int set[1];
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	set[0] = b.as_lint();
 

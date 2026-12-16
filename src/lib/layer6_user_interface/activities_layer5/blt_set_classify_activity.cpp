@@ -58,7 +58,7 @@ void blt_set_classify_activity::init(
 
 void blt_set_classify_activity::perform_activity(
 		int &nb_output,
-		other::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
+		miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);

@@ -466,7 +466,7 @@ public:
 
 	finite_field_properties *Finite_field_properties;
 
-	other::orbiter_kernel_system::action_pointer_stats *Action_pointer_stats;
+	miscellaneous::orbiter_kernel_system::action_pointer_stats *Action_pointer_stats;
 
 	finite_field();
 	~finite_field();

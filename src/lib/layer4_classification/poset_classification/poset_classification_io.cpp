@@ -233,7 +233,7 @@ void poset_classification::print_level_info(
 		int prev_level, int prev)
 {
 	int t1, dt;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	t1 = Os.os_ticks();
 	//cout << "poset_classification::print_level_info t0=" << t0 << endl;
@@ -347,8 +347,8 @@ void poset_classification::read_data_file(
 	int f_v = (verbose_level >= 1);
 	long int size;
 	int nb_group_elements;
-	other::orbiter_kernel_system::memory_object *m;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::memory_object *m;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	if (f_v) {
@@ -373,7 +373,7 @@ void poset_classification::read_data_file(
 				"before m->alloc" << endl;
 	}
 
-	m = NEW_OBJECT(other::orbiter_kernel_system::memory_object);
+	m = NEW_OBJECT(miscellaneous::orbiter_kernel_system::memory_object);
 	m->alloc(size, 0);
 
 	if (f_v) {
@@ -424,13 +424,13 @@ void poset_classification::write_data_file(
 		int depth_completed,
 		std::string &fname_base, int verbose_level)
 {
-	other::orbiter_kernel_system::memory_object *m;
+	miscellaneous::orbiter_kernel_system::memory_object *m;
 	int f_v = (verbose_level >= 1);
 	string fname;
 	int nb_group_elements;
 	long int size0;
 	int verbose_level1;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	prepare_fname_data_file(fname, fname_base, depth_completed);
 
@@ -456,7 +456,7 @@ void poset_classification::write_data_file(
 		verbose_level1 = 2;
 	}
 
-	m = NEW_OBJECT(other::orbiter_kernel_system::memory_object);
+	m = NEW_OBJECT(miscellaneous::orbiter_kernel_system::memory_object);
 	//m->alloc(10, 0);
 	m->alloc(size0, 0);
 	m->used_length = 0;
@@ -513,7 +513,7 @@ void poset_classification::write_file(
 		std::ofstream &fp,
 		int depth_completed, int verbose_level)
 {
-	other::orbiter_kernel_system::memory_object *m;
+	miscellaneous::orbiter_kernel_system::memory_object *m;
 	int f_v = (verbose_level >= 1);
 	long int size0;
 	int nb_group_elements = 0;
@@ -536,7 +536,7 @@ void poset_classification::write_file(
 		cout << "the size is very big (> 1 GB)" << endl;
 	}
 
-	m = NEW_OBJECT(other::orbiter_kernel_system::memory_object);
+	m = NEW_OBJECT(miscellaneous::orbiter_kernel_system::memory_object);
 	m->alloc(10, 0);
 	//m->alloc(size0, 0);
 	m->used_length = 0;
@@ -595,7 +595,7 @@ void poset_classification::read_file(
 		std::ifstream &fp,
 		int &depth_completed, int verbose_level)
 {
-	other::orbiter_kernel_system::memory_object *m;
+	miscellaneous::orbiter_kernel_system::memory_object *m;
 	int f_v = (verbose_level >= 1);
 	long int size;
 	int nb_group_elements;
@@ -613,7 +613,7 @@ void poset_classification::read_file(
 				"size = " << size << endl;
 	}
 
-	m = NEW_OBJECT(other::orbiter_kernel_system::memory_object);
+	m = NEW_OBJECT(miscellaneous::orbiter_kernel_system::memory_object);
 
 	m->alloc(size, 0);
 	m->used_length = 0;
@@ -852,7 +852,7 @@ void poset_classification::housekeeping(
 					"before write_treefile_and_draw_tree" << endl;
 		}
 
-		other::graphics::draw_options *Draw_options;
+		miscellaneous::graphics::draw_options *Draw_options;
 
 		if (!Control->f_draw_options) {
 			cout << "poset_classification::housekeeping_no_data_file "
@@ -977,7 +977,7 @@ void poset_classification::housekeeping_no_data_file(
 
 	if (Control->f_T || (Control->f_t && i == sz)) {
 
-		other::graphics::draw_options *Draw_options;
+		miscellaneous::graphics::draw_options *Draw_options;
 
 		if (!Control->f_draw_options) {
 			cout << "poset_classification::housekeeping_no_data_file "
@@ -1024,7 +1024,7 @@ int poset_classification::test_sv_level_file_binary(
 		int level, std::string &fname_base)
 {
 	string fname;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	
 	create_fname_sv_level_file_binary(fname, fname_base, level);
 	if (Fio.file_size(fname) >= 1) {
@@ -1043,7 +1043,7 @@ void poset_classification::read_sv_level_file_binary(
 {
 	int f_v = (verbose_level >= 1);
 	string fname;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	
 	create_fname_sv_level_file_binary(fname, fname_base, level);
 	
@@ -1072,7 +1072,7 @@ void poset_classification::write_sv_level_file_binary(
 {
 	int f_v = (verbose_level >= 1);
 	string fname;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	create_fname_sv_level_file_binary(fname, fname_base, level);
 	
@@ -1105,7 +1105,7 @@ void poset_classification::read_level_file_binary(
 	int f_v = (verbose_level >= 1);
 	string fname;
 	int nb_group_elements;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	
 	fname = fname_base + "_lvl_" + std::to_string(level) + ".data";
 	
@@ -1138,7 +1138,7 @@ void poset_classification::write_level_file_binary(
 	int f_v = (verbose_level >= 1);
 	string fname;
 	int nb_group_elements;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	fname = fname_base + "_lvl_" + std::to_string(level) + ".data";
 	
@@ -1257,7 +1257,7 @@ void poset_classification::wedge_product_export_magma(
 		int level, int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	if (f_v) {
@@ -1487,7 +1487,7 @@ void poset_classification::export_something(
 		cout << "poset_classification::export_something" << endl;
 	}
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 
 	if (f_v) {
@@ -1502,7 +1502,7 @@ void poset_classification::export_something(
 				"after export_something_worker" << endl;
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "poset_classification::export_something "
@@ -1532,8 +1532,8 @@ void poset_classification::export_something_worker(
 		cout << "poset_classification::export_something_worker" << endl;
 	}
 
-	other::data_structures::string_tools ST;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::data_structures::string_tools ST;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	if (ST.stringcmp(what, "orbit_reps") == 0) {
@@ -1569,7 +1569,7 @@ void poset_classification::export_something_worker(
 
 		fname = problem_label_with_path + "_set_orbits" + "_level_" + std::to_string(data1) + ".csv";
 
-		other::data_structures::set_of_sets *SoS;
+		miscellaneous::data_structures::set_of_sets *SoS;
 
 		Poo->get_set_orbits_at_level(
 				data1, SoS,

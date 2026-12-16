@@ -77,7 +77,7 @@ double polynomial_double::root_finder(
 	double l, r, m;
 	double vl, vr, vm;
 	double eps = 0.0000001;
-	other::orbiter_kernel_system::numerics N;
+	miscellaneous::orbiter_kernel_system::numerics N;
 
 	if (ABS(coeff[degree]) < eps) {
 		cout << "polynomial_double::root_finder error, ABS(coeff[degree]) < eps" << endl;

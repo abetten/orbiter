@@ -199,13 +199,13 @@ void substructure_classifier::set_stabilizer_in_any_space(
 
 	for (cnt = 0; cnt < nb; cnt++) {
 
-		other::data_structures::string_tools ST;
+		miscellaneous::data_structures::string_tools ST;
 
 		string fname;
 
 		fname = ST.printf_d(fname_mask, cnt);
 
-		other::data_structures::spreadsheet S;
+		miscellaneous::data_structures::spreadsheet S;
 
 		S.read_spreadsheet(fname, 0 /*verbose_level*/);
 
@@ -230,13 +230,13 @@ void substructure_classifier::set_stabilizer_in_any_space(
 
 	for (cnt = 0; cnt < nb; cnt++) {
 
-		other::data_structures::string_tools ST;
+		miscellaneous::data_structures::string_tools ST;
 
 		string fname;
 
 		fname = ST.printf_d(fname_mask, cnt);
 
-		other::data_structures::spreadsheet S;
+		miscellaneous::data_structures::spreadsheet S;
 
 		S.read_spreadsheet(fname, verbose_level);
 
@@ -269,7 +269,7 @@ void substructure_classifier::set_stabilizer_in_any_space(
 			j = col_idx;
 			pts_txt = S.get_entry_ij(row + 1, j);
 
-			other::data_structures::string_tools ST;
+			miscellaneous::data_structures::string_tools ST;
 
 			ST.remove_specific_character(pts_txt, '\"');
 

@@ -29,7 +29,7 @@ void poset_classification::compute_orbits_on_subsets(
 	int schreier_depth = target_depth;
 	int f_use_invariant_subset_if_available = true;
 	int f_debug = false;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 	int t0 = Os.os_ticks();
 
 
@@ -135,7 +135,7 @@ int poset_classification::poset_classification_main(
 	int target_depth;
 	//int f_write_files;
 	//int f_embedded = true;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	if (f_v) {
 		cout << "poset_classification::poset_classification_main" << endl;
@@ -235,7 +235,7 @@ int poset_classification::compute_orbits(
 	int f_create_schreier_vector = true;
 	int f_debug = false;
 	int f_write_files;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 
 	if (f_v) {

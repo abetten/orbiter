@@ -333,7 +333,7 @@ void polarity_extension::init(
 		cout << endl;
 	}
 
-	Page_storage = NEW_OBJECT(other::data_structures::page_storage);
+	Page_storage = NEW_OBJECT(miscellaneous::data_structures::page_storage);
 	if (f_v) {
 		cout << "polarity_extension::init "
 				"before Page_storage->init" << endl;
@@ -1156,7 +1156,7 @@ void polarity_extension::put_digit(
 	int h0 = 0;
 	int h, h1, a;
 	int nb_bits = 0;
-	other::data_structures::data_structures_global D;
+	miscellaneous::data_structures::data_structures_global D;
 
 	if (f == 0) {
 		nb_bits = bits_per_digit;
@@ -1186,7 +1186,7 @@ int polarity_extension::get_digit(
 	int h0 = 0;
 	int h, h1, a, d;
 	int nb_bits = 0;
-	other::data_structures::data_structures_global D;
+	miscellaneous::data_structures::data_structures_global D;
 
 	if (f == 0) {
 		nb_bits = bits_per_digit;

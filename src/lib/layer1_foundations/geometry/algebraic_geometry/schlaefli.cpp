@@ -1150,7 +1150,7 @@ int schlaefli::identify_Eckardt_point(
 {
 	int f_v = (verbose_level >= 1);
 	int lines[3];
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	combinatorics::other_combinatorics::combinatorics_domain Combi;
 	int idx;
 
@@ -1210,7 +1210,7 @@ void schlaefli::write_lines_vs_line(
 		cout << "schlaefli::write_lines_vs_line" << endl;
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	string fname;
 
 	fname = prefix + "_lines_vs_lines_incma.csv";

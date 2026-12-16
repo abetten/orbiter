@@ -32,7 +32,7 @@ canonical_form_global::~canonical_form_global()
 void canonical_form_global::compute_stabilizer_of_quartic_curve(
 		applications_in_algebraic_geometry::quartic_curves::quartic_curve_from_surface
 			*Quartic_curve_from_surface,
-			other::l1_interfaces::nauty_interface_control *Nauty_control,
+			miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 			automorphism_group_of_variety *&Aut_of_variety,
 			int verbose_level)
 {

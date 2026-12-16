@@ -179,8 +179,8 @@ void substructure_lifting_data::read_solution_first_and_len(
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::data_structures::sorting Sorting;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::data_structures::sorting Sorting;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "substructure_lifting_data::read_solution_first_and_len "
@@ -341,7 +341,7 @@ void substructure_lifting_data::list_solutions_by_starter(
 	int i, j, idx, id, f, l, fst, len, pos, u;
 	long int data[1000];
 	long int data2[1000];
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "substructure_lifting_data::list_solutions_by_starter" << endl;
@@ -402,7 +402,7 @@ void substructure_lifting_data::list_solutions_by_orbit(
 	int i, j, idx, id, f, l;
 	long int data[1000];
 	long int data2[1000];
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "substructure_lifting_data::list_solutions_by_orbit" << endl;
@@ -614,7 +614,7 @@ void substructure_lifting_data::orbits_of_stabilizer(
 					<< " / " << Iso->Sub->nb_starter << " finished, we found "
 					<< nb_flag_orbits - nb_orbits_prev << " orbits : ";
 			if (nb_flag_orbits - nb_orbits_prev) {
-				other::data_structures::tally C;
+				miscellaneous::data_structures::tally C;
 
 				C.init(flag_orbit_solution_len + nb_orbits_prev,
 						nb_flag_orbits - nb_orbits_prev, false, 0);
@@ -669,7 +669,7 @@ void substructure_lifting_data::orbits_of_stabilizer(
 		cout << "substructure_lifting_data::orbits_of_stabilizer "
 				"We found " << nb_flag_orbits
 				<< " orbits : ";
-		other::data_structures::tally C;
+		miscellaneous::data_structures::tally C;
 
 		C.init(flag_orbit_solution_len, nb_flag_orbits, false, 0);
 		C.print_bare(true /* f_backwards */);
@@ -762,7 +762,7 @@ void substructure_lifting_data::orbits_of_stabilizer_case(
 	groups::schreier *Schreier;
 	long int *sets;
 	int h, p, prev, b, hdl;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	sets = NEW_lint(l * Iso->size);
 	S = NEW_OBJECT(groups::sims);
@@ -1108,7 +1108,7 @@ void substructure_lifting_data::test_identify_solution(
 	int i, k;
 	int *transporter;
 	combinatorics::other_combinatorics::combinatorics_domain Combi;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	if (f_v) {
 		cout << "substructure_lifting_data::test_identify_solution" << endl;
@@ -1392,7 +1392,7 @@ void substructure_lifting_data::count_solutions_in_list_of_files(
 	int f_v = (verbose_level >= 1);
 	int i;
 	//int total_days, total_hours, total_minutes;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "substructure_lifting_data::count_solutions_in_list_of_files" << endl;
@@ -1527,7 +1527,7 @@ void substructure_lifting_data::add_solutions_to_database(
 	//int f_vvv = (verbose_level >= 3);
 	int u, v;
 	long int *data;
-	other::data_structures::data_structures_global Data;
+	miscellaneous::data_structures::data_structures_global Data;
 
 	if (f_v) {
 		cout << "substructure_lifting_data::add_solutions_to_database "
@@ -1586,7 +1586,7 @@ void substructure_lifting_data::init_solutions(
 	int f_v = (verbose_level >= 1);
 	//int f_vv = (verbose_level >= 2);
 	int i;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "substructure_lifting_data::init_solutions "
@@ -1659,7 +1659,7 @@ void substructure_lifting_data::init_solutions(
 				"sorting hash_vs_id_hash" << endl;
 	}
 	{
-		other::data_structures::tally_lint C;
+		miscellaneous::data_structures::tally_lint C;
 
 		C.init(hash_vs_id_hash, N, true, 0);
 		cout << "substructure_lifting_data::init_solutions "
@@ -1955,8 +1955,8 @@ void substructure_lifting_data::read_solutions_from_clique_finder(
 	//int *data;
 	int print_mod = 1000;
 	int nb_solutions_total;
-	other::data_structures::sorting Sorting;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::data_structures::sorting Sorting;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	if (f_v) {
@@ -1995,7 +1995,7 @@ void substructure_lifting_data::read_solutions_from_clique_finder(
 		//int nb_solutions_total;
 		//string fname_summary;
 		//char extension[1000];
-		other::data_structures::string_tools ST;
+		miscellaneous::data_structures::string_tools ST;
 
 #if 0
 		fname_summary = fname[i];
@@ -2101,7 +2101,7 @@ void substructure_lifting_data::read_solutions_from_clique_finder(
 				"sorting hash_vs_id_hash" << endl;
 	}
 	{
-		other::data_structures::tally_lint C;
+		miscellaneous::data_structures::tally_lint C;
 
 		C.init(hash_vs_id_hash, N, true, 0);
 		cout << "substructure_lifting_data::read_solutions_from_clique_finder "
@@ -2152,10 +2152,10 @@ void substructure_lifting_data::build_up_database(
 	int print_mod = 1000;
 	uint_4 datref;
 	int nb_fail = 0;
-	other::data_structures::sorting Sorting;
-	other::orbiter_kernel_system::file_io Fio;
-	other::data_structures::data_structures_global Data;
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::sorting Sorting;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
+	miscellaneous::data_structures::data_structures_global Data;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (f_v) {
 		cout << "substructure_lifting_data::build_up_database "
@@ -2295,7 +2295,7 @@ void substructure_lifting_data::build_up_database(
 				"sorting hash_vs_id_hash" << endl;
 	}
 	{
-		other::data_structures::tally_lint C;
+		miscellaneous::data_structures::tally_lint C;
 
 		C.init(hash_vs_id_hash, N, true, 0);
 		cout << "substructure_lifting_data::build_up_database "
@@ -2324,7 +2324,7 @@ void substructure_lifting_data::get_statistics(
 	int nb_points, dt[5], dt_total;
 	int f_v = (verbose_level >= 1);
 	string fname_summary;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "substructure_lifting_data::get_statistics: reading "
@@ -2392,7 +2392,7 @@ void substructure_lifting_data::get_statistics(
 
 void substructure_lifting_data::write_statistics()
 {
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	{
 		ofstream f(fname_statistics);
@@ -2487,7 +2487,7 @@ void substructure_lifting_data::write_starter_nb_orbits(
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	if (f_v) {
@@ -2517,7 +2517,7 @@ void substructure_lifting_data::read_starter_nb_orbits(
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	if (f_v) {
@@ -2571,14 +2571,14 @@ void substructure_lifting_data::write_hash_and_datref_file(
 // containing id_to_hash[] and id_to_datref[]
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "substructure_lifting_data::write_hash_and_datref_file" << endl;
 	}
 	{
 		//ofstream f(fname_hash_and_datref);
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 		long int *T;
 		int i;
 
@@ -2592,7 +2592,7 @@ void substructure_lifting_data::write_hash_and_datref_file(
 				fname_hash_and_datref, T, N, 2);
 
 
-		other::data_structures::tally_lint TA;
+		miscellaneous::data_structures::tally_lint TA;
 
 		TA.init(id_to_hash, N, true, 0);
 		cout << "substructure_lifting_data::write_hash_and_datref_file "
@@ -2629,7 +2629,7 @@ void substructure_lifting_data::read_hash_and_datref_file(
 {
 	int f_v = (verbose_level >= 1);
 	int f_vv = (verbose_level >= 5);
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "substructure_lifting_data::read_hash_and_datref_file" << endl;
@@ -2637,7 +2637,7 @@ void substructure_lifting_data::read_hash_and_datref_file(
 
 	{
 		//ifstream f(fname_hash_and_datref);
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 		long int *T;
 		int m, n;
 
@@ -2728,7 +2728,7 @@ void substructure_lifting_data::write_orbit_data(
 // Writes the file 'fname_staborbits'
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "substructure_lifting_data::write_orbit_data" << endl;
@@ -2833,7 +2833,7 @@ void substructure_lifting_data::read_orbit_data(
 
 
 	{
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 		long int *T;
 		int m, n;
 
@@ -2865,7 +2865,7 @@ void substructure_lifting_data::read_orbit_data(
 
 
 	{
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 		long int *T;
 		int m, n;
 
@@ -2962,8 +2962,8 @@ void substructure_lifting_data::test_hash(
 	long int data[1000];
 	int id, case_nb, f, l, i;
 	long int *H;
-	other::data_structures::sorting Sorting;
-	other::data_structures::data_structures_global Data;
+	miscellaneous::data_structures::sorting Sorting;
+	miscellaneous::data_structures::data_structures_global Data;
 
 
 	if (f_v) {
@@ -2986,7 +2986,7 @@ void substructure_lifting_data::test_hash(
 			H[i] = Data.lint_vec_hash(data, Iso->size);
 		}
 		{
-			other::data_structures::tally_lint C;
+			miscellaneous::data_structures::tally_lint C;
 			C.init(H, l, true, 0);
 			C.print(false /*f_backwards*/);
 		}

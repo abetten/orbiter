@@ -155,14 +155,14 @@ void create_BCH_code::do_report(
 	//int i;
 	string label;
 	coding_theory_domain Codes;
-	other::l1_interfaces::latex_interface Li;
+	miscellaneous::l1_interfaces::latex_interface Li;
 
 	if (f_v) {
 		cout << "create_BCH_code::do_report" << endl;
 	}
 
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	{
 
 		string fname;
@@ -182,7 +182,7 @@ void create_BCH_code::do_report(
 			algebra::number_theory::number_theory_domain NT;
 
 
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			L.head(ost,
 					false /* f_book*/,
@@ -219,7 +219,7 @@ void create_BCH_code::report(
 	int i;
 	string label;
 	coding_theory_domain Codes;
-	other::l1_interfaces::latex_interface Li;
+	miscellaneous::l1_interfaces::latex_interface Li;
 
 	if (f_v) {
 		cout << "create_BCH_code::report" << endl;
@@ -279,7 +279,7 @@ void create_BCH_code::report(
 		ost << "The generator matrix as a makefile variable is:" << endl;
 		ost << "\\begin{verbatim}" << endl;
 		ost << "CODE_BCH_F" << F->q << "_N" << n << "_K" << k << "_D" << d << "_GENMA";
-		other::orbiter_kernel_system::Orbiter->Int_vec->matrix_print_makefile_style_ost(ost, Genma, k, n);
+		miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->matrix_print_makefile_style_ost(ost, Genma, k, n);
 		ost << "\\end{verbatim}" << endl;
 	}
 	else {

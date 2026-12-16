@@ -244,8 +244,8 @@ void packing_was_fixpoints::compute_cliques_on_fixpoint_graph(
 {
 	int f_v = (verbose_level >= 1);
 	string my_prefix;
-	other::orbiter_kernel_system::file_io Fio;
-	other::data_structures::string_tools ST;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (f_v) {
 		cout << "packing_was_fixpoints::compute_cliques_on_fixpoint_graph "
@@ -324,7 +324,7 @@ void packing_was_fixpoints::compute_cliques_on_fixpoint_graph(
 	}
 
 
-	other::data_structures::tally *T;
+	miscellaneous::data_structures::tally *T;
 	long int *Ago;
 
 
@@ -365,7 +365,7 @@ void packing_was_fixpoints::compute_cliques_on_fixpoint_graph(
 				Iso_type_invariant,
 				verbose_level);
 
-	other::data_structures::tally_vector_data C;
+	miscellaneous::data_structures::tally_vector_data C;
 
 
 	C.init(Iso_type_invariant, nb_cliques,
@@ -398,7 +398,7 @@ void packing_was_fixpoints::compute_cliques_on_fixpoint_graph_from_scratch(
 // orbit representatives will be stored in Cliques[nb_cliques * clique_size]
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "packing_was_fixpoints::compute_cliques_on_fixpoint_graph_from_scratch "
@@ -605,7 +605,7 @@ void packing_was_fixpoints::print_packing(
 
 
 	for (i = 0; i < sz; i++) {
-		other::data_structures::tally T;
+		miscellaneous::data_structures::tally T;
 
 		T.init(Orbit_number + i * PW->P->spread_size, PW->P->spread_size, true, 0);
 		cout << i << " : ";
@@ -627,7 +627,7 @@ void packing_was_fixpoints::report(
 		cout << "packing_was_fixpoints::report" << endl;
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	{
 	string fname, title, author, extra_praeamble;
@@ -639,7 +639,7 @@ void packing_was_fixpoints::report(
 
 		{
 		ofstream fp(fname);
-		other::l1_interfaces::latex_interface Li;
+		miscellaneous::l1_interfaces::latex_interface Li;
 
 		//latex_head_easy(fp);
 		Li.head(fp,

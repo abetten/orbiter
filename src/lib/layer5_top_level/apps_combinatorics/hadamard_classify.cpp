@@ -72,7 +72,7 @@ void hadamard_classify::init(
 		}
 	}
 
-	Bitvec = NEW_OBJECT(other::data_structures::bitvector);
+	Bitvec = NEW_OBJECT(miscellaneous::data_structures::bitvector);
 	Bitvec->allocate(N2);
 	//bitvector_length = (N2 + 7) >> 3;
 
@@ -271,9 +271,9 @@ void hadamard_classify::init(
 
 		fname_base = "Hadamard_graph_" + std::to_string(n);
 
-		other::graphics::draw_options *Draw_options;
+		miscellaneous::graphics::draw_options *Draw_options;
 
-		Draw_options = NEW_OBJECT(other::graphics::draw_options);
+		Draw_options = NEW_OBJECT(miscellaneous::graphics::draw_options);
 
 		CG->draw(fname_base,
 				Draw_options,
@@ -291,7 +291,7 @@ void hadamard_classify::init(
 	}
 
 	interfaces::nauty_interface_for_graphs Nauty;
-	other::l1_interfaces::nauty_interface_control Nauty_control;
+	miscellaneous::l1_interfaces::nauty_interface_control Nauty_control;
 
 
 	A = Nauty.create_automorphism_group_of_graph_bitvec(

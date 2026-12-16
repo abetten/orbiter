@@ -125,7 +125,7 @@ void subgroup_lattice_layer::print(
 
 	}
 
-	other::data_structures::tally_lint T;
+	miscellaneous::data_structures::tally_lint T;
 
 	T.init(
 			Go,

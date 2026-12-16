@@ -29,7 +29,7 @@ graph_theory_domain::~graph_theory_domain()
 
 void graph_theory_domain::colored_graph_draw(
 		std::string &fname_graph,
-		other::graphics::draw_options *Draw_options,
+		miscellaneous::graphics::draw_options *Draw_options,
 		int f_labels,
 		int verbose_level)
 {
@@ -239,7 +239,7 @@ int graph_theory_domain::is_association_scheme(
 		exit(1);
 	}
 
-	other::data_structures::tally Cl;
+	miscellaneous::data_structures::tally Cl;
 
 	Cl.init(M1, N, false, 0);
 	nb_colors = Cl.nb_types + 1;
@@ -436,13 +436,13 @@ void graph_theory_domain::compute_decomposition_of_graph_wrt_partition(
 
 void graph_theory_domain::draw_bitmatrix(
 		std::string &fname_base,
-		other::graphics::draw_options *Draw_options,
+		miscellaneous::graphics::draw_options *Draw_options,
 		int f_dots,
 		int f_partition,
 		int nb_row_parts, int *row_part_first,
 		int nb_col_parts, int *col_part_first,
 		int f_row_grid, int f_col_grid,
-		int f_bitmatrix, other::data_structures::bitmatrix *Bitmatrix,
+		int f_bitmatrix, miscellaneous::data_structures::bitmatrix *Bitmatrix,
 		int *M, int m, int n,
 		int f_has_labels, int *labels,
 		int verbose_level)
@@ -453,7 +453,7 @@ void graph_theory_domain::draw_bitmatrix(
 		cout << "graph_theory_domain::draw_bitmatrix" << endl;
 	}
 	{
-		other::graphics::mp_graphics G;
+		miscellaneous::graphics::mp_graphics G;
 
 		G.init(fname_base, Draw_options, verbose_level - 1);
 
@@ -588,7 +588,7 @@ void graph_theory_domain::load_dimacs(
 		cout << "graph_theory_domain::load_dimacs" << endl;
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	int nb_V;
 	int i, j, h;
 	std::vector<std::vector<int>> Edges;
@@ -761,7 +761,7 @@ void graph_theory_domain::make_Johnson_graph(
 		cout << "graph_theory_domain::make_Johnson_graph" << endl;
 	}
 	combinatorics::other_combinatorics::combinatorics_domain Combi;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	int *set1;
 	int *set2;
 	int *set3;
@@ -1168,7 +1168,7 @@ void graph_theory_domain::make_disjoint_sets_graph(
 		cout << "graph_theory_domain::make_disjoint_sets_graph" << endl;
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	long int *M;
 	int m, n;
 
@@ -1178,7 +1178,7 @@ void graph_theory_domain::make_disjoint_sets_graph(
 	N = m;
 
 	int i, j;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 #if 0
 	for (i = 0; i < N; i++) {
@@ -1323,7 +1323,7 @@ void graph_theory_domain::make_Neumaier_graph_25(
 		cout << "graph_theory_domain::make_Neumaier_graph_25" << endl;
 	}
 
-	other::data_structures::string_tools String;
+	miscellaneous::data_structures::string_tools String;
 
 	string input;
 
@@ -1967,7 +1967,7 @@ void graph_theory_domain::eigenvalues_save_csv(
 
 	fname = CG->label + "_eigenvalues.csv";
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	Fio.Csv_file_support->write_table_of_strings_with_col_headings(
 			fname,
@@ -2007,7 +2007,7 @@ void graph_theory_domain::eigenvalues_report(
 
 	{
 		ofstream ost(fname);
-		other::l1_interfaces::latex_interface Li;
+		miscellaneous::l1_interfaces::latex_interface Li;
 
 		Li.head(ost,
 				false /* f_book*/,
@@ -2060,7 +2060,7 @@ void graph_theory_domain::eigenvalues_report(
 		Li.foot(ost);
 
 	}
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	cout << "graph_theory_domain::eigenvalues_report "
 			"written file " << fname << " of size "

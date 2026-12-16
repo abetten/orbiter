@@ -305,7 +305,7 @@ void group_container::code_ascii(
 	int sz, i, j;
 	char *p;
 	char *p0;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	if (f_v) {
 		cout << "group_container::code_ascii action " << A->label
@@ -359,7 +359,7 @@ void group_container::decode_ascii(
 	int *base1;
 	const char *p, *p0;
 	int str_len;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	require_ascii_coding();
 	//cout << "group_container::decode_ascii ascii_coding=" << ascii_coding << endl;

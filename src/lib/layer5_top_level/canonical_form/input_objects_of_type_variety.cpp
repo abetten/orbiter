@@ -97,7 +97,7 @@ void input_objects_of_type_variety::read_objects_from_list_of_csv_files(
 				Classifier->get_description()->skip_vector_label,
 				skip_vector, skip_sz,
 				0 /* verbose_level */);
-		other::data_structures::sorting Sorting;
+		miscellaneous::data_structures::sorting Sorting;
 
 		Sorting.int_vec_heapsort(skip_vector, skip_sz);
 		if (f_v) {
@@ -170,7 +170,7 @@ void input_objects_of_type_variety::init_direct(
 int input_objects_of_type_variety::skip_this_one(
 		int counter)
 {
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	int idx;
 
 	if (Classifier->get_description()->f_skip) {
@@ -199,7 +199,7 @@ void input_objects_of_type_variety::count_nb_objects_to_test(
 		cout << "input_objects_of_type_variety::count_nb_objects_to_test" << endl;
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	nb_objects_to_test = 0;
 
@@ -210,7 +210,7 @@ void input_objects_of_type_variety::count_nb_objects_to_test(
 			cout << "input_objects_of_type_variety::count_nb_objects_to_test "
 					<< cnt << " / " << Classifier->get_description()->nb_files << endl;
 		}
-		other::data_structures::string_tools ST;
+		miscellaneous::data_structures::string_tools ST;
 
 
 		string fname;
@@ -292,11 +292,11 @@ void input_objects_of_type_variety::read_input_objects_from_list_of_csv_files(
 		}
 		string fname;
 
-		other::data_structures::string_tools ST;
+		miscellaneous::data_structures::string_tools ST;
 
 		fname = ST.printf_d(Classifier->get_description()->fname_mask, file_cnt);
 
-		other::data_structures::spreadsheet S;
+		miscellaneous::data_structures::spreadsheet S;
 
 		S.read_spreadsheet(fname, 0 /*verbose_level*/);
 
@@ -435,7 +435,7 @@ void input_objects_of_type_variety::read_input_objects_from_list_of_csv_files(
 
 
 void input_objects_of_type_variety::read_all_varieties_from_spreadsheet(
-		other::data_structures::spreadsheet *S,
+		miscellaneous::data_structures::spreadsheet *S,
 		int *Carry_through,
 		int nb_carry_through,
 		int file_cnt, int &counter,
@@ -515,7 +515,7 @@ void input_objects_of_type_variety::read_all_varieties_from_spreadsheet(
 }
 
 void input_objects_of_type_variety::find_columns(
-		other::data_structures::spreadsheet *S,
+		miscellaneous::data_structures::spreadsheet *S,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -596,7 +596,7 @@ void input_objects_of_type_variety::prepare_input_of_variety_type_from_spreadshe
 		int row, int counter,
 		int *Carry_through,
 		int nb_carry_trough,
-		other::data_structures::spreadsheet *S,
+		miscellaneous::data_structures::spreadsheet *S,
 		variety_object_with_action *&Vo,
 		int verbose_level)
 {
@@ -621,7 +621,7 @@ void input_objects_of_type_variety::prepare_input_of_variety_type_from_spreadshe
 	so = S->get_lint(row + 1, idx_so);
 
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 
 

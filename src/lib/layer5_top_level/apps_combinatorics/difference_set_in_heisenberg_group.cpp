@@ -24,7 +24,7 @@ void difference_set_in_heisenberg_group::init(
 {
 	int f_v = (verbose_level >= 1);
 	int i; //, j, a, b, ord;
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	if (f_v) {
 		cout << "difference_set_in_heisenberg_group::init" << endl;
@@ -184,7 +184,7 @@ void difference_set_in_heisenberg_group::do_n2q3(
 	int f_v = (verbose_level >= 1);
 	int i, j, a, b, t;
 	int h, k, f, /*l,*/ u, v, len1, len2, /*pos,*/ s;
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	if (f_v) {
 		cout << "difference_set_in_heisenberg_group::do_n2q3" << endl;
@@ -253,7 +253,7 @@ void difference_set_in_heisenberg_group::do_n2q3(
 	groups::strong_generators *gens_N;
 	interfaces::magma_interface Magma;
 
-	other::l1_interfaces::interface_magma_low Magma_low;
+	miscellaneous::l1_interfaces::interface_magma_low Magma_low;
 
 	Magma.normalizer_using_MAGMA(
 			A, prefix, Aut, U, gens_N, verbose_level);
@@ -363,10 +363,10 @@ void difference_set_in_heisenberg_group::do_n2q3(
 	}
 
 
-	other::data_structures::tally Pair_orbit_type;
+	miscellaneous::data_structures::tally Pair_orbit_type;
 	Pair_orbit_type.init(Pair_orbit_length, nb_paired_orbits, false, 0);
 
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 
 	Pair_orbit_type.get_class_by_value(Pairs_of_type1,
@@ -482,8 +482,8 @@ void difference_set_in_heisenberg_group::check_overgroups_of_order_nine(
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::data_structures::sorting Sorting;
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::data_structures::sorting Sorting;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 
 
@@ -560,7 +560,7 @@ void difference_set_in_heisenberg_group::check_overgroups_of_order_nine(
 		Sch1->Forest->print_orbit_length_distribution(cout);
 
 
-		other::data_structures::tally Overgroup_orbit_type;
+		miscellaneous::data_structures::tally Overgroup_orbit_type;
 		Overgroup_orbit_type.init(Sch1->Forest->orbit_len,
 				Sch1->Forest->nb_orbits, false, 0);
 		cout << "Overgroup orbit type:" << endl;
@@ -706,7 +706,7 @@ void difference_set_in_heisenberg_group::check_overgroups_of_order_nine(
 				}
 			}
 
-			other::data_structures::tally D_type;
+			miscellaneous::data_structures::tally D_type;
 			D_type.init(count, H->group_order, false, 0);
 			cout << "D type:" << endl;
 			D_type.print_bare(true);
@@ -848,7 +848,7 @@ void difference_set_in_heisenberg_group::create_minimal_overgroups(
 
 
 	}
-	other::data_structures::tally Group_orders;
+	miscellaneous::data_structures::tally Group_orders;
 	int *Idx_subgroup;
 	int nb_subgroups;
 	int o, idx_E1;
@@ -995,7 +995,7 @@ void difference_set_in_heisenberg_group::create_minimal_overgroups(
 						verbose_level);
 
 			}
-			other::data_structures::tally Overgroup_orders;
+			miscellaneous::data_structures::tally Overgroup_orders;
 
 			Overgroup_orders.init(Overgroup_order, Zuppos.size(), false, 0);
 			if (f_v) {
@@ -1113,7 +1113,7 @@ void difference_set_in_heisenberg_group::create_minimal_overgroups(
 					//print_integer_matrix_with_standard_labels(cout,
 					// second_generator, Sch_overgroups->nb_orbits,
 					// 1, false /* f_tex */);
-					other::orbiter_kernel_system::Orbiter->Int_vec->print_Cpp(cout,
+					miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->print_Cpp(cout,
 						second_generator, Sch_overgroups->Forest->nb_orbits);
 					cout << endl;
 				}

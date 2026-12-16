@@ -112,7 +112,7 @@ void polynomial_ring_activity::perform_activity(
 		int dim_kernel;
 		int nb_monomials;
 		//int *Kernel;
-		other::data_structures::int_matrix *Kernel;
+		miscellaneous::data_structures::int_matrix *Kernel;
 
 		HPD->create_ideal(
 				Descr->ideal_label_txt,
@@ -452,20 +452,20 @@ void polynomial_ring_activity::perform_activity(
 
 
 		nb_output = 1;
-		Output = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+		Output = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 
 		string output_label;
 
 		output_label = Descr->parse_equation_name_of_formula + "_coeffs";
 
 
-		other::data_structures::vector_builder *VB;
+		miscellaneous::data_structures::vector_builder *VB;
 
-		VB = NEW_OBJECT(other::data_structures::vector_builder);
+		VB = NEW_OBJECT(miscellaneous::data_structures::vector_builder);
 
-		other::data_structures::vector_builder_description *VB_Descr;
+		miscellaneous::data_structures::vector_builder_description *VB_Descr;
 
-		VB_Descr = NEW_OBJECT(other::data_structures::vector_builder_description);
+		VB_Descr = NEW_OBJECT(miscellaneous::data_structures::vector_builder_description);
 
 		VB_Descr->f_binary_data_int = true;
 		VB_Descr->binary_data_int = eqn;
@@ -524,20 +524,20 @@ void polynomial_ring_activity::perform_activity(
 
 
 		nb_output = 1;
-		Output = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+		Output = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 
 		string output_label;
 
 		output_label = Descr->parse_equation_name_of_formula + "_coeffs";
 
 
-		other::data_structures::vector_builder *VB;
+		miscellaneous::data_structures::vector_builder *VB;
 
-		VB = NEW_OBJECT(other::data_structures::vector_builder);
+		VB = NEW_OBJECT(miscellaneous::data_structures::vector_builder);
 
-		other::data_structures::vector_builder_description *VB_Descr;
+		miscellaneous::data_structures::vector_builder_description *VB_Descr;
 
-		VB_Descr = NEW_OBJECT(other::data_structures::vector_builder_description);
+		VB_Descr = NEW_OBJECT(miscellaneous::data_structures::vector_builder_description);
 
 		VB_Descr->f_binary_data_int = true;
 		VB_Descr->binary_data_int = eqn;

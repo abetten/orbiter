@@ -430,7 +430,7 @@ void surfaces_arc_lifting_upstep::compute_stabilizer(
 					"after Group_theory_global.relative_order_vector_of_cosets" << endl;
 			cout << "relative_order_table:" << endl;
 
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			L.print_integer_matrix_with_standard_labels(
 					cout,

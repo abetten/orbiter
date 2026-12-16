@@ -107,7 +107,7 @@ public:
 	void compute_adjacency_list_fast(
 			int first_point_of_starter,
 		long int *points, int nb_points, int *point_color,
-		other::data_structures::bitvector *&Bitvec,
+		miscellaneous::data_structures::bitvector *&Bitvec,
 		int verbose_level);
 	void compute_colors(
 			int orbit_at_level,
@@ -190,9 +190,9 @@ public:
 	int nb_planes;
 
 	int f_has_interesting_planes;
-	other::data_structures::set_of_sets *Sos;
-	other::data_structures::set_of_sets *Sos2;
-	other::data_structures::set_of_sets *Sos3;
+	miscellaneous::data_structures::set_of_sets *Sos;
+	miscellaneous::data_structures::set_of_sets *Sos2;
+	miscellaneous::data_structures::set_of_sets *Sos3;
 
 	combinatorics::tactical_decompositions::decomposition *D2;
 	combinatorics::tactical_decompositions::decomposition *D3;
@@ -288,7 +288,7 @@ public:
 
 	int *ABC; // [q * 3]
 
-	other::data_structures::int_matrix *Table_of_ABC;
+	miscellaneous::data_structures::int_matrix *Table_of_ABC;
 		// same as ABC, but sorted by rows.
 		// the rows of Table_of_ABC are
 		// (i, func_f[i], func_g[i])
@@ -913,7 +913,7 @@ public:
 	void compute_neighbors(
 			int verbose_level);
 	void make_spreadsheet_of_neighbors(
-			other::data_structures::spreadsheet *&Sp,
+			miscellaneous::data_structures::spreadsheet *&Sp,
 		int verbose_level);
 
 };
@@ -1243,7 +1243,7 @@ public:
 		long int *line_pencil_line_ranks,
 		int verbose_level);
 	void make_initial_partition(
-			other::data_structures::partitionstack &S,
+			miscellaneous::data_structures::partitionstack &S,
 		int verbose_level);
 	void point_to_line_map(
 			int size,

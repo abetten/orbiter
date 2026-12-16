@@ -612,7 +612,7 @@ void subgroup_lattice::save_csv(
 		}
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	//std::string fname;
 
@@ -758,7 +758,7 @@ void subgroup_lattice::save_rearranged_by_orbits_csv(
 		}
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	//std::string fname;
 
@@ -799,9 +799,9 @@ void subgroup_lattice::load_csv(
 		cout << "subgroup_lattice::load_csv" << endl;
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
-	other::data_structures::spreadsheet S;
+	miscellaneous::data_structures::spreadsheet S;
 
 	S.read_spreadsheet(fname, verbose_level);
 
@@ -855,7 +855,7 @@ void subgroup_lattice::load_csv(
 		}
 	}
 
-	other::data_structures::string_tools String;
+	miscellaneous::data_structures::string_tools String;
 	int layer_col_idx;
 	int idx_in_layer_col_idx;
 	int go_col_idx;
@@ -1390,7 +1390,7 @@ void subgroup_lattice::create_incidence_matrix(
 	groups::subgroup *Subgroup2;
 	int i, j;
 
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 
 	for (l1 = 0; l1 < nb_layers; l1++) {
@@ -1470,7 +1470,7 @@ void subgroup_lattice::create_incidence_matrix_for_orbits_Asup(
 	groups::subgroup *Subgroup2;
 	int i, j, g2, cnt;
 
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 
 	for (l1 = 0; l1 < nb_layers; l1++) {
@@ -2073,7 +2073,7 @@ void subgroup_lattice::create_flag_transitive_geometry_with_partition(
 
 	fname = problem_label + "_intersections.csv";
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	Fio.Csv_file_support->write_table_of_strings_with_col_headings(
@@ -2193,7 +2193,7 @@ void subgroup_lattice::create_coset_geometry(
 	}
 
 
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	int i, j;
 	int *Elt1;
 	int *Elt2;
@@ -2603,7 +2603,7 @@ void subgroup_lattice::intersect_subgroups(
 		cout << "subgroup_lattice::intersect_subgroups" << endl;
 	}
 
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	int *elements3;
 	int group_order3;
 	int f_found;
@@ -2936,7 +2936,7 @@ void subgroup_lattice::do_export_csv(
 
 	headings = "orbit,layer,idxlocal,go,length,groupidx";
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	Fio.Csv_file_support->write_table_of_strings(
 			fname,

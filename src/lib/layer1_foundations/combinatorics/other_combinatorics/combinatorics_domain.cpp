@@ -400,7 +400,7 @@ int combinatorics_domain::is_subset_of(
 	int *B2;
 	int i, idx;
 	int ret = false;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	B2 = NEW_int(sz_B);
 	Int_vec_copy(B, B2, sz_B);
@@ -426,7 +426,7 @@ int combinatorics_domain::set_find(
 		int *elts, int size, int a)
 {
 	int idx;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	
 	if (!Sorting.int_vec_search(
 			elts, size, a, idx)) {
@@ -485,7 +485,7 @@ void combinatorics_domain::set_complement_safe(
 {
 	int i, j;
 	int *subset2;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	subset2 = NEW_int(subset_size);
 	Int_vec_copy(subset, subset2, subset_size);
@@ -518,7 +518,7 @@ void combinatorics_domain::set_add_element(
 		int *elts, int &size, int a)
 {
 	int idx, i;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	
 	if (Sorting.int_vec_search(elts, size, a, idx)) {
 		return;
@@ -546,7 +546,7 @@ void combinatorics_domain::set_delete_element(
 		int *elts, int &size, int a)
 {
 	int idx, i;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	
 	if (!Sorting.int_vec_search(elts, size, a, idx)) {
 		return;
@@ -632,7 +632,7 @@ void combinatorics_domain::print_k_subsets_by_rank(
 	for (i = 0; i < nb; i++) {
 		unrank_k_subset(i, set, v, k);
 		cout << i << " : ";
-		other::orbiter_kernel_system::Orbiter->Int_vec->set_print(ost, set, k);
+		miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->set_print(ost, set, k);
 		cout << endl;
 	}
 	FREE_int(set);
@@ -936,7 +936,7 @@ void combinatorics_domain::rank_k_subsets_and_sort(
 	rank_k_subsets(Mtx, nb_rows, n, k, Ranks, verbose_level);
 
 
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	Sorting.int_vec_heapsort(Ranks, nb_rows);
 
@@ -1091,7 +1091,7 @@ int combinatorics_domain::unordered_triple_pair_rank(
 	int a, b, u, rk;
 	int six[5];
 	int sz;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	
 
 	if (f_v) {
@@ -2558,7 +2558,7 @@ void combinatorics_domain::Dedekind_numbers(
 
 
 
-			other::orbiter_kernel_system::file_io Fio;
+			miscellaneous::orbiter_kernel_system::file_io Fio;
 
 			Fio.Csv_file_support->write_table_of_strings_with_headings(
 					fname,
@@ -2574,7 +2574,7 @@ void combinatorics_domain::Dedekind_numbers(
 
 
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		cout << "combinatorics_domain::Dedekind_numbers "
 				"written file " << fname << " of size "
@@ -2621,7 +2621,7 @@ void combinatorics_domain::do_read_poset_file(
 // which was created by DISCRETA/sgls2.cpp
 {
 	int f_v = (verbose_level >= 1);
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (f_v) {
 		cout << "interface_combinatorics::do_read_poset_file" << endl;
@@ -2634,7 +2634,7 @@ void combinatorics_domain::do_read_poset_file(
 
 
 	string fname_out;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	fname_out.assign(fname);
 
@@ -2707,7 +2707,7 @@ void combinatorics_domain::create_random_permutation(
 	}
 
 	{
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 		int *P;
@@ -2743,8 +2743,8 @@ void combinatorics_domain::create_random_k_subsets(
 	}
 
 	{
-		other::orbiter_kernel_system::file_io Fio;
-		other::orbiter_kernel_system::os_interface Os;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::os_interface Os;
 
 
 		int *T;
@@ -2853,7 +2853,7 @@ void combinatorics_domain::make_decomposition_matrix(
 	}
 
 
-	other::data_structures::spreadsheet S;
+	miscellaneous::data_structures::spreadsheet S;
 
 	S.read_spreadsheet(decomposition_matrix_fname, 0/*verbose_level - 1*/);
 
@@ -2930,7 +2930,7 @@ void combinatorics_domain::make_decomposition_matrix(
 		Decomp[i * nb_cols + j]++;
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	int m;
 
@@ -2947,7 +2947,7 @@ void combinatorics_domain::make_decomposition_matrix(
 
 	fname_out = decomposition_matrix_fname;
 
-	other::data_structures::string_tools String;
+	miscellaneous::data_structures::string_tools String;
 
 	String.chop_off_extension(
 			fname_out);
@@ -2987,7 +2987,7 @@ void combinatorics_domain::make_decomposition_diagram(
 	}
 
 
-	other::data_structures::spreadsheet S;
+	miscellaneous::data_structures::spreadsheet S;
 
 	S.read_spreadsheet(decomposition_matrix_fname, 0/*verbose_level - 1*/);
 
@@ -3122,7 +3122,7 @@ void combinatorics_domain::make_decomposition_diagram(
 
 	}
 
-	other::data_structures::string_tools String;
+	miscellaneous::data_structures::string_tools String;
 
 	for (f = 0; f < nb_flag_orbits; f++) {
 
@@ -3155,8 +3155,6 @@ void combinatorics_domain::make_decomposition_diagram(
 
 	FREE_int(Nb);
 
-	//other::data_structures::string_tools String;
-
 	string fname_base;
 	string fname;
 
@@ -3171,7 +3169,7 @@ void combinatorics_domain::make_decomposition_diagram(
 
 	FREE_OBJECT(LG);
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	if (f_v) {
@@ -3291,7 +3289,7 @@ void combinatorics_domain::conjugacy_classes_Sym_n_file(
 		D.integral_division_exact(F, class_size, centralizer_order);
 
 
-		other::data_structures::set_of_sets *Cycles;
+		miscellaneous::data_structures::set_of_sets *Cycles;
 
 		Perm.cycle_decomposition(
 				class_rep, n,
@@ -3363,7 +3361,7 @@ void combinatorics_domain::conjugacy_classes_Sym_n_file(
 
 	fname = "classes_Sym_" + std::to_string(n) + ".csv";
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	cout << "Written file " << fname << " of size " << Fio.file_size(fname) << endl;
 
@@ -3405,7 +3403,7 @@ int combinatorics_domain::load_layered_graph_and_test_if_distance_regular(
 				"fname=" << fname << endl;
 	}
 	combinatorics::graph_theory::layered_graph *LG;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	LG = NEW_OBJECT(combinatorics::graph_theory::layered_graph);
 

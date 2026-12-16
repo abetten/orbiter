@@ -378,7 +378,7 @@ public:
 			std::string &label,
 			std::string &label_latex,
 			int verbose_level);
-	other::data_structures::set_of_sets_lint *get_classes_as_set_of_sets(
+	miscellaneous::data_structures::set_of_sets_lint *get_classes_as_set_of_sets(
 			int verbose_level);
 	void report(
 			std::string &label,
@@ -851,8 +851,8 @@ public:
 	int *col_parts;
 	int *Tableau;
 
-	other::data_structures::set_of_sets *Row_partition;
-	other::data_structures::set_of_sets *Col_partition;
+	miscellaneous::data_structures::set_of_sets *Row_partition;
+	miscellaneous::data_structures::set_of_sets *Col_partition;
 
 	data_structures_groups::vector_ge *gens1, *gens2;
 	groups::sims *S1, *S2;

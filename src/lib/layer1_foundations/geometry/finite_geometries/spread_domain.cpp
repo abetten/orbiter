@@ -675,7 +675,7 @@ void spread_domain::czerwinski_oakden(
 	long int data[26];
 	int M[8];
 	int h, u, i, a = 0, b = 0, c = 0, d = 0;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	int spreads[] =
 		{
 			// S1:
@@ -1372,7 +1372,7 @@ void spread_domain::write_spread_to_file(
 		fname = "spread_q" + std::to_string(q) + "_Hudson.txt";
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	data = NEW_lint(sz);
 	if (type_of_spread == SPREAD_OF_TYPE_DICKSON_KANTOR ||
@@ -1658,7 +1658,7 @@ void spread_domain::read_and_print_spread(
 {
 	long int *data;
 	int sz;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	Fio.read_set_from_file(fname, data, sz, verbose_level);
 	print_spread(cout, data, sz);
@@ -1678,7 +1678,7 @@ void spread_domain::HMO(
 	int *GG, *HH;
 	int alpha, beta, omega, x, y, tmp1, tmp2, f, z;
 	int M[8];
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "spread_domain::HMO" << endl;

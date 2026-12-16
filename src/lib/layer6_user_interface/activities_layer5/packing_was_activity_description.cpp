@@ -46,7 +46,7 @@ int packing_was_activity_description::read_arguments(
 	int verbose_level)
 {
 	int i;
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	cout << "packing_was_activity_description::read_arguments" << endl;
 	for (i = 0; i < argc; i++) {

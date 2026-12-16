@@ -73,7 +73,7 @@ void module_over_Z::matrix_multiply_over_Z_low_level(
 }
 
 void module_over_Z::multiply_2by2_from_the_left(
-		other::data_structures::int_matrix *M,
+		miscellaneous::data_structures::int_matrix *M,
 		int i, int j,
 	int aii, int aij,
 	int aji, int ajj, int verbose_level)
@@ -106,7 +106,7 @@ void module_over_Z::multiply_2by2_from_the_left(
 
 
 void module_over_Z::multiply_2by2_from_the_right(
-		other::data_structures::int_matrix *M,
+		miscellaneous::data_structures::int_matrix *M,
 		int i, int j,
 	int aii, int aij,
 	int aji, int ajj, int verbose_level)
@@ -138,9 +138,9 @@ void module_over_Z::multiply_2by2_from_the_right(
 }
 
 int module_over_Z::clean_column_below(
-		other::data_structures::int_matrix *M,
-		other::data_structures::int_matrix *P,
-		other::data_structures::int_matrix *Pv,
+		miscellaneous::data_structures::int_matrix *M,
+		miscellaneous::data_structures::int_matrix *P,
+		miscellaneous::data_structures::int_matrix *Pv,
 		int i, int j, int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -296,9 +296,9 @@ int module_over_Z::clean_column_below(
 
 
 int module_over_Z::clean_column_above(
-		other::data_structures::int_matrix *M,
-		other::data_structures::int_matrix *P,
-		other::data_structures::int_matrix *Pv,
+		miscellaneous::data_structures::int_matrix *M,
+		miscellaneous::data_structures::int_matrix *P,
+		miscellaneous::data_structures::int_matrix *Pv,
 		int i, int j, int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -452,9 +452,9 @@ int module_over_Z::clean_column_above(
 
 
 int module_over_Z::clean_row(
-		other::data_structures::int_matrix *M,
-		other::data_structures::int_matrix *Q,
-		other::data_structures::int_matrix *Qv,
+		miscellaneous::data_structures::int_matrix *M,
+		miscellaneous::data_structures::int_matrix *Q,
+		miscellaneous::data_structures::int_matrix *Qv,
 		int i, int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -546,11 +546,11 @@ int module_over_Z::clean_row(
 
 
 void module_over_Z::smith_normal_form(
-		other::data_structures::int_matrix *M,
-		other::data_structures::int_matrix *&P,
-		other::data_structures::int_matrix *&Pv,
-		other::data_structures::int_matrix *&Q,
-		other::data_structures::int_matrix *&Qv,
+		miscellaneous::data_structures::int_matrix *M,
+		miscellaneous::data_structures::int_matrix *&P,
+		miscellaneous::data_structures::int_matrix *&Pv,
+		miscellaneous::data_structures::int_matrix *&Q,
+		miscellaneous::data_structures::int_matrix *&Qv,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -564,10 +564,10 @@ void module_over_Z::smith_normal_form(
 	m = M->m;
 	n = M->n;
 
-	P = NEW_OBJECT(other::data_structures::int_matrix);
-	Pv = NEW_OBJECT(other::data_structures::int_matrix);
-	Q = NEW_OBJECT(other::data_structures::int_matrix);
-	Qv = NEW_OBJECT(other::data_structures::int_matrix);
+	P = NEW_OBJECT(miscellaneous::data_structures::int_matrix);
+	Pv = NEW_OBJECT(miscellaneous::data_structures::int_matrix);
+	Q = NEW_OBJECT(miscellaneous::data_structures::int_matrix);
+	Qv = NEW_OBJECT(miscellaneous::data_structures::int_matrix);
 	P->allocate(m, m);
 	Pv->allocate(m, m);
 	Q->allocate(n, n);
@@ -696,9 +696,9 @@ void module_over_Z::smith_normal_form(
 
 
 void module_over_Z::smith_normal_form_from_the_left_only(
-		other::data_structures::int_matrix *M,
-		other::data_structures::int_matrix *&P,
-		other::data_structures::int_matrix *&Pv,
+		miscellaneous::data_structures::int_matrix *M,
+		miscellaneous::data_structures::int_matrix *&P,
+		miscellaneous::data_structures::int_matrix *&Pv,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -712,8 +712,8 @@ void module_over_Z::smith_normal_form_from_the_left_only(
 	m = M->m;
 	n = M->n;
 
-	P = NEW_OBJECT(other::data_structures::int_matrix);
-	Pv = NEW_OBJECT(other::data_structures::int_matrix);
+	P = NEW_OBJECT(miscellaneous::data_structures::int_matrix);
+	Pv = NEW_OBJECT(miscellaneous::data_structures::int_matrix);
 	P->allocate(m, m);
 	Pv->allocate(m, m);
 
@@ -916,7 +916,7 @@ void module_over_Z::apply(
 	// ToDo: where is D freed?
 
 
-	other::orbiter_kernel_system::numerics Num;
+	miscellaneous::orbiter_kernel_system::numerics Num;
 	int *base_cols;
 	int f_complete = true;
 	int r;

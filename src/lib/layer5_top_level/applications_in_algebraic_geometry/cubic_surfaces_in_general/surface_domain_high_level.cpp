@@ -325,7 +325,7 @@ void surface_domain_high_level::do_classify_surfaces_through_arcs_and_trihedral_
 		projective_geometry::projective_space_with_action *PA,
 		layer4_classification::poset_classification::poset_classification_control *Control1,
 		layer4_classification::poset_classification::poset_classification_control *Control2,
-		other::graphics::draw_options *Draw_options,
+		miscellaneous::graphics::draw_options *Draw_options,
 		std::string &Control_six_arcs_label,
 		int f_test_nb_Eckardt_points, int nb_E,
 		int verbose_level)
@@ -644,8 +644,8 @@ void surface_domain_high_level::do_cubic_surface_properties(
 	algebra::field_theory::finite_field *F0;
 	algebra::field_theory::finite_field *F;
 	algebra::number_theory::number_theory_domain NT;
-	other::data_structures::sorting Sorting;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::data_structures::sorting Sorting;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 
@@ -815,7 +815,7 @@ void surface_domain_high_level::do_cubic_surface_properties(
 
 
 	string fname_data;
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	fname_data = fname_csv;
 	ST.chop_off_extension(fname_data);
@@ -904,8 +904,8 @@ void surface_domain_high_level::do_cubic_surface_properties_analyze(
 	algebra::field_theory::finite_field *F0;
 	algebra::field_theory::finite_field *F;
 	algebra::number_theory::number_theory_domain NT;
-	other::data_structures::sorting Sorting;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::data_structures::sorting Sorting;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 
@@ -963,7 +963,7 @@ void surface_domain_high_level::do_cubic_surface_properties_analyze(
 	}
 
 
-	other::data_structures::tally T_S;
+	miscellaneous::data_structures::tally T_S;
 
 	T_S.init_lint(Nb_singular_pts, nb_orbits, false, 0);
 
@@ -972,14 +972,14 @@ void surface_domain_high_level::do_cubic_surface_properties_analyze(
 
 	{
 		string fname_report;
-		other::data_structures::string_tools ST;
+		miscellaneous::data_structures::string_tools ST;
 
 		fname_report = fname_csv;
 		ST.chop_off_extension(fname_report);
 		fname_report += "_report.tex";
 
-		other::l1_interfaces::latex_interface L;
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::l1_interfaces::latex_interface L;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		{
 			ofstream ost(fname_report);
@@ -1108,7 +1108,7 @@ void surface_domain_high_level::report_singular_surfaces(
 		Selected_Nb_lines[h] = Data_S[h].Nb_lines;
 	}
 
-	other::data_structures::tally T_L;
+	miscellaneous::data_structures::tally T_L;
 
 	T_L.init_lint(Selected_Nb_lines, nb_S, false, 0);
 
@@ -1182,7 +1182,7 @@ void surface_domain_high_level::report_non_singular_surfaces(
 		cout << h << " : " << Data_NS[h].orbit_idx << " : " << Data_NS[h].Nb_lines << endl;
 	}
 
-	other::data_structures::tally T_L;
+	miscellaneous::data_structures::tally T_L;
 
 	T_L.init_lint(Selected_Nb_lines, nb_NS, false, 0);
 
@@ -1207,7 +1207,7 @@ void surface_domain_high_level::report_non_singular_surfaces(
 void surface_domain_high_level::report_surfaces_by_lines(
 		std::ostream &ost,
 		struct cubic_surface_data_set *Data,
-		other::data_structures::tally &T,
+		miscellaneous::data_structures::tally &T,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -1280,7 +1280,7 @@ struct table_surfaces_field_order {
 	int nb_total;
 	int *nb_E;
 
-	other::data_structures::tally *T_nb_E;
+	miscellaneous::data_structures::tally *T_nb_E;
 
 
 
@@ -1299,7 +1299,7 @@ void surface_domain_high_level::do_create_surface_reports(
 
 	combinatorics::knowledge_base::knowledge_base K;
 	algebra::number_theory::number_theory_domain NT;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	int *Q;
@@ -1343,7 +1343,7 @@ void surface_domain_high_level::do_create_surface_reports(
 
 
 
-			cmd = other::orbiter_kernel_system::Orbiter->orbiter_path
+			cmd = miscellaneous::orbiter_kernel_system::Orbiter->orbiter_path
 					+ "/orbiter.out -v 3 "
 					+ "-define F -finite_field -q " + std::to_string(q) + " "
 					+ "-end "
@@ -1398,8 +1398,8 @@ void surface_domain_high_level::do_create_surface_atlas(
 
 
 	algebra::number_theory::number_theory_domain NT;
-	other::data_structures::sorting Sorting;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::data_structures::sorting Sorting;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	struct table_surfaces_field_order *T;
@@ -1530,7 +1530,7 @@ void surface_domain_high_level::do_create_surface_atlas(
 			T[cur].nb_E[j] = K.cubic_surface_nb_Eckardt_points(T[cur].q, j);
 		}
 
-		T[cur].T_nb_E = NEW_OBJECT(other::data_structures::tally);
+		T[cur].T_nb_E = NEW_OBJECT(miscellaneous::data_structures::tally);
 
 		T[cur].T_nb_E->init(T[cur].nb_E, T[cur].nb_total, false, 0);
 
@@ -1565,7 +1565,7 @@ void surface_domain_high_level::do_create_surface_atlas(
 			title = "ATLAS of Cubic Surfaces";
 			author = "Anton Betten and Fatma Karaoglu";
 
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			L.head(ost,
 				false /* f_book */,
@@ -1627,7 +1627,7 @@ void surface_domain_high_level::do_create_surface_atlas(
 								fname_report_tex,
 								verbose_level);
 
-						other::data_structures::string_tools ST;
+						miscellaneous::data_structures::string_tools ST;
 
 						fname_report_html = fname_report_tex;
 						ST.chop_off_extension(fname_report_html);
@@ -1681,7 +1681,7 @@ void surface_domain_high_level::do_create_surface_atlas(
 
 			L.foot(ost);
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		cout << "Written file " << fname_report << " of size "
 			<< Fio.file_size(fname_report) << endl;
@@ -1719,8 +1719,8 @@ void surface_domain_high_level::do_create_surface_atlas_q_e(
 
 
 	algebra::number_theory::number_theory_domain NT;
-	other::data_structures::sorting Sorting;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::data_structures::sorting Sorting;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 
@@ -1740,7 +1740,7 @@ void surface_domain_high_level::do_create_surface_atlas_q_e(
 
 			author.assign("Anton Betten and Fatma Karaoglu");
 
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			//latex_head_easy(fp);
 			L.head(ost,
@@ -1793,7 +1793,7 @@ void surface_domain_high_level::do_create_surface_atlas_q_e(
 
 			L.foot(ost);
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		cout << "Written file " << fname_report_tex << " of size "
 			<< Fio.file_size(fname_report_tex) << endl;
@@ -1814,7 +1814,7 @@ void surface_domain_high_level::do_create_dickson_atlas(
 				"verbose_level=" << verbose_level << endl;
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 
@@ -1833,7 +1833,7 @@ void surface_domain_high_level::do_create_dickson_atlas(
 			title = "ATLAS of Dickson Surfaces";
 			author = "Fatma Karaoglu";
 
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			//latex_head_easy(fp);
 			L.head(ost,
@@ -1922,7 +1922,7 @@ void surface_domain_high_level::do_create_dickson_atlas(
 
 			L.foot(ost);
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		cout << "Written file " << fname_report << " of size "
 			<< Fio.file_size(fname_report) << endl;
@@ -2027,7 +2027,7 @@ void surface_domain_high_level::make_table_of_surfaces(
 
 	{
 		ofstream fp(fname);
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 		//latex_head_easy(fp);
 		L.head(fp,
 			false /* f_book */, true /* f_title */,
@@ -2132,7 +2132,7 @@ void surface_domain_high_level::make_table_of_quartic_curves(
 
 	{
 		ofstream fp(fname);
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 		//latex_head_easy(fp);
 		L.head(fp,
 			false /* f_book */, true /* f_title */,

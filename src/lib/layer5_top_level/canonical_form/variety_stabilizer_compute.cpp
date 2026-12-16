@@ -77,7 +77,7 @@ void variety_stabilizer_compute::init(
 
 void variety_stabilizer_compute::compute_canonical_form_of_variety(
 		variety_object_with_action *Variety_object_with_action,
-		other::l1_interfaces::nauty_interface_control *Nauty_control,
+		miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 		int verbose_level)
 // Computes the canonical labeling of the graph associated with
 // the set of rational points of the curve.
@@ -278,7 +278,7 @@ void variety_stabilizer_compute::save_table_of_equations(
 
 	//fname = Nauty_control->save_orbit_of_equations_prefix + fname_case_out + ".csv";
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	Fio.Csv_file_support->write_table_of_strings_with_col_headings(
 			fname,

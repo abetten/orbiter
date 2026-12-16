@@ -175,7 +175,7 @@ void orbit_based_testing::early_test_func_by_using_group(
 {
 	int f_v = (verbose_level >= 1);
 	int f_vv = (verbose_level >= 2);
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "orbit_based_testing::early_test_func_by_using_group" << endl;

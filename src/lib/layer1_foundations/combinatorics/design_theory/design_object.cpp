@@ -471,7 +471,7 @@ void design_object::do_export_flags(
 			exit(1);
 		}
 	}
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "Written file " << fname
@@ -508,7 +508,7 @@ void design_object::do_export_incidence_matrix_as_flags_csv(
 				"fname=" << fname << endl;
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	std::string col_heading;
@@ -576,7 +576,7 @@ void design_object::do_export_incidence_matrix_csv(
 				"fname=" << fname << endl;
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	std::string col_heading;
@@ -604,7 +604,7 @@ void design_object::do_export_incidence_matrix_csv(
 }
 
 void design_object::do_export_incidence_matrix_latex(
-		other::graphics::draw_incidence_structure_description *Draw_incidence_structure_description,
+		miscellaneous::graphics::draw_incidence_structure_description *Draw_incidence_structure_description,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -653,12 +653,12 @@ void design_object::do_export_incidence_matrix_latex(
 		Enc->print_partition();
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	{
 		ofstream ost(fname);
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 
 		L.head_easy(ost);
 
@@ -765,7 +765,7 @@ void design_object::do_intersection_matrix(
 
 	if (f_save) {
 
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 		string fname;
 
 		fname = label_txt + "_AAt.csv";
@@ -819,7 +819,7 @@ void design_object::do_export_blocks(
 	combinatorics::design_theory::design_theory_global Design;
 
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	#if 0
@@ -961,7 +961,7 @@ void design_object::do_row_sums(
 		}
 	}
 
-	other::data_structures::tally T;
+	miscellaneous::data_structures::tally T;
 
 	T.init(R, v, false, 0);
 	if (f_v) {
@@ -1071,8 +1071,8 @@ void design_object::do_tactical_decomposition(
 				cout, true /* f_enter_math */,
 			f_print_subscripts);
 
-		other::data_structures::set_of_sets *Row_classes;
-		other::data_structures::set_of_sets *Col_classes;
+		miscellaneous::data_structures::set_of_sets *Row_classes;
+		miscellaneous::data_structures::set_of_sets *Col_classes;
 
 		Decomposition->Stack->get_row_classes(Row_classes, verbose_level);
 		cout << "Row classes:\\\\" << endl;

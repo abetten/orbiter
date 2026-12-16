@@ -272,7 +272,7 @@ void BLT_set_create::create_family(
 	string str_q;
 	f_has_group = false;
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 
 	if (ST.stringcmp(Descr->family_name, "Linear") == 0) {
@@ -723,7 +723,7 @@ void BLT_set_create::export_gap(
 	{
 		ofstream ost(fname);
 
-		other::orbiter_kernel_system::os_interface Os;
+		miscellaneous::orbiter_kernel_system::os_interface Os;
 		string str;
 
 		Os.get_date(str);
@@ -812,7 +812,7 @@ void BLT_set_create::create_flock(
 
 	string str;
 	string fname_csv;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	str = "_flock_pt" + std::to_string(point_idx) + ".csv";
@@ -940,7 +940,7 @@ void BLT_set_create::report2(
 	int f_12pt = false;
 	int f_enlarged_page = true;
 	int f_pagenumbers = true;
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	str = "BLT-set " + Blt_set->label_tex;
 	title = str;

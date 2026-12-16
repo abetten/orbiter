@@ -80,7 +80,7 @@ public:
 	long int *the_base; // the union of the two bases, as a subset of A \cup B.
 	int *the_transversal_length;
 
-	other::data_structures::page_storage *Page_storage;
+	miscellaneous::data_structures::page_storage *Page_storage;
 
 	direct_product();
 	~direct_product();
@@ -262,7 +262,7 @@ public:
 	std::string subgroup_by_generators_label;
 
 	int f_nauty_control;
-	other::l1_interfaces::nauty_interface_control *Nauty_interface_control;
+	miscellaneous::l1_interfaces::nauty_interface_control *Nauty_interface_control;
 
 
 	int f_on_specific_orbit_of_polynomials;
@@ -695,7 +695,7 @@ public:
 	int *Eltrk1, *Eltrk2, *Eltrk3;
 		// used in store / retrieve
 
-	other::data_structures::page_storage *Page_storage;
+	miscellaneous::data_structures::page_storage *Page_storage;
 
 	combinatorics::other_combinatorics::combinatorics_domain *Combi;
 
@@ -784,7 +784,7 @@ public:
 	std::string label;
 	std::string label_tex;
 
-	other::data_structures::page_storage *Page_storage;
+	miscellaneous::data_structures::page_storage *Page_storage;
 
 	int *Elts;
 		// [nb_gens * elt_size_int], the generators in the induced action
@@ -898,7 +898,7 @@ public:
 	long int *the_base;
 	int *the_transversal_length;
 
-	other::data_structures::page_storage *Page_storage;
+	miscellaneous::data_structures::page_storage *Page_storage;
 
 	polarity_extension();
 	~polarity_extension();
@@ -1037,7 +1037,7 @@ public:
 	long int *the_base;
 	int *the_transversal_length;
 
-	other::data_structures::page_storage *Page_storage;
+	miscellaneous::data_structures::page_storage *Page_storage;
 
 	uint32_t *rank_one_tensors; // [nb_rank_one_tensors]
 	long int *rank_one_tensors_in_PG; // [nb_rank_one_tensors]

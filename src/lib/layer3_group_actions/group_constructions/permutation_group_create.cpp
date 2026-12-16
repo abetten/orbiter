@@ -387,7 +387,7 @@ void permutation_group_create::init_subgroup_by_generators(
 	A2 = A_initial;
 
 	stringstream str;
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 	int max_len = 80;
 	int line_skip = 0;
 

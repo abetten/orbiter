@@ -52,7 +52,7 @@ int large_set_was_description::read_arguments(
 	int verbose_level)
 {
 	int i;
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 
 

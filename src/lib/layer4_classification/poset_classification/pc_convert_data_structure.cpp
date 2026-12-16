@@ -63,7 +63,7 @@ void pc_convert_data_structure::make_flag_orbits_on_relations(
 	long int *set2;
 	int f_contained;
 	//longinteger_domain D;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "pc_convert_data_structure::make_flag_orbits_on_relations" << endl;
@@ -97,7 +97,7 @@ void pc_convert_data_structure::make_flag_orbits_on_relations(
 
 	for (lvl = 0; lvl <= depth; lvl++) {
 		string fname;
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		fname = fname_prefix + "_depth_" + std::to_string(lvl) + "_orbit_lengths.csv";
 
@@ -321,7 +321,7 @@ void pc_convert_data_structure::make_flag_orbits_on_relations(
 
 		} // po
 
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		Fio.Csv_file_support->int_matrix_write_csv(
 				fname,
@@ -431,7 +431,7 @@ void pc_convert_data_structure::make_factor_poset(
 		}
 	}
 
-	other::data_structures::set_of_sets *All_orbits;
+	miscellaneous::data_structures::set_of_sets *All_orbits;
 
 	{
 		int *Nb_orbits2;
@@ -527,7 +527,7 @@ void pc_convert_data_structure::make_factor_poset(
 
 void pc_convert_data_structure::make_full_poset_graph_edges(
 		layer1_foundations::combinatorics::graph_theory::factor_poset *Factor_poset,
-		other::data_structures::set_of_sets *All_orbits,
+		miscellaneous::data_structures::set_of_sets *All_orbits,
 		int type_of_poset,
 		int f_poset_with_horizontal_lines,
 		int verbose_level)
@@ -552,7 +552,7 @@ void pc_convert_data_structure::make_full_poset_graph_edges(
 	long int *set2;
 	//long int *set3;
 	int f_contained;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 
 	// preparing the data structure:
@@ -838,7 +838,7 @@ void pc_convert_data_structure::make_full_poset_graph_edges(
 
 void pc_convert_data_structure::make_full_poset_graph_vertex_labels(
 		layer1_foundations::combinatorics::graph_theory::factor_poset *Factor_poset,
-		other::data_structures::set_of_sets *All_orbits,
+		miscellaneous::data_structures::set_of_sets *All_orbits,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -1982,7 +1982,7 @@ void pc_convert_data_structure::make_poset_graph_detailed(
 
 
 void pc_convert_data_structure::make_spreadsheet_of_level_info(
-		other::data_structures::spreadsheet *&Sp, int max_depth,
+		miscellaneous::data_structures::spreadsheet *&Sp, int max_depth,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -2105,7 +2105,7 @@ void pc_convert_data_structure::make_spreadsheet_of_level_info(
 	a_total.print_to_string(Text_binomial[level]);
 
 
-	Sp = NEW_OBJECT(other::data_structures::spreadsheet);
+	Sp = NEW_OBJECT(miscellaneous::data_structures::spreadsheet);
 	Sp->init_empty_table(nb_rows + 1, 6);
 	Sp->fill_column_with_row_index(0, "Line");
 	Sp->fill_column_with_text(1, Text_label, "Level");

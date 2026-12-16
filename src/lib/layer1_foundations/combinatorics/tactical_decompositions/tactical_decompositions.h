@@ -37,8 +37,8 @@ public:
 	int f_has_col_scheme;
 	int *col_scheme;
 
-	other::data_structures::set_of_sets *SoS_points;
-	other::data_structures::set_of_sets *SoS_lines;
+	miscellaneous::data_structures::set_of_sets *SoS_points;
+	miscellaneous::data_structures::set_of_sets *SoS_lines;
 
 	decomposition_scheme();
 	~decomposition_scheme();
@@ -133,7 +133,7 @@ public:
 	int *Incma;
 
 	geometry::other_geometry::incidence_structure *Inc;
-	other::data_structures::partitionstack *Stack;
+	miscellaneous::data_structures::partitionstack *Stack;
 
 	int f_has_decomposition;
 	decomposition_scheme *Scheme;
@@ -155,7 +155,7 @@ public:
 	// design_activity::do_tactical_decomposition
 	void init_inc_and_stack(
 			geometry::other_geometry::incidence_structure *Inc,
-			other::data_structures::partitionstack *Stack,
+			miscellaneous::data_structures::partitionstack *Stack,
 		int verbose_level);
 	void init_decomposition_of_projective_space(
 			geometry::projective_geometry::projective_space *P,
@@ -201,7 +201,7 @@ public:
 		int *&incma, int verbose_level);
 	void latex(
 			std::ostream &ost,
-			other::graphics::draw_incidence_structure_description *Draw_options,
+			miscellaneous::graphics::draw_incidence_structure_description *Draw_options,
 			row_and_col_partition *RC,
 			int verbose_level);
 	void get_row_decomposition_scheme(
@@ -419,7 +419,7 @@ class row_and_col_partition {
 
 public:
 
-	other::data_structures::partitionstack *Stack;
+	miscellaneous::data_structures::partitionstack *Stack;
 
 	int *row_classes;
 	int *row_class_idx;
@@ -432,7 +432,7 @@ public:
 	row_and_col_partition();
 	~row_and_col_partition();
 	void init_from_partitionstack(
-			other::data_structures::partitionstack *Stack,
+			miscellaneous::data_structures::partitionstack *Stack,
 			int verbose_level);
 	void print_classes_of_decomposition_tex(
 			std::ostream &ost);
@@ -605,9 +605,9 @@ class tdo_refine_3designs {
 	tdo_scheme_synthetic *Tdo_scheme_synthetic;
 
 
-	other::data_structures::partitionstack *Row_split;
+	miscellaneous::data_structures::partitionstack *Row_split;
 
-	other::data_structures::partitionstack *Col_split;
+	miscellaneous::data_structures::partitionstack *Col_split;
 
 
 	tdo_refine_3designs();
@@ -624,7 +624,7 @@ class tdo_refine_3designs {
 	int td3_rows_setup_first_system(
 			int lambda3, int block_size, int lambda2,
 			tdo_data &T, int r,
-			other::data_structures::partitionstack *Col_split,
+			miscellaneous::data_structures::partitionstack *Col_split,
 			int &nb_vars,int &nb_eqns,
 			int *&point_types, int &nb_point_types,
 			int verbose_level);
@@ -647,7 +647,7 @@ class tdo_refine_3designs {
 	int td3_columns_setup_first_system(
 			int lambda3, int block_size, int lambda2,
 			tdo_data &T, int r,
-			other::data_structures::partitionstack &P,
+			miscellaneous::data_structures::partitionstack &P,
 			int &nb_vars, int &nb_eqns,
 			int *&line_types, int &nb_line_types,
 			int verbose_level);
@@ -711,7 +711,7 @@ class tdo_refine_cols {
 	tdo_scheme_synthetic *Tdo_scheme_synthetic;
 
 
-	other::data_structures::partitionstack *Row_split;
+	miscellaneous::data_structures::partitionstack *Row_split;
 
 
 	tdo_refine_cols();
@@ -775,7 +775,7 @@ class tdo_refine_rows {
 	tdo_scheme_synthetic *Tdo_scheme_synthetic;
 
 
-	other::data_structures::partitionstack *Col_split;
+	miscellaneous::data_structures::partitionstack *Col_split;
 
 
 	tdo_refine_rows();
@@ -1112,7 +1112,7 @@ public:
 
 	tdo_refinement_description *Descr;
 
-	other::data_structures::partitionstack *Partition_refinement;
+	miscellaneous::data_structures::partitionstack *Partition_refinement;
 	// Partition_refinement is the refinement partition of the classes of
 	// the current partition w.r.t. the previous (coarser) partition
 	// The degree of Partition_refinement is m + n.
@@ -1182,9 +1182,9 @@ public:
 			int h, int verbose_level);
 	void get_row_or_col_scheme(
 			int h, int l, int verbose_level);
-	other::data_structures::partitionstack *get_column_split_partition(
+	miscellaneous::data_structures::partitionstack *get_column_split_partition(
 			int verbose_level);
-	other::data_structures::partitionstack *get_row_split_partition(
+	miscellaneous::data_structures::partitionstack *get_row_split_partition(
 			int verbose_level);
 	void print_all_schemes();
 	void print_scheme(

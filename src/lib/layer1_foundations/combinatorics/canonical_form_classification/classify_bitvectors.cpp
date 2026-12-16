@@ -117,7 +117,7 @@ int classify_bitvectors::search(
 {
 	int f_v = (verbose_level >= 1);
 	int ret;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "classify_bitvectors::search" << endl;
@@ -139,14 +139,14 @@ int classify_bitvectors::search(
 
 
 void classify_bitvectors::canonical_form_search_and_add_if_new(
-		other::data_structures::bitvector *Canonical_form,
+		miscellaneous::data_structures::bitvector *Canonical_form,
 		void *extra_data, int &f_found, int &idx_of_canonical_form,
 		int verbose_level)
 // if f_found is true: idx_of_canonical_form is where the canonical form was found.
 // if f_found is false: idx_of_canonical_form is where the new canonical form was added.
 {
 	int f_v = (verbose_level >= 1);
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "classify_bitvectors::canonical_form_search_and_add_if_new" << endl;
@@ -212,7 +212,7 @@ void classify_bitvectors::search_and_add_if_new(
 // if f_found is false: idx is where the new canonical form was added.
 {
 	int f_v = (verbose_level >= 1);
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	
 	if (f_v) {
 		cout << "classify_bitvectors::search_and_add_if_new" << endl;
@@ -277,7 +277,7 @@ void classify_bitvectors::add_at_idx(
 {
 	int f_v = (verbose_level >= 1);
 	int i;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "classify_bitvectors::add_at_idx" << endl;
@@ -313,12 +313,12 @@ void classify_bitvectors::finalize(
 // Computes C_type_of, perm and perm_inv
 {
 	int f_v = (verbose_level >= 1);
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "classify_bitvectors::finalize" << endl;
 	}
-	C_type_of = NEW_OBJECT(other::data_structures::tally);
+	C_type_of = NEW_OBJECT(miscellaneous::data_structures::tally);
 
 	if (f_v) {
 		cout << "classify_bitvectors::finalize type_of=";
@@ -481,7 +481,7 @@ void classify_bitvectors::save(
 		}
 		fp << "-1 " << nb_types << " " << N << endl;
 	}
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "classify_bitvectors::save Written "

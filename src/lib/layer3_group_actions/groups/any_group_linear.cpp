@@ -143,7 +143,7 @@ void any_group_linear::isomorphism_Klein_quadric(
 
 	algebra::field_theory::finite_field *F;
 	groups::sims *H;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	F = Any_group->LG->F;
 	//G = LG->initial_strong_gens->create_sims(verbose_level);
@@ -218,7 +218,7 @@ void any_group_linear::isomorphism_Klein_quadric(
 			0,0,0,1,4,2,
 	};
 	int Bv[36];
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 #if 0
 	for (i = 0; i < 6; i++) {

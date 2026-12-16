@@ -86,7 +86,7 @@ void summary_of_properties_of_objects::init_surfaces(
 	}
 	int i, j, q, idx, nb_e;
 	combinatorics::knowledge_base::knowledge_base K;
-	other::data_structures::string_tools String;
+	miscellaneous::data_structures::string_tools String;
 
 	summary_of_properties_of_objects::field_orders = field_orders;
 	summary_of_properties_of_objects::nb_fields = nb_fields;
@@ -453,7 +453,7 @@ void summary_of_properties_of_objects::export_table_csv(
 				"preparing headers done" << endl;
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	Fio.Csv_file_support->lint_matrix_write_csv_override_headers(
 			fname, headers, Table2, nb_fields, nb_cols);
@@ -569,7 +569,7 @@ void summary_of_properties_of_objects::table_ago(
 				int nb_e;
 				int *Ago_q;
 				int h, u, nb_total;
-				other::data_structures::string_tools ST;
+				miscellaneous::data_structures::string_tools ST;
 
 				nb_total = Nb_objects[i]; //K.cubic_surface_nb_reps(q);
 				Ago_q = NEW_int(nb_reps);
@@ -587,7 +587,7 @@ void summary_of_properties_of_objects::table_ago(
 					cout << "u != nb_reps" << endl;
 					exit(1);
 				}
-				other::data_structures::tally C;
+				miscellaneous::data_structures::tally C;
 
 				C.init(Ago_q, nb_reps, false, 0);
 				ost << q << " & " << nb_reps << " & ";
@@ -629,7 +629,7 @@ void summary_of_properties_of_objects::make_detailed_table_of_objects(
 	int i, j, q, cur;
 	combinatorics::knowledge_base::knowledge_base K;
 	long int *Big_table;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	Big_table = NEW_lint(Nb_total * 4);
 

@@ -967,13 +967,13 @@ class incidence_structure {
 			int m, int n, int *R, int *X, int max_r,
 		int verbose_level);
 	void init_by_set_of_sets(
-			other::data_structures::set_of_sets *SoS,
+			miscellaneous::data_structures::set_of_sets *SoS,
 			int verbose_level);
 	void init_by_matrix(
 			int m, int n, int *M, int verbose_level);
 	void init_by_matrix_as_bitmatrix(
 			int m, int n,
-			other::data_structures::bitmatrix *Bitmatrix,
+			miscellaneous::data_structures::bitmatrix *Bitmatrix,
 			int verbose_level);
 	void init_by_matrix2(
 			int verbose_level);
@@ -988,7 +988,7 @@ class incidence_structure {
 	int get_nb_inc();
 	void print(
 			std::ostream &ost);
-	other::data_structures::bitvector *encode_as_bitvector();
+	miscellaneous::data_structures::bitvector *encode_as_bitvector();
 	incidence_structure *apply_canonical_labeling(
 			long int *canonical_labeling, int verbose_level);
 	void save_as_csv(
@@ -1036,7 +1036,7 @@ public:
 
 	int *Intersection_sets;
 
-	other::data_structures::int_matrix *M;
+	miscellaneous::data_structures::int_matrix *M;
 
 	intersection_type();
 	~intersection_type();
@@ -1076,7 +1076,7 @@ struct plane_data {
 class point_line {
 
 public:
-	other::data_structures::partitionstack *P;
+	miscellaneous::data_structures::partitionstack *P;
 
 	int m, n;
 	int *a; // the same as in PB
@@ -1184,36 +1184,36 @@ public:
 			std::ostream &ost);
 
 	int is_projective_plane(
-			other::data_structures::partitionstack &P,
+			miscellaneous::data_structures::partitionstack &P,
 			int &order, int verbose_level);
 		// if it is a projective plane, the order is returned.
 		// otherwise, 0 is returned.
 	int count_RC(
-			other::data_structures::partitionstack &P,
+			miscellaneous::data_structures::partitionstack &P,
 			int row_cell, int col_cell);
 	int count_CR(
-			other::data_structures::partitionstack &P,
+			miscellaneous::data_structures::partitionstack &P,
 			int col_cell, int row_cell);
 	int count_RC_representative(
-			other::data_structures::partitionstack &P,
+			miscellaneous::data_structures::partitionstack &P,
 		int row_cell, int row_cell_pt, int col_cell);
 	int count_CR_representative(
-			other::data_structures::partitionstack &P,
+			miscellaneous::data_structures::partitionstack &P,
 		int col_cell, int col_cell_pt, int row_cell);
 	int count_pairs_RRC(
-			other::data_structures::partitionstack &P,
+			miscellaneous::data_structures::partitionstack &P,
 			int row_cell1, int row_cell2, int col_cell);
 	int count_pairs_CCR(
-			other::data_structures::partitionstack &P,
+			miscellaneous::data_structures::partitionstack &P,
 			int col_cell1, int col_cell2, int row_cell);
 	int count_pairs_RRC_representative(
-			other::data_structures::partitionstack &P,
+			miscellaneous::data_structures::partitionstack &P,
 			int row_cell1, int row_cell_pt, int row_cell2, int col_cell);
 		// returns the number of joinings from a point of
 		// row_cell1 to elements of row_cell2 within col_cell
 		// if that number exists, -1 otherwise
 	int count_pairs_CCR_representative(
-			other::data_structures::partitionstack &P,
+			miscellaneous::data_structures::partitionstack &P,
 			int col_cell1, int col_cell_pt, int col_cell2, int row_cell);
 		// returns the number of joinings from a point of
 		// col_cell1 to elements of col_cell2 within row_cell

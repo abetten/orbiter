@@ -303,8 +303,8 @@ void group_theory_with_magma::split_by_classes(
 
 	nb_classes = Classes_of_elements_expanded->Classes->nb_classes;
 
-	other::orbiter_kernel_system::file_io Fio;
-	other::data_structures::set_of_sets *SoS;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
+	miscellaneous::data_structures::set_of_sets *SoS;
 
 	if (f_v) {
 		cout << "group_theory_with_magma::split_by_classes "
@@ -320,7 +320,7 @@ void group_theory_with_magma::split_by_classes(
 				"after read_column_as_set_of_sets" << endl;
 	}
 
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 
 	std::string *Table;
@@ -595,8 +595,8 @@ void group_theory_with_magma::identify_elements_by_classes(
 	}
 #endif
 
-	other::orbiter_kernel_system::file_io Fio;
-	other::data_structures::set_of_sets *SoS;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
+	miscellaneous::data_structures::set_of_sets *SoS;
 
 	if (f_v) {
 		cout << "group_theory_with_magma::identify_elements_by_classes "
@@ -621,7 +621,7 @@ void group_theory_with_magma::identify_elements_by_classes(
 				"nb_elements = " << nb_elements << endl;
 	}
 
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	Class_index = NEW_int(nb_elements);
 
@@ -804,7 +804,7 @@ void group_theory_with_magma::diagram_of_elements(
 
 
 
-	other::data_structures::set_of_sets_lint *Classes;
+	miscellaneous::data_structures::set_of_sets_lint *Classes;
 
 	if (f_v) {
 		cout << "group_theory_with_magma::diagram_of_elements "
@@ -848,7 +848,7 @@ void group_theory_with_magma::diagram_of_elements(
 
 	fname = AG->label + "_class_diagram.csv";
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	std::string col_heading;
 

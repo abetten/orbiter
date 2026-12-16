@@ -294,7 +294,7 @@ void table_of_surfaces::export_csv(
 		cout << "table_of_surfaces::export_csv" << endl;
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	string fname;
@@ -338,7 +338,7 @@ void table_of_surfaces::export_sql(
 		cout << "table_of_surfaces::export_sql" << endl;
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	string fname;
 	fname = "table_of_cubic_surfaces_q" + std::to_string(PA->F->q) + "_data.sql";

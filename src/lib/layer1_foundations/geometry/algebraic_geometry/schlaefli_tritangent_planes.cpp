@@ -175,7 +175,7 @@ void schlaefli_tritangent_planes::find_tritangent_planes_intersecting_in_a_line(
 	int f_v = (verbose_level >= 1);
 	int idx;
 	int three_lines[3];
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "schlaefli::find_tritangent_planes_intersecting_in_a_line" << endl;
@@ -207,7 +207,7 @@ void schlaefli_tritangent_planes::make_tritangent_plane_disjointness_graph(
 		int *&Adj, int &nb_vertices, int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	int *T;
 	int i, j;
 	int nb_tritangent_planes = 45;
@@ -278,7 +278,7 @@ int schlaefli_tritangent_planes::choose_tritangent_plane_for_Clebsch_map(
 void schlaefli_tritangent_planes::latex_tritangent_planes(
 		std::ostream &ost)
 {
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 	int i, j, a;
 
 	cout << "schlaefli_tritangent_planes::latex_tritangent_planes" << endl;
@@ -372,7 +372,7 @@ void schlaefli_tritangent_planes::write_lines_vs_tritangent_planes(
 		cout << "schlaefli_tritangent_planes::write_lines_vs_tritangent_planes" << endl;
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	string fname;
 
 	fname = prefix + "_lines_tritplanes_incma.csv";
@@ -470,7 +470,7 @@ int schlaefli_tritangent_planes::Eckardt_point_from_tritangent_plane(
 {
 	int a, b, c, rk;
 	eckardt_point E;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	Sorting.int_vec_heapsort(tritangent_plane, 3);
 	a = tritangent_plane[0];

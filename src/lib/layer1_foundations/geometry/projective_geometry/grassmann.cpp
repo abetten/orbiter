@@ -468,7 +468,7 @@ void grassmann::unrank_lint(
 		Int_vec_print(cout, base_cols, k);
 		cout << endl;
 	}
-	other::orbiter_kernel_system::Orbiter->Int_vec->complement(base_cols, n, k);
+	miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->complement(base_cols, n, k);
 	
 	// fill in the coset:
 	if (k == 1) {
@@ -560,7 +560,7 @@ long int grassmann::rank_lint(
 		Int_vec_print(cout, base_cols, k);
 		cout << endl;
 	}
-	other::orbiter_kernel_system::Orbiter->Int_vec->complement(base_cols, n, k);
+	miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->complement(base_cols, n, k);
 	if (f_v) {
 		cout << "grassmann::rank_lint complement : ";
 		Int_vec_print(cout, base_cols + k, n - k);
@@ -752,7 +752,7 @@ void grassmann::unrank_longinteger(
 		Int_vec_print(cout, base_cols, k);
 		cout << endl;
 	}
-	other::orbiter_kernel_system::Orbiter->Int_vec->complement(base_cols, n, k);
+	miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->complement(base_cols, n, k);
 	
 	// fill in the coset:
 	if (k == 1) {
@@ -848,7 +848,7 @@ void grassmann::rank_longinteger(
 		Int_vec_print(cout, base_cols, k);
 		cout << endl;
 	}
-	other::orbiter_kernel_system::Orbiter->Int_vec->complement(base_cols, n, k);
+	miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->complement(base_cols, n, k);
 	if (f_v) {
 		cout << "yields: ";
 		Int_vec_print(cout, base_cols + k, n - k);
@@ -1747,10 +1747,10 @@ void grassmann::cheat_sheet_subspaces(
 
 				points_covered(the_points, 0 /* verbose_level*/);
 
-				other::data_structures::sorting Sorting;
+				miscellaneous::data_structures::sorting Sorting;
 
 				Sorting.lint_vec_heapsort(the_points, nb);
-				other::orbiter_kernel_system::Orbiter->Lint_vec->print_bare_fully(
+				miscellaneous::orbiter_kernel_system::Orbiter->Lint_vec->print_bare_fully(
 						f, the_points, nb);
 				//Lint_vec_print(the_points, nb);
 
@@ -1887,7 +1887,7 @@ void grassmann::do_pluecker_reverse(
 	int v6[6];
 	int *T;
 	int *Pos;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "grassmann::do_pluecker_reverse" << endl;
@@ -2000,7 +2000,7 @@ void grassmann::create_latex_report(
 
 		{
 			ofstream ost(fname);
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			L.head(ost,
 					false /* f_book*/,
@@ -2028,7 +2028,7 @@ void grassmann::create_latex_report(
 			L.foot(ost);
 
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		cout << "written file " << fname << " of size "
 				<< Fio.file_size(fname) << endl;

@@ -71,7 +71,7 @@ void spread_table_activity::perform_activity(
 		int sz;
 		int idx;
 		int iso_idx;
-		other::data_structures::sorting Sorting;
+		miscellaneous::data_structures::sorting Sorting;
 
 
 
@@ -107,7 +107,7 @@ void spread_table_activity::perform_activity(
 		int sz;
 		int a, b;
 		int a_iso_idx, b_iso_idx;
-		other::data_structures::sorting Sorting;
+		miscellaneous::data_structures::sorting Sorting;
 
 
 
@@ -153,7 +153,7 @@ void spread_table_activity::perform_activity(
 		int sz;
 		long int *dual_packing;
 		int a, b;
-		other::data_structures::sorting Sorting;
+		miscellaneous::data_structures::sorting Sorting;
 
 
 
@@ -265,7 +265,7 @@ void spread_table_activity::perform_activity(
 				N[line2] = v.size();
 			}
 		}
-		other::data_structures::tally N_t;
+		miscellaneous::data_structures::tally N_t;
 
 		N_t.init(N, P->P3->Subspaces->N_lines, false, 0);
 		cout << "type of covering based on all lines together with line " << line1 << ":" << endl;
@@ -325,9 +325,9 @@ void spread_table_activity::perform_activity(
 		Int_vec_print(cout, Iso_type, sz);
 		cout << endl;
 
-		other::data_structures::tally *C;
+		miscellaneous::data_structures::tally *C;
 
-		C = NEW_OBJECT(other::data_structures::tally);
+		C = NEW_OBJECT(miscellaneous::data_structures::tally);
 
 		C->init(Iso_type, sz, false, 0);
 
@@ -379,7 +379,7 @@ void spread_table_activity::export_spreads_to_csv(
 
 	long int *T;
 	int i, idx;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	T = NEW_lint(nb * Spread_table_with_selection->spread_size);
 	for (i = 0; i < nb; i++) {
@@ -436,7 +436,7 @@ void spread_table_activity::packings_dualize(
 		cout << "spread_table_activity::packings_dualize" << endl;
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	long int *Packing_in;
 	long int *Packing_out;
@@ -563,7 +563,7 @@ void spread_table_activity::report_spreads(
 
 		{
 			ofstream ost(fname);
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			L.head(ost,
 					false /* f_book*/,
@@ -599,7 +599,7 @@ void spread_table_activity::report_spreads(
 			L.foot(ost);
 
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		cout << "written file " << fname << " of size "
 				<< Fio.file_size(fname) << endl;

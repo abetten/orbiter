@@ -485,7 +485,7 @@ public:
 	unsigned char *Data; // [Len_total_in_bytes]
 	unsigned char *Check; // [Len_total_in_bytes]
 
-	other::data_structures::bitvector *Bitvector;
+	miscellaneous::data_structures::bitvector *Bitvector;
 
 	crc_object();
 	~crc_object();
@@ -753,14 +753,14 @@ public:
 			int verbose_level);
 	void first_bit_error_pattern_of_given_weight(
 			combinatorics::other_combinatorics::combinatorics_domain &Combi,
-			other::data_structures::algorithms &Algo,
-			other::data_structures::data_structures_global &DataStructures,
+			miscellaneous::data_structures::algorithms &Algo,
+			miscellaneous::data_structures::data_structures_global &DataStructures,
 			int wt,
 			int verbose_level);
 	int next_bit_error_pattern_of_given_weight(
 			combinatorics::other_combinatorics::combinatorics_domain &Combi,
-			other::data_structures::algorithms &Algo,
-			other::data_structures::data_structures_global &DataStructures,
+			miscellaneous::data_structures::algorithms &Algo,
+			miscellaneous::data_structures::data_structures_global &DataStructures,
 			int wt,
 			int verbose_level);
 	void create_error_pattern(

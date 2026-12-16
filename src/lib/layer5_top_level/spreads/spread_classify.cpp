@@ -700,7 +700,7 @@ void spread_classify::classify_partial_spreads(
 	int f_use_invariant_subset_if_available = true;
 	int f_debug = false;
 	int t0;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 
 	if (f_v) {
@@ -802,7 +802,7 @@ void spread_classify::lifting(
 
 
 
-	other::data_structures::orbiter_data_file *Orbiter_data_file;
+	miscellaneous::data_structures::orbiter_data_file *Orbiter_data_file;
 
 	Orbiter_data_file = read_orbiter_file(
 			prefix,
@@ -954,7 +954,7 @@ void spread_classify::lifting(
 }
 
 
-other::data_structures::orbiter_data_file *spread_classify::read_orbiter_file(
+miscellaneous::data_structures::orbiter_data_file *spread_classify::read_orbiter_file(
 		std::string &prefix,
 		int level,
 		int verbose_level)
@@ -966,10 +966,10 @@ other::data_structures::orbiter_data_file *spread_classify::read_orbiter_file(
 		cout << "spread_classify::read_orbiter_file" << endl;
 	}
 
-	other::data_structures::orbiter_data_file *Orbiter_data_file;
+	miscellaneous::data_structures::orbiter_data_file *Orbiter_data_file;
 
 
-	Orbiter_data_file = NEW_OBJECT(other::data_structures::orbiter_data_file);
+	Orbiter_data_file = NEW_OBJECT(miscellaneous::data_structures::orbiter_data_file);
 
 	string fname;
 
@@ -1102,7 +1102,7 @@ void spread_classify::setup_lifting(
 	}
 #endif
 
-	other::data_structures::bitvector *Adj;
+	miscellaneous::data_structures::bitvector *Adj;
 	
 	if (f_v) {
 		cout << "spread_classify::setup_lifting "

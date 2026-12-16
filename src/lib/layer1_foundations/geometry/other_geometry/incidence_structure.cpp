@@ -322,7 +322,7 @@ void incidence_structure::init_by_R_and_X(
 }
 
 void incidence_structure::init_by_set_of_sets(
-		other::data_structures::set_of_sets *SoS,
+		miscellaneous::data_structures::set_of_sets *SoS,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -373,7 +373,7 @@ void incidence_structure::init_by_matrix(
 
 void incidence_structure::init_by_matrix_as_bitmatrix(
 		int m, int n,
-		other::data_structures::bitmatrix *Bitmatrix,
+		miscellaneous::data_structures::bitmatrix *Bitmatrix,
 		int verbose_level)
 {
 	int i, j;
@@ -729,12 +729,12 @@ void incidence_structure::print(
 }
 
 
-other::data_structures::bitvector *incidence_structure::encode_as_bitvector()
+miscellaneous::data_structures::bitvector *incidence_structure::encode_as_bitvector()
 {
 	int i, j, a;
-	other::data_structures::bitvector *B;
+	miscellaneous::data_structures::bitvector *B;
 
-	B = NEW_OBJECT(other::data_structures::bitvector);
+	B = NEW_OBJECT(miscellaneous::data_structures::bitvector);
 	B->allocate(nb_rows * nb_cols);
 
 	for (i = 0; i < nb_rows; i++) {
@@ -799,7 +799,7 @@ incidence_structure *incidence_structure::apply_canonical_labeling(
 void incidence_structure::save_as_csv(
 		std::string &fname_csv, int verbose_level)
 {
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	Fio.Csv_file_support->int_matrix_write_csv(
 			fname_csv, M, nb_rows, nb_cols);
@@ -891,7 +891,7 @@ void incidence_structure::init_large_set(
 
 
 	if (f_v) {
-		other::data_structures::tally T;
+		miscellaneous::data_structures::tally T;
 
 		T.init(partition, N, false, 0);
 		T.print_array_tex(cout, true);

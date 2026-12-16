@@ -146,7 +146,7 @@ void quartic_curve_domain_with_action::table_of_quartic_curves(
 	}
 
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	string fname;
 

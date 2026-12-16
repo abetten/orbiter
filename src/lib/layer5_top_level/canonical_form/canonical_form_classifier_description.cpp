@@ -114,7 +114,7 @@ int canonical_form_classifier_description::read_arguments(
 {
 	int f_v = (verbose_level >= 1);
 	int i;
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	cout << "canonical_form_classifier_description::read_arguments" << endl;
 	for (i = 0; i < argc; i++) {
@@ -238,7 +238,7 @@ int canonical_form_classifier_description::read_arguments(
 				cout << "-nauty_control " << endl;
 			}
 			f_nauty_control = true;
-			Nauty_interface_control = NEW_OBJECT(other::l1_interfaces::nauty_interface_control);
+			Nauty_interface_control = NEW_OBJECT(miscellaneous::l1_interfaces::nauty_interface_control);
 
 			i += Nauty_interface_control->parse_arguments(
 					argc - (i + 1), argv + i + 1,
@@ -254,8 +254,6 @@ int canonical_form_classifier_description::read_arguments(
 			}
 		}
 
-		//int f_has_nauty_control;
-		//other::l1_interfaces::nauty_interface_control *Nauty_interface_control;
 
 
 		else if (ST.stringcmp(argv[i], "-has_nauty_output") == 0) {

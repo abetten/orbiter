@@ -322,7 +322,7 @@ void spread_table::init_reduced(
 		spread_iso_type[i] = old_spread_table->spread_iso_type[a];
 	}
 
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	int *select_sorted;
 	int *select_original_idx;
 
@@ -443,7 +443,7 @@ void spread_table::find_spreads_containing_two_lines(
 
 void spread_table::classify_self_dual_spreads(
 		int *&type,
-		other::data_structures::set_of_sets *&SoS,
+		miscellaneous::data_structures::set_of_sets *&SoS,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -458,7 +458,7 @@ void spread_table::classify_self_dual_spreads(
 		a = spread_iso_type[i];
 		type[a]++;
 	}
-	SoS = NEW_OBJECT(other::data_structures::set_of_sets);
+	SoS = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 	SoS->init_basic_with_Sz_in_int(
 			nb_self_dual_spreads /* underlying_set_size */,
 			nb_iso_types_of_spreads /* nb_sets */,
@@ -480,7 +480,7 @@ int spread_table::files_exist(
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "spread_table::files_exist "
@@ -502,14 +502,14 @@ void spread_table::save(
 	if (f_v) {
 		cout << "spread_table::save" << endl;
 	}
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	int nb_rows = nb_spreads;
 	int nb_cols = 8;
 	string *Table;
 
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 
 	int i, j;
@@ -601,7 +601,7 @@ void spread_table::save(
 
 
 
-	//other::orbiter_kernel_system::file_io Fio;
+	//miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	std::string *Col_headings;
@@ -660,7 +660,7 @@ void spread_table::load(
 {
 	int f_v = (verbose_level >= 1);
 	//int a, b;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "spread_table::load" << endl;
@@ -672,7 +672,6 @@ void spread_table::load(
 				"reading file " << fname_spreads << endl;
 	}
 
-	//other::orbiter_kernel_system::file_io Fio;
 
 	std::string *Col_label;
 	std::string *Table;
@@ -795,7 +794,7 @@ void spread_table::load(
 
 
 void spread_table::compute_adjacency_matrix(
-		other::data_structures::bitvector *&Bitvec,
+		miscellaneous::data_structures::bitvector *&Bitvec,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -807,7 +806,7 @@ void spread_table::compute_adjacency_matrix(
 
 	N2 = ((long int) nb_spreads * (long int) nb_spreads) >> 1;
 
-	Bitvec = NEW_OBJECT(other::data_structures::bitvector);
+	Bitvec = NEW_OBJECT(miscellaneous::data_structures::bitvector);
 	Bitvec->allocate(N2);
 
 	k = 0;
@@ -839,7 +838,7 @@ void spread_table::compute_adjacency_matrix(
 	{
 		combinatorics::graph_theory::colored_graph *CG;
 		std::string fname;
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 		string label;
 		string label_tex;
 
@@ -881,7 +880,7 @@ int spread_table::test_if_spreads_are_line_disjoint(
 // testing if spreads are line-disjoint
 {
 	long int *p, *q;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	int ret;
 
 	p = Spread_table + a * spread_size;
@@ -902,7 +901,7 @@ void spread_table::compute_dual_spreads(
 	int i, j;
 	long int a, b;
 	int idx;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "spread_table::compute_dual_spreads" << endl;
@@ -1216,7 +1215,7 @@ void spread_table::make_graph_of_disjoint_spreads(
 	}
 
 
-	other::data_structures::bitvector *Bitvec;
+	miscellaneous::data_structures::bitvector *Bitvec;
 	long int L, L100;
 	long int i, j, k;
 
@@ -1224,7 +1223,7 @@ void spread_table::make_graph_of_disjoint_spreads(
 
 	//N = nb_spreads;
 
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 #if 1
 	for (i = 0; i < nb_spreads; i++) {
@@ -1260,7 +1259,7 @@ void spread_table::make_graph_of_disjoint_spreads(
 		cout << "L100 = " << L100 << endl;
 	}
 
-	Bitvec = NEW_OBJECT(other::data_structures::bitvector);
+	Bitvec = NEW_OBJECT(miscellaneous::data_structures::bitvector);
 	Bitvec->allocate(L);
 
 	if (f_v) {
@@ -1269,7 +1268,7 @@ void spread_table::make_graph_of_disjoint_spreads(
 	}
 
 	int t0, t1, dt;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	t0 = Os.os_ticks();
 

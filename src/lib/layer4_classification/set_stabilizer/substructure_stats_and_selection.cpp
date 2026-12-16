@@ -122,7 +122,7 @@ void substructure_stats_and_selection::init(
 
 
 
-	T = NEW_OBJECT(other::data_structures::tally);
+	T = NEW_OBJECT(miscellaneous::data_structures::tally);
 
 	T->init(orbit_frequencies, nb_orbits, false, 0);
 

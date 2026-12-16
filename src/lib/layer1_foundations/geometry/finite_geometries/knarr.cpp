@@ -198,11 +198,11 @@ void knarr::points_and_lines(
 		cout << "knarr::points_and_lines" << endl;
 	}
 	
-	type_i_points = NEW_OBJECT(other::data_structures::fancy_set);
-	type_ii_points = NEW_OBJECT(other::data_structures::fancy_set);
-	type_iii_points = NEW_OBJECT(other::data_structures::fancy_set);
-	type_a_lines = NEW_OBJECT(other::data_structures::fancy_set);
-	type_b_lines = NEW_OBJECT(other::data_structures::fancy_set);
+	type_i_points = NEW_OBJECT(miscellaneous::data_structures::fancy_set);
+	type_ii_points = NEW_OBJECT(miscellaneous::data_structures::fancy_set);
+	type_iii_points = NEW_OBJECT(miscellaneous::data_structures::fancy_set);
+	type_a_lines = NEW_OBJECT(miscellaneous::data_structures::fancy_set);
+	type_b_lines = NEW_OBJECT(miscellaneous::data_structures::fancy_set);
 
 
 

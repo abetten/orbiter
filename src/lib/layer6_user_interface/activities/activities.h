@@ -98,7 +98,7 @@ class interface_algebra {
 
 	int f_draw_mod_n;
 	std::string Draw_mod_n_options;
-	other::graphics::draw_mod_n_description *Draw_mod_n_description;
+	miscellaneous::graphics::draw_mod_n_description *Draw_mod_n_description;
 
 
 	// Section 10.1
@@ -408,7 +408,7 @@ class interface_combinatorics {
 	int domino_portrait_D;
 	int domino_portrait_s;
 	std::string domino_portrait_fname;
-	other::graphics::draw_options *domino_portrait_draw_options;
+	miscellaneous::graphics::draw_options *domino_portrait_draw_options;
 
 	int f_test_if_distance_regular_graph;
 	std::string test_if_distance_regular_graph_fname;
@@ -581,10 +581,10 @@ class interface_povray {
 
 
 	int f_povray;
-	other::graphics::povray_job_description *Povray_job_description;
+	miscellaneous::graphics::povray_job_description *Povray_job_description;
 
 	int f_prepare_frames;
-	other::orbiter_kernel_system::prepare_frames *Prepare_frames;
+	miscellaneous::orbiter_kernel_system::prepare_frames *Prepare_frames;
 
 public:
 	interface_povray();
@@ -634,7 +634,7 @@ class interface_projective {
 	double smooth_curve_boundary;
 	double smooth_curve_t_min;
 	double smooth_curve_t_max;
-	other::polish::function_polish_description *FP_descr;
+	miscellaneous::polish::function_polish_description *FP_descr;
 
 
 	int f_make_table_of_surfaces;
@@ -721,7 +721,7 @@ public:
 			int verbose_level);
 	void do_assignment(
 			int &nb_output,
-			other::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
+			miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
 			int verbose_level);
 	void print();
 	void print_with();
@@ -747,7 +747,7 @@ class interface_toolkit {
 	std::vector<std::string> create_files_direct_labels;
 
 	int f_create_files;
-	other::orbiter_kernel_system::create_file_description
+	miscellaneous::orbiter_kernel_system::create_file_description
 		*Create_file_description;
 
 	int f_save_matrix_csv;
@@ -861,7 +861,7 @@ class interface_toolkit {
 	std::string grade_statistic_from_csv_oracle_grade_label;
 
 	int f_draw_matrix;
-	other::graphics::draw_bitmap_control *Draw_bitmap_control;
+	miscellaneous::graphics::draw_bitmap_control *Draw_bitmap_control;
 
 
 	int f_destring;
@@ -925,11 +925,11 @@ class interface_toolkit {
 	std::string plot_function_fname;
 
 	int f_draw_projective_curve;
-	other::graphics::draw_projective_curve_description
+	miscellaneous::graphics::draw_projective_curve_description
 		*Draw_projective_curve_description;
 
 	int f_tree_draw;
-	other::graphics::tree_draw_options *Tree_draw_options;
+	miscellaneous::graphics::tree_draw_options *Tree_draw_options;
 
 	int f_extract_from_file;
 	std::string extract_from_file_fname;
@@ -968,11 +968,11 @@ class interface_toolkit {
 
 	int f_draw_layered_graph;
 	std::string draw_layered_graph_fname;
-	other::graphics::draw_options *Layered_graph_draw_options;
+	miscellaneous::graphics::draw_options *Layered_graph_draw_options;
 
 	int f_draw_factor_poset;
 	std::string draw_factor_poset_graph_fname;
-	other::graphics::draw_options *Factor_poset_draw_options;
+	miscellaneous::graphics::draw_options *Factor_poset_draw_options;
 
 	// undocumented:
 	int f_read_gedcom;

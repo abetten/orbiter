@@ -144,7 +144,7 @@ public:
 	int f_has_adj_list;
 	int *adj_list_coded;
 	int f_has_bitvector;
-	other::data_structures::bitvector *Bitvec_adjacency;
+	miscellaneous::data_structures::bitvector *Bitvec_adjacency;
 
 	int f_has_row_by_row_adjacency_matrix;
 	char **row_by_row_adjacency_matrix; // [n][n]
@@ -218,7 +218,7 @@ public:
 			std::string &label, int n,
 			int f_has_adj_list, int *adj_list_coded,
 			int f_has_bitvector,
-			other::data_structures::bitvector *Bitvec_adjacency,
+			miscellaneous::data_structures::bitvector *Bitvec_adjacency,
 			int verbose_level);
 	void init_restrictions(
 			int *restrictions, int verbose_level);
@@ -387,7 +387,7 @@ public:
 	long int *user_data; // [user_data_size]
 
 	int f_ownership_of_bitvec;
-	other::data_structures::bitvector *Bitvec;
+	miscellaneous::data_structures::bitvector *Bitvec;
 
 	int f_has_list_of_edges;
 	int nb_edges;
@@ -433,19 +433,19 @@ public:
 		int verbose_level);
 	void init_from_bitvector(
 			int nb_points, int nb_colors, int nb_colors_per_vertex,
-		int *colors, other::data_structures::bitvector *Bitvec,
+		int *colors, miscellaneous::data_structures::bitvector *Bitvec,
 		int f_ownership_of_bitvec,
 		std::string &label, std::string &label_tex,
 		int verbose_level);
 	void init_with_point_labels(
 			int nb_points, int nb_colors, int nb_colors_per_vertex,
-		int *colors, other::data_structures::bitvector *Bitvec,
+		int *colors, miscellaneous::data_structures::bitvector *Bitvec,
 		int f_ownership_of_bitvec,
 		long int *point_labels,
 		std::string &label, std::string &label_tex,
 		int verbose_level);
 	void init_no_colors(
-			int nb_points, other::data_structures::bitvector *Bitvec,
+			int nb_points, miscellaneous::data_structures::bitvector *Bitvec,
 		int f_ownership_of_bitvec, 
 		std::string &label, std::string &label_tex,
 		int verbose_level);
@@ -478,48 +478,48 @@ public:
 			std::string &fname, int verbose_level);
 	void draw_on_circle(
 			std::string &fname,
-			other::graphics::draw_options *Draw_options,
+			miscellaneous::graphics::draw_options *Draw_options,
 		int verbose_level);
 	void draw_on_circle_2(
-			other::graphics::mp_graphics &G,
-			other::graphics::draw_options *Draw_options);
+			miscellaneous::graphics::mp_graphics &G,
+			miscellaneous::graphics::draw_options *Draw_options);
 	void create_bitmatrix(
-			other::data_structures::bitmatrix *&Bitmatrix,
+			miscellaneous::data_structures::bitmatrix *&Bitmatrix,
 		int verbose_level);
 	void draw(
 			std::string &fname,
-			other::graphics::draw_options *Draw_options,
+			miscellaneous::graphics::draw_options *Draw_options,
 		int verbose_level);
 	void draw_Levi(
 			std::string &fname,
-			other::graphics::draw_options *Draw_options,
+			miscellaneous::graphics::draw_options *Draw_options,
 		int f_partition, int nb_row_parts, int *row_part_first, 
 		int nb_col_parts, int *col_part_first, 
 		int m, int n, int f_draw_labels, 
 		int verbose_level);
 	void draw_with_a_given_partition(
 			std::string &fname,
-			other::graphics::draw_options *Draw_options,
+			miscellaneous::graphics::draw_options *Draw_options,
 			int *parts, int nb_parts,
 			int verbose_level);
 	void draw_partitioned(
 			std::string &fname,
-			other::graphics::draw_options *Draw_options,
+			miscellaneous::graphics::draw_options *Draw_options,
 		int f_labels,
 		int verbose_level);
 	colored_graph *compute_neighborhood_subgraph(
 		int pt,
-		other::data_structures::fancy_set *&vertex_subset,
-		other::data_structures::fancy_set *&color_subset,
+		miscellaneous::data_structures::fancy_set *&vertex_subset,
+		miscellaneous::data_structures::fancy_set *&color_subset,
 		int verbose_level);
 	colored_graph *compute_neighborhood_subgraph_based_on_subset(
 		long int *subset, int subset_sz,
-		other::data_structures::fancy_set *&vertex_subset,
-		other::data_structures::fancy_set *&color_subset,
+		miscellaneous::data_structures::fancy_set *&vertex_subset,
+		miscellaneous::data_structures::fancy_set *&color_subset,
 		int verbose_level);
 	void common_neighbors(
 		int *Pts, int nb_pts,
-		other::data_structures::fancy_set *&vertex_subset,
+		miscellaneous::data_structures::fancy_set *&vertex_subset,
 		int verbose_level);
 	void export_to_magma(
 			std::string &fname, int verbose_level);
@@ -645,23 +645,23 @@ public:
 	void create_distance_poset(
 			int given_vertex,
 			layer1_foundations::combinatorics::graph_theory::distance_information *&Distance_information,
-			other::data_structures::set_of_sets *&SoS,
+			miscellaneous::data_structures::set_of_sets *&SoS,
 			layer1_foundations::combinatorics::graph_theory::layered_graph *&Layered_graph,
 			int verbose_level);
 	void create_distance_poset_and_equitable_partition(
 			int given_vertex,
 			layer1_foundations::combinatorics::graph_theory::distance_information *&Distance_information,
 			layer1_foundations::combinatorics::graph_theory::layered_graph *&Layered_graph,
-			other::data_structures::set_partition *&Set_partition,
+			miscellaneous::data_structures::set_partition *&Set_partition,
 			int verbose_level);
 	void partition_types(
-			other::data_structures::set_partition *Set_partition,
+			miscellaneous::data_structures::set_partition *Set_partition,
 			int *&Types, int &nb_rows, int &nb_cols,
 			int verbose_level);
 	layer1_foundations::combinatorics::graph_theory::layered_graph
 		*create_layered_graph(
 				layer1_foundations::combinatorics::graph_theory::distance_information *Distance_information,
-				other::data_structures::set_of_sets *SoS,
+				miscellaneous::data_structures::set_of_sets *SoS,
 				int verbose_level);
 	void test_if_distance_regular_assuming_vertex_transitive(
 			int vertex,
@@ -673,7 +673,7 @@ public:
 			int &f_almost_drg,
 			int *&ABC_by_layer, int &nb_layers,
 			int *&NABC_last_layer, int &nb_types,
-			other::data_structures::tally_vector_data *&T,
+			miscellaneous::data_structures::tally_vector_data *&T,
 			int verbose_level);
 	int is_equal(
 			colored_graph *CG2,
@@ -698,7 +698,7 @@ class distance_information {
 public:
 
 
-	other::data_structures::set_partition *Set_partition;
+	miscellaneous::data_structures::set_partition *Set_partition;
 
 
 #if 0
@@ -724,7 +724,7 @@ public:
 	distance_information();
 	~distance_information();
 	void init_SoS(
-			other::data_structures::set_of_sets *SoS,
+			miscellaneous::data_structures::set_of_sets *SoS,
 			int nb_nodes_total,
 			int verbose_level);
 	void print();
@@ -775,10 +775,10 @@ public:
 			int verbose_level);
 	void print_nb_orbits_per_level();
 	void write_memory_object(
-			other::orbiter_kernel_system::memory_object *m,
+			miscellaneous::orbiter_kernel_system::memory_object *m,
 			int verbose_level);
 	void read_memory_object(
-			other::orbiter_kernel_system::memory_object *m,
+			miscellaneous::orbiter_kernel_system::memory_object *m,
 			int verbose_level);
 	void write_file(
 			std::string &fname,
@@ -788,11 +788,11 @@ public:
 			int verbose_level);
 	void draw_with_options(
 			std::string &fname,
-			other::graphics::draw_options *O,
+			miscellaneous::graphics::draw_options *O,
 			int verbose_level);
 	void draw_orbit_info(
-			other::graphics::draw_options *O,
-			other::graphics::mp_graphics *G,
+			miscellaneous::graphics::draw_options *O,
+			miscellaneous::graphics::mp_graphics *G,
 			int verbose_level);
 	void coordinates(
 			int layer, int orbit,
@@ -845,10 +845,10 @@ public:
 	void scale_x_coordinates(
 			double x_stretch, int verbose_level);
 	void write_memory_object(
-			other::orbiter_kernel_system::memory_object *m,
+			miscellaneous::orbiter_kernel_system::memory_object *m,
 			int verbose_level);
 	void read_memory_object(
-			other::orbiter_kernel_system::memory_object *m,
+			miscellaneous::orbiter_kernel_system::memory_object *m,
 			int verbose_level);
 };
 
@@ -915,10 +915,10 @@ public:
 	void add_data3(
 			int data);
 	void write_memory_object(
-			other::orbiter_kernel_system::memory_object *m,
+			miscellaneous::orbiter_kernel_system::memory_object *m,
 			int verbose_level);
 	void read_memory_object(
-			other::orbiter_kernel_system::memory_object *m,
+			miscellaneous::orbiter_kernel_system::memory_object *m,
 			int verbose_level);
 	void allocate_tree_structure(
 			int verbose_level);
@@ -961,7 +961,7 @@ public:
 
 	void colored_graph_draw(
 			std::string &fname,
-			other::graphics::draw_options *Draw_options,
+			miscellaneous::graphics::draw_options *Draw_options,
 			int f_labels,
 			int verbose_level);
 	void colored_graph_all_cliques(
@@ -993,12 +993,12 @@ public:
 		int verbose_level);
 	void draw_bitmatrix(
 			std::string &fname_base,
-			other::graphics::draw_options *Draw_options,
+			miscellaneous::graphics::draw_options *Draw_options,
 			int f_dots,
 			int f_partition, int nb_row_parts, int *row_part_first,
 			int nb_col_parts, int *col_part_first,
 			int f_row_grid, int f_col_grid,
-			int f_bitmatrix, other::data_structures::bitmatrix *Bitmatrix,
+			int f_bitmatrix, miscellaneous::data_structures::bitmatrix *Bitmatrix,
 			int *M, int m, int n,
 			int f_has_labels, int *labels,
 			int verbose_level);
@@ -1236,31 +1236,31 @@ public:
 			int verbose_level);
 	void draw_with_options(
 			std::string &fname,
-			other::graphics::draw_options *Draw_options,
+			miscellaneous::graphics::draw_options *Draw_options,
 			int verbose_level);
 	void draw_edges(
-			other::graphics::draw_options *Draw_options,
-			other::graphics::mp_graphics *G,
+			miscellaneous::graphics::draw_options *Draw_options,
+			miscellaneous::graphics::mp_graphics *G,
 			int verbose_level);
 	void draw_edges_from_one_node(
-			other::graphics::draw_options *Draw_options,
-			other::graphics::mp_graphics *G,
+			miscellaneous::graphics::draw_options *Draw_options,
+			miscellaneous::graphics::mp_graphics *G,
 			int i, int j,
 			int verbose_level);
 	void make_edge_label(
-			other::graphics::mp_graphics *G,
+			miscellaneous::graphics::mp_graphics *G,
 			int *Px, int *Py, int edge_label,
 			int xoffset, int  yoffset);
 	int skip_layer(
 			int l,
-			other::graphics::draw_options *Draw_options);
+			miscellaneous::graphics::draw_options *Draw_options);
 	void draw_vertices(
-			other::graphics::draw_options *Draw_options,
-			other::graphics::mp_graphics *G,
+			miscellaneous::graphics::draw_options *Draw_options,
+			miscellaneous::graphics::mp_graphics *G,
 			int verbose_level);
 	void draw_level_info(
-			other::graphics::draw_options *Draw_options,
-			other::graphics::mp_graphics *G,
+			miscellaneous::graphics::draw_options *Draw_options,
+			miscellaneous::graphics::mp_graphics *G,
 			int verbose_level);
 	void coordinates_direct(
 			double x_in, double y_in,
@@ -1269,7 +1269,7 @@ public:
 		int &x, int &y);
 	void get_coordinates(
 			int id,
-			other::graphics::draw_options *Draw_options,
+			miscellaneous::graphics::draw_options *Draw_options,
 			int &x, int &y);
 	void coordinates(
 			int id, int x_max, int y_max,
@@ -1282,10 +1282,10 @@ public:
 	void read_file(
 			std::string &fname, int verbose_level);
 	void write_memory_object(
-			other::orbiter_kernel_system::memory_object *m,
+			miscellaneous::orbiter_kernel_system::memory_object *m,
 			int verbose_level);
 	void read_memory_object(
-			other::orbiter_kernel_system::memory_object *m,
+			miscellaneous::orbiter_kernel_system::memory_object *m,
 			int verbose_level);
 	void remove_edges(
 			int layer1, int node1,
@@ -1330,7 +1330,7 @@ public:
 	int test_if_almost_distance_regular(
 			int *&ABC_by_layer, int &nb_layers,
 			int *&ABC_last_layer, int &nb_types,
-			other::data_structures::tally_vector_data *&T,
+			miscellaneous::data_structures::tally_vector_data *&T,
 			int verbose_level);
 	// we are assuming that the graph is vertex transitive
 	// ABC_by_layer[(nb_layers - 1) * 3]

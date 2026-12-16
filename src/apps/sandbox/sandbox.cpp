@@ -150,7 +150,7 @@ int main()
 
 	fname_out = fname_base + "_hex.csv";
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	Fio.Csv_file_support->write_table_of_strings_with_col_headings(
 			fname_out,
@@ -320,14 +320,14 @@ int main()
 			verbose_level);
 
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	std::string fname_base;
 	std::string fname;
 	std::string col_label;
 
-	other::data_structures::set_of_sets *SoS;
-	other::data_structures::set_of_sets *SoS_stab_order;
-	other::data_structures::set_of_sets *SoS_orbit_length;
+	miscellaneous::data_structures::set_of_sets *SoS;
+	miscellaneous::data_structures::set_of_sets *SoS_stab_order;
+	miscellaneous::data_structures::set_of_sets *SoS_orbit_length;
 
 	fname_base = "poly_orbits_d4_n2_q4";
 	fname = fname_base + ".csv";
@@ -501,11 +501,11 @@ int main()
 	orbiter::layer5_applications::user_interface::core_system::orbiter_top_level_session Top_level_session;
 	orbiter::layer5_applications::user_interface::core_system::The_Orbiter_top_level_session = &Top_level_session;
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	std::string fname;
 	std::string col_label;
 
-	other::data_structures::set_of_sets *SoS;
+	miscellaneous::data_structures::set_of_sets *SoS;
 
 	fname = "qc_select_EK_tally.csv";
 	col_label = "TYPE";
@@ -523,7 +523,7 @@ int main()
 	int h;
 	int a, b;
 	int idx1, idx2;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	T = NEW_int(nb_E_sz * nb_K_sz);
 	Int_vec_zero(T, nb_E_sz * nb_K_sz);
@@ -662,7 +662,7 @@ int main()
 	for (i = 0; i < 128; i++) {
 		Gg.AG_element_unrank(2, v, 1, n, i);
 		cout << i << " : ";
-		other::orbiter_kernel_system::Orbiter->Int_vec->print_dense_bare(
+		miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->print_dense_bare(
 				cout, v, n);
 		cout << "\\\\" << endl;
 	}
@@ -979,7 +979,7 @@ void make_table_of_strings(
 	int cnt = 256;
 	unsigned char c;
 
-	layer1_foundations::other::data_structures::algorithms Algorithms;
+	layer1_foundations::miscellaneous::data_structures::algorithms Algorithms;
 
 	nb_rows = cnt;
 	nb_cols = 2;

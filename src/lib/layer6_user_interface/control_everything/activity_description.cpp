@@ -142,7 +142,7 @@ void activity_description::read_arguments(
 	if (f_v) {
 		cout << "activity_description::read_arguments" << endl;
 	}
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	//activity_description::Sym = Sym;
 
@@ -891,7 +891,7 @@ void activity_description::read_arguments(
 void activity_description::worker(
 		std::vector<std::string> &with_labels,
 		int &nb_output,
-		other::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
+		miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -911,7 +911,7 @@ void activity_description::worker(
 	}
 
 
-	other::orbiter_kernel_system::activity_output *AO = NULL;
+	miscellaneous::orbiter_kernel_system::activity_output *AO = NULL;
 
 	if (f_finite_field_activity) {
 
@@ -1358,7 +1358,7 @@ void activity_description::print()
 
 
 void activity_description::do_finite_field_activity(
-		other::orbiter_kernel_system::activity_output *&AO,
+		miscellaneous::orbiter_kernel_system::activity_output *&AO,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -1409,7 +1409,7 @@ void activity_description::do_finite_field_activity(
 
 void activity_description::do_ring_theoretic_activity(
 		int &nb_output,
-		other::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
+		miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -1465,7 +1465,7 @@ void activity_description::do_ring_theoretic_activity(
 
 void activity_description::do_projective_space_activity(
 		int &nb_output,
-		other::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
+		miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -1575,7 +1575,7 @@ void activity_description::do_orthogonal_space_activity(
 
 void activity_description::do_group_theoretic_activity(
 		int &nb_output,
-		other::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
+		miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -1596,11 +1596,11 @@ void activity_description::do_group_theoretic_activity(
 	}
 
 
-	layer1_foundations::other::orbiter_kernel_system::symbol_table_object_type type;
+	layer1_foundations::miscellaneous::orbiter_kernel_system::symbol_table_object_type type;
 
 	type = Sym->Orbiter_top_level_session->get_object_type(Idx[0]);
 
-	if (type != layer1_foundations::other::orbiter_kernel_system::symbol_table_object_type::t_any_group) {
+	if (type != layer1_foundations::miscellaneous::orbiter_kernel_system::symbol_table_object_type::t_any_group) {
 		cout << "activity_description::do_group_theoretic_activity type is not t_any_group" << endl;
 		exit(1);
 	}
@@ -1618,11 +1618,11 @@ void activity_description::do_group_theoretic_activity(
 
 		if (Sym->with_labels.size() >= 2) {
 
-			layer1_foundations::other::orbiter_kernel_system::symbol_table_object_type type;
+			layer1_foundations::miscellaneous::orbiter_kernel_system::symbol_table_object_type type;
 
 			type = Sym->Orbiter_top_level_session->get_object_type(Idx[1]);
 
-			if (type != layer1_foundations::other::orbiter_kernel_system::symbol_table_object_type::t_any_group) {
+			if (type != layer1_foundations::miscellaneous::orbiter_kernel_system::symbol_table_object_type::t_any_group) {
 				cout << "activity_description::do_group_theoretic_activity secondary type is not t_any_group" << endl;
 				exit(1);
 			}
@@ -1690,11 +1690,11 @@ void activity_description::do_coding_theoretic_activity(
 
 
 		for (i = 0; i < Sym->with_labels.size(); i++) {
-			layer1_foundations::other::orbiter_kernel_system::symbol_table_object_type type;
+			layer1_foundations::miscellaneous::orbiter_kernel_system::symbol_table_object_type type;
 
 			type = Sym->Orbiter_top_level_session->get_object_type(Idx[i]);
 
-			if (type == layer1_foundations::other::orbiter_kernel_system::symbol_table_object_type::t_finite_field) {
+			if (type == layer1_foundations::miscellaneous::orbiter_kernel_system::symbol_table_object_type::t_finite_field) {
 
 				if (f_v) {
 					cout << "activity_description::do_coding_theoretic_activity type is t_finite_field" << endl;
@@ -1708,7 +1708,7 @@ void activity_description::do_coding_theoretic_activity(
 				Activity.init_field(Coding_theoretic_activity_description, F, verbose_level);
 			}
 
-			else if (type == layer1_foundations::other::orbiter_kernel_system::symbol_table_object_type::t_code) {
+			else if (type == layer1_foundations::miscellaneous::orbiter_kernel_system::symbol_table_object_type::t_code) {
 
 				if (f_v) {
 					cout << "activity_description::do_coding_theoretic_activity type is t_code" << endl;
@@ -1748,8 +1748,8 @@ void activity_description::do_coding_theoretic_activity(
 
 void activity_description::do_cubic_surface_activity(
 		int &nb_output,
-		other::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
-		other::orbiter_kernel_system::activity_output *&AO,
+		miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
+		miscellaneous::orbiter_kernel_system::activity_output *&AO,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -1804,8 +1804,8 @@ void activity_description::do_cubic_surface_activity(
 
 void activity_description::do_quartic_curve_activity(
 		int &nb_output,
-		other::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
-		other::orbiter_kernel_system::activity_output *&AO,
+		miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
+		miscellaneous::orbiter_kernel_system::activity_output *&AO,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -1912,8 +1912,8 @@ void activity_description::do_blt_set_activity(
 
 void activity_description::do_combinatorial_object_activity(
 		int &nb_output,
-		other::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
-		other::orbiter_kernel_system::activity_output *&AO,
+		miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
+		miscellaneous::orbiter_kernel_system::activity_output *&AO,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -1937,10 +1937,10 @@ void activity_description::do_combinatorial_object_activity(
 		exit(1);
 	}
 
-	layer1_foundations::other::orbiter_kernel_system::symbol_table_object_type t;
+	layer1_foundations::miscellaneous::orbiter_kernel_system::symbol_table_object_type t;
 
 	t = Sym->Orbiter_top_level_session->get_object_type(Idx[0]);
-	if (t == layer1_foundations::other::orbiter_kernel_system::symbol_table_object_type::t_geometric_object) {
+	if (t == layer1_foundations::miscellaneous::orbiter_kernel_system::symbol_table_object_type::t_geometric_object) {
 		if (f_v) {
 			cout << "activity_description::do_combinatorial_object_activity "
 					"the object is of type t_geometric_object" << endl;
@@ -1983,7 +1983,7 @@ void activity_description::do_combinatorial_object_activity(
 
 		}
 	}
-	else if (t == layer1_foundations::other::orbiter_kernel_system::symbol_table_object_type::t_combinatorial_object) {
+	else if (t == layer1_foundations::miscellaneous::orbiter_kernel_system::symbol_table_object_type::t_combinatorial_object) {
 		if (f_v) {
 			cout << "activity_description::do_combinatorial_object_activity "
 					"the object is of type t_combinatorial_object" << endl;
@@ -2749,7 +2749,7 @@ void activity_description::do_symbolic_object_activity(
 
 void activity_description::do_BLT_set_classify_activity(
 		int &nb_output,
-		other::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
+		miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -3039,7 +3039,7 @@ void activity_description::do_action_on_forms_activity(
 
 void activity_description::do_orbits_activity(
 		int &nb_output,
-		other::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
+		miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -3175,7 +3175,7 @@ void activity_description::do_variety_activity(
 void activity_description::do_vector_activity(
 		std::vector<std::string> &with_labels,
 		int &nb_output,
-		other::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
+		miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -3199,16 +3199,16 @@ void activity_description::do_vector_activity(
 	}
 
 	int nb_objects;
-	other::data_structures::vector_builder **pVB;
+	miscellaneous::data_structures::vector_builder **pVB;
 
 	nb_objects = Sym->with_labels.size();
-	pVB = (other::data_structures::vector_builder **) NEW_pvoid(nb_objects);
+	pVB = (miscellaneous::data_structures::vector_builder **) NEW_pvoid(nb_objects);
 	int i;
 
 	for (i = 0; i < nb_objects; i++) {
-		other::data_structures::vector_builder *VB;
+		miscellaneous::data_structures::vector_builder *VB;
 
-		VB = (other::data_structures::vector_builder *)
+		VB = (miscellaneous::data_structures::vector_builder *)
 				Sym->Orbiter_top_level_session->get_object(Idx[i]);
 		pVB[i] = VB;
 
@@ -3261,7 +3261,7 @@ void activity_description::do_vector_activity(
 void activity_description::do_vector_ge_activity(
 		std::vector<std::string> &with_labels,
 		int &nb_output,
-		other::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
+		miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -3345,7 +3345,7 @@ void activity_description::do_vector_ge_activity(
 
 void activity_description::do_combo_activity(
 		int &nb_output,
-		other::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
+		miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -3383,7 +3383,7 @@ void activity_description::do_combo_activity(
 
 	}
 
-	other::orbiter_kernel_system::activity_output *AO;
+	miscellaneous::orbiter_kernel_system::activity_output *AO;
 	{
 
 		layer6_user_interface::activities_layer5::combo_activity Activity;
@@ -3425,7 +3425,7 @@ void activity_description::do_combo_activity(
 
 void activity_description::do_plesken_ring_activity(
 		int &nb_output,
-		other::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
+		miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -3458,7 +3458,7 @@ void activity_description::do_plesken_ring_activity(
 
 
 
-	//other::orbiter_kernel_system::activity_output *AO;
+	//miscellaneous::orbiter_kernel_system::activity_output *AO;
 	{
 
 		layer6_user_interface::activities_layer5::plesken_ring_activity Activity;

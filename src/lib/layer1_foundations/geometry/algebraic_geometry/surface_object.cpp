@@ -254,7 +254,7 @@ void surface_object::init_equation_with_27_lines(
 				"the number of lines that we found is not 27" << endl;
 	}
 
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	int cmp;
 
 	cmp = Sorting.compare_sets_lint(
@@ -331,7 +331,7 @@ void surface_object::enumerate_points(
 	if (Variety_object->Point_sets) {
 		FREE_OBJECT(Variety_object->Point_sets);
 	}
-	Variety_object->Point_sets = NEW_OBJECT(other::data_structures::set_of_sets);
+	Variety_object->Point_sets = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 
 	Variety_object->Point_sets->init_single(
 			Variety_object->Projective_space->Subspaces->N_points /* underlying_set_size */,
@@ -451,7 +451,7 @@ void surface_object::enumerate_points_and_lines(
 	if (Variety_object->Point_sets) {
 		FREE_OBJECT(Variety_object->Point_sets);
 	}
-	Variety_object->Point_sets = NEW_OBJECT(other::data_structures::set_of_sets);
+	Variety_object->Point_sets = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 
 	Variety_object->Point_sets->init_single(
 			Variety_object->Projective_space->Subspaces->N_points /* underlying_set_size */,
@@ -462,7 +462,7 @@ void surface_object::enumerate_points_and_lines(
 	if (Variety_object->Line_sets) {
 		FREE_OBJECT(Variety_object->Line_sets);
 	}
-	Variety_object->Line_sets = NEW_OBJECT(other::data_structures::set_of_sets);
+	Variety_object->Line_sets = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 
 	Variety_object->Line_sets->init_single(
 			Variety_object->Projective_space->Subspaces->N_lines /* underlying_set_size */,
@@ -576,7 +576,7 @@ void surface_object::init_with_27_lines(
 	if (Variety_object->Line_sets) {
 		FREE_OBJECT(Variety_object->Line_sets);
 	}
-	Variety_object->Line_sets = NEW_OBJECT(other::data_structures::set_of_sets);
+	Variety_object->Line_sets = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 
 	Variety_object->Line_sets->init_single(
 			Variety_object->Projective_space->Subspaces->N_lines /* underlying_set_size */,
@@ -680,12 +680,12 @@ void surface_object::find_double_six_and_rearrange_lines(
 	long int Lines1[27];
 	long int double_six[12];
 	int *Adj;
-	other::data_structures::set_of_sets *line_intersections;
+	miscellaneous::data_structures::set_of_sets *line_intersections;
 	int *Starter_Table;
 	int nb_starter;
 	int l, line_idx, subset_idx;
 	long int S3[6];
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 
 
@@ -713,7 +713,7 @@ void surface_object::find_double_six_and_rearrange_lines(
 				"after Surf->compute_adjacency_matrix_of_line_intersection_graph" << endl;
 	}
 
-	line_intersections = NEW_OBJECT(other::data_structures::set_of_sets);
+	line_intersections = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 
 	if (f_v) {
 		cout << "surface_object::find_double_six_and_rearrange_lines "
@@ -1971,7 +1971,7 @@ void surface_object::print_nine_lines_latex(
 		std::ostream &ost,
 	long int *nine_lines, int *nine_lines_idx)
 {
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 	int i, j, idx;
 
 	ost << "$$";
@@ -2159,9 +2159,9 @@ void surface_object::export_something(
 		cout << "surface_object::export_something" << endl;
 	}
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 	string fname;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	if (ST.stringcmp(what, "points") == 0) {
@@ -2352,7 +2352,7 @@ void surface_object::export_something(
 				"Blocks: " << endl;
 		Int_matrix_print(blocks, 20, 3);
 
-		other::data_structures::sorting Sorting;
+		miscellaneous::data_structures::sorting Sorting;
 
 		for (i = 0; i < 20; i++) {
 			Sorting.int_vec_heapsort(
@@ -2530,7 +2530,7 @@ void surface_object::Clebsch_map_up(
 	Surf->P->Subspaces->create_points_on_line_with_line_given(
 			Line_b, Line_b_point_list, verbose_level - 2);
 
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	Sorting.lint_vec_heapsort(Line_a_point_list, Surf->P->Subspaces->k);
 	Sorting.lint_vec_heapsort(Line_b_point_list, Surf->P->Subspaces->k);
@@ -2745,7 +2745,7 @@ void surface_object::Clebsch_map_up(
 	}
 
 	string fname_map;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	fname_map = fname_base + "_Clebsch_map_up.csv";
 
@@ -2826,7 +2826,7 @@ long int surface_object::Clebsch_map_up_single_point(
 	Surf->P->Subspaces->create_points_on_line_with_line_given(
 			Line_b, Line_b_point_list, verbose_level - 2);
 
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	Sorting.lint_vec_heapsort(Line_a_point_list, Surf->P->Subspaces->k);
 	Sorting.lint_vec_heapsort(Line_b_point_list, Surf->P->Subspaces->k);

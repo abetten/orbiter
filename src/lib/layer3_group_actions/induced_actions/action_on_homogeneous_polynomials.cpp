@@ -130,7 +130,7 @@ void action_on_homogeneous_polynomials::init_invariant_set_of_equations(
 	degree = nb_equations;
 
 
-	Table_of_equations = NEW_OBJECT(other::data_structures::int_matrix);
+	Table_of_equations = NEW_OBJECT(miscellaneous::data_structures::int_matrix);
 
 	if (f_v) {
 		cout << "action_on_homogeneous_polynomials::init_invariant_set_of_equations "
@@ -212,7 +212,7 @@ long int action_on_homogeneous_polynomials::compute_image_int(
 	int f_v = (verbose_level >= 1);
 	int f_vv = (verbose_level >= 2);
 	long int b;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	
 	if (f_v) {
 		cout << "action_on_homogeneous_polynomials::compute_image_int "

@@ -594,7 +594,7 @@ void delandtsheer_doyen::create_starter(
 	if (f_v) {
 		cout << "delandtsheer_doyen::create_starter" << endl;
 	}
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 	int t0 = Os.os_ticks();
 
 	if (!Search_control->f_depth) {
@@ -770,7 +770,7 @@ void delandtsheer_doyen::create_graphs(
 
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	string fname;
 
 #if 0
@@ -1491,7 +1491,7 @@ int delandtsheer_doyen::check_conditions(
 	int f_bad_col = false;
 	int f_bad_mask = false;
 	int pt, idx;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "delandtsheer_doyen::check_conditions "

@@ -236,7 +236,7 @@ int geometry_global::test_if_arc(
 	int ret = false;
 	int i, j, a, rk;
 	combinatorics::other_combinatorics::combinatorics_domain Combi;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 
 	if (f_v) {
@@ -1356,7 +1356,7 @@ void geometry_global::do_unrank_points_in_PG(
 		cout << a << " : ";
 		Int_vec_print(cout, M + i * d, d);
 		cout << " : ";
-		other::orbiter_kernel_system::Orbiter->Int_vec->print_dense(
+		miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->print_dense(
 					cout, M + i * d, d);
 		cout << endl;
 	}
@@ -1368,7 +1368,7 @@ void geometry_global::do_unrank_points_in_PG(
 
 		F->Projective_space_basic->PG_element_unrank_modified_lint(
 				M + i * d, 1, d, a);
-		other::orbiter_kernel_system::Orbiter->Int_vec->print_dense(
+		miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->print_dense(
 					cout, M + i * d, d);
 		cout << "\\\\" << endl;
 	}
@@ -1767,7 +1767,7 @@ void geometry_global::create_BLT_point(
 	v3 = F->mult(minus_one, F->add(
 			F->mult(F->mult(b, b), quarter), F->negate(F->mult(a, c))));
 	v4 = 1;
-	other::orbiter_kernel_system::Orbiter->Int_vec->init5(v5, v0, v1, v2, v3, v4);
+	miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->init5(v5, v0, v1, v2, v3, v4);
 	if (f_v) {
 		cout << "geometry_global::create_BLT_point done" << endl;
 	}
@@ -1806,7 +1806,7 @@ void geometry_global::create_BLT_point_from_flock(
 	v2 = 1;
 	v3 = b;
 	v4 = a;
-	other::orbiter_kernel_system::Orbiter->Int_vec->init5(v5, v0, v1, v2, v3, v4);
+	miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->init5(v5, v0, v1, v2, v3, v4);
 	if (f_v) {
 		cout << "geometry_global::create_BLT_point_from_flock done" << endl;
 	}
@@ -2022,7 +2022,7 @@ void geometry_global::find_secant_lines(
 	int f_v = (verbose_level >= 1);
 	int i, j, rk, d, h, idx;
 	int *M;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "geometry_global::find_secant_lines "
@@ -2084,7 +2084,7 @@ void geometry_global::find_lines_which_are_contained(
 	long int *set2;
 	int sz1, sz2;
 	int *f_taken;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "geometry_global::find_lines_which_are_contained "
@@ -2381,7 +2381,7 @@ void geometry_global::make_restricted_incidence_matrix(
 		}
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	string fname_csv;
 	string fname_inc;
 
@@ -2480,7 +2480,7 @@ void geometry_global::plane_intersection_type(
 	}
 
 	string fname;
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	fname.assign(input);
 	ST.chop_off_extension(fname);
@@ -2589,7 +2589,7 @@ void geometry_global::plane_intersection_type_of_klein_image(
 	}
 
 	string fname;
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	fname.assign(input);
 	ST.chop_off_extension(fname);
@@ -2750,7 +2750,7 @@ void geometry_global::conic_type2(
 		}
 	}
 
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	int idx;
 
 	cout << "We found the following conics and their "
@@ -3161,9 +3161,9 @@ void geometry_global::do_blocking_set_family_3(
 	int basis[6];
 	combinatorics::other_combinatorics::combinatorics_domain Combi;
 
-	other::data_structures::fancy_set *S;
+	miscellaneous::data_structures::fancy_set *S;
 
-	S = NEW_OBJECT(other::data_structures::fancy_set);
+	S = NEW_OBJECT(miscellaneous::data_structures::fancy_set);
 
 	S->init(P->Subspaces->N_lines, 0);
 	S->k = 0;
@@ -3299,7 +3299,7 @@ void geometry_global::do_blocking_set_family_3(
 	P->Subspaces->Implementation->point_types_of_line_set(
 			S->set, S->k, pt_type, 0);
 
-	other::data_structures::tally C;
+	miscellaneous::data_structures::tally C;
 
 	C.init(pt_type, P->Subspaces->N_points, false, 0);
 
@@ -4077,7 +4077,7 @@ void geometry_global::simeon(
 	int nb_A, nb_U;
 	int a, u, ac, i, d, idx, mtx_rank;
 	combinatorics::other_combinatorics::combinatorics_domain Combi;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "geometry_global::simeon s=" << s << endl;
@@ -4293,7 +4293,7 @@ void geometry_global::isomorphism_to_special_orthogonal(
 			0,0,0,2,0,4,
 	};
 	int Bv[36];
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	for (i = 0; i < 6; i++) {
 		klein_to_wedge(F, Basis1 + i * 6, Basis2 + i * 6);

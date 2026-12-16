@@ -272,7 +272,7 @@ void blt_set_classify::compute_starter(
 void blt_set_classify::do_poset_classification_activity(
 		std::string &activity_label,
 		int &nb_output,
-		other::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
+		miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -444,7 +444,7 @@ void blt_set_classify::create_graphs(
 	int f_v = (verbose_level >= 1);
 	int f_vv = (verbose_level >= 2);
 	int f_v3 = (verbose_level >= 3);
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 
 	if (f_v) {
@@ -469,7 +469,7 @@ void blt_set_classify::create_graphs(
 
 	long int *Time;
 	int time_idx;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	string str;
 
@@ -518,7 +518,7 @@ void blt_set_classify::create_graphs(
 	Table = new string [nb_rows * nb_cols];
 
 
-	other::data_structures::orbiter_data_file *Orbiter_data_file;
+	miscellaneous::data_structures::orbiter_data_file *Orbiter_data_file;
 
 	if (f_v) {
 		cout << "blt_set_classify::create_graphs "
@@ -777,7 +777,7 @@ void blt_set_classify::create_graphs(
 	//registry_dump_sorted();
 }
 
-other::data_structures::orbiter_data_file *blt_set_classify::read_orbiter_file(
+miscellaneous::data_structures::orbiter_data_file *blt_set_classify::read_orbiter_file(
 	int level,
 	int verbose_level)
 {
@@ -788,10 +788,10 @@ other::data_structures::orbiter_data_file *blt_set_classify::read_orbiter_file(
 		cout << "blt_set_classify::read_orbiter_file" << endl;
 	}
 
-	other::data_structures::orbiter_data_file *Orbiter_data_file;
+	miscellaneous::data_structures::orbiter_data_file *Orbiter_data_file;
 
 
-	Orbiter_data_file = NEW_OBJECT(other::data_structures::orbiter_data_file);
+	Orbiter_data_file = NEW_OBJECT(miscellaneous::data_structures::orbiter_data_file);
 
 	string fname;
 	fname = Blt_set_domain->prefix + "_lvl_" + std::to_string(level);
@@ -816,7 +816,7 @@ other::data_structures::orbiter_data_file *blt_set_classify::read_orbiter_file(
 
 
 data_structures_groups::orbit_rep *blt_set_classify::get_orbit_rep_from_file(
-		other::data_structures::orbiter_data_file *Orbiter_data_file,
+		miscellaneous::data_structures::orbiter_data_file *Orbiter_data_file,
 		int orbit_at_level, int level_of_candidates_file,
 		int verbose_level)
 {
@@ -1206,7 +1206,7 @@ void blt_set_classify::report(
 		report2(ost, T, verbose_level);
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "Written file " << fname << " of size "
@@ -1242,7 +1242,7 @@ void blt_set_classify::report2(
 	int f_12pt = false;
 	int f_enlarged_page = true;
 	int f_pagenumbers = true;
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	title = "BLT-sets of ${\\cal Q}(4," + std::to_string(q) + ")$";
 

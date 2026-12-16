@@ -182,9 +182,9 @@ void action_on_forms::orbits_on_functions(
 	}
 
 #if 1
-	other::data_structures::int_matrix *Table_of_equations;
+	miscellaneous::data_structures::int_matrix *Table_of_equations;
 
-	Table_of_equations = NEW_OBJECT(other::data_structures::int_matrix);
+	Table_of_equations = NEW_OBJECT(miscellaneous::data_structures::int_matrix);
 
 	if (f_v) {
 		cout << "action_on_forms::orbits_on_functions "
@@ -270,16 +270,16 @@ void action_on_forms::orbits_on_functions(
 	}
 
 
-	other::data_structures::tally *Classify_orbits_by_length;
+	miscellaneous::data_structures::tally *Classify_orbits_by_length;
 
 	if (f_v) {
 		cout << "action_on_forms::orbits_on_functions" << endl;
 	}
-	Classify_orbits_by_length = NEW_OBJECT(other::data_structures::tally);
+	Classify_orbits_by_length = NEW_OBJECT(miscellaneous::data_structures::tally);
 	Classify_orbits_by_length->init(Orb->Forest->orbit_len, Orb->Forest->nb_orbits, false, 0);
 
 
-	other::data_structures::set_of_sets *SoS;
+	miscellaneous::data_structures::set_of_sets *SoS;
 	int *types;
 	int nb_types;
 
@@ -339,7 +339,7 @@ void action_on_forms::orbits_on_functions(
 
 				for (u = 0; u < orbit_len; u++) {
 
-					other::data_structures::int_matrix *Table_of_equations;
+					miscellaneous::data_structures::int_matrix *Table_of_equations;
 
 					orbit_element = v[u];
 					cout << orbit_element << " = ";

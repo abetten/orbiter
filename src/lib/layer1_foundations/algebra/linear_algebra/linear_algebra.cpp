@@ -206,7 +206,7 @@ void linear_algebra::wedge_product(
 	}
 	int i, j, ij, k, l, kl;
 	int w;
-	//combinatorics::other::combinatorics_domain Combi;
+	//combinatorics::miscellaneous::combinatorics_domain Combi;
 
 	for (i = 0, ij = 0; i < n; i++) {
 		for (j = i + 1; j < n; j++, ij++) {
@@ -1132,7 +1132,7 @@ void linear_algebra::projective_action_on_columns_from_the_left(
 	int f_v = (verbose_level >= 1);
 	int f_vv = (verbose_level >= 2);
 	int *AM, i, j;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	AM = NEW_int(m * n);
 

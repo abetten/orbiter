@@ -89,7 +89,7 @@ void classes_of_subgroups_expanded::init(
 	int i;
 
 	Idx = NEW_int(Classes->nb_classes);
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	nb_idx = 0;
 	for (i = 0; i < Classes->nb_classes; i++) {
@@ -200,7 +200,7 @@ void classes_of_subgroups_expanded::find_overgroups(
 		cout << "classes_of_subgroups_expanded::find_overgroups" << endl;
 	}
 
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	int h, a;
 
@@ -288,7 +288,7 @@ void classes_of_subgroups_expanded::report(
 
 		{
 			ofstream ost(fname);
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			L.head(ost,
 					false /* f_book*/,
@@ -318,7 +318,7 @@ void classes_of_subgroups_expanded::report(
 			L.foot(ost);
 
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		cout << "written file " << fname << " of size "
 				<< Fio.file_size(fname) << endl;

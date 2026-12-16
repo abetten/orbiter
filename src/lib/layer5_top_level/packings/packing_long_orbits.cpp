@@ -233,7 +233,7 @@ void packing_long_orbits::list_of_cases_from_file(
 		cout << "packing_long_orbits::list_of_cases_from_file" << endl;
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "packing_long_orbits::list_of_cases_from_file" << endl;
@@ -351,7 +351,7 @@ void packing_long_orbits::list_of_cases_from_file(
 	}
 
 	std::string fname_out;
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	fname_out.assign(Descr->list_of_cases_from_file_fname);
 	ST.replace_extension_with(fname_out, "_count.csv");
@@ -437,7 +437,7 @@ void packing_long_orbits::save_packings_by_case(
 
 	int idx;
 	int total = 0;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "packing_long_orbits::save_packings_by_case" << endl;
@@ -663,7 +663,7 @@ void packing_long_orbits::create_graph_on_remaining_long_orbits(
 
 	//int user_data_sz;
 	//long int *user_data;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 #if 0
@@ -916,7 +916,7 @@ void packing_long_orbits::read_and_process_solutions(
 
 
 
-	other::data_structures::tally_vector_data T;
+	miscellaneous::data_structures::tally_vector_data T;
 
 	T.init(
 			iso_type,
@@ -940,7 +940,7 @@ void packing_long_orbits::read_and_process_solutions(
 	cout << fixpoints_clique_case_number << " & ";
 
 	int nb_points;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	nb_points = Fio.number_of_vertices_in_colored_graph(
 			fname_graph, false /* verbose_level */);
@@ -950,7 +950,7 @@ void packing_long_orbits::read_and_process_solutions(
 	cout << fixpoint_clique_stabilizer_gens->group_order_as_lint()  << " & ";
 
 	{
-		other::data_structures::tally Cl;
+		miscellaneous::data_structures::tally Cl;
 
 		Cl.init(Orbits->Forest->orbit_len, Orbits->Forest->nb_orbits, false, 0);
 		Cl.print_tex_no_lf(false);
@@ -987,7 +987,7 @@ void packing_long_orbits::read_solutions(
 		cout << "packing_long_orbits::read_solutions" << endl;
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (Fio.file_size(fname_solutions) < 0) {
 		cout << "packing_long_orbits::read_solutions "
@@ -1351,7 +1351,7 @@ void packing_long_orbits::filter_orbits(
 	}
 
 
-	other::data_structures::set_of_sets *Input;
+	miscellaneous::data_structures::set_of_sets *Input;
 
 	Input = PWF->PW->reduced_spread_orbits_under_H->Classify_orbits_by_length->Set_partition;
 
@@ -1360,7 +1360,7 @@ void packing_long_orbits::filter_orbits(
 		Filtered_orbits = NULL;
 	}
 
-	Filtered_orbits = NEW_OBJECT(other::data_structures::set_of_sets);
+	Filtered_orbits = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 
 	Filtered_orbits->init_basic(
 			Input->underlying_set_size,

@@ -942,7 +942,7 @@ void known_groups::init_permutation_group(
 }
 
 void known_groups::init_permutation_group_from_nauty_output(
-		other::l1_interfaces::nauty_output *NO,
+		miscellaneous::l1_interfaces::nauty_output *NO,
 	int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -1894,7 +1894,7 @@ void known_groups::init_orthogonal_group_with_O(
 	A->make_element_size = A_PGL->make_element_size;
 
 
-	other::data_structures::string_tools String;
+	miscellaneous::data_structures::string_tools String;
 
 	String.name_of_orthogonal_group(
 			A->label,

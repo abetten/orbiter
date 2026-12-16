@@ -44,7 +44,7 @@ void mckay::tMCKAY::Init(
 		std::string &label,
 		int aEqnAnz, int aVarAnz)
 {
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	_varanz=aVarAnz;
 	_eqnanz=aEqnAnz;
@@ -483,7 +483,7 @@ void mckay::tMCKAY::solve(
 		    	cout << j << " : " << alo[j] << " : " << ahi[j] << endl;
 		    	}
 #ifdef MCKAY_DEBUG
-		    other::orbiter_kernel_system::os_interface Os;
+		    miscellaneous::orbiter_kernel_system::os_interface Os;
 	        if (((Os.os_ticks() - ticks0) / Os.os_ticks_per_second())
 	        		> INTERVAL_IN_SECONDS) {
 			ticks0 = Os.os_ticks();

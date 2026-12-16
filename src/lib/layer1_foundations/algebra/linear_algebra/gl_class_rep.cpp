@@ -78,7 +78,7 @@ void gl_class_rep::init(
 	}
 
 
-	type_coding = NEW_OBJECT(other::data_structures::int_matrix);
+	type_coding = NEW_OBJECT(miscellaneous::data_structures::int_matrix);
 
 	type_coding->allocate(l, 3);
 	l = 0;

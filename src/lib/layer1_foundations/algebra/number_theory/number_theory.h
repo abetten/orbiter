@@ -34,7 +34,7 @@ public:
 	int qm;
 
 	int *Index;
-	other::data_structures::set_of_sets *S;
+	miscellaneous::data_structures::set_of_sets *S;
 
 	cyclotomic_sets();
 	~cyclotomic_sets();
@@ -97,12 +97,12 @@ public:
 			std::string &fname, int verbose_level);
 	void draw_grid(
 			std::string &fname,
-			other::graphics::draw_options *Draw_options,
+			miscellaneous::graphics::draw_options *Draw_options,
 			int f_with_grid, int f_with_points, int point_density,
 			int f_path, int start_idx, int nb_steps,
 			int verbose_level);
 	void draw_grid2(
-			other::graphics::mp_graphics &G,
+			miscellaneous::graphics::mp_graphics &G,
 			int f_with_grid, int f_with_points, int point_density,
 			int f_path, int start_idx, int nb_steps,
 			int verbose_level);

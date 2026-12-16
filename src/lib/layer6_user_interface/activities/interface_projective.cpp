@@ -69,7 +69,7 @@ void interface_projective::print_help(
 		int argc,
 		std::string *argv, int i, int verbose_level)
 {
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (ST.stringcmp(argv[i], "-create_points_on_quartic") == 0) {
 		cout << "-create_points_on_quartic <double : desired_distance>" << endl;
@@ -103,7 +103,7 @@ int interface_projective::recognize_keyword(
 		int argc,
 		std::string *argv, int i, int verbose_level)
 {
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (i >= argc) {
 		return false;
@@ -140,7 +140,7 @@ void interface_projective::read_arguments(
 		std::string *argv, int &i, int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (f_v) {
 		cout << "interface_projective::read_arguments" << endl;
@@ -177,7 +177,7 @@ void interface_projective::read_arguments(
 		smooth_curve_t_min = ST.strtof(argv[++i]);
 		smooth_curve_t_max = ST.strtof(argv[++i]);
 
-		FP_descr = NEW_OBJECT(other::polish::function_polish_description);
+		FP_descr = NEW_OBJECT(miscellaneous::polish::function_polish_description);
 
 		i += FP_descr->read_arguments(argc - (i + 1),
 			argv + i + 1, verbose_level);
@@ -282,20 +282,20 @@ void interface_projective::worker(
 
 	if (f_create_points_on_quartic) {
 
-		other::graphics::graphical_output GO;
+		miscellaneous::graphics::graphical_output GO;
 
 		GO.do_create_points_on_quartic(desired_distance, verbose_level);
 	}
 	else if (f_create_points_on_parabola) {
 
-		other::graphics::graphical_output GO;
+		miscellaneous::graphics::graphical_output GO;
 
 		GO.do_create_points_on_parabola(desired_distance,
 				parabola_N, parabola_a, parabola_b, parabola_c, verbose_level);
 	}
 	else if (f_smooth_curve) {
 
-		other::graphics::graphical_output GO;
+		miscellaneous::graphics::graphical_output GO;
 
 		GO.do_smooth_curve(smooth_curve_label,
 				desired_distance, smooth_curve_N,

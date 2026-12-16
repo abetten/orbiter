@@ -57,7 +57,7 @@ combinatorial_object_with_properties::~combinatorial_object_with_properties()
 
 void combinatorial_object_with_properties::init(
 		combinatorics::canonical_form_classification::any_combinatorial_object *Any_Combo,
-		other::l1_interfaces::nauty_output *NO,
+		miscellaneous::l1_interfaces::nauty_output *NO,
 		int f_projective_space,
 		projective_geometry::projective_space_with_action *PA,
 		int max_TDO_depth,
@@ -277,7 +277,7 @@ void combinatorial_object_with_properties::latex_report_wrapper(
 
 
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 
@@ -285,7 +285,7 @@ void combinatorial_object_with_properties::latex_report_wrapper(
 
 
 	{
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 
 		ofstream ost(fname);
 
@@ -815,8 +815,8 @@ void combinatorial_object_with_properties::print_lexleast(
 
 	int idx;
 	int f_found;
-	other::l1_interfaces::nauty_output *NO;
-	other::data_structures::bitvector *Canonical_form;
+	miscellaneous::l1_interfaces::nauty_output *NO;
+	miscellaneous::data_structures::bitvector *Canonical_form;
 
 
 	if (f_v) {
@@ -825,7 +825,7 @@ void combinatorial_object_with_properties::print_lexleast(
 				"OwCF->v=" << Any_Combo->v << endl;
 	}
 
-	other::l1_interfaces::nauty_interface_control *Nauty_control;
+	miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control;
 
 
 	Nauty_control = GB->gg->inc->iso_type_at_line[Any_Combo->v - 1]->Nauty_control;
@@ -912,7 +912,7 @@ void combinatorial_object_with_properties::show_labels(
 			point_labels, block_labels,
 			verbose_level);
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	string fname;
 
@@ -1012,7 +1012,7 @@ void combinatorial_object_with_properties::show_incidence_matrices(
 		block_labels[j] = std::to_string(NO->canonical_labeling[v + j]);
 	}
 
-	other::graphics::draw_incidence_structure_description *Draw_incidence_options;
+	miscellaneous::graphics::draw_incidence_structure_description *Draw_incidence_options;
 
 	if (Report_options->f_incidence_draw_options) {
 		Draw_incidence_options = Get_draw_incidence_structure_options(Report_options->incidence_draw_options_label);

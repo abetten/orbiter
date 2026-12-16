@@ -40,7 +40,7 @@ struct action_is_minimal_data {
 	int *transporter_witness;
 
 	int *coset_rep; // [A->elt_size_in_int]
-	other::data_structures::partitionstack *Staborbits;
+	miscellaneous::data_structures::partitionstack *Staborbits;
 		// computed in A.compute_stabilizer_orbits()
 
 	int nb_auts;
@@ -90,7 +90,7 @@ static int action_is_minimal_recursion(
 	long int *next_set;
 	int i, idx, coset, cmp, ret, a;
 	action *A;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	
 	D->backtrack_node++;
 	A = D->A;
@@ -404,7 +404,7 @@ int action_global::is_minimal_witness(
 	int f_vv = (verbose_level >= 4);
 	//int f_vvv = (verbose_level >= 5);
 	//int f_vvvv = (verbose_level >= 7);
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "action_global::is_minimal_witness" << endl;
@@ -511,7 +511,7 @@ int action_global::is_minimal_witness(
 	}
 
 	for (i = 0; i < A_base_changed->base_len(); i++) {
-		other::data_structures::partitionstack *S;
+		miscellaneous::data_structures::partitionstack *S;
 		int b, c, f, l, j, p;
 		
 		b = A_base_changed->base_i(i);
@@ -571,7 +571,7 @@ int action_global::is_minimal_witness(
 	// now we compute is_minimal_base_point array:
 	for (i = 0; i < A_base_changed->base_len(); i++) {
 		int j, b, c, l;
-		other::data_structures::partitionstack *S;
+		miscellaneous::data_structures::partitionstack *S;
 		S = &D.Staborbits[i];
 		b = A_base_changed->base_i(i);
 		for (j = 0; j < b; j++) {

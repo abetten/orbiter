@@ -366,8 +366,8 @@ public:
 	int f_show;
 	int dim_intersection;
 	int *Basis_intersection;
-	other::data_structures::fancy_set *type_i_points, *type_ii_points, *type_iii_points;
-	other::data_structures::fancy_set *type_a_lines, *type_b_lines;
+	miscellaneous::data_structures::fancy_set *type_i_points, *type_ii_points, *type_iii_points;
+	miscellaneous::data_structures::fancy_set *type_a_lines, *type_b_lines;
 	int *type_a_line_BLT_idx;
 	int q2;
 	int q5;
@@ -636,7 +636,7 @@ public:
 
 	void classify_self_dual_spreads(
 			int *&type,
-			other::data_structures::set_of_sets *&SoS,
+			miscellaneous::data_structures::set_of_sets *&SoS,
 			int verbose_level);
 	int files_exist(
 			int verbose_level);
@@ -645,7 +645,7 @@ public:
 	void load(
 			int verbose_level);
 	void compute_adjacency_matrix(
-			other::data_structures::bitvector *&Bitvec,
+			miscellaneous::data_structures::bitvector *&Bitvec,
 			int verbose_level);
 	int test_if_spreads_are_line_disjoint(
 			int a, int b);

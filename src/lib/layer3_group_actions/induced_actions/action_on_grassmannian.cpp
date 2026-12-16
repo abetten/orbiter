@@ -420,7 +420,7 @@ void action_on_grassmannian::print_point(
 	print_integer_matrix_width(ost, G->M,
 			G->k, G->n, G->n, 2 /*M->GFq->log10_of_q*/);
 #else
-	other::l1_interfaces::latex_interface Li;
+	miscellaneous::l1_interfaces::latex_interface Li;
 
 	ost << "\\left[" << endl;
 	Li.print_integer_matrix_tex(ost,

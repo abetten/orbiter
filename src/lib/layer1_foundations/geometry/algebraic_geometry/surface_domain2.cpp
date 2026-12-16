@@ -116,7 +116,7 @@ void surface_domain::Trihedral_pairs_to_planes(
 	long int rk;
 	long int lines_in_tritangent_plane[3];
 	long int three_lines[3];
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	if (f_v) {
 		cout << "surface_domain::Trihedral_pairs_to_planes" << endl;

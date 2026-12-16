@@ -49,7 +49,7 @@ void projective_space_reporting::init(
 }
 
 void projective_space_reporting::create_latex_report(
-		other::graphics::draw_options *O,
+		miscellaneous::graphics::draw_options *O,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -75,7 +75,7 @@ void projective_space_reporting::create_latex_report(
 
 		{
 			ofstream ost(fname);
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			L.head(ost,
 					false /* f_book*/,
@@ -103,7 +103,7 @@ void projective_space_reporting::create_latex_report(
 			L.foot(ost);
 
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		cout << "written file " << fname << " of size "
 				<< Fio.file_size(fname) << endl;
@@ -130,7 +130,7 @@ void projective_space_reporting::report_summary(
 
 void projective_space_reporting::report(
 		std::ostream &ost,
-		other::graphics::draw_options *Draw_options,
+		miscellaneous::graphics::draw_options *Draw_options,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -324,7 +324,7 @@ void projective_space_reporting::report_polynomial_rings(
 
 void projective_space_reporting::create_drawing_of_plane(
 		std::ostream &ost,
-		other::graphics::draw_options *Draw_options,
+		miscellaneous::graphics::draw_options *Draw_options,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -344,7 +344,7 @@ void projective_space_reporting::create_drawing_of_plane(
 		}
 		fname_base = "plane_of_order_" + std::to_string(P->Subspaces->q);
 
-		other::graphics::plot_tools Pt;
+		miscellaneous::graphics::plot_tools Pt;
 
 		Pt.draw_point_set_in_plane(
 				fname_base,
@@ -687,7 +687,7 @@ void projective_space_reporting::cheat_sheet_points_on_lines(
 	if (f_v) {
 		cout << "projective_space_reporting::cheat_sheet_points_on_lines" << endl;
 	}
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 
 	f << "PG$(" << P->Subspaces->n << ", " << P->Subspaces->q << ")$ has " << P->Subspaces->N_lines
@@ -744,7 +744,7 @@ void projective_space_reporting::cheat_sheet_lines_on_points(
 	if (f_v) {
 		cout << "projective_space_reporting::cheat_sheet_lines_on_points" << endl;
 	}
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	f << "PG$(" << P->Subspaces->n << ", " << P->Subspaces->q << ")$ has " << P->Subspaces->N_points
 			<< " points, each with " << P->Subspaces->r << " lines:\\\\" << endl;

@@ -112,8 +112,8 @@ void orbit_of_sets::compute(
 	long int *new_set;
 	long int *Q;
 	int Q_len;
-	other::data_structures::sorting Sorting;
-	other::data_structures::data_structures_global Data;
+	miscellaneous::data_structures::sorting Sorting;
+	miscellaneous::data_structures::data_structures_global Data;
 
 	if (f_v) {
 		cout << "orbit_of_sets::compute" << endl;
@@ -329,8 +329,8 @@ void orbit_of_sets::compute(
 int orbit_of_sets::find_set(
 		long int *new_set, int &pos, uint32_t &hash)
 {
-	other::data_structures::sorting Sorting;
-	other::data_structures::data_structures_global Data;
+	miscellaneous::data_structures::sorting Sorting;
+	miscellaneous::data_structures::data_structures_global Data;
 
 	Sorting.lint_vec_heapsort(new_set, sz);
 	hash = Data.lint_vec_hash(new_set, sz);
@@ -361,8 +361,8 @@ void orbit_of_sets::setup_root_node(
 	if (f_v) {
 		cout << "orbit_of_sets::setup_root_node" << endl;
 	}
-	other::data_structures::data_structures_global Data;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::data_structures_global Data;
+	miscellaneous::data_structures::sorting Sorting;
 	uint32_t h;
 
 	// setup root node:
@@ -458,7 +458,7 @@ void orbit_of_sets::dump_tables_of_hash_values()
     map<uint32_t, int>::iterator itr;
     int pos;
     uint32_t h;
-    other::data_structures::data_structures_global Data;
+    miscellaneous::data_structures::data_structures_global Data;
 
     int cnt;
 
@@ -541,7 +541,7 @@ void orbit_of_sets::get_table_of_orbits_and_hash_values(
 	int f_v = (verbose_level >= 1);
 	int i, j;
 	uint32_t h;
-	other::data_structures::data_structures_global Data;
+	miscellaneous::data_structures::data_structures_global Data;
 
 	set_size = sz + 1;
 	orbit_length = used_length;
@@ -698,7 +698,7 @@ void orbit_of_sets::create_layered_graph_from_tree(
 		cout << "orbit_of_sets::create_layered_graph_from_tree" << endl;
 	}
 
-	other::data_structures::algorithms Algorithms;
+	miscellaneous::data_structures::algorithms Algorithms;
 	int orbit_first[1];
 	int orbit_len[1];
 	int *orbit;
@@ -813,7 +813,7 @@ void orbit_of_sets::export_tree_as_layered_graph_to_file(
 	}
 }
 
-other::data_structures::bitvector *orbit_of_sets::compute_bitvector(
+miscellaneous::data_structures::bitvector *orbit_of_sets::compute_bitvector(
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -821,9 +821,9 @@ other::data_structures::bitvector *orbit_of_sets::compute_bitvector(
 	if (f_v) {
 		cout << "orbit_of_sets::compute_bitvector" << endl;
 	}
-	other::data_structures::bitvector *B;
+	miscellaneous::data_structures::bitvector *B;
 
-	B = NEW_OBJECT(other::data_structures::bitvector);
+	B = NEW_OBJECT(miscellaneous::data_structures::bitvector);
 
 	B->allocate(A2->degree);
 
@@ -847,7 +847,7 @@ other::data_structures::bitvector *orbit_of_sets::compute_bitvector(
 }
 
 void orbit_of_sets::add_to_existing_bitvector(
-		other::data_structures::bitvector *B,
+		miscellaneous::data_structures::bitvector *B,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);

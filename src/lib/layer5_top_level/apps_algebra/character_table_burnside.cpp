@@ -459,7 +459,7 @@ void character_table_burnside::do_it(
 	}
 
 
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	L.print_integer_matrix_tex(cout, character_table, nb_classes, nb_classes);
 

@@ -253,7 +253,7 @@ void any_combinatorial_object::print_incidence_matrices(
 
 
 
-	other::graphics::draw_incidence_structure_description *Draw_incidence_options;
+	miscellaneous::graphics::draw_incidence_structure_description *Draw_incidence_options;
 
 	if (Report_options->f_incidence_draw_options) {
 		Draw_incidence_options = Get_draw_incidence_structure_options(
@@ -671,7 +671,7 @@ void any_combinatorial_object::print_tex(
 		ost << "Multi matrix: \\\\" << endl;
 
 
-		other::l1_interfaces::latex_interface Latex;
+		miscellaneous::l1_interfaces::latex_interface Latex;
 
 
 		std::string *headers_row;
@@ -903,7 +903,7 @@ void any_combinatorial_object::init_packing_from_set(
 			"sz != size_of_packing * size_of_spread" << endl;
 		exit(1);
 	}
-	SoS = NEW_OBJECT(other::data_structures::set_of_sets);
+	SoS = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 
 	SoS->init_basic_constant_size(
 			P->Subspaces->N_lines,
@@ -958,7 +958,7 @@ void any_combinatorial_object::init_packing_from_string(
 			"sz != N_lines" << endl;
 		exit(1);
 	}
-	SoS = NEW_OBJECT(other::data_structures::set_of_sets);
+	SoS = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 
 	SoS->init_basic_constant_size(
 			N_lines,
@@ -986,7 +986,7 @@ void any_combinatorial_object::init_packing_from_string(
 }
 
 void any_combinatorial_object::init_packing_from_set_of_sets(
-		other::data_structures::set_of_sets *SoS,
+		miscellaneous::data_structures::set_of_sets *SoS,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -1044,7 +1044,7 @@ void any_combinatorial_object::init_packing_from_spread_table(
 
 	N_lines = size_of_spread * size_of_packing;
 
-	SoS = NEW_OBJECT(other::data_structures::set_of_sets);
+	SoS = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 
 	SoS->init_basic_constant_size(
 			N_lines,
@@ -1095,7 +1095,7 @@ void any_combinatorial_object::init_packing_from_spread_table(
 }
 
 void any_combinatorial_object::init_design_from_block_orbits(
-		other::data_structures::set_of_sets *Block_orbits,
+		miscellaneous::data_structures::set_of_sets *Block_orbits,
 		long int *Solution, int width,
 		int k,
 		int verbose_level)
@@ -2005,7 +2005,7 @@ void any_combinatorial_object::encoding_size_point_set(
 	}
 
 
-	C = NEW_OBJECT(other::data_structures::tally);
+	C = NEW_OBJECT(miscellaneous::data_structures::tally);
 
 	C->init_lint(set, sz, true, 0);
 	if (C->second_nb_types > 1) {
@@ -2170,7 +2170,7 @@ void any_combinatorial_object::encoding_size_multi_matrix(
 
 void any_combinatorial_object::canonical_form_given_canonical_labeling(
 		int *canonical_labeling,
-		other::data_structures::bitvector *&B,
+		miscellaneous::data_structures::bitvector *&B,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -2290,7 +2290,7 @@ void any_combinatorial_object::encode_point_set(
 	//int f_extended_incma = false;
 	
 
-	C = NEW_OBJECT(other::data_structures::tally);
+	C = NEW_OBJECT(miscellaneous::data_structures::tally);
 
 	if (f_v) {
 		cout << "any_combinatorial_object::encode_point_set set=";

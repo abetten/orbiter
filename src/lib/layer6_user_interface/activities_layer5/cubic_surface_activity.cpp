@@ -51,7 +51,7 @@ void cubic_surface_activity::init(
 }
 
 void cubic_surface_activity::perform_activity(
-		other::orbiter_kernel_system::activity_output *&AO,
+		miscellaneous::orbiter_kernel_system::activity_output *&AO,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -66,7 +66,7 @@ void cubic_surface_activity::perform_activity(
 		}
 
 
-		other::graphics::draw_options *Draw_options;
+		miscellaneous::graphics::draw_options *Draw_options;
 
 		Draw_options = Get_draw_options(Descr->report_draw_options_label);
 
@@ -338,7 +338,7 @@ void cubic_surface_activity::perform_activity(
 void cubic_surface_activity::recognize_Fabcd(
 		std::string &classification_of_arcs_label,
 		int &a, int &b, int &c, int &d,
-		other::orbiter_kernel_system::activity_output *&AO,
+		miscellaneous::orbiter_kernel_system::activity_output *&AO,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -381,7 +381,7 @@ void cubic_surface_activity::recognize_Fabcd(
 			false /* f_extra_point */, -1 /* extra_point_rk */,
 			Classification_of_arcs,
 			a, b, c, d, e, f,
-			//other::orbiter_kernel_system::activity_output *&AO,
+			//miscellaneous::orbiter_kernel_system::activity_output *&AO,
 			verbose_level);
 	if (f_v) {
 		cout << "cubic_surface_activity::recognize_Fabcd "
@@ -406,7 +406,7 @@ void cubic_surface_activity::recognize_Fabcd(
 	if (f_v) {
 		cout << "cubic_surface_activity::recognize_Fabcd allocating activity_output" << endl;
 	}
-	AO = NEW_OBJECT(other::orbiter_kernel_system::activity_output);
+	AO = NEW_OBJECT(miscellaneous::orbiter_kernel_system::activity_output);
 
 
 	AO->fname_base = "cubic_surface";

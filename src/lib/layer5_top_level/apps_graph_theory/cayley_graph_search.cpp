@@ -549,7 +549,7 @@ void cayley_graph_search::init_group_level_4(
 			"(1,2)(3,4)(5,6)(7,8)(9,10)(11,12)",
 			"(5,6)(7,8)(9,10)(11,12)"
 			};
-		other::data_structures::string_tools ST;
+		miscellaneous::data_structures::string_tools ST;
 
 		gens->allocate(5, verbose_level - 2);
 
@@ -981,7 +981,7 @@ void cayley_graph_search::write_file(
 		FREE_lint(Adj);
 		} // end of fp
 
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	cout << "written file " << fname_graphs << " of size "
 			<< Fio.file_size(fname_graphs) << endl;

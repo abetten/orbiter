@@ -179,7 +179,7 @@ void spread_lifting::compute_points_covered_by_starter(
 	int f_vv = (verbose_level >= 2);
 	int f_v3 = (verbose_level >= 3);
 	int i, a;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "spread_lifting::compute_points_covered_by_starter" << endl;
@@ -245,7 +245,7 @@ void spread_lifting::prepare_free_points(int verbose_level)
 	int f_vv = (verbose_level >= 2);
 	//int f_v3 = (verbose_level >= 3);
 	int i, j, idx;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	
 	if (f_v) {
 		cout << "spread_lifting::prepare_free_points" << endl;
@@ -514,7 +514,7 @@ void spread_lifting::reduce_candidates(
 				"nb_reduced_candidates = " << nb_reduced_candidates << endl;
 	}
 
-	other::data_structures::tally T;
+	miscellaneous::data_structures::tally T;
 
 
 	T.init(col_color, nb_cols, false, verbose_level);
@@ -666,7 +666,7 @@ int spread_lifting::is_zero_vector(
 }
 
 void spread_lifting::create_graph(
-		other::data_structures::bitvector *Adj,
+		miscellaneous::data_structures::bitvector *Adj,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -712,7 +712,7 @@ void spread_lifting::create_graph(
 	}
 
 	string fname_clique_graph;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	fname_clique_graph = output_prefix + label + ".bin";
 
@@ -744,9 +744,9 @@ void spread_lifting::create_dummy_graph(
 		cout << "spread_lifting::create_dummy_graph" << endl;
 	}
 
-	other::data_structures::bitvector *Adj;
+	miscellaneous::data_structures::bitvector *Adj;
 
-	Adj = NEW_OBJECT(other::data_structures::bitvector);
+	Adj = NEW_OBJECT(miscellaneous::data_structures::bitvector);
 
 	long int L;
 	int n = 2;
@@ -802,7 +802,7 @@ void spread_lifting::create_dummy_graph(
 	}
 
 	string fname_clique_graph;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	fname_clique_graph = output_prefix + label + ".bin";
 

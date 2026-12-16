@@ -57,7 +57,7 @@ orbit_rep::~orbit_rep()
 }
 
 void orbit_rep::init_from_file(
-		other::data_structures::orbiter_data_file *Orbiter_data_file,
+		miscellaneous::data_structures::orbiter_data_file *Orbiter_data_file,
 		actions::action *A,
 		std::string &prefix,
 	int level, int orbit_at_level,
@@ -145,7 +145,7 @@ void orbit_rep::init_from_file(
 
 
 void orbit_rep::read_orbit_rep_and_candidates_from_files_and_process(
-		other::data_structures::orbiter_data_file *Orbiter_data_file,
+		miscellaneous::data_structures::orbiter_data_file *Orbiter_data_file,
 		actions::action *A,
 		std::string &prefix,
 	int level, int orbit_at_level, int level_of_candidates_file,

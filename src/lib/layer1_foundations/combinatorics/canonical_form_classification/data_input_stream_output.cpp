@@ -110,7 +110,7 @@ void data_input_stream_output::init(
 
 	F_reject = NEW_int(nb_input);
 
-	NO = (other::l1_interfaces::nauty_output **) NEW_pvoid(nb_input);
+	NO = (miscellaneous::l1_interfaces::nauty_output **) NEW_pvoid(nb_input);
 
 	OWCF = (any_combinatorial_object **) NEW_pvoid(nb_input);
 
@@ -187,7 +187,7 @@ void data_input_stream_output::after_classification(
 	CB->finalize(verbose_level); // computes C_type_of and perm
 
 
-	T_Ago = NEW_OBJECT(other::data_structures::tally);
+	T_Ago = NEW_OBJECT(miscellaneous::data_structures::tally);
 	T_Ago->init_lint(Ago_transversal, nb_orbits, false, 0);
 
 	if (f_v) {
@@ -236,8 +236,8 @@ void data_input_stream_output::save_automorphism_group_order(
 		cout << "data_input_stream_output::save_automorphism_group_order " << endl;
 	}
 	string ago_fname;
-	other::orbiter_kernel_system::file_io Fio;
-	other::data_structures::string_tools ST;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
+	miscellaneous::data_structures::string_tools ST;
 
 	ago_fname = Classification_of_objects->get_label();
 	ST.replace_extension_with(ago_fname, "_ago.csv");
@@ -265,8 +265,8 @@ void data_input_stream_output::save_transversal(
 		cout << "data_input_stream_output::save_transversal " << endl;
 	}
 	string fname;
-	other::orbiter_kernel_system::file_io Fio;
-	other::data_structures::string_tools ST;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
+	miscellaneous::data_structures::string_tools ST;
 
 	fname = Classification_of_objects->get_label();
 
@@ -293,7 +293,7 @@ void data_input_stream_output::report_summary_of_iso_types(
 	if (f_v) {
 		cout << "data_input_stream_output::report_summary_of_iso_types" << endl;
 	}
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 
 	if (f_v) {
@@ -352,7 +352,7 @@ void data_input_stream_output::create_summary_of_iso_types_table(
 	if (f_v) {
 		cout << "data_input_stream_output::create_summary_of_iso_types_table" << endl;
 	}
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	nb_rows = nb_orbits;
 	nb_cols = 5;

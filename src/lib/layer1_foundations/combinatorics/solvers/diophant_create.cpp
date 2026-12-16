@@ -90,7 +90,7 @@ void diophant_create::init(
 				verbose_level);
 
 		string fname;
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		fname = "max_arc_" + std::to_string(F->q) + "_"
 				+ std::to_string(Descr->maximal_arc_sz) + "_"
@@ -130,7 +130,7 @@ void diophant_create::init(
 		FREE_int(A);
 	}
 	if (Descr->f_problem_of_Steiner_type) {
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 		int *Covering_matrix;
 		int nb_rows, nb_cols;
 		int i, j, h;
@@ -170,7 +170,7 @@ void diophant_create::init(
 	}
 
 	if (Descr->f_coefficient_matrix_csv) {
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 		int *A;
 		int m, n;
 		int i, j;
@@ -204,7 +204,7 @@ void diophant_create::init(
 		}
 
 		int h;
-		other::data_structures::string_tools ST;
+		miscellaneous::data_structures::string_tools ST;
 
 
 		int pos = 0;
@@ -276,7 +276,7 @@ void diophant_create::init(
 		int *RHS;
 		int m, n;
 		int i;
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		if (D == NULL) {
 			cout << "-RHS_csv please specify "
@@ -334,7 +334,7 @@ void diophant_create::init(
 			exit(1);
 		}
 
-		other::data_structures::string_tools ST;
+		miscellaneous::data_structures::string_tools ST;
 
 		int mult = 1;
 		diophant_equation_type type;
@@ -428,7 +428,7 @@ void diophant_create::init(
 		int *x_bounds;
 		int m1, n1;
 		int j;
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		if (D == NULL) {
 			cout << "-x_bounds_csv please specify "
@@ -470,7 +470,7 @@ void diophant_create::init(
 
 
 	string fname;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	D->label.assign(Descr->label);

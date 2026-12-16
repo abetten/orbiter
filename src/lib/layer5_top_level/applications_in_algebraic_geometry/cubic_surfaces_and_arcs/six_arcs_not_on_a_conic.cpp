@@ -210,7 +210,7 @@ void six_arcs_not_on_a_conic::recognize(
 {
 	int f_v = (verbose_level >= 1);
 	int orbit_at_level;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "six_arcs_not_on_a_conic::recognize" << endl;

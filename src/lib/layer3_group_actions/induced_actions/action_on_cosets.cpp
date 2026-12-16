@@ -170,7 +170,7 @@ long int action_on_cosets::compute_image(
 	int f_v = (verbose_level >= 1);
 	int f_vv = (verbose_level >= 2);
 	int idx;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	
 	if (f_v) {
 		cout << "action_on_cosets::compute_image i = " << i << endl;

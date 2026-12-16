@@ -132,7 +132,7 @@ void linear_algebra_global::Berlekamp_matrix(
 
 		{
 			ofstream ost(fname);
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			L.head(ost,
 					false /* f_book*/,
@@ -172,7 +172,7 @@ void linear_algebra_global::Berlekamp_matrix(
 			L.foot(ost);
 
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		cout << "linear_algebra_global::Berlekamp_matrix "
 				"written file " << fname << " of size "
@@ -235,7 +235,7 @@ void linear_algebra_global::compute_normal_basis(
 
 		{
 			ofstream ost(fname);
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			L.head(ost,
 					false /* f_book*/,
@@ -278,7 +278,7 @@ void linear_algebra_global::compute_normal_basis(
 			L.foot(ost);
 
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		cout << "linear_algebra_global::compute_normal_basis "
 				"written file " << fname << " of size "
@@ -339,7 +339,7 @@ void linear_algebra_global::compute_normal_basis_with_given_polynomial(
 
 		{
 			ofstream ost(fname);
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			L.head(ost,
 					false /* f_book*/,
@@ -382,7 +382,7 @@ void linear_algebra_global::compute_normal_basis_with_given_polynomial(
 			L.foot(ost);
 
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		cout << "linear_algebra_global::compute_normal_basis_with_given_polynomial "
 				"written file " << fname << " of size "
@@ -463,7 +463,7 @@ void linear_algebra_global::nullspace(
 		Int_vec_print_fully(cout, A + rk_A * n, rk1 * n);
 		cout << endl;
 
-		other::l1_interfaces::latex_interface Li;
+		miscellaneous::l1_interfaces::latex_interface Li;
 
 
 		cout << "$$" << endl;
@@ -509,7 +509,7 @@ void linear_algebra_global::do_nullspace(
 
 	Get_matrix(input_matrix, M, m, n);
 
-	other::l1_interfaces::latex_interface Li;
+	miscellaneous::l1_interfaces::latex_interface Li;
 
 
 	nullspace(
@@ -584,7 +584,7 @@ void linear_algebra_global::do_nullspace(
 
 		{
 			ofstream ost(fname);
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			L.head(ost,
 					false /* f_book*/,
@@ -643,7 +643,7 @@ void linear_algebra_global::do_nullspace(
 			L.foot(ost);
 
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		cout << "linear_algebra_global::do_nullspace "
 				"written file " << fname << " of size "
@@ -673,7 +673,7 @@ void linear_algebra_global::do_RREF(
 	int rk, i;
 	int *M;
 	int m, n;
-	other::l1_interfaces::latex_interface Li;
+	miscellaneous::l1_interfaces::latex_interface Li;
 
 	if (f_v) {
 		cout << "linear_algebra_global::do_RREF" << endl;
@@ -803,7 +803,7 @@ void linear_algebra_global::do_RREF(
 
 		{
 			ofstream ost(fname);
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			L.head(ost,
 					false /* f_book*/,
@@ -859,7 +859,7 @@ void linear_algebra_global::do_RREF(
 			L.foot(ost);
 
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		cout << "linear_algebra_global::do_RREF "
 				"written file " << fname << " of size "
@@ -905,7 +905,7 @@ void linear_algebra_global::RREF_demo(
 
 		{
 			ofstream ost(fname);
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			L.head(ost,
 					false /* f_book*/,
@@ -933,7 +933,7 @@ void linear_algebra_global::RREF_demo(
 			L.foot(ost);
 
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		cout << "written file " << fname << " of size "
 				<< Fio.file_size(fname) << endl;
@@ -953,7 +953,7 @@ void linear_algebra_global::RREF_with_steps_latex(
 	int f_v = (verbose_level >= 1);
 	int *base_cols;
 	int i, j, rk;
-	other::l1_interfaces::latex_interface Li;
+	miscellaneous::l1_interfaces::latex_interface Li;
 	int cnt = 0;
 
 	if (f_v) {

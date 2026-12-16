@@ -90,7 +90,7 @@ void crc_object::init(
 	}
 
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 
 
@@ -230,7 +230,7 @@ void crc_object::init(
 	Data = (unsigned char *) NEW_char(Len_total_in_bytes);
 	Check = (unsigned char *) NEW_char(Len_check_in_bytes);
 
-	Bitvector = NEW_OBJECT(other::data_structures::bitvector);
+	Bitvector = NEW_OBJECT(miscellaneous::data_structures::bitvector);
 	Bitvector->allocate(Len_total_in_bits);
 
 
@@ -379,7 +379,7 @@ void crc_object::divide(
 void crc_object::expand(
 		const unsigned char *in, unsigned char *out)
 {
-	other::data_structures::algorithms Algo;
+	miscellaneous::data_structures::algorithms Algo;
 
 	if (Crc_object_type == t_crc_alfa) {
 		Algo.uchar_move(in, out, Len_total_in_bytes);
@@ -418,7 +418,7 @@ void crc_object::expand(
 void crc_object::compress(
 		const unsigned char *in, unsigned char *out)
 {
-	other::data_structures::algorithms Algo;
+	miscellaneous::data_structures::algorithms Algo;
 
 	if (Crc_object_type == t_crc_alfa) {
 		Algo.uchar_move(in, out, Len_total_in_bytes);
@@ -457,7 +457,7 @@ void crc_object::compress(
 void crc_object::compress_check(
 		const unsigned char *in, unsigned char *out)
 {
-	other::data_structures::algorithms Algo;
+	miscellaneous::data_structures::algorithms Algo;
 
 	if (Crc_object_type == t_crc_alfa) {
 		Algo.uchar_move(in, out, Len_check_in_bytes);
@@ -1399,7 +1399,7 @@ void crc_object::divide_Delta(
 	for (i = 0; i < 51; i++) {
 		R[i] = in51[i];
 	}
-	other::data_structures::algorithms Algo;
+	miscellaneous::data_structures::algorithms Algo;
 
 	for (i = 50, j = 47; i >= 4; i--, j--) {
 		x = R[i];
@@ -1571,7 +1571,7 @@ void crc_object::SuperFastHash32(
 		const unsigned char * data, int len, unsigned char *out4)
 {
 
-	other::data_structures::algorithms Algo;
+	miscellaneous::data_structures::algorithms Algo;
 	uint32_t h;
 
 

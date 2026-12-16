@@ -359,7 +359,7 @@ public:
 			int *eqn, int eqn_size,
 			long int *Pts, int nb_pts,
 			int d,
-			other::data_structures::int_matrix *Subspace_wgr,
+			miscellaneous::data_structures::int_matrix *Subspace_wgr,
 			int *eqn_reduced,
 			int *eqn_kernel,
 			int verbose_level);
@@ -378,11 +378,11 @@ public:
 			int verbose_level);
 	void vanishing_ideal(
 			long int *Pts, int nb_pts, int &r,
-			other::data_structures::int_matrix *&Kernel,
+			miscellaneous::data_structures::int_matrix *&Kernel,
 		int verbose_level);
 	void subspace_with_good_reduction(
 			int degree, int modulus,
-			other::data_structures::int_matrix *&Subspace_wgr,
+			miscellaneous::data_structures::int_matrix *&Subspace_wgr,
 			int verbose_level);
 	int monomial_has_good_reduction(
 			int mon_idx, int degree, int modulus,
@@ -438,7 +438,7 @@ public:
 			std::string &ideal_label_tex,
 			std::string &ideal_point_set_label,
 			int &dim_kernel, int &nb_monomials,
-			other::data_structures::int_matrix *&Kernel,
+			miscellaneous::data_structures::int_matrix *&Kernel,
 			//int *&Kernel,
 			int verbose_level);
 	void create_projective_curve(
@@ -815,41 +815,41 @@ public:
 			int *A1, int *A2, int m1, int n1, int m2, int n2,
 			int *A3, int verbose_level);
 	void multiply_2by2_from_the_left(
-			other::data_structures::int_matrix *M,
+			miscellaneous::data_structures::int_matrix *M,
 			int i, int j,
 		int aii, int aij,
 		int aji, int ajj, int verbose_level);
 	void multiply_2by2_from_the_right(
-			other::data_structures::int_matrix *M,
+			miscellaneous::data_structures::int_matrix *M,
 			int i, int j,
 		int aii, int aij,
 		int aji, int ajj, int verbose_level);
 	int clean_column_below(
-			other::data_structures::int_matrix *M,
-			other::data_structures::int_matrix *P,
-			other::data_structures::int_matrix *Pv,
+			miscellaneous::data_structures::int_matrix *M,
+			miscellaneous::data_structures::int_matrix *P,
+			miscellaneous::data_structures::int_matrix *Pv,
 			int i, int j, int verbose_level);
 	int clean_column_above(
-			other::data_structures::int_matrix *M,
-			other::data_structures::int_matrix *P,
-			other::data_structures::int_matrix *Pv,
+			miscellaneous::data_structures::int_matrix *M,
+			miscellaneous::data_structures::int_matrix *P,
+			miscellaneous::data_structures::int_matrix *Pv,
 			int i, int j, int verbose_level);
 	int clean_row(
-			other::data_structures::int_matrix *M,
-			other::data_structures::int_matrix *Q,
-			other::data_structures::int_matrix *Qv,
+			miscellaneous::data_structures::int_matrix *M,
+			miscellaneous::data_structures::int_matrix *Q,
+			miscellaneous::data_structures::int_matrix *Qv,
 			int i, int verbose_level);
 	void smith_normal_form(
-			other::data_structures::int_matrix *M,
-			other::data_structures::int_matrix *&P,
-			other::data_structures::int_matrix *&Pv,
-			other::data_structures::int_matrix *&Q,
-			other::data_structures::int_matrix *&Qv,
+			miscellaneous::data_structures::int_matrix *M,
+			miscellaneous::data_structures::int_matrix *&P,
+			miscellaneous::data_structures::int_matrix *&Pv,
+			miscellaneous::data_structures::int_matrix *&Q,
+			miscellaneous::data_structures::int_matrix *&Qv,
 			int verbose_level);
 	void smith_normal_form_from_the_left_only(
-			other::data_structures::int_matrix *M,
-			other::data_structures::int_matrix *&P,
-			other::data_structures::int_matrix *&Pv,
+			miscellaneous::data_structures::int_matrix *M,
+			miscellaneous::data_structures::int_matrix *&P,
+			miscellaneous::data_structures::int_matrix *&Pv,
 			int verbose_level);
 	void apply(
 			int *input, int *output, int *perm,
@@ -1228,9 +1228,9 @@ public:
 			ring_theory::homogeneous_polynomial_domain *Poly,
 			int verbose_level);
 	void multiply_int_matrices(
-			other::data_structures::int_matrix *A,
-			other::data_structures::int_matrix *B,
-			other::data_structures::int_matrix *&C,
+			miscellaneous::data_structures::int_matrix *A,
+			miscellaneous::data_structures::int_matrix *B,
+			miscellaneous::data_structures::int_matrix *&C,
 			int verbose_level);
 	void create_system_from_lines(
 			geometry::projective_geometry::projective_space *P,

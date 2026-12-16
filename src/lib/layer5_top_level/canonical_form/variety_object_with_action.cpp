@@ -80,7 +80,7 @@ void variety_object_with_action::create_variety(
 		cout << "variety_object_with_action::create_variety" << endl;
 	}
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 
 	variety_object_with_action::PA = PA;
@@ -561,7 +561,7 @@ void variety_object_with_action::do_report(
 					+ std::to_string(q) + ")";
 
 
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			//latex_head_easy(fp);
 			L.head(ost,
@@ -593,7 +593,7 @@ void variety_object_with_action::do_report(
 
 			L.foot(ost);
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		cout << "Written file " << fname_report << " of size "
 			<< Fio.file_size(fname_report) << endl;
@@ -996,7 +996,7 @@ void variety_object_with_action::export_data(
 
 		}
 
-		other::data_structures::sorting Sorting;
+		miscellaneous::data_structures::sorting Sorting;
 		Sorting.lint_vec_heapsort(Points_on_Klein_quadric, nb_lines);
 
 
@@ -1097,7 +1097,7 @@ void variety_object_with_action::do_export(
 
 	fname = "variety_" + Variety_object->label_txt + "_data.csv";
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	Fio.Csv_file_support->write_table_of_strings_with_col_headings(

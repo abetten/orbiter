@@ -1741,7 +1741,7 @@ void modified_group_create::create_product_action(
 	}
 #endif
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 	std::vector<std::string> Input;
 
 	ST.parse_comma_separated_strings(

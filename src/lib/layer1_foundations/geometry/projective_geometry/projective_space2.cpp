@@ -33,7 +33,7 @@ int projective_space::is_contained_in_Baer_subline(
 	int sz;
 	int i, idx, a;
 	int ret = true;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "projective_space::is_contained_in_Baer_subline "
@@ -85,7 +85,7 @@ void projective_space::circle_type_of_line_subset(
 	int sz;
 	int i, idx, a, b;
 	combinatorics::other_combinatorics::combinatorics_domain Combi;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "projective_space::circle_type_of_line_subset "
@@ -265,7 +265,7 @@ void projective_space::plane_intersection_invariant(
 				"after plane_intersection_type_fast" << endl;
 	}
 
-	other::data_structures::tally C;
+	miscellaneous::data_structures::tally C;
 	int f_second = false;
 
 	C.init_lint(nb_pts_on_plane, nb_planes_total, f_second, 0);
@@ -502,7 +502,7 @@ int projective_space::plane_intersections(
 	grassmann *G,
 	long int *set, int set_size,
 	algebra::ring_theory::longinteger_object *&R,
-	other::data_structures::set_of_sets &SoS,
+	miscellaneous::data_structures::set_of_sets &SoS,
 	int verbose_level)
 // used by blt_set_invariants::compute
 // output R[N] where N = {set_size \choose 3},
@@ -594,7 +594,7 @@ void projective_space::plane_intersection_type_fast(
 	int subset3[3];
 	algebra::ring_theory::longinteger_object plane_rk, aa;
 	combinatorics::other_combinatorics::combinatorics_domain Combi;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	algebra::linear_algebra::linear_algebra LA;
 
 	if (f_v) {
@@ -844,7 +844,7 @@ void projective_space::find_planes_which_intersect_in_at_least_s_points(
 	int *Basis;
 	int *Basis_save;
 	int *Coords;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "projective_space::find_planes_which_intersect_in_at_least_s_points" << endl;

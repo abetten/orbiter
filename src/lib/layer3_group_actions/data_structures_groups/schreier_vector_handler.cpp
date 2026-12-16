@@ -179,7 +179,7 @@ int schreier_vector_handler::coset_rep_inv_recursion(
 	int f_v = (verbose_level >= 1);
 	int f_vv = (verbose_level >= 2);
 	int hdl, pt_loc, pr, la, n;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "schreier_vector_handler::coset_rep_inv_recursion "
@@ -315,7 +315,7 @@ schreier_vector *schreier_vector_handler::sv_read_file(
 	int I, n;
 	int f_v = (verbose_level >= 1);
 	int f_trivial_group;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "schreier_vector_handler::sv_read_file" << endl;
@@ -368,7 +368,7 @@ void schreier_vector_handler::sv_write_file(
 	int i, len, tmp;
 	int f_v = (verbose_level >= 1);
 	int f_trivial_group;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "schreier_vector_handler::sv_write_file" << endl;
@@ -417,14 +417,14 @@ void schreier_vector_handler::sv_write_file(
 	}
 }
 
-other::data_structures::set_of_sets *schreier_vector_handler::get_orbits_as_set_of_sets(
+miscellaneous::data_structures::set_of_sets *schreier_vector_handler::get_orbits_as_set_of_sets(
 		schreier_vector *Sv,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
 	int *orbit_reps;
 	int nb_orbits;
-	other::data_structures::set_of_sets *SoS;
+	miscellaneous::data_structures::set_of_sets *SoS;
 	int i, t;
 
 	if (f_v) {
@@ -445,7 +445,7 @@ other::data_structures::set_of_sets *schreier_vector_handler::get_orbits_as_set_
 
 	Sv->count_number_of_orbits_and_get_orbit_reps(
 		orbit_reps, nb_orbits);
-	SoS = NEW_OBJECT(other::data_structures::set_of_sets);
+	SoS = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 	int *prev;
 
 	prev = pts + n;
@@ -472,7 +472,7 @@ other::data_structures::set_of_sets *schreier_vector_handler::get_orbits_as_set_
 #else
 
 
-	other::data_structures::algorithms Algorithms;
+	miscellaneous::data_structures::algorithms Algorithms;
 
 
 	Algorithms.schreier_vector_compute_depth_and_ancestor(
@@ -487,7 +487,7 @@ other::data_structures::set_of_sets *schreier_vector_handler::get_orbits_as_set_
 	}
 #endif
 
-	other::data_structures::tally C;
+	miscellaneous::data_structures::tally C;
 	int f, a;
 
 	C.init(ancestor, n, false, 0);

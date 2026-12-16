@@ -36,7 +36,7 @@ public:
 		// [Iso->Reps->count * P->nb_iso_types_of_spreads]
 
 
-	other::data_structures::tally_vector_data *Classify;
+	miscellaneous::data_structures::tally_vector_data *Classify;
 
 
 	int *Dual_idx;
@@ -175,7 +175,7 @@ public:
 			layer4_classification::isomorph::isomorph *Iso,
 			std::ostream &ost,
 		invariants_packing *inv,
-		other::data_structures::tally &C_ago,
+		miscellaneous::data_structures::tally &C_ago,
 		int verbose_level);
 	void report_isomorphism_type(
 			layer4_classification::isomorph::isomorph *Iso,
@@ -235,7 +235,7 @@ public:
 	int *nb_pts_on_plane;
 	int nb_planes;
 
-	other::data_structures::tally *C;
+	miscellaneous::data_structures::tally *C;
 	int nb_blocks;
 	int *block_to_plane; // [nb_blocks]
 	int *plane_to_block; // [nb_planes]
@@ -249,7 +249,7 @@ public:
 		// [total_nb_points * total_nb_blocks]
 
 	geometry::other_geometry::incidence_structure *I;
-	other::data_structures::partitionstack *Stack;
+	miscellaneous::data_structures::partitionstack *Stack;
 	std::string fname_incidence_pic;
 	std::string fname_row_scheme;
 	std::string fname_col_scheme;
@@ -339,7 +339,7 @@ public:
 	long int *fixpoint_clique_orbit_numbers;
 	groups::strong_generators *fixpoint_clique_stabilizer_gens;
 	long int *fixpoint_clique;
-	other::data_structures::set_of_sets *Filtered_orbits;
+	miscellaneous::data_structures::set_of_sets *Filtered_orbits;
 
 	std::string fname_graph;
 	std::string fname_solutions;
@@ -641,7 +641,7 @@ public:
 		// induced_action_on_orbits(A_on_reduced_spreads,
 		// reduced_spread_orbits_under_H)
 
-	other::data_structures::set_of_sets *Orbit_invariant;
+	miscellaneous::data_structures::set_of_sets *Orbit_invariant;
 		// the values of Spread_type_reduced->type[spread_idx]
 		// for the spreads in one orbit.
 		// Since it is an orbit invariant,
@@ -652,7 +652,7 @@ public:
 		// reduced_spread_orbits_under_H->Orbits_classified->Sets[i][j]
 
 	int nb_sets;
-	other::data_structures::tally
+	miscellaneous::data_structures::tally
 		*Classify_spread_invariant_by_orbit_length;
 
 	regular_packing *Regular_packing;

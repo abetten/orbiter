@@ -316,7 +316,7 @@ void action_on_factor_space::init_coset_table(
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "action_on_factor_space::init_coset_table" << endl;
@@ -443,7 +443,7 @@ void action_on_factor_space::init2(
 	int f_vv = (verbose_level >= 1);
 	//int f_v8 = (verbose_level >= 8);
 	int i, j, idx, rk;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 
 	if (f_v) {
@@ -931,7 +931,7 @@ void action_on_factor_space::unrank(
 long int action_on_factor_space::rank(
 		int *v, int verbose_level)
 {
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_table_mode) {
 		long int p;

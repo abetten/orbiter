@@ -64,7 +64,7 @@ int packing_was_description::read_arguments(
 	}
 
 	int i;
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 
 

@@ -212,7 +212,7 @@ void action_global::get_symmetry_group_type_text(
 
 
 void action_global::automorphism_group_as_permutation_group(
-		other::l1_interfaces::nauty_output *NO,
+		miscellaneous::l1_interfaces::nauty_output *NO,
 		actions::action *&A_perm,
 		int verbose_level)
 {
@@ -257,7 +257,7 @@ void action_global::reverse_engineer_linear_group_from_permutation_group(
 		geometry::projective_geometry::projective_space *P,
 		groups::strong_generators *&SG,
 		actions::action *&A_perm,
-		other::l1_interfaces::nauty_output *NO,
+		miscellaneous::l1_interfaces::nauty_output *NO,
 		int verbose_level)
 // called from
 // combinatorial_object_with_properties::lift_generators_to_matrix_group
@@ -455,18 +455,10 @@ void action_global::make_generators_stabilizer_of_two_components(
 		if (EVEN(h)) {
 			// Q := diag(P,Id)
 			Make_block_matrix_2x2(Q, k, P, Zero, Zero, Id);
-#if 0
-			other::orbiter_kernel_system::Orbiter->Int_vec->matrix_make_block_matrix_2x2(
-					Q, k, P, Zero, Zero, Id);
-#endif
 		}
 		else {
 			// Q := diag(Id,P)
 			Make_block_matrix_2x2(Q, k, Id, Zero, Zero, P);
-#if 0
-			other::orbiter_kernel_system::Orbiter->Int_vec->matrix_make_block_matrix_2x2(
-					Q, k, Id, Zero, Zero, P);
-#endif
 		}
 		if (Mtx->f_semilinear) {
 			Q[n * n] = P[k * k];
@@ -487,10 +479,6 @@ void action_global::make_generators_stabilizer_of_two_components(
 
 	// Q := matrix(Center,0,0,I):
 	Make_block_matrix_2x2(Q, k, Center, Zero, Zero, Id);
-#if 0
-	other::orbiter_kernel_system::Orbiter->Int_vec->matrix_make_block_matrix_2x2(
-			Q, k, Center, Zero, Zero, Id);
-#endif
 	if (Mtx->f_semilinear) {
 		Q[n * n] = 0;
 	}
@@ -499,10 +487,6 @@ void action_global::make_generators_stabilizer_of_two_components(
 
 	// Q := matrix(I,0,0,Center):
 	Make_block_matrix_2x2(Q, k, Id, Zero, Zero, Center);
-#if 0
-	other::orbiter_kernel_system::Orbiter->Int_vec->matrix_make_block_matrix_2x2(
-			Q, k, Id, Zero, Zero, Center);
-#endif
 	if (Mtx->f_semilinear) {
 		Q[n * n] = 0;
 	}
@@ -631,10 +615,6 @@ void action_global::make_generators_stabilizer_of_three_components(
 
 		// Q := diag(P,P)
 		Make_block_matrix_2x2(Q, k, P, Zero, Zero, P);
-#if 0
-		other::orbiter_kernel_system::Orbiter->Int_vec->matrix_make_block_matrix_2x2(
-				Q, k, P, Zero, Zero, P);
-#endif
 		if (Mtx->f_semilinear) {
 			Q[n * n] = P[k * k];
 		}
@@ -653,10 +633,6 @@ void action_global::make_generators_stabilizer_of_three_components(
 	}
 	// Q := matrix(0,I,I,0):
 	Make_block_matrix_2x2(Q, k, Zero, Id, Id, Zero);
-#if 0
-	other::orbiter_kernel_system::Orbiter->Int_vec->matrix_make_block_matrix_2x2(
-			Q, k, Zero, Id, Id, Zero);
-#endif
 	if (Mtx->f_semilinear) {
 		Q[n * n] = 0;
 	}
@@ -674,10 +650,6 @@ void action_global::make_generators_stabilizer_of_three_components(
 	}
 	// Q := matrix(0,I,-I,-I):
 	Make_block_matrix_2x2(Q, k, Zero, Id, minusId, minusId);
-#if 0
-	other::orbiter_kernel_system::Orbiter->Int_vec->matrix_make_block_matrix_2x2(
-			Q, k, Zero, Id, minusId, minusId);
-#endif
 	if (Mtx->f_semilinear) {
 		Q[n * n] = 0;
 	}
@@ -1267,7 +1239,7 @@ void action_global::perm_print_cycles_sorted_by_length_offset(
 	int nb_types;
 	int *type_first;
 	int *type_len;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	
 	Sorting.int_vec_classify(
 			S.Forest->nb_orbits, S.Forest->orbit_len, orbit_len_sorted,
@@ -2280,7 +2252,7 @@ groups::strong_generators *action_global::set_stabilizer_in_projective_space(
 		action *A_linear,
 		geometry::projective_geometry::projective_space *P,
 	long int *set, int set_size,
-	other::l1_interfaces::nauty_interface_control *Nauty_control,
+	miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 	int verbose_level)
 // used only by hermitian_spreads_classify
 // assuming we are in a linear action.
@@ -2300,8 +2272,8 @@ groups::strong_generators *action_global::set_stabilizer_in_projective_space(
 
 	groups::strong_generators *Set_stab;
 
-	other::data_structures::bitvector *Canonical_form;
-	other::l1_interfaces::nauty_output *NO;
+	miscellaneous::data_structures::bitvector *Canonical_form;
+	miscellaneous::l1_interfaces::nauty_output *NO;
 
 	if (f_v) {
 		cout << "action_global::set_stabilizer_in_projective_space "
@@ -2501,7 +2473,7 @@ void action_global::perform_tests(
 	int cnt;
 	int i;
 	combinatorics::other_combinatorics::combinatorics_domain Combi;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	Elt1 = NEW_int(A->elt_size_in_int);
 	Elt2 = NEW_int(A->elt_size_in_int);
@@ -2843,7 +2815,7 @@ void action_global::apply_based_on_text(
 
 		{
 			ofstream ost(fname);
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			L.head(ost,
 					false /* f_book*/,
@@ -2879,7 +2851,7 @@ void action_global::apply_based_on_text(
 			L.foot(ost);
 
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		if (f_v) {
 			cout << "written file " << fname << " of size "
@@ -2961,7 +2933,7 @@ void action_global::apply_to_set(
 		z[i] = w[i];
 	}
 
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	Sorting.lint_vec_heapsort(
 			z, sz);
@@ -2986,7 +2958,7 @@ void action_global::apply_to_set(
 
 		{
 			ofstream ost(fname);
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			L.head(ost,
 					false /* f_book*/,
@@ -3070,7 +3042,7 @@ void action_global::apply_to_set(
 			L.foot(ost);
 
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		if (f_v) {
 			cout << "written file " << fname << " of size "
@@ -3204,7 +3176,7 @@ void action_global::multiply_based_on_text(
 
 		{
 			ofstream ost(fname);
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			L.head(ost,
 					false /* f_book*/,
@@ -3236,7 +3208,7 @@ void action_global::multiply_based_on_text(
 			L.foot(ost);
 
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		if (f_v) {
 			cout << "written file " << fname << " of size "
@@ -3326,7 +3298,7 @@ void action_global::inverse_based_on_text(
 
 		{
 			ofstream ost(fname);
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			L.head(ost,
 					false /* f_book*/,
@@ -3356,7 +3328,7 @@ void action_global::inverse_based_on_text(
 			L.foot(ost);
 
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		if (f_v) {
 			cout << "written file " << fname << " of size "
@@ -3392,7 +3364,7 @@ void action_global::consecutive_powers_based_on_text(
 	}
 
 	int exponent;
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	exponent = ST.strtoi(exponent_text);
 
@@ -3429,7 +3401,7 @@ void action_global::consecutive_powers_based_on_text(
 
 		{
 			ofstream ost(fname);
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 			int i;
 
 			L.head(ost,
@@ -3504,7 +3476,7 @@ void action_global::consecutive_powers_based_on_text(
 			L.foot(ost);
 
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		if (f_v) {
 			cout << "written file " << fname << " of size "
@@ -3541,7 +3513,7 @@ void action_global::raise_to_the_power_based_on_text(
 	}
 
 	int exponent;
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	exponent = ST.strtoi(exponent_text);
 
@@ -3589,7 +3561,7 @@ void action_global::raise_to_the_power_based_on_text(
 
 		{
 			ofstream ost(fname);
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			L.head(ost,
 					false /* f_book*/,
@@ -3619,7 +3591,7 @@ void action_global::raise_to_the_power_based_on_text(
 			L.foot(ost);
 
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		if (f_v) {
 			cout << "written file " << fname << " of size "
@@ -3994,7 +3966,7 @@ void action_global::all_point_orbits_Schreier_from_generators_first_next(
 	}
 
 
-	other::data_structures::string_tools String;
+	miscellaneous::data_structures::string_tools String;
 	std::string fname_base;
 
 	fname_base = fname_bitvector;
@@ -4059,7 +4031,7 @@ void action_global::all_point_orbits_Schreier_from_generators_first_next(
 	}
 
 	{
-		other::data_structures::bitvector *B;
+		miscellaneous::data_structures::bitvector *B;
 		std::string fname;
 
 		if (f_v) {
@@ -6174,10 +6146,10 @@ void action_global::find_conjugating_element(
 
 
 
-other::data_structures::set_of_sets *action_global::set_of_sets_copy_and_apply(
+miscellaneous::data_structures::set_of_sets *action_global::set_of_sets_copy_and_apply(
 		action *A,
 		int *Elt,
-		other::data_structures::set_of_sets *old_one,
+		miscellaneous::data_structures::set_of_sets *old_one,
 	int verbose_level)
 {
 	int f_v = (verbose_level  >= 1);
@@ -6186,7 +6158,7 @@ other::data_structures::set_of_sets *action_global::set_of_sets_copy_and_apply(
 		cout << "action_global::set_of_sets_copy_and_apply" << endl;
 	}
 
-	other::data_structures::set_of_sets *SoS;
+	miscellaneous::data_structures::set_of_sets *SoS;
 
 	SoS = old_one->copy();
 
@@ -6782,7 +6754,7 @@ void action_global::order_of_products_of_pairs(
 		}
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	std::string fname;
 
 	fname = label + "_order_of_product_of_pairs.csv";
@@ -6937,7 +6909,7 @@ void action_global::apply_isomorphism_wedge_product_4to6_and_write_file(
 
 		}
 
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 		string fname;
 
 		fname = label_in + "_wedge_4to6.csv";
@@ -7071,7 +7043,7 @@ void action_global::conjugate_and_write_to_file(
 	}
 
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	string fname;
 
 	fname = label_of_elements + "_conjugate.csv";

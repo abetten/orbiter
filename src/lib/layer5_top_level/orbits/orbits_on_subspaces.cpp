@@ -162,7 +162,7 @@ void orbits_on_subspaces::init(
 	int f_debug = false;
 	int nb_orbits;
 
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 	int t0 = Os.os_ticks();
 
 	if (f_v) {

@@ -39,7 +39,7 @@ interface_povray::~interface_povray()
 void interface_povray::print_help(
 		int argc, std::string *argv, int i, int verbose_level)
 {
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (ST.stringcmp(argv[i], "-povray") == 0) {
 		cout << "-povray" << endl;
@@ -52,7 +52,7 @@ void interface_povray::print_help(
 int interface_povray::recognize_keyword(
 		int argc, std::string *argv, int i, int verbose_level)
 {
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (i >= argc) {
 		return false;
@@ -70,7 +70,7 @@ void interface_povray::read_arguments(
 		int argc, std::string *argv, int &i, int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (f_v) {
 		cout << "interface_povray::read_arguments" << endl;
@@ -84,7 +84,7 @@ void interface_povray::read_arguments(
 		if (f_v) {
 			cout << "-povray " << endl;
 		}
-		Povray_job_description = NEW_OBJECT(other::graphics::povray_job_description);
+		Povray_job_description = NEW_OBJECT(miscellaneous::graphics::povray_job_description);
 		i += Povray_job_description->read_arguments(argc - (i + 1),
 				argv + i + 1, verbose_level);
 
@@ -99,7 +99,7 @@ void interface_povray::read_arguments(
 	}
 	else if (ST.stringcmp(argv[i], "-prepare_frames") == 0) {
 		f_prepare_frames = true;
-		Prepare_frames = NEW_OBJECT(other::orbiter_kernel_system::prepare_frames);
+		Prepare_frames = NEW_OBJECT(miscellaneous::orbiter_kernel_system::prepare_frames);
 		i += Prepare_frames->parse_arguments(argc - (i + 1), argv + i + 1, verbose_level);
 
 		if (f_v) {
@@ -140,7 +140,7 @@ void interface_povray::worker(
 
 	if (f_povray) {
 
-		other::graphics::graphical_output GO;
+		miscellaneous::graphics::graphical_output GO;
 
 
 		GO.animate_povray(

@@ -35,7 +35,7 @@ void sims::create_group_tree(
 	int *Elt;
 	int *Elt2;
 	int *Fst;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	Elt = NEW_int(A->elt_size_in_int);
 	Elt2 = NEW_int(A->elt_size_in_int);
@@ -441,7 +441,7 @@ void sims::write_all_group_elements(
 	//char *elt;
 	algebra::ring_theory::longinteger_object go;
 	long int i;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	Elt = NEW_int(A->elt_size_in_int);
 	//elt = NEW_char(A->coded_elt_size_in_char);
@@ -472,7 +472,7 @@ void sims::print_all_group_elements_to_file(
 	int *Elt;
 	algebra::ring_theory::longinteger_object go;
 	long int i;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	Elt = NEW_int(A->elt_size_in_int);
 	group_order(go);
@@ -562,7 +562,7 @@ void sims::print_all_group_elements_tex(
 		Order[i] = ord;
 	}
 
-	other::data_structures::tally T;
+	miscellaneous::data_structures::tally T;
 
 	T.init(Order, goi, false, 0 /*verbose_level*/);
 
@@ -823,7 +823,7 @@ void sims::report_all_group_elements_to_file(
 
 
 
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 
 		L.head(ost,
 				false /* f_book*/,
@@ -858,7 +858,7 @@ void sims::report_all_group_elements_to_file(
 		L.foot(ost);
 
 	}
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "sims::report_all_group_elements_to_file "
@@ -1136,7 +1136,7 @@ void sims::save_list_of_elements(
 	int *Elt1;
 	long int goi, i;
 	algebra::ring_theory::longinteger_object go;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	group_order(go);
 	goi = go.as_lint();
@@ -1175,7 +1175,7 @@ void sims::read_list_of_elements(
 	int f_v = (verbose_level >= 1);
 	int *Elt1, *Elt2;
 	int goi, i;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	goi = Fio.file_size(fname) / A->coded_elt_size_in_char;
 	if (f_v) {
@@ -1212,7 +1212,7 @@ void sims::read_list_of_elements(
 void sims::report(
 		std::ostream &ost,
 		std::string &prefix,
-		other::graphics::draw_options *LG_Draw_options,
+		miscellaneous::graphics::draw_options *LG_Draw_options,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -1322,7 +1322,7 @@ void sims::report_subgroup_chain_table(
 void sims::report_basic_orbit(
 		std::ostream &ost,
 		std::string &prefix,
-		other::graphics::draw_options *LG_Draw_options,
+		miscellaneous::graphics::draw_options *LG_Draw_options,
 		int orbit_idx, int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -1331,7 +1331,7 @@ void sims::report_basic_orbit(
 		cout << "sims::report_basic_orbit orbit_idx = " << orbit_idx << endl;
 	}
 
-	other::data_structures::algorithms Algorithms;
+	miscellaneous::data_structures::algorithms Algorithms;
 
 	string fname_base;
 
@@ -1442,7 +1442,7 @@ void sims::report_basic_orbit(
 		Orbit_elements[i] = Orb[i];
 	}
 
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	Sorting.int_vec_heapsort(Orbit_elements, Orb.size());
 

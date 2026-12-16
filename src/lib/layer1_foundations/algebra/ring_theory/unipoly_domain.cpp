@@ -315,7 +315,7 @@ void unipoly_domain::create_object_from_table_of_coefficients(
 {
 	int f_v = (verbose_level >= 1);
 	algebra::number_theory::number_theory_domain NT;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "unipoly_domain::create_object_from_table_of_coefficients" << endl;
@@ -344,7 +344,7 @@ void unipoly_domain::create_object_from_csv_file(
 {
 	int f_v = (verbose_level >= 1);
 	algebra::number_theory::number_theory_domain NT;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	int m, n, len;
 	long int *M;
 

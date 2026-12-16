@@ -201,7 +201,7 @@ void blt_set::report(
 	ost << "\\bigskip" << endl;
 
 
-	other::l1_interfaces::latex_interface Li;
+	miscellaneous::l1_interfaces::latex_interface Li;
 
 	ost << "$\\Pi_{ij}$ matrix:" << endl;
 	ost << "$$" << endl;
@@ -406,7 +406,7 @@ void blt_set::export_set_in_PG(
 	}
 
 	string fname_csv;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	fname_csv = label_txt + "_in_PG.csv";

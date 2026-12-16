@@ -31,16 +31,16 @@ syntax_tree_node::syntax_tree_node()
 {
 	Record_birth();
 	Tree = NULL;
-	idx = other::orbiter_kernel_system::Orbiter->syntax_tree_node_index;
+	idx = miscellaneous::orbiter_kernel_system::Orbiter->syntax_tree_node_index;
 
 	f_has_exponent = false;
 	exponent = 0;
 
-	other::orbiter_kernel_system::Orbiter->syntax_tree_node_index++;
+	miscellaneous::orbiter_kernel_system::Orbiter->syntax_tree_node_index++;
 
-	if ((other::orbiter_kernel_system::Orbiter->syntax_tree_node_index % 1000000) == 0) {
+	if ((miscellaneous::orbiter_kernel_system::Orbiter->syntax_tree_node_index % 1000000) == 0) {
 		cout << "Number of algebra nodes = "
-				<< other::orbiter_kernel_system::Orbiter->syntax_tree_node_index << endl;
+				<< miscellaneous::orbiter_kernel_system::Orbiter->syntax_tree_node_index << endl;
 	}
 
 	f_terminal = false;
@@ -798,7 +798,7 @@ int syntax_tree_node::text_value_match(
 
 	if (f_terminal && T->f_text) {
 
-		other::data_structures::string_tools ST;
+		miscellaneous::data_structures::string_tools ST;
 
 		if (ST.compare_string_string(T->value_text, factor) == 0) {
 
@@ -837,7 +837,7 @@ void syntax_tree_node::add_factor(
 	}
 
 	int i;
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 
 	// try to join with existing factor only if the ring is commutative:
@@ -1537,7 +1537,7 @@ int syntax_tree_node::is_monomial()
 int syntax_tree_node::is_this_variable(
 		std::string &variable)
 {
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (!is_text_node()) {
 		return false;
@@ -3187,7 +3187,7 @@ void syntax_tree_node::sort_terms(
 						"nb_children = " << nb_nodes << endl;
 			}
 
-			other::data_structures::sorting Sorting;
+			miscellaneous::data_structures::sorting Sorting;
 
 			if (f_v) {
 				cout << "syntax_tree_node::sort_terms "
@@ -3255,7 +3255,7 @@ void syntax_tree_node::sort_terms(
 						"addition node, "
 						"nb_children = " << nb_nodes << endl;
 			}
-			other::data_structures::sorting Sorting;
+			miscellaneous::data_structures::sorting Sorting;
 
 			Sorting.Heapsort_general(
 					Nodes, nb_nodes,
@@ -3357,7 +3357,7 @@ void syntax_tree_node::collect_like_terms_addition(
 	}
 
 	int i;
-	other::data_structures::int_matrix *I;
+	miscellaneous::data_structures::int_matrix *I;
 	int *Coeff;
 	int N;
 
@@ -3420,7 +3420,7 @@ void syntax_tree_node::collect_like_terms_addition(
 
 	int j, u; //, v, exp;
 	int coeff;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	for (i = 0; i < Nb_nodes; i++) {
 
@@ -3566,7 +3566,7 @@ void syntax_tree_node::append_monomial(
 }
 
 void syntax_tree_node::collect_monomial_terms(
-		other::data_structures::int_matrix *&I, int *&Coeff,
+		miscellaneous::data_structures::int_matrix *&I, int *&Coeff,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -3633,7 +3633,7 @@ void syntax_tree_node::collect_monomial_terms(
 
 
 void syntax_tree_node::collect_terms_and_coefficients(
-		other::data_structures::int_matrix *&I, int *&Coeff,
+		miscellaneous::data_structures::int_matrix *&I, int *&Coeff,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -3653,7 +3653,7 @@ void syntax_tree_node::collect_terms_and_coefficients(
 	N = Tree->get_number_of_variables();
 
 	Coeff = NEW_int(nb_nodes);
-	I = NEW_OBJECT(other::data_structures::int_matrix);
+	I = NEW_OBJECT(miscellaneous::data_structures::int_matrix);
 	I->allocate(nb_nodes, N);
 
 	monomial_exponents = NEW_int(N);
@@ -3952,7 +3952,7 @@ void syntax_tree_node::flatten_with_depth(
 	if (f_v) {
 		cout << "syntax_tree_node::flatten_with_depth before ";
 
-		other::data_structures::algorithms Algo;
+		miscellaneous::data_structures::algorithms Algo;
 
 		Algo.print_repeated_character(cout, ' ', depth);
 		print_subtree_easy(cout);
@@ -4036,7 +4036,7 @@ void syntax_tree_node::flatten_with_depth(
 				if (f_v) {
 					cout << "syntax_tree_node::flatten_with_depth after round " << i << " ";
 
-					other::data_structures::algorithms Algo;
+					miscellaneous::data_structures::algorithms Algo;
 
 					Algo.print_repeated_character(cout, ' ', depth);
 
@@ -4085,7 +4085,7 @@ void syntax_tree_node::flatten_with_depth(
 				if (f_v) {
 					cout << "syntax_tree_node::flatten_with_depth after round " << i << " ";
 
-					other::data_structures::algorithms Algo;
+					miscellaneous::data_structures::algorithms Algo;
 
 					Algo.print_repeated_character(cout, ' ', depth);
 
@@ -4100,7 +4100,7 @@ void syntax_tree_node::flatten_with_depth(
 	if (f_v) {
 		cout << "syntax_tree_node::flatten_with_depth "
 				"before flatten_post_process ";
-		other::data_structures::algorithms Algo;
+		miscellaneous::data_structures::algorithms Algo;
 
 		Algo.print_repeated_character(cout, ' ', depth);
 		print_subtree_easy(cout);
@@ -4109,7 +4109,7 @@ void syntax_tree_node::flatten_with_depth(
 	if (f_v) {
 		cout << "syntax_tree_node::flatten_with_depth "
 				"after flatten_post_process ";
-		other::data_structures::algorithms Algo;
+		miscellaneous::data_structures::algorithms Algo;
 
 		Algo.print_repeated_character(cout, ' ', depth);
 		print_subtree_easy(cout);
@@ -4200,7 +4200,7 @@ void syntax_tree_node::flatten_at(
 
 	if (f_v) {
 		cout << "syntax_tree_node::flatten_at i=" << i << " before ";
-		other::data_structures::algorithms Algo;
+		miscellaneous::data_structures::algorithms Algo;
 
 		Algo.print_repeated_character(cout, ' ', depth);
 		Nodes[i]->print_subtree_easy(cout);
@@ -4338,7 +4338,7 @@ void syntax_tree_node::flatten_at(
 	}
 	if (f_v) {
 		cout << "syntax_tree_node::flatten_at i=" << i << " after ";
-		other::data_structures::algorithms Algo;
+		miscellaneous::data_structures::algorithms Algo;
 
 		Algo.print_repeated_character(cout, ' ', depth);
 		Nodes[i]->print_subtree_easy(cout);

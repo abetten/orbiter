@@ -89,7 +89,7 @@ void grassmann_embedded::init(
 	algebra::ring_theory::longinteger_object deg;
 	//longinteger_domain D;
 	combinatorics::other_combinatorics::combinatorics_domain C;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	
 	grassmann_embedded::big_n = big_n;
 	grassmann_embedded::G = G;
@@ -285,7 +285,7 @@ long int grassmann_embedded::rank_lint(
 {
 	int f_v = (verbose_level >= 1);
 	long int rk, i, j, a;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 
 	if (f_v) {

@@ -26,7 +26,7 @@ void packing_classify::compute_klein_invariants(
 	int f_vv = (verbose_level >= 2);
 	int f_v3 = (verbose_level >= 3);
 	int orbit, id;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "packing_classify::compute_klein_invariants" << endl;
@@ -233,7 +233,7 @@ void packing_classify::report(
 	int f_v = (verbose_level >= 1);
 	//int f_vv = (verbose_level >= 2);
 	string fname;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "packing_classify::report" << endl;
@@ -298,7 +298,7 @@ void packing_classify::report_whole(
 	}
 
 	
-	other::data_structures::tally C_ago;
+	miscellaneous::data_structures::tally C_ago;
 
 	
 	C_ago.init(inv->Ago_int, Iso->Folding->Reps->count, false, 0);
@@ -330,7 +330,7 @@ void packing_classify::report_whole(
 	report_extra_stuff(Iso, ost, verbose_level);
 	
 
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 	L.foot(ost);
 	if (inv) {
 		FREE_OBJECT(inv);
@@ -351,7 +351,7 @@ void packing_classify::report_title_page(
 	int f_12pt = false;
 	int f_enlarged_page = true;
 	int f_pagenumbers = true;
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	title = "The Packings of PG$(3," + std::to_string(q) + ")$";
 	author = "Orbiter";
@@ -370,10 +370,10 @@ void packing_classify::report_packings_by_ago(
 		layer4_classification::isomorph::isomorph *Iso,
 		std::ostream &ost,
 	invariants_packing *inv,
-	other::data_structures::tally &C_ago, int verbose_level)
+	miscellaneous::data_structures::tally &C_ago, int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "packing_classify::report_packings_by_ago" << endl;
@@ -495,7 +495,7 @@ void packing_classify::report_isomorphism_type(
 	//ost << "\\\\" << endl;
 	ost << "\\bigskip" << endl;
 
-	other::data_structures::tally C_iso;
+	miscellaneous::data_structures::tally C_iso;
 
 	C_iso.init_lint(spread_iso_type, Iso->size, false, 0);
 	ost << "Classification by isomorphism type of spreads: ";
@@ -579,7 +579,7 @@ void packing_classify::report_isomorphism_type(
 	//int_vec_print(cout, Orb.orbit_len, Orb.nb_orbits);
 	//cout << endl;
 
-	other::data_structures::tally C;
+	miscellaneous::data_structures::tally C;
 
 
 	C.init(Orb.Forest->orbit_len, Orb.Forest->nb_orbits, false, 0);
@@ -616,7 +616,7 @@ void packing_classify::report_packing_as_table(
 	invariants_packing *inv, long int *list_of_lines,
 	int verbose_level)
 {
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 #if 1
 	{
@@ -713,7 +713,7 @@ void packing_classify::report_klein_invariants(
 {
 	//int f_v = (verbose_level >= 1);
 	int f_vv = (verbose_level >= 2);
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	// klein invariants:
 	{

@@ -272,7 +272,7 @@ void quartic_curve_domain::print_lines_tex(
 		std::ostream &ost, long int *Lines, int nb_lines)
 {
 	int i;
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	ost << "The lines are:\\\\" << endl;
 	ost << "\\begin{multicols}{2}" << endl;
@@ -747,7 +747,7 @@ void quartic_curve_domain::create_surface(
 	Int_vec_copy(conic_squared_15, M1 + 15, 15);
 	Int_vec_copy(four_lines_15, M1 + 30, 15);
 
-	other::orbiter_kernel_system::Orbiter->Int_vec->transpose(M1, 3, 15, M2);
+	miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->transpose(M1, 3, 15, M2);
 
 	r = F->Linear_algebra->RREF_and_kernel(
 			3, 15, M2, 0 /* verbose_level*/);
@@ -1798,7 +1798,7 @@ void quartic_curve_domain::create_quartic_curve_by_normal_form(
 	Table[50] = "\"" + Int_vec_stringify(c56, 6) + "\"";
 
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	std::string fname_params;

@@ -149,7 +149,7 @@ int poset_classification_control::read_arguments(
 {
 	int i;
 	int f_v = (verbose_level >= 1);
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (f_v) {
 		cout << "poset_classification_control::read_arguments" << endl;
@@ -428,14 +428,14 @@ void poset_classification_control::prepare(
 
 		int idx;
 
-		idx = other::orbiter_kernel_system::Orbiter->find_symbol(clique_test_graph);
+		idx = miscellaneous::orbiter_kernel_system::Orbiter->find_symbol(clique_test_graph);
 
 		if (idx == -1) {
 			cout << "poset_classification_control::prepare -clique_test cannot find symbol " << clique_test_graph << endl;
 			exit(1);
 		}
 
-		clique_test_CG = (combinatorics::graph_theory::colored_graph *) other::orbiter_kernel_system::Orbiter->get_object(idx);
+		clique_test_CG = (combinatorics::graph_theory::colored_graph *) miscellaneous::orbiter_kernel_system::Orbiter->get_object(idx);
 		if (f_v) {
 			cout << "poset_classification_control::prepare -clique_test "
 					"found a graph with " << clique_test_CG->nb_points << " vertices" << endl;
@@ -680,7 +680,7 @@ void poset_classification_control::early_test_func_for_max_line_intersection(
 	//algebra::field_theory::finite_field *F;
 	//int q;
 
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 
 	//F = test_max_line_intersections_PC->get_A2()->matrix_group_finite_field();

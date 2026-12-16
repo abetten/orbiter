@@ -143,7 +143,7 @@ void crc_codes::crc32_test(
 			V.push_back(i);
 		}
 	}
-	other::data_structures::algorithms Algo;
+	miscellaneous::data_structures::algorithms Algo;
 
 	cout << "cnt = " << cnt << endl;
 	for (i = 0; i < V.size(); i++) {
@@ -179,7 +179,7 @@ void crc_codes::test_crc_object(
 				<< Crc->Bitvector->get_allocated_length() << endl;
 	}
 
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 	long int i;
 	int j, h;
 	int a, v;
@@ -389,7 +389,7 @@ void crc_codes::crc256_test_k_subsets(
 	input = (char *) B.get_data();
 	cnt = 0;
 
-	combinatorics::other::combinatorics_domain Combi;
+	combinatorics::miscellaneous::combinatorics_domain Combi;
 
 
 	Int_vec_zero(message, message_length_in_bits);
@@ -574,7 +574,7 @@ void crc_codes::crc32_remainders_compute(
 	input = (char *) B.get_data();
 	cnt = 0;
 
-	combinatorics::other::combinatorics_domain Combi;
+	combinatorics::miscellaneous::combinatorics_domain Combi;
 
 
 	Int_vec_zero(message, message_length_in_bits);
@@ -977,7 +977,7 @@ void crc_codes::introduce_errors(
 		Crc_options_description->print();
 	}
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 	string fname_error;
 	//int information_length = block_length - 4;
 
@@ -1007,7 +1007,7 @@ void crc_codes::introduce_errors(
 
 	block_length = Crc_options_description->block_length;
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	long int N, L, cnt;
 	long int nb_blocks;
@@ -1063,7 +1063,7 @@ void crc_codes::introduce_errors(
 		}
 
 
-		other::orbiter_kernel_system::os_interface Os;
+		miscellaneous::orbiter_kernel_system::os_interface Os;
 
 		a = Os.random_integer(1000000);
 		if (a < Crc_options_description->threshold) {
@@ -1098,7 +1098,7 @@ void crc_codes::introduce_errors(
 
 			for (cnt = 0; cnt < nb_blocks; cnt++) {
 
-				other::orbiter_kernel_system::os_interface Os;
+				miscellaneous::orbiter_kernel_system::os_interface Os;
 
 				a = Os.random_integer(1000000);
 				if (a < threshold) {
@@ -1342,9 +1342,9 @@ void crc_codes::split_binary_file_to_ascii_polynomials_256(
 	}
 
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	long int N, L, nb_blocks, cnt;
 	uint8_t *buffer;
@@ -1476,7 +1476,7 @@ enum CRC_type crc_codes::detect_type_of_CRC(
 		std::string &crc_type, int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 	enum CRC_type type;
 
 	if (ST.stringcmp(crc_type, "crc16") == 0) {
@@ -1579,7 +1579,7 @@ void crc_codes::check_errors(
 	int nb_check_bytes;
 
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 	enum CRC_type type;
 
 
@@ -1633,7 +1633,7 @@ void crc_codes::check_errors(
 	ST.chop_off_extension(fname_error_undetected);
 	fname_error_undetected += "_err_undetected.csv";
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	long int N, L;
 	long int nb_blocks;
@@ -1951,7 +1951,7 @@ void crc_codes::extract_block(
 	std::string fname_error_undetected;
 
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 	//string fname_error;
 	//int information_length = block_length - 4;
 
@@ -1968,7 +1968,7 @@ void crc_codes::extract_block(
 	ST.chop_off_extension(fname_error_undetected);
 	fname_error_undetected += "_err_undetected.csv";
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	long int N, L;
 	long int nb_blocks;
@@ -2276,10 +2276,10 @@ void crc_codes::CRC_encode_text(
 				information[j] = 0;
 			}
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 		string fname_base;
 		string fname_out;
-		other::data_structures::string_tools String;
+		miscellaneous::data_structures::string_tools String;
 
 		fname_base = fname;
 		String.chop_off_extension(fname_base);

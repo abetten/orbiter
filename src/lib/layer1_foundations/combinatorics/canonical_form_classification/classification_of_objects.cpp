@@ -170,7 +170,7 @@ void classification_of_objects::classify_objects_using_nauty(
 
 	int input_idx;
 	int t0, t1, dt;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	if (f_v) {
 		cout << "classification_of_objects::classify_objects_using_nauty "
@@ -187,7 +187,7 @@ void classification_of_objects::classify_objects_using_nauty(
 
 	OWCF_transversal = (any_combinatorial_object **) NEW_pvoid(IS->Objects.size());
 
-	NO_transversal = (other::l1_interfaces::nauty_output **) NEW_pvoid(IS->Objects.size());
+	NO_transversal = (miscellaneous::l1_interfaces::nauty_output **) NEW_pvoid(IS->Objects.size());
 #endif
 
 	Output->nb_orbits = 0;
@@ -228,7 +228,6 @@ void classification_of_objects::classify_objects_using_nauty(
 
 		OwCF->set_label(object_label);
 
-		//other::l1_interfaces::nauty_output *NO;
 		encoded_combinatorial_object *Enc;
 
 
@@ -343,7 +342,7 @@ void classification_of_objects::classify_objects_using_nauty(
 	Output->CB->finalize(verbose_level); // computes C_type_of and perm
 
 
-	Output->T_Ago = NEW_OBJECT(other::data_structures::tally);
+	Output->T_Ago = NEW_OBJECT(miscellaneous::data_structures::tally);
 	Output->T_Ago->init_lint(Output->Ago_transversal, Output->nb_orbits, false, 0);
 
 	if (f_v) {
@@ -394,7 +393,7 @@ void classification_of_objects::classify_objects_using_nauty(
 void classification_of_objects::process_any_object(
 		any_combinatorial_object *OwCF,
 		int input_idx, long int &ago, int &f_reject,
-		other::l1_interfaces::nauty_output *&NO,
+		miscellaneous::l1_interfaces::nauty_output *&NO,
 		encoded_combinatorial_object *&Enc,
 		int verbose_level)
 {
@@ -497,7 +496,7 @@ int classification_of_objects::process_object(
 		combinatorics::canonical_form_classification::any_combinatorial_object *OwCF,
 	long int &ago,
 	int &iso_idx_if_found,
-	other::l1_interfaces::nauty_output *&NO,
+	miscellaneous::l1_interfaces::nauty_output *&NO,
 	combinatorics::canonical_form_classification::encoded_combinatorial_object *&Enc,
 	int verbose_level)
 // returns f_found, which is true if the object is rejected
@@ -510,7 +509,7 @@ int classification_of_objects::process_object(
 	}
 
 
-	other::data_structures::bitvector *Canonical_form;
+	miscellaneous::data_structures::bitvector *Canonical_form;
 
 
 	if (f_projective_space) {
@@ -521,7 +520,7 @@ int classification_of_objects::process_object(
 	}
 
 
-	other::l1_interfaces::nauty_interface_for_combo NI;
+	miscellaneous::l1_interfaces::nauty_interface_for_combo NI;
 
 
 	if (!Descr->f_nauty_control) {

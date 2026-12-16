@@ -379,7 +379,7 @@ void trihedral_pair_with_action::loop_over_trihedral_pairs(
 	//long int Nine_lines[9];
 	//long int *v;
 	//int sz;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "trihedral_pair_with_action::loop_over_trihedral_pairs" << endl;
@@ -917,10 +917,10 @@ void trihedral_pair_with_action::compute_iso_types_as_double_triplets(
 	}
 
 
-	Double_triplet_type_distribution = NEW_OBJECT(other::data_structures::tally);
+	Double_triplet_type_distribution = NEW_OBJECT(miscellaneous::data_structures::tally);
 
 	Double_triplet_type_distribution->init(Iso_type_as_double_triplet, 120, false, 0);
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	Double_triplet_types = Double_triplet_type_distribution->get_set_partition_and_types(
 			Double_triplet_type_values,
@@ -940,7 +940,7 @@ void trihedral_pair_with_action::compute_iso_types_as_double_triplets(
 void trihedral_pair_with_action::print_FG(
 		std::ostream &ost)
 {
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	ost << "$F$-planes:\\\\";
 	ost << "$$" << endl;
@@ -1418,7 +1418,7 @@ void trihedral_pair_with_action::report(
 void trihedral_pair_with_action::report_iso_type_as_double_triplets(
 		std::ostream &ost)
 {
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 	int i;
 
 	ost << "The isomorphism types of the trihedral pairs "

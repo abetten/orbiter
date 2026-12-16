@@ -138,7 +138,7 @@ void tdo_refinement_output::distribution_reverse_sorting(
 	int i, j;
 	int *D;
 	int **P;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	D = NEW_int(nb_distributions * nb_types);
 	P = NEW_pint(nb_distributions);

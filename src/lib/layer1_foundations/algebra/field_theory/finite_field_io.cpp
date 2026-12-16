@@ -589,7 +589,7 @@ void finite_field_io::addition_table_save_csv(
 	int f_v = (verbose_level >= 1);
 	int i, j, k;
 	int *M;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	M = NEW_int(F->q * F->q);
 	for (i = 0; i < F->q; i++) {
@@ -616,7 +616,7 @@ void finite_field_io::multiplication_table_save_csv(
 	int f_v = (verbose_level >= 1);
 	int i, j, k;
 	int *M;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	M = NEW_int(F->q * F->q);
 	for (i = 0; i < F->q; i++) {

@@ -661,7 +661,7 @@ void poset_of_orbits::make_table_of_nodes(
 	long int *Table;
 	int nb_rows, nb_cols;
 	string fname;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	get_table_of_nodes(
 			Table,
@@ -725,7 +725,7 @@ void poset_of_orbits::poset_orbit_node_depth_breadth_perm_and_inverse(
 
 void poset_of_orbits::read_memory_object(
 		int &depth_completed,
-		other::orbiter_kernel_system::memory_object *m,
+		miscellaneous::orbiter_kernel_system::memory_object *m,
 		int &nb_group_elements,
 		int verbose_level)
 {
@@ -798,7 +798,7 @@ void poset_of_orbits::read_memory_object(
 		if (nb_nodes > 1000) {
 			if ((i % one_percent) == 0) {
 				int t1, dt;
-				other::orbiter_kernel_system::os_interface Os;
+				miscellaneous::orbiter_kernel_system::os_interface Os;
 
 				t1 = Os.os_ticks();
 				dt = t1 - t0;
@@ -842,7 +842,7 @@ void poset_of_orbits::read_memory_object(
 
 void poset_of_orbits::write_memory_object(
 		int depth_completed,
-		other::orbiter_kernel_system::memory_object *m,
+		miscellaneous::orbiter_kernel_system::memory_object *m,
 		int &nb_group_elements,
 		int verbose_level)
 {
@@ -886,7 +886,7 @@ void poset_of_orbits::write_memory_object(
 		if (nb_nodes > 1000) {
 			if ((i % one_percent) == 0) {
 				int t1, dt;
-				other::orbiter_kernel_system::os_interface Os;
+				miscellaneous::orbiter_kernel_system::os_interface Os;
 
 				t1 = Os.os_ticks();
 				dt = t1 - t0;
@@ -964,7 +964,7 @@ void poset_of_orbits::read_sv_level_file_binary2(
 	int f, i, nb_nodes;
 	int f_v = (verbose_level >= 1);
 	int I;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	f = first_node_at_level(level);
 	nb_nodes = nb_orbits_at_level(level);
@@ -1039,7 +1039,7 @@ void poset_of_orbits::write_sv_level_file_binary2(
 {
 	int f, i, nb_nodes, tmp;
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	f = first_node_at_level(level);
 	nb_nodes = nb_orbits_at_level(level);
@@ -1081,7 +1081,7 @@ void poset_of_orbits::read_level_file_binary2(
 	int f_v = (verbose_level >= 1);
 	int f_vv = (verbose_level >= 2);
 	int_4 I;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "poset_of_orbits::read_level_file_binary2" << endl;
@@ -1153,7 +1153,7 @@ void poset_of_orbits::write_level_file_binary2(
 {
 	int f, i, nb_nodes, tmp;
 	int f_v = false;//(verbose_level >= 1);
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	f = first_node_at_level(level);
 	nb_nodes = nb_orbits_at_level(level);
@@ -1202,7 +1202,7 @@ void poset_of_orbits::write_candidates_binary_using_sv(
 	int *subset;
 	//int *Cand;
 	int i, j, node, nb, pos;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	fst = first_node_at_level(lvl);
 	len = nb_orbits_at_level(lvl);
@@ -1306,7 +1306,7 @@ void poset_of_orbits::read_level_file(
 	int nb_nodes, first_at_level;
 	int i, I, J;
 	poset_orbit_node *O;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "poset_of_orbits::read_level_file "
@@ -1415,8 +1415,8 @@ void poset_of_orbits::write_lvl_file_with_candidates(
 {
 	int f_v = (verbose_level >= 1);
 	string fname1;
-	other::orbiter_kernel_system::file_io Fio;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	fname1 = fname_base + "_lvl_" + std::to_string(lvl) + "_candidates.txt";
 	{
@@ -1474,7 +1474,7 @@ void poset_of_orbits::write_orbit_reps_at_level(
 {
 	int f_v = (verbose_level >= 1);
 	string fname1;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "poset_of_orbits::write_orbit_reps_at_level" << endl;
@@ -1525,8 +1525,8 @@ void poset_of_orbits::write_lvl_file(
 {
 	int f_v = (verbose_level >= 1);
 	string fname1;
-	other::orbiter_kernel_system::file_io Fio;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	PC->make_fname_lvl_file(fname1, fname_base, lvl);
 	{
@@ -1574,7 +1574,7 @@ void poset_of_orbits::write_lvl(
 	//int f_v = (verbose_level >= 1);
 	int i;
 	int fst, len;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 
 	fst = first_node_at_level(lvl);
@@ -1789,7 +1789,7 @@ void poset_of_orbits::save_representatives_up_to_a_given_level_to_csv(
 		cout << "poset_of_orbits::save_representatives_up_to_a_given_level_to_csv" << endl;
 	}
 
-	//other::data_structures::spreadsheet *Sp;
+	//miscellaneous::data_structures::spreadsheet *Sp;
 	std::string *Headings;
 	std::string *Table;
 	int nb_rows, nb_cols;
@@ -1809,7 +1809,7 @@ void poset_of_orbits::save_representatives_up_to_a_given_level_to_csv(
 				"after make_table_of_orbit_reps" << endl;
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	string fname_csv;
 
 	fname_csv = PC->get_problem_label_with_path()
@@ -1861,7 +1861,7 @@ void poset_of_orbits::save_representatives_at_level_to_csv(
 				lvl /* level_min */, lvl /* level_max */,
 				0 /*verbose_level*/);
 
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 		string fname_csv;
 
 
@@ -1886,7 +1886,7 @@ void poset_of_orbits::save_representatives_at_level_to_csv(
 }
 
 void poset_of_orbits::get_set_orbits_at_level(
-		int lvl, other::data_structures::set_of_sets *&SoS,
+		int lvl, miscellaneous::data_structures::set_of_sets *&SoS,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -1918,7 +1918,7 @@ void poset_of_orbits::get_set_orbits_at_level(
 
 		get_node_ij(lvl, i)->store_set_to(PC, lvl - 1, set /*gen->S0*/);
 
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 		Orb[i] = NEW_OBJECT(orbits_schreier::orbit_of_sets);
@@ -1939,7 +1939,7 @@ void poset_of_orbits::get_set_orbits_at_level(
 
 	}
 
-	SoS = NEW_OBJECT(other::data_structures::set_of_sets);
+	SoS = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 
 	SoS->init_basic(
 			PC->get_poset()->A2->degree,
@@ -3093,7 +3093,7 @@ void poset_of_orbits::get_orbit_representatives(
 
 
 void poset_of_orbits::get_all_orbits(
-		other::data_structures::set_of_sets *&All_orbits,
+		miscellaneous::data_structures::set_of_sets *&All_orbits,
 		int *&Nb_orbits,
 		int &nb_orbits_total,
 		int verbose_level)
@@ -3136,7 +3136,7 @@ void poset_of_orbits::get_all_orbits(
 	}
 
 
-	All_orbits = NEW_OBJECT(other::data_structures::set_of_sets);
+	All_orbits = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 	All_orbits->init_basic(
 			underlying_set_size, nb_orbits_total,
 			Sz, verbose_level);
@@ -3189,7 +3189,7 @@ void poset_of_orbits::get_all_orbits(
 
 
 void poset_of_orbits::get_all_orbits_expanded(
-		other::data_structures::set_of_sets *&All_orbits,
+		miscellaneous::data_structures::set_of_sets *&All_orbits,
 		int *&Nb_orbits,
 		int *&Orbit_first,
 		int &nb_orbits_total,
@@ -3245,7 +3245,7 @@ void poset_of_orbits::get_all_orbits_expanded(
 	}
 
 
-	All_orbits = NEW_OBJECT(other::data_structures::set_of_sets);
+	All_orbits = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 	All_orbits->init_basic(
 			underlying_set_size, nb_sets_total,
 			Sz, verbose_level);
@@ -3303,7 +3303,7 @@ void poset_of_orbits::get_all_orbits_expanded(
 	}
 }
 
-other::data_structures::lint_matrix *poset_of_orbits::get_all_orbit_elements(
+miscellaneous::data_structures::lint_matrix *poset_of_orbits::get_all_orbit_elements(
 		int lvl, int po,
 		int verbose_level)
 // called from pc_combinatorics::pairwise_join_and_identify
@@ -3319,10 +3319,10 @@ other::data_structures::lint_matrix *poset_of_orbits::get_all_orbit_elements(
 
 	ol = orbit_length_as_int(po, lvl);
 
-	other::data_structures::lint_matrix *M;
+	miscellaneous::data_structures::lint_matrix *M;
 
 
-	M = NEW_OBJECT(other::data_structures::lint_matrix);
+	M = NEW_OBJECT(miscellaneous::data_structures::lint_matrix);
 	M->allocate(
 		ol, lvl);
 
@@ -3364,7 +3364,7 @@ other::data_structures::lint_matrix *poset_of_orbits::get_all_orbit_elements(
 
 
 void poset_of_orbits::get_all_orbits_expanded_table(
-		other::data_structures::set_of_sets *&All_orbits,
+		miscellaneous::data_structures::set_of_sets *&All_orbits,
 		int *&Nb_orbits,
 		int *&Orbit_first,
 		int &nb_orbits_total,

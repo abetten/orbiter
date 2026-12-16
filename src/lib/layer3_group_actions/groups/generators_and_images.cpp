@@ -1237,7 +1237,7 @@ void generators_and_images::random_schreier_generator_ith_orbit(
 
 	int first, len, r1, r2, pt, pt2, pt2_coset;
 	int *gen;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 
 	if (f_v) {

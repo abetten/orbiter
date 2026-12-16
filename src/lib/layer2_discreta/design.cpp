@@ -597,7 +597,7 @@ void design_parameter_database_read_design_txt(
 	char comment[BUFSIZE];
 	int t, v, k, lambda;
 	int btree_idx_id = 0;
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	ifstream f(fname_design_txt);
 	if (!f) {
@@ -718,7 +718,7 @@ void design_parameter_database_export_tex(
 
 
 	ofstream f("designs.tex", ios::trunc);
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	string title, author, extra_praeamble;
 

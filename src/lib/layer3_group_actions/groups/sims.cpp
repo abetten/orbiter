@@ -2153,7 +2153,7 @@ void sims::random_schreier_generator(
 		}
 	}
 
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 	int i, r1, r2, pt, pt1, pt1b, pt2, pt2_coset;
 	int *gen, gen_idx, nbg;
 
@@ -2653,7 +2653,7 @@ void sims::all_elements_save_csv(
 {
 
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "sims::all_elements_save_csv" << endl;
@@ -2685,7 +2685,7 @@ void sims::all_elements_export_inversion_graphs(
 {
 
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "sims::all_elements_export_inversion_graphs" << endl;

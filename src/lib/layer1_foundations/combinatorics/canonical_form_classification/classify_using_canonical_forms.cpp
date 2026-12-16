@@ -33,7 +33,7 @@ classify_using_canonical_forms::~classify_using_canonical_forms()
 
 void classify_using_canonical_forms::orderly_test(
 		any_combinatorial_object *OwCF,
-		other::l1_interfaces::nauty_interface_control *Nauty_control,
+		miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 		int &f_accept, int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -42,9 +42,9 @@ void classify_using_canonical_forms::orderly_test(
 		cout << "classify_using_canonical_forms::orderly_test" << endl;
 	}
 
-	other::l1_interfaces::nauty_interface_for_combo NI;
+	miscellaneous::l1_interfaces::nauty_interface_for_combo NI;
 
-	other::l1_interfaces::nauty_output *NO;
+	miscellaneous::l1_interfaces::nauty_output *NO;
 
 
 	if (f_v) {
@@ -106,7 +106,7 @@ void classify_using_canonical_forms::orderly_test(
 void classify_using_canonical_forms::save_to_csv(
 		std::string &fname_base,
 		int f_identify_duals_if_possible,
-		other::l1_interfaces::nauty_interface_control *Nauty_control,
+		miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -130,7 +130,7 @@ void classify_using_canonical_forms::save_to_csv(
 
 	fname_out = fname_base + "_canonical_forms.csv";
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	Fio.Csv_file_support->write_table_of_strings_with_col_headings(
 			fname_out,
@@ -157,7 +157,7 @@ void classify_using_canonical_forms::make_table_of_strings(
 		std::string *&Col_headings,
 		std::string *&Table, int &nb_rows, int &nb_cols,
 		int f_identify_duals_if_possible,
-		other::l1_interfaces::nauty_interface_control *Nauty_control,
+		miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 		int verbose_level)
 // assumes that the Objects are of type any_combinatorial_object
 {
@@ -174,7 +174,7 @@ void classify_using_canonical_forms::make_table_of_strings(
 		//      std::cout << it->first << " = " << it->second << "; ";
 	}
 
-	layer1_foundations::other::data_structures::algorithms Algorithms;
+	layer1_foundations::miscellaneous::data_structures::algorithms Algorithms;
 
 	nb_rows = cnt;
 	nb_cols = 10;
@@ -201,7 +201,7 @@ void classify_using_canonical_forms::make_table_of_strings(
 
 
 
-		other::data_structures::bitvector *bv;
+		miscellaneous::data_structures::bitvector *bv;
 
 		bv = Bitvector_array[idx];
 
@@ -300,10 +300,10 @@ void classify_using_canonical_forms::make_table_of_strings(
 
 void classify_using_canonical_forms::find_object(
 		any_combinatorial_object *OwCF,
-		other::l1_interfaces::nauty_interface_control *Nauty_control,
+		miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 		int &f_found, int &idx,
-		other::l1_interfaces::nauty_output *&NO,
-		other::data_structures::bitvector *&Canonical_form,
+		miscellaneous::l1_interfaces::nauty_output *&NO,
+		miscellaneous::data_structures::bitvector *&Canonical_form,
 		int verbose_level)
 // computes the canonical form of the combinatorial object.
 // Then performs a search for the combinatorial form based on the hash value and the hash table
@@ -316,7 +316,7 @@ void classify_using_canonical_forms::find_object(
 	}
 
 
-	other::l1_interfaces::nauty_interface_for_combo NI;
+	miscellaneous::l1_interfaces::nauty_interface_for_combo NI;
 
 
 	encoded_combinatorial_object *Enc;
@@ -342,7 +342,7 @@ void classify_using_canonical_forms::find_object(
 
 	uint32_t h;
 	int c;
-	other::data_structures::sorting sorting;
+	miscellaneous::data_structures::sorting sorting;
 
 	h = Canonical_form->compute_hash();
 
@@ -382,7 +382,7 @@ void classify_using_canonical_forms::find_object(
 
 void classify_using_canonical_forms::add_object(
 		any_combinatorial_object *OwCF,
-		other::l1_interfaces::nauty_interface_control *Nauty_control,
+		miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 		int &f_new_object, int verbose_level)
 // calls find_object, which computes the canonical form
 // and tries to find it in the table.
@@ -398,8 +398,8 @@ void classify_using_canonical_forms::add_object(
 		cout << "classify_using_canonical_forms::add_object" << endl;
 	}
 
-	other::l1_interfaces::nauty_output *NO;
-	other::data_structures::bitvector *Canonical_form;
+	miscellaneous::l1_interfaces::nauty_output *NO;
+	miscellaneous::data_structures::bitvector *Canonical_form;
 
 
 	int f_found;
@@ -458,7 +458,7 @@ void classify_using_canonical_forms::add_object(
 
 int classify_using_canonical_forms::identify_object(
 		any_combinatorial_object *Any_combo,
-		other::l1_interfaces::nauty_interface_control *Nauty_control,
+		miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 		int &object_idx, uint32_t &hash, int verbose_level)
 // Does not destroy Any_combo
 {
@@ -468,8 +468,8 @@ int classify_using_canonical_forms::identify_object(
 		cout << "classify_using_canonical_forms::identify_object" << endl;
 	}
 
-	other::l1_interfaces::nauty_output *NO;
-	other::data_structures::bitvector *Canonical_form;
+	miscellaneous::l1_interfaces::nauty_output *NO;
+	miscellaneous::data_structures::bitvector *Canonical_form;
 
 
 	int f_found;

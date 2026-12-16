@@ -324,11 +324,11 @@ public:
 			int f_test_nb_Eckardt_points, int nb_E,
 			int verbose_level);
 	void report(
-			other::graphics::draw_options *Opt,
+			miscellaneous::graphics::draw_options *Opt,
 			int verbose_level);
 	void report2(
 			std::ostream &ost,
-			other::graphics::draw_options *Opt,
+			miscellaneous::graphics::draw_options *Opt,
 			int verbose_level);
 	void report_decomposition_matrix(
 			std::ostream &ost, int verbose_level);
@@ -376,7 +376,7 @@ public:
 			std::ostream &ost, int verbose_level);
 	void report(
 			std::ostream &ost,
-			other::graphics::draw_options *Opt,
+			miscellaneous::graphics::draw_options *Opt,
 			int verbose_level);
 
 };
@@ -432,7 +432,7 @@ public:
 
 	int f_has_F2;
 	int *F2; // F2[i] = Seventytwo[i].f2;
-	other::data_structures::tally *tally_F2;
+	miscellaneous::data_structures::tally *tally_F2;
 
 
 	surfaces_arc_lifting_definition_node();
@@ -718,7 +718,7 @@ public:
 			int verbose_level);
 	void report2(
 			std::ostream &ost,
-			other::graphics::draw_options *draw_options,
+			miscellaneous::graphics::draw_options *draw_options,
 			int verbose_level);
 	void report_flag_orbits(
 			std::ostream &ost, int verbose_level);
@@ -774,8 +774,8 @@ public:
 	//int nine_lines[9];
 
 	int Iso_type_as_double_triplet[120];
-	other::data_structures::tally *Double_triplet_type_distribution;
-	other::data_structures::set_of_sets *Double_triplet_types;
+	miscellaneous::data_structures::tally *Double_triplet_type_distribution;
+	miscellaneous::data_structures::set_of_sets *Double_triplet_types;
 	int *Double_triplet_type_values;
 	int nb_double_triplet_types;
 

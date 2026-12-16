@@ -264,7 +264,7 @@ void quartic_curve_from_surface::create_quartic_curve(
 		int pt_orbit, int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "quartic_curve_from_surface::create_quartic_curve" << endl;
@@ -1053,7 +1053,7 @@ void quartic_curve_from_surface::compute_stabilizer_with_nauty(
 	canonical_form::canonical_form_global Canon;
 	//int f_save_nauty_input_graphs = false;
 
-	other::l1_interfaces::nauty_interface_control Nauty_control;
+	miscellaneous::l1_interfaces::nauty_interface_control Nauty_control;
 
 
 	if (f_v) {
@@ -1087,7 +1087,7 @@ void quartic_curve_from_surface::cheat_sheet_quartic_curve(
 		cout << "quartic_curve_from_surface::cheat_sheet_quartic_curve" << endl;
 	}
 
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	int i;
 

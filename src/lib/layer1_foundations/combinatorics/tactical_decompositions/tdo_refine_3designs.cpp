@@ -82,7 +82,7 @@ int tdo_refine_3designs::td3_refine_rows(
 	int R, /*l1,*/ l2, r;
 	int nb_eqns, nb_vars = 0;
 	int point_types_allocated;
-	other::data_structures::partitionstack P;
+	miscellaneous::data_structures::partitionstack P;
 	int lambda2;
 	int nb_points;
 	int nb_sol;
@@ -107,8 +107,6 @@ int tdo_refine_3designs::td3_refine_rows(
 		exit(1);
 	}
 
-
-	//other::data_structures::partitionstack *Col_split;
 
 	Col_split = Tdo_scheme_synthetic->get_column_split_partition(verbose_level);
 
@@ -270,7 +268,7 @@ int tdo_refine_3designs::td3_refine_rows(
 int tdo_refine_3designs::td3_rows_setup_first_system(
 	int lambda3, int block_size, int lambda2,
 	tdo_data &T, int r,
-	other::data_structures::partitionstack *Col_split,
+	miscellaneous::data_structures::partitionstack *Col_split,
 	int &nb_vars, int &nb_eqns,
 	int *&point_types, int &nb_point_types,
 	int verbose_level)
@@ -635,7 +633,7 @@ int tdo_refine_3designs::td3_refine_columns(
 
 	int R, /*l1,*/ l2, r, nb_eqns, nb_vars = 0;
 	int line_types_allocated;
-	other::data_structures::partitionstack P;
+	miscellaneous::data_structures::partitionstack P;
 	int lambda2;
 	int nb_points;
 	int nb_sol;
@@ -659,7 +657,6 @@ int tdo_refine_3designs::td3_refine_columns(
 	}
 
 
-	//other::data_structures::partitionstack *Row_split;
 
 
 
@@ -793,7 +790,7 @@ int tdo_refine_3designs::td3_refine_columns(
 int tdo_refine_3designs::td3_columns_setup_first_system(
 	int lambda3, int block_size, int lambda2,
 	tdo_data &T, int r,
-	other::data_structures::partitionstack &P,
+	miscellaneous::data_structures::partitionstack &P,
 	int &nb_vars,int &nb_eqns,
 	int *&line_types, int &nb_line_types,
 	int verbose_level)

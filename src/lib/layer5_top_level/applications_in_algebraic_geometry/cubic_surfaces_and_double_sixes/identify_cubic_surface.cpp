@@ -78,7 +78,7 @@ void identify_cubic_surface::identify(
 	int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "identify_cubic_surface::identify" << endl;
@@ -166,10 +166,10 @@ void identify_cubic_surface::identify(
 				<< " lines, but should have 27 lines" << endl;
 		cout << "something is wrong with the input surface, skipping" << endl;
 		cout << "Points:";
-		other::orbiter_kernel_system::Orbiter->Lint_vec->print(cout, My_Points);
+		miscellaneous::orbiter_kernel_system::Orbiter->Lint_vec->print(cout, My_Points);
 		cout << endl;
 		cout << "Lines:";
-		other::orbiter_kernel_system::Orbiter->Lint_vec->print(cout, My_Lines);
+		miscellaneous::orbiter_kernel_system::Orbiter->Lint_vec->print(cout, My_Lines);
 		cout << endl;
 
 		return;
@@ -196,7 +196,7 @@ void identify_cubic_surface::identify(
 
 
 
-	line_intersections = NEW_OBJECT(other::data_structures::set_of_sets);
+	line_intersections = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 
 	line_intersections->init_from_adjacency_matrix(
 		27 /* nb_lines*/, Adj,

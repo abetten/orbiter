@@ -77,7 +77,7 @@ int clique_finder_control::parse_arguments(
 		int argc, std::string *argv)
 {
 	int i;
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	cout << "clique_finder_control::parse_arguments" << endl;
 	for (i = 0; i < argc; i++) {

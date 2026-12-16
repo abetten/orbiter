@@ -158,7 +158,7 @@ void normal_basis::init_with_polynomial_coded(
 				"the chosen irreducible polynomial is " << poly << endl;
 	}
 
-	//combinatorics::other::combinatorics_domain Combi;
+	//combinatorics::miscellaneous::combinatorics_domain Combi;
 
 
 	if (f_v) {
@@ -241,7 +241,7 @@ void normal_basis::report(
 		std::ostream &ost)
 {
 
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 	number_theory::number_theory_domain NT;
 
 	ost << "\\noindent "

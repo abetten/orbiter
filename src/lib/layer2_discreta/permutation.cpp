@@ -335,7 +335,7 @@ void permutation::scan(istream & is, int verbose_level)
 	int i, a_last, a, dig, ci;
 	char s[10000], c;
 	int si, largest_point = 0;
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 	
 	//l = s_l();
 	perm.m_l(l);

@@ -74,7 +74,6 @@ int tdo_refine_rows::refine_rows(
 
 	int l1, l2, R;
 
-	//other::data_structures::partitionstack *Col_split;
 
 
 

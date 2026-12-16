@@ -65,7 +65,7 @@ poset_classification::poset_classification()
 
 
 
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	t0 = Os.os_ticks();
 }
@@ -183,7 +183,7 @@ void poset_classification::init_internal(
 	}
 #endif
 
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	t0 = Os.os_ticks();
 

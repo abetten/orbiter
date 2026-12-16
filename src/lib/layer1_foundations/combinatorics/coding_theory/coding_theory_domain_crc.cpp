@@ -34,7 +34,7 @@ void coding_theory_domain::crc_encode_file_based(
 	}
 
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	long int N, L, nb_blocks, cnt;
 
@@ -52,7 +52,7 @@ void coding_theory_domain::crc_encode_file_based(
 				"nb_blocks = " << nb_blocks << endl;
 	}
 
-	other::data_structures::algorithms Algo;
+	miscellaneous::data_structures::algorithms Algo;
 
 	unsigned char *Data0;
 	unsigned char *Data1;
@@ -161,10 +161,10 @@ void coding_theory_domain::crc_simulate_errors(
 		exit(1);
 	}
 
-	other::data_structures::algorithms Algo;
+	miscellaneous::data_structures::algorithms Algo;
 
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	long int N, L, nb_blocks, cnt;
 
@@ -375,10 +375,10 @@ void coding_theory_domain::crc_all_errors_of_a_given_weight(
 		exit(1);
 	}
 
-	other::data_structures::algorithms Algo;
+	miscellaneous::data_structures::algorithms Algo;
 
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	long int N, L, nb_blocks, cnt;
 
@@ -501,7 +501,7 @@ void coding_theory_domain::crc_all_errors_of_a_given_weight(
 			int wt;
 			long int N, N100;
 			combinatorics::other_combinatorics::combinatorics_domain Combi;
-			other::data_structures::data_structures_global DataStructures;
+			miscellaneous::data_structures::data_structures_global DataStructures;
 
 			for (wt = error_pattern_max_weight; wt <= error_pattern_max_weight; wt++) {
 
@@ -727,8 +727,8 @@ void coding_theory_domain::crc_weight_enumerator_bottom_up(
 	int wt;
 	long int N, N100;
 	combinatorics::other_combinatorics::combinatorics_domain Combi;
-	other::data_structures::algorithms Algo;
-	other::data_structures::data_structures_global DataStructures;
+	miscellaneous::data_structures::algorithms Algo;
+	miscellaneous::data_structures::data_structures_global DataStructures;
 	long int *Weight_enumerator;
 
 
@@ -882,7 +882,7 @@ void coding_theory_domain::crc_weight_enumerator_bottom_up(
 
 		Weight_enumerator[wt] = nb1;
 
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 		string fname;
 
 		fname = Crc_object->label_txt + "_weight_enumerator.csv";
@@ -945,7 +945,7 @@ void coding_theory_domain::read_error_pattern_from_output_file(
 				<< endl;
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	std::vector<std::vector<int> > Error1;
 	std::vector<std::vector<int> > Error2;
 
@@ -988,8 +988,8 @@ void coding_theory_domain::read_error_pattern_from_output_file(
 				E[i * n + j] = (*Error)[i][j];
 			}
 		}
-		other::orbiter_kernel_system::file_io Fio;
-		other::data_structures::string_tools ST;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
+		miscellaneous::data_structures::string_tools ST;
 		string fname;
 
 		fname = fname_in;

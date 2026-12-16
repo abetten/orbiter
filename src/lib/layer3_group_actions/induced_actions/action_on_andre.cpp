@@ -109,7 +109,7 @@ long int action_on_andre::compute_image_of_point(
 	geometry::finite_geometries::andre_construction_point_element Pt;
 	long int i, image, rk, parallel_class_idx;
 	int idx;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "action_on_andre::compute_image_of_point" << endl;

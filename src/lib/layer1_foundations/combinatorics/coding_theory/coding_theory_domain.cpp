@@ -89,7 +89,7 @@ void coding_theory_domain::report_macwilliams_system(
 
 
 
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 	int nb_rows, nb_cols;
 
 	nb_rows = n + 1;
@@ -208,7 +208,7 @@ void coding_theory_domain::make_table_of_bounds(
 			T[i * nb_cols + j] = Table[i][j];
 		}
 	}
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	std::string fname;
 
 	fname= "table_of_bounds_n" + std::to_string(n_max)
@@ -806,7 +806,7 @@ void coding_theory_domain::make_Hamming_space_distance_matrix(
 	}
 
 	string fname;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	fname = "Hamming_n" + std::to_string(n)
@@ -925,7 +925,7 @@ void coding_theory_domain::make_codewords_sorted(
 				"after make_codewords" << endl;
 	}
 
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "coding_theory_domain::make_codewords_sorted "
@@ -1086,7 +1086,7 @@ void coding_theory_domain::code_projective_weight_enumerator(
 	int *word;
 	int t0, t1, dt;
 	geometry::other_geometry::geometry_global Gg;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	t0 = Os.os_ticks();
 
@@ -1163,7 +1163,7 @@ void coding_theory_domain::code_weight_enumerator(
 	int *word;
 	int t0, t1, dt;
 	geometry::other_geometry::geometry_global Gg;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	t0 = Os.os_ticks();
 
@@ -1250,7 +1250,7 @@ void coding_theory_domain::code_weight_enumerator_fast(
 	int *word;
 	int t0, t1, dt;
 	geometry::other_geometry::geometry_global Gg;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	t0 = Os.os_ticks();
 
@@ -1344,7 +1344,7 @@ void coding_theory_domain::code_projective_weights(
 	int *word;
 	int t0, t1, dt;
 	geometry::other_geometry::geometry_global Gg;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	t0 = Os.os_ticks();
 
@@ -1460,7 +1460,7 @@ void coding_theory_domain::do_weight_enumerator(
 	int *base_cols;
 	int *weight_enumerator;
 	long int rk, i;
-	other::l1_interfaces::latex_interface Li;
+	miscellaneous::l1_interfaces::latex_interface Li;
 
 	if (f_v) {
 		cout << "coding_theory_domain::do_weight_enumerator" << endl;
@@ -1699,8 +1699,8 @@ void coding_theory_domain::do_minimum_distance_Brouwer_Zimmermann(
 	int *base_cols;
 	//int *weight_enumerator;
 	int rk, i;
-	other::l1_interfaces::latex_interface Li;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::l1_interfaces::latex_interface Li;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 	long int t0, t1, dt, tps;
 
 	t0 = Os.os_ticks();
@@ -1921,7 +1921,7 @@ void coding_theory_domain::do_linear_code_through_columns_of_generator_matrix(
 
 
 
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 		int nb_rows, nb_cols;
 
 		nb_rows = k;
@@ -1967,7 +1967,7 @@ void coding_theory_domain::do_linear_code_through_columns_of_generator_matrix(
 		}
 #endif
 
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		if (f_v) {
 			cout << "written file " << fname
@@ -2068,7 +2068,7 @@ void coding_theory_domain::do_polynomial(
 	long int *set;
 	int set_sz = 0;
 	geometry::other_geometry::geometry_global Gg;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	long int N_points;
 
 	N_points = Gg.nb_PG_elements(Poly->nb_variables - 1, Fq->q);
@@ -2212,7 +2212,7 @@ void coding_theory_domain::do_sylvester_hadamard(
 
 	{
 		string fname;
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		fname = "Sylvester_Hadamard_code_" + std::to_string(n) + ".csv";
 		Fio.Csv_file_support->int_matrix_write_csv(
@@ -2235,7 +2235,7 @@ void coding_theory_domain::do_sylvester_hadamard(
 
 	{
 		string fname;
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		fname = "Sylvester_Hadamard_code_ranks_" + std::to_string(n) + ".csv";
 		Fio.Csv_file_support->lint_matrix_write_csv(
@@ -2365,7 +2365,7 @@ void coding_theory_domain::field_reduction(
 		}
 #endif
 
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 		int nb_rows, nb_cols;
 
 		nb_rows = m * Sub->s;
@@ -2379,7 +2379,7 @@ void coding_theory_domain::field_reduction(
 					M2, nb_rows, nb_cols);
 
 
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		cout << "coding_theory_domain::field_reduction written "
 				"file " << fname << " of size "
@@ -2422,7 +2422,7 @@ void coding_theory_domain::field_induction(
 	geometry::other_geometry::geometry_global GG;
 
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "Reading file " << fname_in << " of size "
@@ -2501,7 +2501,7 @@ void coding_theory_domain::encode_text_5bits(
 
 	len = j;
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	//Fio.int_vec_write_csv(encoding, 5 * l, fname, "encoding");
 	Fio.Csv_file_support->lint_matrix_write_csv(
@@ -2566,7 +2566,7 @@ void coding_theory_domain::fixed_code(
 	int *msg;
 	int *word;
 	geometry::other_geometry::geometry_global Gg;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	t0 = Os.os_ticks();
 

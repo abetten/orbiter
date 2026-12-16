@@ -153,7 +153,7 @@ interface_cryptography::~interface_cryptography()
 void interface_cryptography::print_help(
 		int argc, std::string *argv, int i, int verbose_level)
 {
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (ST.stringcmp(argv[i], "-cipher_substitution") == 0) {
 		cout << "-cipher_substitution <ptext>" << endl;
@@ -242,7 +242,7 @@ int interface_cryptography::recognize_keyword(
 		int argc, std::string *argv, int i, int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (f_v) {
 		cout << "interface_cryptography::recognize_keyword" << endl;
@@ -340,7 +340,7 @@ void interface_cryptography::read_arguments(
 		int argc, std::string *argv, int &i, int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (f_v) {
 		cout << "interface_cryptography::read_arguments" << endl;

@@ -410,7 +410,7 @@ void linear_algebra::random_invertible_matrix(
 	int i, qk, r, rk;
 	number_theory::number_theory_domain NT;
 	geometry::other_geometry::geometry_global Gg;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	if (f_v) {
 		cout << "linear_algebra::random_invertible_matrix" << endl;
@@ -479,7 +479,7 @@ int linear_algebra::test_if_commute(
 	int f_v = (verbose_level >= 1);
 	int *M1, *M2;
 	int ret;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "linear_algebra::test_if_commute" << endl;
@@ -823,7 +823,7 @@ void linear_algebra::map_points_to_points_projectively(
 	int nCk;
 	int cnt, overall_cnt;
 	combinatorics::other_combinatorics::combinatorics_domain Combi;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "linear_algebra::map_points_to_points_projectively" << endl;

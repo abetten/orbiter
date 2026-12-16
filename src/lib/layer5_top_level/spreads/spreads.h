@@ -221,7 +221,7 @@ public:
 			long int *&col_labels,
 			int &f_ruled_out,
 			int verbose_level);
-	other::data_structures::orbiter_data_file *read_orbiter_file(
+	miscellaneous::data_structures::orbiter_data_file *read_orbiter_file(
 			std::string &prefix,
 			int level,
 			int verbose_level);
@@ -251,7 +251,7 @@ public:
 	void klein(
 		int iso_cnt,
 		long int *data, int data_size,
-		other::data_structures::tally *&C,
+		miscellaneous::data_structures::tally *&C,
 		int verbose_level);
 	void report2(
 			layer4_classification::isomorph::isomorph &Iso, int verbose_level);
@@ -471,7 +471,7 @@ public:
 	int is_zero_vector(
 			int *v);
 	void create_graph(
-			other::data_structures::bitvector *Adj,
+			miscellaneous::data_structures::bitvector *Adj,
 			int verbose_level);
 	void create_dummy_graph(
 			int verbose_level);
@@ -531,7 +531,7 @@ public:
 	geometry::finite_geometries::spread_table *Spread_table;
 	int *tmp_isomorphism_type_of_spread; // for packing_swap_func
 
-	other::data_structures::bitvector *Bitvec;
+	miscellaneous::data_structures::bitvector *Bitvec;
 
 	actions::action *A_on_spreads;
 

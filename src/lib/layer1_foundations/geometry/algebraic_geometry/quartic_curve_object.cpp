@@ -610,7 +610,7 @@ void quartic_curve_object::identify_lines(
 {
 	int f_v = (verbose_level >= 1);
 	int i, idx;
-	//other::data_structures::sorting Sorting;
+	//miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "quartic_curve_object::identify_lines" << endl;

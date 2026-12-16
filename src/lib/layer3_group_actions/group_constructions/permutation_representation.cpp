@@ -99,7 +99,7 @@ void permutation_representation::init(
 	char_per_elt = A_original->coded_elt_size_in_char + char_per_elt;
 	elt1 = (uchar *) NEW_char(char_per_elt);
 
-	Page_storage = NEW_OBJECT(other::data_structures::page_storage);
+	Page_storage = NEW_OBJECT(miscellaneous::data_structures::page_storage);
 	Page_storage->init(char_per_elt /* entry_size */,
 			10 /* page_length_log */, verbose_level);
 

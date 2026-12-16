@@ -43,7 +43,7 @@ void graph_theory_apps::canonical_form(
 
 
 	interfaces::nauty_interface_for_graphs Nauty;
-	other::l1_interfaces::nauty_interface_control Nauty_control;
+	miscellaneous::l1_interfaces::nauty_interface_control Nauty_control;
 
 
 
@@ -176,7 +176,7 @@ void graph_theory_apps::automorphism_group(
 		cout << "graph_theory_apps::automorphism_group" << endl;
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	string fname;
 
 	fname = CG->label + ".colored_graph";
@@ -184,7 +184,7 @@ void graph_theory_apps::automorphism_group(
 
 	interfaces::nauty_interface_for_graphs Nauty;
 	actions::action *Aut;
-	other::l1_interfaces::nauty_interface_control Nauty_control;
+	miscellaneous::l1_interfaces::nauty_interface_control Nauty_control;
 
 	if (f_v) {
 		cout << "graph_theory_apps::automorphism_group "
@@ -271,7 +271,7 @@ void graph_theory_apps::automorphism_group_bw(
 		cout << "graph_theory_apps::automorphism_group_bw" << endl;
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	string fname;
 
 	fname = CG->label + ".colored_graph";
@@ -279,7 +279,7 @@ void graph_theory_apps::automorphism_group_bw(
 
 	interfaces::nauty_interface_for_graphs Nauty;
 	actions::action *Aut;
-	other::l1_interfaces::nauty_interface_control Nauty_control;
+	miscellaneous::l1_interfaces::nauty_interface_control Nauty_control;
 
 	if (f_v) {
 		cout << "graph_theory_apps::automorphism_group_bw "
@@ -406,7 +406,7 @@ void graph_theory_apps::report_automorphism_group(
 
 	{
 		ofstream ost(fname_report);
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 
 		L.head(ost,
 				false /* f_book*/,
@@ -443,7 +443,7 @@ void graph_theory_apps::report_automorphism_group(
 		Int_vec_print_fully(ost, orbit_no, Aut->degree);
 		ost << "\\\\" << endl;
 
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		Fio.Csv_file_support->int_matrix_write_csv(
 				fname_orbits, orbit_no, Aut->degree - 1, 1);
@@ -457,7 +457,7 @@ void graph_theory_apps::report_automorphism_group(
 		L.foot(ost);
 
 	}
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "written file " << fname_report << " of size "
@@ -761,7 +761,7 @@ void graph_theory_apps::common_neighbors(
 {
 	int f_v = (verbose_level >= 1);
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (f_v) {
 		cout << "graph_theory_apps::common_neighbors" << endl;
@@ -793,7 +793,7 @@ void graph_theory_apps::common_neighbors(
 		cout << endl;
 	}
 
-	other::data_structures::fancy_set *Neighbors;
+	miscellaneous::data_structures::fancy_set *Neighbors;
 
 	Gamma->common_neighbors(
 		Pts, nb_pts,
@@ -821,7 +821,7 @@ void graph_theory_apps::test_automorphism_property_of_group(
 {
 	int f_v = (verbose_level >= 1);
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (f_v) {
 		cout << "graph_theory_apps::test_automorphism_property_of_group" << endl;
@@ -967,8 +967,8 @@ void graph_theory_apps::combine_by_starters(
 	}
 
 
-	other::orbiter_kernel_system::file_io Fio;
-	other::data_structures::set_of_sets *Reps;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
+	miscellaneous::data_structures::set_of_sets *Reps;
 	//string_tools ST;
 	int c;
 
@@ -1022,8 +1022,8 @@ void graph_theory_apps::combine_by_starters(
 		}
 
 		combinatorics::graph_theory::colored_graph *Subgraph;
-		other::data_structures::fancy_set *color_subset;
-		other::data_structures::fancy_set *vertex_subset;
+		miscellaneous::data_structures::fancy_set *color_subset;
+		miscellaneous::data_structures::fancy_set *vertex_subset;
 
 
 		Subgraph = CG->compute_neighborhood_subgraph_based_on_subset(
@@ -1034,7 +1034,7 @@ void graph_theory_apps::combine_by_starters(
 
 		string fname_sol;
 
-		other::data_structures::string_tools String;
+		miscellaneous::data_structures::string_tools String;
 
 
 		fname_sol = String.printf_d(
@@ -1048,7 +1048,7 @@ void graph_theory_apps::combine_by_starters(
 		}
 
 		int sz1;
-		other::data_structures::set_of_sets *Solutions;
+		miscellaneous::data_structures::set_of_sets *Solutions;
 		int nb_sol, width;
 		std::string col_label;
 
@@ -1128,8 +1128,8 @@ void graph_theory_apps::combine_by_starters(
 		}
 
 		combinatorics::graph_theory::colored_graph *Subgraph;
-		other::data_structures::fancy_set *color_subset;
-		other::data_structures::fancy_set *vertex_subset;
+		miscellaneous::data_structures::fancy_set *color_subset;
+		miscellaneous::data_structures::fancy_set *vertex_subset;
 
 
 		Subgraph = CG->compute_neighborhood_subgraph_based_on_subset(
@@ -1141,7 +1141,7 @@ void graph_theory_apps::combine_by_starters(
 		string fname_sol;
 
 
-		other::data_structures::string_tools String;
+		miscellaneous::data_structures::string_tools String;
 
 
 		fname_sol = String.printf_d(
@@ -1154,7 +1154,7 @@ void graph_theory_apps::combine_by_starters(
 		}
 
 		int a;
-		other::data_structures::set_of_sets *Solutions;
+		miscellaneous::data_structures::set_of_sets *Solutions;
 		int nb_sol, width;
 		std::string col_label;
 
@@ -1289,7 +1289,7 @@ void graph_theory_apps::equitable_partition(
 
 	layer1_foundations::combinatorics::graph_theory::distance_information *Distance_information;
 	layer1_foundations::combinatorics::graph_theory::layered_graph *Layered_graph;
-	other::data_structures::set_partition *Set_partition;
+	miscellaneous::data_structures::set_partition *Set_partition;
 
 
 	if (f_v) {
@@ -1353,9 +1353,9 @@ void graph_theory_apps::equitable_partition(
 		}
 	}
 
-	other::data_structures::tally_vector_data *T;
+	miscellaneous::data_structures::tally_vector_data *T;
 
-	T = NEW_OBJECTS(other::data_structures::tally_vector_data, Set_partition->nb_classes);
+	T = NEW_OBJECTS(miscellaneous::data_structures::tally_vector_data, Set_partition->nb_classes);
 
 	int i, fst;
 

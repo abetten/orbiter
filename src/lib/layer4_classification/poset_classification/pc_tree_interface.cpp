@@ -45,7 +45,7 @@ pc_tree_interface::~pc_tree_interface()
 void pc_tree_interface::init(
 		poset_classification *PC,
 		int lvl,
-		other::graphics::draw_options *Draw_options,
+		miscellaneous::graphics::draw_options *Draw_options,
 		int verbose_level)
 {
 	pc_tree_interface::PC = PC;
@@ -68,7 +68,7 @@ int pc_tree_interface::write_treefile(
 	int f_v = (verbose_level >= 1);
 	int f_vv = (verbose_level >= 2);
 	int i, level;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "pc_tree_interface::write_treefile" << endl;
@@ -125,7 +125,7 @@ void pc_tree_interface::draw_tree(
 {
 	int f_v = (verbose_level >= 1);
 	int f_vv = (verbose_level >= 2);
-	other::graphics::tree T;
+	miscellaneous::graphics::tree T;
 	int idx = 0;
 	int nb_nodes, i;
 	int *coord_xyw;
@@ -134,7 +134,7 @@ void pc_tree_interface::draw_tree(
 	int f_draw_points = true;
 	int f_draw_extension_points = false;
 	int f_draw_aut_group_order = false;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "pc_tree_interface::draw_tree" << endl;
@@ -254,7 +254,7 @@ void pc_tree_interface::draw_tree_low_level(
 	int f_v = (verbose_level >= 1);
 	int factor_1000 = 1000;
 	string fname_full;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (xmax == -1) {
 		xmax = 2000;
@@ -276,7 +276,7 @@ void pc_tree_interface::draw_tree_low_level(
 	}
 	{
 
-		other::graphics::mp_graphics G;
+		miscellaneous::graphics::mp_graphics G;
 
 		G.init(fname, Draw_options, verbose_level - 1);
 
@@ -306,7 +306,7 @@ void pc_tree_interface::draw_tree_low_level(
 }
 
 void pc_tree_interface::draw_tree_low_level1(
-		other::graphics::mp_graphics &G,
+		miscellaneous::graphics::mp_graphics &G,
 	int nb_nodes,
 	int *coords, int *perm, int *perm_inv,
 	int f_draw_points, int f_draw_extension_points,
@@ -323,7 +323,7 @@ void pc_tree_interface::draw_tree_low_level1(
 	int y_offset2 = 200;
 	int nb_e, Nb_e, pt, dx, dx0, nxt, hdl, depth, hdl2;
 	int rad = 200 >> 3;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	int max_set_size;
 	long int *set0;
 	long int *set1;

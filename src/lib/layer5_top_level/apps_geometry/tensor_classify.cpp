@@ -62,7 +62,7 @@ void tensor_classify::init(
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	if (f_v) {
 		cout << "tensor_classify::init" << endl;
@@ -385,7 +385,7 @@ void tensor_classify::early_test_func(
 
 void tensor_classify::report(
 		int f_poset_classify, int poset_classify_depth,
-		other::graphics::draw_options *draw_options,
+		miscellaneous::graphics::draw_options *draw_options,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -399,8 +399,8 @@ void tensor_classify::report(
 
 
 
-	other::orbiter_kernel_system::file_io Fio;
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	string fname, title, author, extra_praeamble;
 	//int f_with_stabilizers = true;
@@ -412,7 +412,7 @@ void tensor_classify::report(
 
 	{
 		ofstream fp(fname);
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 
 		//latex_head_easy(fp);
 		L.head(fp,
@@ -558,7 +558,7 @@ void tensor_classify::report(
 					data[i] = a;
 					fp << "\\\\" << endl;
 				}
-				other::data_structures::sorting Sorting;
+				miscellaneous::data_structures::sorting Sorting;
 
 				Sorting.lint_vec_heapsort(data, orbit_length);
 
@@ -566,7 +566,7 @@ void tensor_classify::report(
 				L.print_lint_matrix_tex(fp, data, (orbit_length + 9)/ 10, 10);
 				fp << "$$" << endl;
 
-				other::data_structures::tally C;
+				miscellaneous::data_structures::tally C;
 
 				C.init_lint(data, orbit_length, true, 0);
 				fp << "$$";

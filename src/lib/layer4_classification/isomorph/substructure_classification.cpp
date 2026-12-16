@@ -416,7 +416,7 @@ int substructure_classification::find_extension_search_interval(
 
 	long int *data = Iso->Folding->find_extension_set1;
 	int i, id = 0;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	for (i = 0; i < len; i++) {
 		if (f_btree_idx) {
@@ -459,7 +459,7 @@ int substructure_classification::find_extension_easy_old(
 {
 	int f_v = (verbose_level >= 1);
 	int first, len, ret;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "substructure_classification::find_extension_easy_old" << endl;
@@ -493,7 +493,7 @@ void substructure_classification::find_extension_easy_new(
 	//int f_vv = false; // (verbose_level >= 2);
 	//int ret;
 	int first, idx2, len;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "substructure_classification::find_extension_easy_new" << endl;
@@ -501,7 +501,7 @@ void substructure_classification::find_extension_easy_new(
 	Sorting.lint_vec_heapsort(set + Iso->level, Iso->size - Iso->level);
 
 	long int h;
-	other::data_structures::data_structures_global Data;
+	miscellaneous::data_structures::data_structures_global Data;
 
 	h = Data.lint_vec_hash_after_sorting(set, Iso->size);
 	if (f_v) {
@@ -775,7 +775,7 @@ void substructure_classification::create_level_database(
 	long int set2[1000];
 	//char *elt;
 	int *Elt;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	actions::action_global Action_global;
 
 	if (f_v) {
@@ -1059,7 +1059,7 @@ void substructure_classification::create_level_database(
 
 	D.close(0/*verbose_level - 1*/);
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	if (f_v) {
 		cout << "number of group elements in " << fname_db_level_ge
 				<< " is " << cnt << endl;

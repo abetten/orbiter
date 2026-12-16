@@ -211,7 +211,7 @@ void symbol_definition::read_definition(
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (f_v) {
 		cout << "symbol_definition::read_definition "
@@ -870,7 +870,7 @@ void symbol_definition::read_definition(
 
 
 		Set_builder_description =
-				NEW_OBJECT(other::data_structures::set_builder_description);
+				NEW_OBJECT(miscellaneous::data_structures::set_builder_description);
 		if (f_v) {
 			cout << "reading -set" << endl;
 		}
@@ -895,7 +895,7 @@ void symbol_definition::read_definition(
 
 
 		Vector_builder_description =
-				NEW_OBJECT(other::data_structures::vector_builder_description);
+				NEW_OBJECT(miscellaneous::data_structures::vector_builder_description);
 		if (f_v) {
 			cout << "reading -vector" << endl;
 		}
@@ -921,7 +921,7 @@ void symbol_definition::read_definition(
 
 
 		Text_builder_description =
-				NEW_OBJECT(other::data_structures::text_builder_description);
+				NEW_OBJECT(miscellaneous::data_structures::text_builder_description);
 		if (f_v) {
 			cout << "reading -text" << endl;
 		}
@@ -1146,7 +1146,7 @@ void symbol_definition::read_definition(
 		f_draw_options = true;
 
 		Draw_options =
-				NEW_OBJECT(other::graphics::draw_options);
+				NEW_OBJECT(miscellaneous::graphics::draw_options);
 		if (f_v) {
 			cout << "reading -draw_options" << endl;
 		}
@@ -1171,7 +1171,7 @@ void symbol_definition::read_definition(
 		f_draw_incidence_structure_options = true;
 
 		Draw_incidence_structure_description =
-				NEW_OBJECT(other::graphics::draw_incidence_structure_description);
+				NEW_OBJECT(miscellaneous::graphics::draw_incidence_structure_description);
 		if (f_v) {
 			cout << "reading -draw_incidence_structure_options" << endl;
 		}
@@ -2203,9 +2203,9 @@ void symbol_definition::definition_of_finite_field(
 				"after F->init" << endl;
 	}
 
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
 
-	Symb = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+	Symb = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 	Symb->init_finite_field(
 			define_label, F, verbose_level);
 	if (f_v) {
@@ -2243,9 +2243,9 @@ void symbol_definition::definition_of_polynomial_ring(
 				"after F->init" << endl;
 	}
 
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
 
-	Symb = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+	Symb = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 	Symb->init_polynomial_ring(
 			define_label, HPD, verbose_level);
 	if (f_v) {
@@ -2302,9 +2302,9 @@ void symbol_definition::definition_of_projective_space(
 				"after PA->init_from_description" << endl;
 	}
 
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
 
-	Symb = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+	Symb = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 	Symb->init_projective_space(define_label, PA, verbose_level);
 	if (f_v) {
 		cout << "symbol_definition::definition_of_projective_space "
@@ -2368,9 +2368,9 @@ void symbol_definition::definition_of_orthogonal_space(
 				"after OA->init" << endl;
 	}
 
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
 
-	Symb = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+	Symb = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 	Symb->init_orthogonal_space(
 			define_label, OA, verbose_level);
 	if (f_v) {
@@ -2420,9 +2420,9 @@ void symbol_definition::definition_of_BLT_set_classifier(
 	}
 
 
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
 
-	Symb = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+	Symb = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 	Symb->init_BLT_set_classify(
 			define_label, BLT_classify, verbose_level);
 	if (f_v) {
@@ -2463,9 +2463,9 @@ void symbol_definition::definition_of_spread_classifier(
 				"after Spread_classify->init_basic" << endl;
 	}
 
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
 
-	Symb = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+	Symb = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 	Symb->init_spread_classify(
 			define_label, Spread_classify, verbose_level);
 	if (f_v) {
@@ -2544,9 +2544,9 @@ void symbol_definition::definition_of_linear_group(
 
 
 
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
 
-	Symb = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+	Symb = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 	Symb->init_any_group(
 			define_label, AG, verbose_level);
 	if (f_v) {
@@ -2595,9 +2595,9 @@ void symbol_definition::definition_of_permutation_group(
 
 
 
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
 
-	Symb = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+	Symb = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 	Symb->init_any_group(
 			define_label, AG, verbose_level);
 	if (f_v) {
@@ -2647,9 +2647,9 @@ void symbol_definition::definition_of_modified_group(
 	AG->init_modified_group(MGC, verbose_level);
 	// creates a new sims object AG->Subgroup_sims
 
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
 
-	Symb = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+	Symb = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 
 	Symb->init_any_group(
 			define_label, AG, verbose_level);
@@ -2699,9 +2699,9 @@ void symbol_definition::definition_of_geometric_object(
 				"after GeoObj->init" << endl;
 	}
 
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
 
-	Symb = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+	Symb = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 
 
 
@@ -2732,9 +2732,9 @@ void symbol_definition::definition_of_collection(
 		cout << "symbol_definition::definition_of_collection" << endl;
 	}
 
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
 
-	Symb = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+	Symb = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 	Symb->init_collection(
 			define_label, list_of_objects, verbose_level);
 	if (f_v) {
@@ -2802,9 +2802,9 @@ void symbol_definition::definition_of_graph(
 	}
 
 
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
 
-	Symb = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+	Symb = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 	Symb->init_graph(
 			define_label, Gr->CG, verbose_level);
 	if (f_v) {
@@ -2857,9 +2857,9 @@ void symbol_definition::definition_of_code(
 	}
 
 
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
 
-	Symb = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+	Symb = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 	Symb->init_code(
 			define_label, Code, verbose_level);
 	if (f_v) {
@@ -2910,9 +2910,9 @@ void symbol_definition::definition_of_spread(
 	}
 
 
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
 
-	Symb = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+	Symb = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 	Symb->init_spread(
 			define_label, Spread, verbose_level);
 	if (f_v) {
@@ -2956,9 +2956,9 @@ void symbol_definition::definition_of_cubic_surface(
 	}
 
 
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
 
-	Symb = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+	Symb = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 	Symb->init_cubic_surface(
 			define_label, SC, verbose_level);
 	if (f_v) {
@@ -3013,9 +3013,9 @@ void symbol_definition::definition_of_quartic_curve(
 	}
 
 
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
 
-	Symb = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+	Symb = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 	Symb->init_quartic_curve(
 			define_label, QC, verbose_level);
 	if (f_v) {
@@ -3081,9 +3081,9 @@ void symbol_definition::definition_of_BLT_set(
 	}
 
 
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
 
-	Symb = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+	Symb = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 	Symb->init_BLT_set(define_label, BC, verbose_level);
 	if (f_v) {
 		cout << "symbol_definition::definition_of_BLT_set "
@@ -3182,9 +3182,9 @@ void symbol_definition::definition_of_translation_plane(
 
 	}
 
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
 
-	Symb = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+	Symb = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 	Symb->init_translation_plane(
 			define_label, TP, verbose_level);
 	if (f_v) {
@@ -3225,9 +3225,9 @@ void symbol_definition::definition_of_spread_table(
 
 
 
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
 
-	Symb = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+	Symb = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 	Symb->init_spread_table(define_label, Spread_table_with_selection, verbose_level);
 	if (f_v) {
 		cout << "symbol_definition::definition_of_spread_table "
@@ -3288,9 +3288,9 @@ void symbol_definition::definition_of_packing_classify(
 
 
 
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
 
-	Symb = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+	Symb = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 	Symb->init_packing_classify(define_label, PC, verbose_level);
 	if (f_v) {
 		cout << "symbol_definition::definition_of_packing_classify "
@@ -3349,9 +3349,9 @@ void symbol_definition::definition_of_packing_was(
 
 
 
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
 
-	Symb = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+	Symb = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 	Symb->init_packing_was(
 			define_label, PW, verbose_level);
 	if (f_v) {
@@ -3440,9 +3440,9 @@ void symbol_definition::definition_of_packing_was_choose_fixed_points(
 
 
 
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
 
-	Symb = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+	Symb = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 	Symb->init_packing_was_choose_fixed_points(
 			define_label, PWF, verbose_level);
 	if (f_v) {
@@ -3506,9 +3506,9 @@ void symbol_definition::definition_of_packing_long_orbits(
 
 
 
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
 
-	Symb = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+	Symb = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 	Symb->init_packing_long_orbits(
 			define_label, PL, verbose_level);
 	if (f_v) {
@@ -3563,9 +3563,9 @@ void symbol_definition::definition_of_graph_classification(
 
 
 
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
 
-	Symb = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+	Symb = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 	Symb->init_graph_classify(
 			define_label, GC, verbose_level);
 	if (f_v) {
@@ -3619,9 +3619,9 @@ void symbol_definition::definition_of_diophant(
 
 
 
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
 
-	Symb = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+	Symb = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 	Symb->init_diophant(
 			define_label, Dio, verbose_level);
 	if (f_v) {
@@ -3671,9 +3671,9 @@ void symbol_definition::definition_of_design(
 	DC->Design_object->DC = DC; // set the opaque pointer
 
 
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
 
-	Symb = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+	Symb = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 	Symb->init_design(
 			define_label, DC->Design_object, verbose_level);
 	if (f_v) {
@@ -3724,20 +3724,20 @@ void symbol_definition::definition_of_design_table(
 
 	groups::any_group *AG;
 
-	idx = other::orbiter_kernel_system::Orbiter->find_symbol(design_table_group);
+	idx = miscellaneous::orbiter_kernel_system::Orbiter->find_symbol(design_table_group);
 
-	layer1_foundations::other::orbiter_kernel_system::symbol_table_object_type t;
+	layer1_foundations::miscellaneous::orbiter_kernel_system::symbol_table_object_type t;
 
-	t = other::orbiter_kernel_system::Orbiter->get_object_type(idx);
+	t = miscellaneous::orbiter_kernel_system::Orbiter->get_object_type(idx);
 
-	if (t != layer1_foundations::other::orbiter_kernel_system::symbol_table_object_type::t_any_group) {
+	if (t != layer1_foundations::miscellaneous::orbiter_kernel_system::symbol_table_object_type::t_any_group) {
 		cout << "object must be of type group, but is ";
-		other::orbiter_kernel_system::Orbiter->print_type(t);
+		miscellaneous::orbiter_kernel_system::Orbiter->print_type(t);
 		cout << endl;
 		exit(1);
 	}
 	AG = (groups::any_group *)
-		other::orbiter_kernel_system::Orbiter->get_object(idx);
+		miscellaneous::orbiter_kernel_system::Orbiter->get_object(idx);
 
 
 
@@ -3789,9 +3789,9 @@ void symbol_definition::definition_of_design_table(
 
 
 
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
 
-	Symb = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+	Symb = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 	Symb->init_design_table(
 			define_label, LS, verbose_level);
 	if (f_v) {
@@ -3854,9 +3854,9 @@ void symbol_definition::definition_of_large_set_was(
 
 
 
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
 
-	Symb = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+	Symb = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 	Symb->init_large_set_was(
 			define_label, LSW, verbose_level);
 	if (f_v) {
@@ -3883,9 +3883,9 @@ void symbol_definition::definition_of_set(
 	}
 
 
-	other::data_structures::set_builder *SB;
+	miscellaneous::data_structures::set_builder *SB;
 
-	SB = NEW_OBJECT(other::data_structures::set_builder);
+	SB = NEW_OBJECT(miscellaneous::data_structures::set_builder);
 
 	if (f_v) {
 		cout << "symbol_definition::definition_of_set "
@@ -3900,9 +3900,9 @@ void symbol_definition::definition_of_set(
 	}
 
 
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
 
-	Symb = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+	Symb = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 	Symb->init_set(
 			define_label, SB, verbose_level);
 	if (f_v) {
@@ -3921,7 +3921,7 @@ void symbol_definition::definition_of_set(
 
 void symbol_definition::definition_of_vector(
 		std::string &label,
-		other::data_structures::vector_builder_description *Descr,
+		miscellaneous::data_structures::vector_builder_description *Descr,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -3950,9 +3950,9 @@ void symbol_definition::definition_of_vector(
 	}
 
 
-	other::data_structures::vector_builder *VB;
+	miscellaneous::data_structures::vector_builder *VB;
 
-	VB = NEW_OBJECT(other::data_structures::vector_builder);
+	VB = NEW_OBJECT(miscellaneous::data_structures::vector_builder);
 
 	if (f_v) {
 		cout << "symbol_definition::definition_of_vector "
@@ -3967,9 +3967,9 @@ void symbol_definition::definition_of_vector(
 	}
 
 
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
 
-	Symb = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+	Symb = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 	Symb->init_vector(
 			label, VB, verbose_level);
 	if (f_v) {
@@ -3990,7 +3990,7 @@ void symbol_definition::definition_of_vector(
 
 void symbol_definition::definition_of_text(
 		std::string &label,
-		other::data_structures::text_builder_description *Descr,
+		miscellaneous::data_structures::text_builder_description *Descr,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -4000,9 +4000,9 @@ void symbol_definition::definition_of_text(
 	}
 
 
-	other::data_structures::text_builder *TB;
+	miscellaneous::data_structures::text_builder *TB;
 
-	TB = NEW_OBJECT(other::data_structures::text_builder);
+	TB = NEW_OBJECT(miscellaneous::data_structures::text_builder);
 
 	if (f_v) {
 		cout << "symbol_definition::definition_of_text "
@@ -4017,9 +4017,9 @@ void symbol_definition::definition_of_text(
 	}
 
 
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
 
-	Symb = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+	Symb = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 	Symb->init_text(
 			label, TB, verbose_level);
 	if (f_v) {
@@ -4068,9 +4068,9 @@ void symbol_definition::definition_of_symbolic_object(
 	}
 
 
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
 
-	Symb = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+	Symb = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 	Symb->init_symbolic_object(
 			label, SB, verbose_level);
 	if (f_v) {
@@ -4106,9 +4106,9 @@ void symbol_definition::definition_of_combinatorial_object(
 			Data_input_stream_description,
 			verbose_level);
 
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
 
-	Symb = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+	Symb = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 	Symb->init_combinatorial_object(
 			define_label, Combo, verbose_level);
 	if (f_v) {
@@ -4143,9 +4143,9 @@ void symbol_definition::do_geometry_builder(
 	GB->gg->generate_geometries_and_process(verbose_level);
 
 
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
 
-	Symb = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+	Symb = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 	Symb->init_geometry_builder_object(
 			define_label, GB, verbose_level);
 	if (f_v) {
@@ -4170,7 +4170,7 @@ void symbol_definition::load_finite_field_PG(
 	if (f_v) {
 		cout << "symbol_definition::load_finite_field_PG" << endl;
 	}
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 
 	if (Projective_space_with_action_description->f_field_label) {
@@ -4231,7 +4231,7 @@ algebra::field_theory::finite_field *symbol_definition::get_or_create_finite_fie
 		cout << "symbol_definition::get_or_create_finite_field" << endl;
 	}
 	algebra::field_theory::finite_field *F;
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (ST.starts_with_a_number(input_q)) {
 		int q;
@@ -4304,9 +4304,9 @@ void symbol_definition::definition_of_vector_ge(
 	}
 
 
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
 
-	Symb = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+	Symb = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 	Symb->init_vector_ge(
 			define_label, VB, verbose_level);
 	if (f_v) {
@@ -4352,9 +4352,9 @@ void symbol_definition::definition_of_action_on_forms(
 	}
 
 
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
 
-	Symb = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+	Symb = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 	Symb->init_action_on_forms(
 			define_label, AF, verbose_level);
 	if (f_v) {
@@ -4400,9 +4400,9 @@ void symbol_definition::definition_of_orbits(
 	}
 
 
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
 
-	Symb = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+	Symb = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 	Symb->init_orbits(
 			define_label, OC, verbose_level);
 	if (f_v) {
@@ -4431,9 +4431,9 @@ void symbol_definition::definition_of_poset_classification_control(
 
 
 
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
 
-	Symb = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+	Symb = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 	Symb->init_poset_classification_control(
 			define_label, Poset_classification_control, verbose_level);
 	if (f_v) {
@@ -4462,9 +4462,9 @@ void symbol_definition::definition_of_poset_classification_report_options(
 
 
 
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
 
-	Symb = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+	Symb = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 	Symb->init_poset_classification_report_options(
 			define_label, Poset_classification_report_options, verbose_level);
 	if (f_v) {
@@ -4494,9 +4494,9 @@ void symbol_definition::definition_of_draw_options(
 
 
 
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
 
-	Symb = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+	Symb = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 	Symb->init_draw_options(
 			define_label, Draw_options, verbose_level);
 	if (f_v) {
@@ -4527,9 +4527,9 @@ void symbol_definition::definition_of_draw_incidence_structure_options(
 
 
 
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
 
-	Symb = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+	Symb = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 	Symb->init_draw_incidence_structure_options(
 			define_label, Draw_incidence_structure_description, verbose_level);
 	if (f_v) {
@@ -4562,9 +4562,9 @@ void symbol_definition::definition_of_arc_generator_control(
 
 
 
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
 
-	Symb = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+	Symb = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 	Symb->init_arc_generator_control(
 			define_label, Arc_generator_control, verbose_level);
 	if (f_v) {
@@ -4594,9 +4594,9 @@ void symbol_definition::definition_of_poset_classification_activity(
 
 
 
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
 
-	Symb = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+	Symb = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 	Symb->init_poset_classification_activity(
 			define_label, Poset_classification_activity, verbose_level);
 	if (f_v) {
@@ -4648,9 +4648,9 @@ void symbol_definition::definition_of_crc_code(
 	}
 
 
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
 
-	Symb = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+	Symb = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 	Symb->init_crc_code(
 			define_label, Code, verbose_level);
 	if (f_v) {
@@ -4703,9 +4703,9 @@ void symbol_definition::definition_of_mapping(
 	}
 
 
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
 
-	Symb = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+	Symb = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 	Symb->init_mapping(
 			define_label, Mapping, verbose_level);
 	if (f_v) {
@@ -4785,9 +4785,9 @@ void symbol_definition::definition_of_variety(
 	}
 
 
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
 
-	Symb = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+	Symb = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 	Symb->init_variety(
 			define_label, Variety, verbose_level);
 	if (f_v) {
@@ -4818,9 +4818,9 @@ void symbol_definition::definition_of_isomorph_arguments(
 
 
 
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
 
-	Symb = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+	Symb = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 	Symb->init_isomorph_arguments(
 			define_label, Isomorph_arguments, verbose_level);
 	if (f_v) {
@@ -4850,9 +4850,9 @@ void symbol_definition::definition_of_classify_cubic_surfaces(
 
 
 
-	other::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
+	miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *Symb;
 
-	Symb = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+	Symb = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 	Symb->init_classify_cubic_surfaces(
 			define_label, Classify_cubic_surfaces_description, verbose_level);
 

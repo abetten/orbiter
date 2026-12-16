@@ -174,7 +174,7 @@ void packing_invariants::compute_decomposition(
 
 	int f_second = false;
 
-	C = NEW_OBJECT(other::data_structures::tally);
+	C = NEW_OBJECT(miscellaneous::data_structures::tally);
 	C->init(nb_pts_on_plane, nb_planes, f_second, 0);
 	if (f_v) {
 		cout << "packing_invariants::compute_decomposition: "

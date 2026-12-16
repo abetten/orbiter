@@ -57,7 +57,7 @@ row_and_col_partition::~row_and_col_partition()
 }
 
 void row_and_col_partition::init_from_partitionstack(
-		other::data_structures::partitionstack *Stack,
+		miscellaneous::data_structures::partitionstack *Stack,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);

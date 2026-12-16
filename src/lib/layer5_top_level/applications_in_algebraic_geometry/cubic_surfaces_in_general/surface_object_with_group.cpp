@@ -84,12 +84,12 @@ surface_object_with_group::~surface_object_with_group()
 void surface_object_with_group::cheat_sheet(
 		std::ostream &ost,
 		int f_print_orbits, std::string &fname_mask,
-		other::graphics::draw_options *Opt,
+		miscellaneous::graphics::draw_options *Opt,
 		int max_nb_elements_printed,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "surface_object_with_group::cheat_sheet" << endl;
@@ -193,7 +193,7 @@ void surface_object_with_group::cheat_sheet(
 	go = Aut_gens->group_order_as_lint();
 	if (go < 50) {
 
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 
 		int *Table;
 		Aut_gens->create_group_table(
@@ -1533,7 +1533,7 @@ void surface_object_with_group::print_sylow_groups_of_projectivity_group(
 
 
 void surface_object_with_group::investigate_surface_and_write_report(
-		other::graphics::draw_options *Opt,
+		miscellaneous::graphics::draw_options *Opt,
 		actions::action *A,
 		surface_create *SC,
 		cubic_surfaces_and_arcs::six_arcs_not_on_a_conic *Six_arcs,
@@ -1557,7 +1557,7 @@ void surface_object_with_group::investigate_surface_and_write_report(
 
 	{
 		ofstream fp(fname);
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 
 		L.head_easy(fp);
 
@@ -1573,7 +1573,7 @@ void surface_object_with_group::investigate_surface_and_write_report(
 
 		L.foot(fp);
 	}
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	cout << "Written file " << fname << " of size "
 			<< Fio.file_size(fname) << endl;
@@ -1586,7 +1586,7 @@ void surface_object_with_group::investigate_surface_and_write_report(
 
 void surface_object_with_group::investigate_surface_and_write_report2(
 		std::ostream &ost,
-		other::graphics::draw_options *Opt,
+		miscellaneous::graphics::draw_options *Opt,
 		actions::action *A,
 		surface_create *SC,
 		cubic_surfaces_and_arcs::six_arcs_not_on_a_conic *Six_arcs,
@@ -1915,7 +1915,7 @@ void surface_object_with_group::export_all_quartic_curves(
 				"after prepare_data" << endl;
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	Fio.Csv_file_support->write_table_of_strings(
@@ -2560,7 +2560,7 @@ void surface_object_with_group::print_action_on_surface(
 
 	A = Surf_A->A;
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 
@@ -2580,7 +2580,7 @@ void surface_object_with_group::print_action_on_surface(
 
 	{
 		ofstream ost(fname);
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 		int i, ord;
 
 		L.head_easy(ost);

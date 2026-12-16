@@ -294,7 +294,7 @@ void tdo_scheme_synthetic::init_partition_stack(
 		cout << endl;
 	}
 	
-	Partition_refinement = NEW_OBJECT(other::data_structures::partitionstack);
+	Partition_refinement = NEW_OBJECT(miscellaneous::data_structures::partitionstack);
 	Partition_refinement->allocate(m + n, 0 /* verbose_level */);
 	//PB.init_partition_backtrack_basic(m, n, verbose_level - 10);
 	if (f_vvv) {
@@ -721,7 +721,7 @@ void tdo_scheme_synthetic::get_row_or_col_scheme(
 	}
 }
 
-other::data_structures::partitionstack *tdo_scheme_synthetic::get_column_split_partition(
+miscellaneous::data_structures::partitionstack *tdo_scheme_synthetic::get_column_split_partition(
 		int verbose_level)
 // this function computes the column split partition based on Partition_refinement
 {
@@ -735,9 +735,9 @@ other::data_structures::partitionstack *tdo_scheme_synthetic::get_column_split_p
 
 	int i, j, h, j1, cc, f, l, ci, cj, l1, l2, R;
 
-	other::data_structures::partitionstack *Col_split;
+	miscellaneous::data_structures::partitionstack *Col_split;
 
-	Col_split = NEW_OBJECT(other::data_structures::partitionstack);
+	Col_split = NEW_OBJECT(miscellaneous::data_structures::partitionstack);
 
 
 	R = nb_row_classes[ROW_SCHEME];
@@ -778,7 +778,7 @@ other::data_structures::partitionstack *tdo_scheme_synthetic::get_column_split_p
 		}
 		if (false) {
 			cout << "non descendants of " << i << "/" << ci << " : ";
-			other::orbiter_kernel_system::Orbiter->Int_vec->set_print(cout, Col_split->subset, Col_split->subset_size);
+			miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->set_print(cout, Col_split->subset, Col_split->subset_size);
 			cout << endl;
 		}
 		if (Col_split->subset_size > 0) {
@@ -798,7 +798,7 @@ other::data_structures::partitionstack *tdo_scheme_synthetic::get_column_split_p
 	return Col_split;
 }
 
-other::data_structures::partitionstack *tdo_scheme_synthetic::get_row_split_partition(
+miscellaneous::data_structures::partitionstack *tdo_scheme_synthetic::get_row_split_partition(
 		int verbose_level)
 // this function computes the row split partition based on Partition_refinement
 {
@@ -812,9 +812,9 @@ other::data_structures::partitionstack *tdo_scheme_synthetic::get_row_split_part
 
 	int i, j, h, j1, cc, f, l, ci, cj, l1, l2, R;
 
-	other::data_structures::partitionstack *Row_split;
+	miscellaneous::data_structures::partitionstack *Row_split;
 
-	Row_split = NEW_OBJECT(other::data_structures::partitionstack);
+	Row_split = NEW_OBJECT(miscellaneous::data_structures::partitionstack);
 
 
 	R = nb_col_classes[COL_SCHEME];
@@ -860,7 +860,7 @@ other::data_structures::partitionstack *tdo_scheme_synthetic::get_row_split_part
 		}
 		if (false) {
 			cout << "non descendants of " << i << "/" << ci << " : ";
-			other::orbiter_kernel_system::Orbiter->Int_vec->set_print(
+			miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->set_print(
 					cout, Row_split->subset, Row_split->subset_size);
 			cout << endl;
 		}

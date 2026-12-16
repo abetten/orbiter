@@ -42,7 +42,7 @@ void diophant_activity::init_from_file(
 	}
 
 	diophant_activity::Descr = Descr;
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (!Descr->f_input_file) {
 		cout << "diophant_activity::init_from_file "
@@ -69,7 +69,7 @@ void diophant_activity::perform_activity(
 	}
 
 	diophant_activity::Descr = Descr;
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 
 	if (Descr->f_solve_mckay) {
@@ -188,7 +188,7 @@ void diophant_activity::perform_activity(
 		fname_base.assign(Descr->input_file);
 		ST.replace_extension_with(fname_base, "_drawing");
 
-		other::graphics::draw_options *Draw_options;
+		miscellaneous::graphics::draw_options *Draw_options;
 
 		Draw_options = Get_draw_options(Descr->draw_options_label);
 
@@ -204,7 +204,7 @@ void diophant_activity::perform_activity(
 		D2 = Dio->trivial_column_reductions(verbose_level);
 
 		string fname2;
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		fname2.assign(Descr->input_file);
 		ST.replace_extension_with(fname2, "_red.diophant");

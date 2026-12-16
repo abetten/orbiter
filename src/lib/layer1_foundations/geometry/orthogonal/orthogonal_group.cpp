@@ -483,7 +483,7 @@ void orthogonal_group::random_generator_for_orthogonal_group(
 	int f_v = (verbose_level >= 1);
 	int f_vv = (verbose_level >= 2);
 	int r;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	if (f_v) {
 		cout << "orthogonal_group::random_generator_for_orthogonal_group" << endl;
@@ -574,7 +574,7 @@ void orthogonal_group::create_random_Siegel_transformation(
 	//int k = O->Quadratic_form->m; // the Witt index, previously orthogonal_k;
 	int d = O->Quadratic_form->n;
 	int *u, *v;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	if (f_v) {
 		cout << "orthogonal_group::create_random_Siegel_transformation" << endl;
@@ -684,7 +684,7 @@ void orthogonal_group::create_random_semisimilarity(
 	//int f_vv = (verbose_level >= 2);
 	int d = O->Quadratic_form->n;
 	int i, a, b, c, k;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	if (f_v) {
 		cout << "orthogonal_group::create_random_semisimilarity" << endl;
@@ -771,7 +771,7 @@ void orthogonal_group::create_random_similarity(
 	int f_vv = (verbose_level >= 2);
 	int d = O->Quadratic_form->n;
 	int i, r, r2;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	if (f_v) {
 		cout << "orthogonal_group::create_random_similarity" << endl;
@@ -851,8 +851,8 @@ void orthogonal_group::create_random_orthogonal_reflection(
 	int d = O->Quadratic_form->n;
 	int cnt;
 	int *z;
-	other::orbiter_kernel_system::os_interface Os;
-	other::data_structures::sorting Sorting;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
+	miscellaneous::data_structures::sorting Sorting;
 
 
 	if (f_v) {
@@ -1123,7 +1123,7 @@ void orthogonal_group::make_all_Siegel_Transformations(
 	// save the data to a csv file:
 
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	std::string fname;
 
 	fname = "all_Siegel.csv";

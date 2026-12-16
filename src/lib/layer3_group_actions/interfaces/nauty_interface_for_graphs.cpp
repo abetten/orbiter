@@ -36,7 +36,7 @@ nauty_interface_for_graphs::~nauty_interface_for_graphs()
 
 actions::action *nauty_interface_for_graphs::create_automorphism_group_of_colored_graph_object(
 		combinatorics::graph_theory::colored_graph *CG,
-		other::l1_interfaces::nauty_interface_control *Nauty_control,
+		miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 		int verbose_level)
 // called from
 // graph_theory_apps::automorphism_group
@@ -71,7 +71,7 @@ actions::action *nauty_interface_for_graphs::create_automorphism_group_of_colore
 actions::action *nauty_interface_for_graphs::create_automorphism_group_and_canonical_labeling_of_colored_graph_object(
 		combinatorics::graph_theory::colored_graph *CG,
 		int *labeling,
-		other::l1_interfaces::nauty_interface_control *Nauty_control,
+		miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -100,16 +100,16 @@ actions::action *nauty_interface_for_graphs::create_automorphism_group_and_canon
 actions::action *nauty_interface_for_graphs::create_automorphism_group_and_canonical_labeling_of_colored_graph(
 	int n,
 	int f_bitvec,
-	other::data_structures::bitvector *Bitvec,
+	miscellaneous::data_structures::bitvector *Bitvec,
 	int *Adj,
 	int *vertex_colors,
 	int *labeling,
-	other::l1_interfaces::nauty_interface_control *Nauty_control,
+	miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 	int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
 	actions::action *A;
-	other::data_structures::bitvector *Adj1;
+	miscellaneous::data_structures::bitvector *Adj1;
 	int *parts;
 	int nb_parts;
 	int i, j, k, n1, N, f_on = 0, c;
@@ -119,7 +119,7 @@ actions::action *nauty_interface_for_graphs::create_automorphism_group_and_canon
 		cout << "nauty_interface_for_graphs::create_automorphism_group_and_canonical_labeling_of_colored_graph" << endl;
 	}
 
-	other::data_structures::tally C;
+	miscellaneous::data_structures::tally C;
 
 	C.init(vertex_colors, n, false, 0);
 
@@ -140,7 +140,7 @@ actions::action *nauty_interface_for_graphs::create_automorphism_group_and_canon
 	}
 
 	N = (n1 * (n1 - 1)) >> 1;
-	Adj1 = NEW_OBJECT(other::data_structures::bitvector);
+	Adj1 = NEW_OBJECT(miscellaneous::data_structures::bitvector);
 	Adj1->allocate(N);
 
 	//nb_edges = 0;
@@ -232,7 +232,7 @@ actions::action *nauty_interface_for_graphs::create_automorphism_group_and_canon
 
 actions::action *nauty_interface_for_graphs::create_automorphism_group_of_colored_graph_ignoring_colors(
 		combinatorics::graph_theory::colored_graph *CG,
-		other::l1_interfaces::nauty_interface_control *Nauty_control,
+		miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 		int verbose_level)
 // called from
 // graph_theory_apps::automorphism_group
@@ -271,8 +271,8 @@ actions::action *nauty_interface_for_graphs::create_automorphism_group_of_colore
 
 actions::action *nauty_interface_for_graphs::create_automorphism_group_of_graph_bitvec(
 	int n,
-	other::data_structures::bitvector *Bitvec,
-	other::l1_interfaces::nauty_interface_control *Nauty_control,
+	miscellaneous::data_structures::bitvector *Bitvec,
+	miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 	int verbose_level)
 // called from
 // hadamard_classify::init
@@ -303,11 +303,11 @@ actions::action *nauty_interface_for_graphs::create_automorphism_group_of_graph_
 actions::action *nauty_interface_for_graphs::create_automorphism_group_of_graph_with_partition_and_labeling(
 	int n,
 	int f_bitvector,
-	other::data_structures::bitvector *Bitvec,
+	miscellaneous::data_structures::bitvector *Bitvec,
 	int *Adj,
 	int nb_parts, int *parts,
 	int *labeling,
-	other::l1_interfaces::nauty_interface_control *Nauty_control,
+	miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 	int verbose_level)
 // labeling[n]
 {
@@ -315,11 +315,11 @@ actions::action *nauty_interface_for_graphs::create_automorphism_group_of_graph_
 	int f_vv = (verbose_level >= 2);
 	int *partitions;
 	int i, u, a;
-	layer1_foundations::other::l1_interfaces::nauty_interface Nau;
-	other::l1_interfaces::nauty_output *NO;
+	layer1_foundations::miscellaneous::l1_interfaces::nauty_interface Nau;
+	miscellaneous::l1_interfaces::nauty_output *NO;
 
 
-	NO = NEW_OBJECT(other::l1_interfaces::nauty_output);
+	NO = NEW_OBJECT(miscellaneous::l1_interfaces::nauty_output);
 
 	NO->N = n;
 
@@ -449,7 +449,7 @@ actions::action *nauty_interface_for_graphs::create_automorphism_group_of_graph_
 
 actions::action *nauty_interface_for_graphs::create_automorphism_group_of_graph(
 		int *Adj, int n,
-		other::l1_interfaces::nauty_interface_control *Nauty_control,
+		miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -460,11 +460,11 @@ actions::action *nauty_interface_for_graphs::create_automorphism_group_of_graph(
 	}
 
 	int *partition;
-	layer1_foundations::other::l1_interfaces::nauty_interface Nau;
-	other::l1_interfaces::nauty_output *NO;
+	layer1_foundations::miscellaneous::l1_interfaces::nauty_interface Nau;
+	miscellaneous::l1_interfaces::nauty_output *NO;
 
 
-	NO = NEW_OBJECT(other::l1_interfaces::nauty_output);
+	NO = NEW_OBJECT(miscellaneous::l1_interfaces::nauty_output);
 
 	NO->N = n;
 
@@ -537,7 +537,7 @@ actions::action *nauty_interface_for_graphs::create_automorphism_group_of_graph(
 
 actions::action *nauty_interface_for_graphs::create_automorphism_group_and_canonical_labeling_of_graph(
 		int *Adj, int n, int *labeling,
-		other::l1_interfaces::nauty_interface_control *Nauty_control,
+		miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 		int verbose_level)
 // labeling[n]
 {
@@ -552,11 +552,11 @@ actions::action *nauty_interface_for_graphs::create_automorphism_group_and_canon
 	int *partition;
 	//longinteger_object Ago;
 	//int i;
-	layer1_foundations::other::l1_interfaces::nauty_interface Nau;
-	other::l1_interfaces::nauty_output *NO;
+	layer1_foundations::miscellaneous::l1_interfaces::nauty_interface Nau;
+	miscellaneous::l1_interfaces::nauty_output *NO;
 
 
-	NO = NEW_OBJECT(other::l1_interfaces::nauty_output);
+	NO = NEW_OBJECT(miscellaneous::l1_interfaces::nauty_output);
 
 	NO->N = n;
 

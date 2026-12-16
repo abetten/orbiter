@@ -227,7 +227,7 @@ void classify_cubic_curves::test_orbits(
 				FREE_lint(Pts);
 			}
 
-			other::data_structures::tally Cl;
+			miscellaneous::data_structures::tally Cl;
 
 			Cl.init(type, CC->P->Subspaces->N_lines, false, 0);
 			idx = Cl.determine_class_by_value(q + 1);
@@ -432,7 +432,7 @@ void classify_cubic_curves::upstep(
 	long int *Pts;
 	int *type;
 	combinatorics::other_combinatorics::combinatorics_domain Combi;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "classify_cubic_curves::upstep" << endl;
@@ -807,7 +807,7 @@ int classify_cubic_curves::recognize(
 	int *type;
 	int ret;
 	combinatorics::other_combinatorics::combinatorics_domain Combi;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "classify_cubic_curves::recognize" << endl;
@@ -1394,7 +1394,7 @@ void classify_cubic_curves::report(
 		int nb_pts_on_curve;
 		int nb_singular_pts;
 		int nb_inflection_pts;
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 
 		data = Curves->Rep + i * Curves->representation_sz;
 		eqn1 = data + 9;
@@ -1504,7 +1504,7 @@ void classify_cubic_curves::report(
 		// type[N_lines]
 
 		ost << "The line type is $";
-		other::data_structures::tally C;
+		miscellaneous::data_structures::tally C;
 		C.init(type, CCA->CC->P->Subspaces->N_lines, false, 0);
 		C.print_bare_tex(ost, true /* f_backwards*/);
 		ost << ".$ \\\\" << endl;
@@ -1722,7 +1722,7 @@ void classify_cubic_curves::report(
 
 
 
-	other::data_structures::tally C;
+	miscellaneous::data_structures::tally C;
 
 	C.init(Ago, Curves->nb_orbits, false, 0);
 	ost << "Distribution: $(";

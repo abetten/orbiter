@@ -43,7 +43,7 @@ void pc_combinatorics::init(
 }
 
 void pc_combinatorics::compute_incidence_matrix_stack(
-		other::data_structures::lint_matrix **&Matrix_stack,
+		miscellaneous::data_structures::lint_matrix **&Matrix_stack,
 		int k,
 		int verbose_level)
 {
@@ -56,7 +56,7 @@ void pc_combinatorics::compute_incidence_matrix_stack(
 
 	int h;
 
-	Matrix_stack = (other::data_structures::lint_matrix **) NEW_pvoid(k);
+	Matrix_stack = (miscellaneous::data_structures::lint_matrix **) NEW_pvoid(k);
 
 	for (h = 0; h < k; h++) {
 
@@ -98,7 +98,7 @@ void pc_combinatorics::compute_Kramer_Mesner_matrix(
 
 	// compute Stack of neighboring Kramer Mesner matrices
 
-	other::data_structures::lint_matrix **Matrix_stack;
+	miscellaneous::data_structures::lint_matrix **Matrix_stack;
 
 
 	if (f_v) {
@@ -139,7 +139,7 @@ void pc_combinatorics::compute_Kramer_Mesner_matrix(
 	}
 #endif
 
-	other::data_structures::lint_matrix *Mtk;
+	miscellaneous::data_structures::lint_matrix *Mtk;
 
 
 	if (f_v) {
@@ -160,7 +160,7 @@ void pc_combinatorics::compute_Kramer_Mesner_matrix(
 
 	}
 
-	other::data_structures::lint_matrix *Mtk_inf;
+	miscellaneous::data_structures::lint_matrix *Mtk_inf;
 
 
 	if (f_v) {
@@ -176,7 +176,7 @@ void pc_combinatorics::compute_Kramer_Mesner_matrix(
 	}
 
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	string fname;
 
@@ -225,7 +225,7 @@ void pc_combinatorics::compute_Kramer_Mesner_matrix(
 
 
 void pc_combinatorics::Plesken_matrices(
-		other::data_structures::lint_matrix **&Matrix_stack,
+		miscellaneous::data_structures::lint_matrix **&Matrix_stack,
 		int *&Pup,
 		int *&Pdown,
 		int &N,
@@ -308,7 +308,7 @@ void pc_combinatorics::Plesken_matrices(
 
 void pc_combinatorics::Plesken_matrix_up(
 		int depth,
-		other::data_structures::lint_matrix **Matrix_stack,
+		miscellaneous::data_structures::lint_matrix **Matrix_stack,
 		int *&P, int &N, int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -341,7 +341,7 @@ void pc_combinatorics::Plesken_matrix_up(
 
 
 
-			other::data_structures::lint_matrix *Mij;
+			miscellaneous::data_structures::lint_matrix *Mij;
 
 
 			if (f_v) {
@@ -395,7 +395,7 @@ void pc_combinatorics::Plesken_matrix_up(
 
 void pc_combinatorics::Plesken_matrix_down(
 		int depth,
-		other::data_structures::lint_matrix **Matrix_stack,
+		miscellaneous::data_structures::lint_matrix **Matrix_stack,
 		int *&P, int &N, int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -422,7 +422,7 @@ void pc_combinatorics::Plesken_matrix_down(
 		for (j = 0; j <= depth; j++) {
 
 
-			other::data_structures::lint_matrix *Mij;
+			miscellaneous::data_structures::lint_matrix *Mij;
 
 
 			if (f_v) {
@@ -443,7 +443,7 @@ void pc_combinatorics::Plesken_matrix_down(
 
 			}
 
-			other::data_structures::lint_matrix *M_inf;
+			miscellaneous::data_structures::lint_matrix *M_inf;
 
 			Asup_to_Ainf(
 					i, j,
@@ -757,8 +757,8 @@ int pc_combinatorics::count_incidences_down(
 
 void pc_combinatorics::Asup_to_Ainf(
 		int t, int k,
-		other::data_structures::lint_matrix *M_sup,
-		other::data_structures::lint_matrix *&M_inf,
+		miscellaneous::data_structures::lint_matrix *M_sup,
+		miscellaneous::data_structures::lint_matrix *&M_inf,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -781,7 +781,7 @@ void pc_combinatorics::Asup_to_Ainf(
 	PC->get_Poo()->get_stabilizer_order(0, 0, go);
 
 
-	M_inf = NEW_OBJECT(other::data_structures::lint_matrix);
+	M_inf = NEW_OBJECT(miscellaneous::data_structures::lint_matrix);
 
 	M_inf->allocate_and_initialize_with_zero(
 			Nt, Nk);
@@ -932,7 +932,7 @@ void pc_combinatorics::test_for_multi_edge_in_classification_graph(
 
 void pc_combinatorics::Kramer_Mesner_matrix_neighboring(
 		int level,
-		other::data_structures::lint_matrix *&M,
+		miscellaneous::data_structures::lint_matrix *&M,
 		int verbose_level)
 // we assume that we don't use implicit fusion nodes
 {
@@ -976,7 +976,7 @@ void pc_combinatorics::Kramer_Mesner_matrix_neighboring(
 		exit(1);
 	}
 
-	M = NEW_OBJECT(other::data_structures::lint_matrix);
+	M = NEW_OBJECT(miscellaneous::data_structures::lint_matrix);
 
 
 	//M = NEW_lint(nb_rows * nb_cols);
@@ -1186,9 +1186,9 @@ void pc_combinatorics::Mtk_via_Mtr_Mrk(
 
 
 void pc_combinatorics::Mtk_from_Matrix_stack(
-		other::data_structures::lint_matrix **Matrix_stack,
+		miscellaneous::data_structures::lint_matrix **Matrix_stack,
 	int t, int k,
-	other::data_structures::lint_matrix *&Mtk,
+	miscellaneous::data_structures::lint_matrix *&Mtk,
 	int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -1285,7 +1285,7 @@ void pc_combinatorics::Mtk_from_Matrix_stack(
 		}
 	}
 
-	Mtk = NEW_OBJECT(other::data_structures::lint_matrix);
+	Mtk = NEW_OBJECT(miscellaneous::data_structures::lint_matrix);
 
 	Mtk->allocate_and_init(Tr, Tc, T);
 
@@ -1363,7 +1363,7 @@ void pc_combinatorics::pairwise_join_and_identify(
 		Lint_vec_mone(Element_idx, ol * ol);
 	}
 
-	other::data_structures::lint_matrix *Elements;
+	miscellaneous::data_structures::lint_matrix *Elements;
 
 	if (f_v) {
 		cout << "pc_combinatorics::pairwise_join_and_identify "

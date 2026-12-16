@@ -124,7 +124,7 @@ void variety_compute_canonical_form::init(
 
 
 void variety_compute_canonical_form::compute_canonical_form_nauty(
-		other::l1_interfaces::nauty_interface_control *Nauty_control,
+		miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 		int &f_found_canonical_form,
 		int &idx_canonical_form,
 		int &idx_equation,
@@ -184,7 +184,7 @@ void variety_compute_canonical_form::compute_canonical_form_nauty(
 }
 
 void variety_compute_canonical_form::classify_using_set_of_rational_points(
-		other::l1_interfaces::nauty_interface_control *Nauty_control,
+		miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 		int &f_found_canonical_form,
 		int &idx_canonical_form,
 		int &idx_equation,

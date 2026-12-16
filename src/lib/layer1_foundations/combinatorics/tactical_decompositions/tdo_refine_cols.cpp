@@ -92,7 +92,6 @@ int tdo_refine_cols::refine_columns(
 		cout << "R=" << R << endl;
 	}
 
-	//other::data_structures::partitionstack *Row_split;
 
 
 	Row_split = Tdo_scheme_synthetic->get_row_split_partition(0 /*verbose_level*/);
@@ -600,7 +599,6 @@ int tdo_refine_cols::refine_cols_hard(
 }
 
 void tdo_refine_cols::column_refinement_L1_L2(
-		//other::data_structures::partitionstack *Row_split,
 		int f_omit, int omit,
 		int &L1, int &L2,
 		int verbose_level)
@@ -627,7 +625,6 @@ void tdo_refine_cols::column_refinement_L1_L2(
 
 int tdo_refine_cols::tdo_columns_setup_first_system(
 		tdo_data &T, int r,
-		//other::data_structures::partitionstack *Row_split,
 		int *&line_types, int &nb_line_types,
 		int verbose_level)
 {
@@ -785,7 +782,6 @@ int tdo_refine_cols::tdo_columns_setup_first_system(
 
 int tdo_refine_cols::tdo_columns_setup_second_system(
 		tdo_data &T,
-		//other::data_structures::partitionstack *Row_split,
 		int *&line_types, int &nb_line_types,
 		int verbose_level)
 {
@@ -937,7 +933,6 @@ int tdo_refine_cols::tdo_columns_setup_second_system(
 
 int tdo_refine_cols::tdo_columns_setup_second_system_eqns_joining(
 		tdo_data &T,
-		//other::data_structures::partitionstack *Row_split,
 		int *line_types, int nb_line_types,
 		int eqn_start,
 		int verbose_level)
@@ -1060,7 +1055,6 @@ int tdo_refine_cols::tdo_columns_setup_second_system_eqns_joining(
 
 void tdo_refine_cols::tdo_columns_setup_second_system_eqns_counting(
 		tdo_data &T,
-		//other::data_structures::partitionstack *Row_split,
 		int *line_types, int nb_line_types,
 		int eqn_start,
 		int verbose_level)
@@ -1159,7 +1153,6 @@ void tdo_refine_cols::tdo_columns_setup_second_system_eqns_counting(
 
 int tdo_refine_cols::tdo_columns_setup_second_system_eqns_upper_bound(
 		tdo_data &T,
-		//other::data_structures::partitionstack *Row_split,
 		int *line_types, int nb_line_types,
 		int eqn_start, int &nb_eqns_used,
 		int verbose_level)

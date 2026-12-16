@@ -355,7 +355,7 @@ void combinatorial_object_stream::write_canonical_form_data(
 
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	Fio.Csv_file_support->write_table_of_strings_with_col_headings(
@@ -499,7 +499,7 @@ void combinatorial_object_stream::write_canonical_form_data_non_trivial_group(
 
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	Fio.Csv_file_support->write_table_of_strings_with_col_headings(
@@ -590,7 +590,7 @@ void combinatorial_object_stream::do_test_distinguishing_property(
 				OwCF->set, OwCF->sz, verbose_level);
 	}
 
-	other::data_structures::tally T;
+	miscellaneous::data_structures::tally T;
 
 	T.init(F_distinguishing, IS->Objects.size(), false, 0);
 	cout << "classification : ";
@@ -635,7 +635,7 @@ void combinatorial_object_stream::do_covering_type(
 		orbits::orbits_create *Orb,
 		int subset_sz,
 		int f_filter_by_Steiner_property,
-		other::orbiter_kernel_system::activity_output *&AO,
+		miscellaneous::orbiter_kernel_system::activity_output *&AO,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -649,7 +649,7 @@ void combinatorial_object_stream::do_covering_type(
 				"f_filter_by_Steiner_property = " << f_filter_by_Steiner_property << endl;
 	}
 
-	AO = NEW_OBJECT(other::orbiter_kernel_system::activity_output);
+	AO = NEW_OBJECT(miscellaneous::orbiter_kernel_system::activity_output);
 	//AO->nb_rows = IS->Objects.size();
 
 	AO->headings = "set,idx,covering_wrt" + std::to_string(subset_sz) + ",steiner_p";
@@ -746,7 +746,7 @@ void combinatorial_object_stream::do_covering_type(
 
 	long int input_idx;
 
-	other::data_structures::algorithms Algorithms;
+	miscellaneous::data_structures::algorithms Algorithms;
 
 
 	for (input_idx = 0; input_idx < IS->Objects.size(); input_idx++) {
@@ -900,7 +900,7 @@ void combinatorial_object_stream::do_compute_frequency_graph(
 		//CG->distinguishing_code_frequency(
 		//		OwCF->set, OwCF->sz, frequency, N, verbose_level);
 
-		other::data_structures::tally T;
+		miscellaneous::data_structures::tally T;
 
 		T.init(code, CG->nb_points, false, 0);
 		cout << "frequency tally : ";
@@ -1033,7 +1033,7 @@ void combinatorial_object_stream::do_save(
 	else {
 
 	}
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	string fname_out;
 
@@ -1053,12 +1053,12 @@ void combinatorial_object_stream::do_save(
 
 void combinatorial_object_stream::draw_incidence_matrices(
 		std::string &prefix,
-		other::graphics::draw_incidence_structure_description *Draw_incidence_structure_description,
+		miscellaneous::graphics::draw_incidence_structure_description *Draw_incidence_structure_description,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::file_io Fio;
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	if (f_v) {
 		cout << "combinatorial_object_stream::draw_incidence_matrices" << endl;
@@ -1078,7 +1078,7 @@ void combinatorial_object_stream::draw_incidence_matrices(
 
 	{
 		ofstream ost(fname);
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 
 		L.head_easy(ost);
 
@@ -1159,8 +1159,8 @@ void combinatorial_object_stream::unpack_from_restricted_action(
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::file_io Fio;
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	if (f_v) {
 		cout << "combinatorial_object_stream::unpack_from_restricted_action" << endl;
@@ -1264,8 +1264,8 @@ void combinatorial_object_stream::line_covering_type(
 		cout << "combinatorial_object_stream::line_covering_type" << endl;
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	geometry::projective_geometry::projective_space *P;
 
@@ -1345,8 +1345,8 @@ void combinatorial_object_stream::line_type(
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::file_io Fio;
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	if (f_v) {
 		cout << "combinatorial_object_stream::line_type" << endl;
@@ -1405,7 +1405,7 @@ void combinatorial_object_stream::line_type(
 			ost << endl;
 
 #if 1
-			other::data_structures::tally T;
+			miscellaneous::data_structures::tally T;
 
 			T.init(type, P->Subspaces->N_lines, false, 0);
 
@@ -1673,10 +1673,10 @@ void combinatorial_object_stream::do_algebraic_degree(
 
 	int d;
 
-	other::data_structures::int_matrix **Subspace_wgr;
+	miscellaneous::data_structures::int_matrix **Subspace_wgr;
 	int *Subspace_wgr_rk;
 
-	Subspace_wgr = (other::data_structures::int_matrix **) NEW_pvoid(m + 1);
+	Subspace_wgr = (miscellaneous::data_structures::int_matrix **) NEW_pvoid(m + 1);
 
 	Subspace_wgr_rk = NEW_int(m + 1);
 	Subspace_wgr_rk[0] = 0;
@@ -2028,7 +2028,7 @@ void combinatorial_object_stream::make_polynomial_representation(
 		}
 
 
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 		std::string fname;
 
 		if (IS->Descr->f_label) {

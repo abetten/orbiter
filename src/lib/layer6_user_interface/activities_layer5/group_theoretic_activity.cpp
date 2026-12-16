@@ -156,7 +156,7 @@ int group_theoretic_activity::perform_activity_part1(
 		Sims = AG->Subgroup_sims;
 
 
-		other::graphics::draw_options *Draw_options;
+		miscellaneous::graphics::draw_options *Draw_options;
 
 		Draw_options = Get_draw_options(Descr->report_draw_options);
 
@@ -213,7 +213,7 @@ int group_theoretic_activity::perform_activity_part1(
 					"f_group_table" << endl;
 		}
 
-		other::graphics::draw_options *Draw_options;
+		miscellaneous::graphics::draw_options *Draw_options;
 
 		Draw_options = Get_draw_options(Descr->group_table_draw_options);
 
@@ -274,7 +274,7 @@ int group_theoretic_activity::perform_activity_part1(
 		}
 
 		nb_output = 1;
-		Output = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+		Output = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 
 		string output_label;
 
@@ -315,7 +315,7 @@ int group_theoretic_activity::perform_activity_part1(
 		}
 
 		nb_output = 1;
-		Output = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+		Output = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 
 		string output_label;
 
@@ -369,7 +369,7 @@ int group_theoretic_activity::perform_activity_part1(
 		}
 
 		nb_output = 1;
-		Output = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+		Output = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 
 		string output_label;
 
@@ -1764,7 +1764,7 @@ int group_theoretic_activity::perform_activity_part4(
 					"f_subgroup_lattice_draw_by_orbits" << endl;
 		}
 
-		other::graphics::draw_options *Draw_options;
+		miscellaneous::graphics::draw_options *Draw_options;
 
 		Draw_options = Get_draw_options(Descr->subgroup_lattice_draw_by_orbits_draw_options);
 
@@ -1789,7 +1789,7 @@ int group_theoretic_activity::perform_activity_part4(
 					"f_subgroup_lattice_draw_by_groups" << endl;
 		}
 
-		other::graphics::draw_options *Draw_options;
+		miscellaneous::graphics::draw_options *Draw_options;
 
 		Draw_options = Get_draw_options(Descr->subgroup_lattice_draw_by_groups_draw_options);
 
@@ -2520,7 +2520,7 @@ int group_theoretic_activity::perform_activity_part7(
 		}
 
 		nb_output = 1;
-		Output = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+		Output = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 
 		string output_label;
 
@@ -2587,7 +2587,7 @@ int group_theoretic_activity::perform_activity_part7(
 		}
 
 		nb_output = 1;
-		Output = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+		Output = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 
 		string output_label;
 

@@ -316,7 +316,7 @@ void smooth_surface_object_properties::compute_planes_and_dual_point_ranks(
 void smooth_surface_object_properties::print_planes_in_trihedral_pairs(
 		std::ostream &ost)
 {
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	ost << "\\clearpage\n\\subsection*{All planes "
 			"in trihedral pairs}" << endl;

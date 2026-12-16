@@ -108,14 +108,14 @@ public:
 			std::string &label, std::string &label_tex,
 			int verbose_level);
 	void create_latex_report(
-			other::graphics::draw_options *O,
+			miscellaneous::graphics::draw_options *O,
 			groups::sims *Sims,
 			int verbose_level);
 	void create_order_invariant(
 			groups::sims *Sims,
 			int verbose_level);
 	void create_group_table_report(
-			other::graphics::draw_options *LG_Draw_options,
+			miscellaneous::graphics::draw_options *LG_Draw_options,
 			int verbose_level);
 	void create_report_sylow_subgroups(
 			int verbose_level);
@@ -263,10 +263,10 @@ public:
 			std::string &fname,
 			int verbose_level);
 	void subgroup_lattice_draw(
-			other::graphics::draw_options *Draw_options,
+			miscellaneous::graphics::draw_options *Draw_options,
 			int verbose_level);
 	void subgroup_lattice_draw_by_orbits(
-			other::graphics::draw_options *Draw_options,
+			miscellaneous::graphics::draw_options *Draw_options,
 			int verbose_level);
 	void subgroup_lattice_intersection_orbit_orbit(
 			int orbit1, int orbit2,
@@ -743,7 +743,7 @@ public:
 	std::string fname;
 	std::string fname_csv;
 
-	other::data_structures::tally *Classify_orbits_by_length;
+	miscellaneous::data_structures::tally *Classify_orbits_by_length;
 
 
 	orbits_on_something();
@@ -795,7 +795,7 @@ public:
 			std::ostream &ost);
 	void print_orbits_based_on_filtered_orbits(
 			std::ostream &ost,
-			other::data_structures::set_of_sets *Filtered_orbits);
+			miscellaneous::data_structures::set_of_sets *Filtered_orbits);
 	void classify_orbits_by_length(
 			int verbose_level);
 	void report_classified_orbit_lengths(
@@ -881,7 +881,7 @@ public:
 				long int *orbit1, int orbit_length1,
 				long int *orbit2, int orbit_length2, void *data),
 		void *test_function_data,
-		other::data_structures::set_of_sets *my_orbits_classified,
+		miscellaneous::data_structures::set_of_sets *my_orbits_classified,
 		int verbose_level);
 	void create_weighted_graph_on_orbits(
 			combinatorics::graph_theory::colored_graph *&CG,
@@ -894,10 +894,10 @@ public:
 				long int *orbit1, int orbit_length1,
 				long int *orbit2, int orbit_length2, void *data),
 		void *test_function_data,
-		other::data_structures::set_of_sets *my_orbits_classified,
+		miscellaneous::data_structures::set_of_sets *my_orbits_classified,
 		int verbose_level);
 	void compute_orbit_invariant_after_classification(
-			other::data_structures::set_of_sets *&Orbit_invariant,
+			miscellaneous::data_structures::set_of_sets *&Orbit_invariant,
 			int (*evaluate_orbit_invariant_function)(
 					int a, int i, int j,
 					void *evaluate_data, int verbose_level),
@@ -947,7 +947,7 @@ public:
 
 	generators_and_images *Generators_and_images;
 
-	other::data_structures::forest *Forest;
+	miscellaneous::data_structures::forest *Forest;
 
 	int print_interval;
 
@@ -990,7 +990,7 @@ public:
 	void compute_all_point_orbits(
 			//int print_interval,
 			int verbose_level);
-	other::data_structures::bitvector *compute_bitvector(
+	miscellaneous::data_structures::bitvector *compute_bitvector(
 			int verbose_level);
 	void compute_first_point_orbit(
 			int verbose_level);
@@ -1862,14 +1862,14 @@ public:
 	void report(
 			std::ostream &ost,
 			std::string &prefix,
-			other::graphics::draw_options *LG_Draw_options,
+			miscellaneous::graphics::draw_options *LG_Draw_options,
 			int verbose_level);
 	void report_subgroup_chain_table(
 			std::ostream &ost);
 	void report_basic_orbit(
 			std::ostream &ost,
 			std::string &prefix,
-			other::graphics::draw_options *LG_Draw_options,
+			miscellaneous::graphics::draw_options *LG_Draw_options,
 			int orbit_idx, int verbose_level);
 
 

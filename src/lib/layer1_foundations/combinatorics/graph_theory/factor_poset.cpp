@@ -184,7 +184,7 @@ void factor_poset::print_nb_orbits_per_level()
 #define FACTOR_POSET_MAGIC_SYNC 6577893
 
 void factor_poset::write_memory_object(
-		other::orbiter_kernel_system::memory_object *m,
+		miscellaneous::orbiter_kernel_system::memory_object *m,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -247,7 +247,7 @@ void factor_poset::write_memory_object(
 
 
 void factor_poset::read_memory_object(
-		other::orbiter_kernel_system::memory_object *m,
+		miscellaneous::orbiter_kernel_system::memory_object *m,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -322,7 +322,7 @@ void factor_poset::write_file(
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::memory_object M;
+	miscellaneous::orbiter_kernel_system::memory_object M;
 
 	if (f_v) {
 		cout << "factor_poset::write_file" << endl;
@@ -342,8 +342,8 @@ void factor_poset::read_file(
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::memory_object M;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::memory_object M;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "factor_poset::read_file "
@@ -365,14 +365,14 @@ void factor_poset::read_file(
 
 void factor_poset::draw_with_options(
 		std::string &fname,
-		other::graphics::draw_options *O,
+		miscellaneous::graphics::draw_options *O,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
 
 	int factor_1000 = 1000;
 	string fname_full;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	fname_full = fname + ".mp";
 
@@ -397,7 +397,7 @@ void factor_poset::draw_with_options(
 			cout << "factor_poset::draw_with_options f_embedded = " << O->f_embedded << endl;
 		}
 
-		other::graphics::mp_graphics G;
+		miscellaneous::graphics::mp_graphics G;
 
 		G.init(fname_full, O, verbose_level - 1);
 
@@ -504,8 +504,8 @@ void factor_poset::draw_with_options(
 }
 
 void factor_poset::draw_orbit_info(
-		other::graphics::draw_options *O,
-		other::graphics::mp_graphics *G,
+		miscellaneous::graphics::draw_options *O,
+		miscellaneous::graphics::mp_graphics *G,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -514,7 +514,7 @@ void factor_poset::draw_orbit_info(
 		cout << "factor_poset::draw_orbit_info" << endl;
 	}
 
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	int i, j;
 	int x, y;
 	//int Px[10], Py[10];

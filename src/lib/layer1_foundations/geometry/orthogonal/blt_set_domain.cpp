@@ -490,7 +490,7 @@ void blt_set_domain::move_BLT_set(
 void blt_set_domain::compute_adjacency_list_fast(
 	int first_point_of_starter,
 	long int *points, int nb_points, int *point_color,
-	other::data_structures::bitvector *&Bitvec,
+	miscellaneous::data_structures::bitvector *&Bitvec,
 	int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -517,7 +517,7 @@ void blt_set_domain::compute_adjacency_list_fast(
 	L = ((long int) nb_points * ((long int) nb_points - 1)) >> 1;
 	L100 = (L / 100) + 1;
 
-	Bitvec = NEW_OBJECT(other::data_structures::bitvector);
+	Bitvec = NEW_OBJECT(miscellaneous::data_structures::bitvector);
 	Bitvec->allocate(L);
 
 	Pts = NEW_int(nb_points * 5);
@@ -631,7 +631,7 @@ void blt_set_domain::compute_colors(
 	int v3[5];
 	long int *pts_on_special_line;
 	int idx, i;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	O->Hyperbolic_pair->unrank_line(p1, p2,
 			special_line, 0/*verbose_level*/);
@@ -1177,7 +1177,7 @@ void blt_set_domain::find_free_points(
 	long int *lines_on_pt;
 	long int *Perp;
 	long int i, j, a, b, h, f, fst, len, pt;
-	other::data_structures::tally C;
+	miscellaneous::data_structures::tally C;
 
 	if (f_v) {
 		cout << "blt_set_domain::find_free_points" << endl;
@@ -1308,7 +1308,7 @@ int blt_set_domain::create_graph(
 	}
 
 
-	other::data_structures::tally C;
+	miscellaneous::data_structures::tally C;
 
 	C.init(point_color, nb_candidates, false, 0);
 	if (f_vv) {
@@ -1321,7 +1321,7 @@ int blt_set_domain::create_graph(
 	}
 
 
-	other::data_structures::tally C2;
+	miscellaneous::data_structures::tally C2;
 
 	C2.init(point_color, nb_candidates, true, 0);
 	if (f_vv) {
@@ -1385,7 +1385,7 @@ int blt_set_domain::create_graph(
 						"nb_points=" << nb_candidates << endl;
 	}
 
-	other::data_structures::bitvector *Bitvec;
+	miscellaneous::data_structures::bitvector *Bitvec;
 
 	if (f_v) {
 		cout << "blt_set_domain::create_graph "
@@ -1636,7 +1636,7 @@ void blt_set_domain::quadratic_lift(
 
 	test_flock_condition(F2, ABC2, outcome, N, verbose_level);
 
-	other::data_structures::tally T;
+	miscellaneous::data_structures::tally T;
 
 	T.init(outcome, N, false, 0);
 	cout << "outcome : ";
@@ -1718,7 +1718,7 @@ void blt_set_domain::cubic_lift(
 
 	test_flock_condition(F3, ABC2, outcome, N, verbose_level);
 
-	other::data_structures::tally T;
+	miscellaneous::data_structures::tally T;
 
 	T.init(outcome, N, false, 0);
 	cout << "outcome : ";
@@ -1729,7 +1729,7 @@ void blt_set_domain::cubic_lift(
 
 
 	string fname_csv;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	fname_csv = "ABC_q" + std::to_string(Q3) + ".csv";

@@ -72,7 +72,7 @@ void decomposition::init_incidence_structure(
 	nb_blocks = Inc->nb_cols;
 	N = nb_points + nb_blocks;
 
-	Stack = NEW_OBJECT(other::data_structures::partitionstack);
+	Stack = NEW_OBJECT(miscellaneous::data_structures::partitionstack);
 	Stack->allocate(Inc->nb_rows + Inc->nb_cols, 0 /* verbose_level */);
 	Stack->subset_contiguous(Inc->nb_rows, Inc->nb_cols);
 	Stack->split_cell(0 /* verbose_level */);
@@ -101,7 +101,7 @@ void decomposition::init_incidence_structure(
 
 void decomposition::init_inc_and_stack(
 		geometry::other_geometry::incidence_structure *Inc,
-		other::data_structures::partitionstack *Stack,
+		miscellaneous::data_structures::partitionstack *Stack,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -306,7 +306,7 @@ void decomposition::setup_default_partition(
 		cout << "decomposition::setup_default_partition "
 				"after I->init_by_matrix" << endl;
 	}
-	Stack = NEW_OBJECT(other::data_structures::partitionstack);
+	Stack = NEW_OBJECT(miscellaneous::data_structures::partitionstack);
 	Stack->allocate(nb_points + nb_blocks,
 			0 /* verbose_level */);
 	Stack->subset_contiguous(nb_points, nb_blocks);
@@ -919,7 +919,7 @@ void decomposition::get_permuted_incidence_matrix(
 
 void decomposition::latex(
 		std::ostream &ost,
-		other::graphics::draw_incidence_structure_description *Draw_options,
+		miscellaneous::graphics::draw_incidence_structure_description *Draw_options,
 		row_and_col_partition *RC,
 		int verbose_level)
 {
@@ -930,7 +930,7 @@ void decomposition::latex(
 	}
 
 
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 	//graphics::draw_incidence_structure_description *Descr;
 
 	//Descr = orbiter_kernel_system::Orbiter->Draw_incidence_structure_description;
@@ -1254,7 +1254,7 @@ void decomposition::print_row_tactical_decomposition_scheme_incidences_tex(
 	int u, v, x, a, b, c, J;
 	int *row_scheme;
 	int *S;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "decomposition::print_row_tactical_decomposition_scheme_incidences_tex" << endl;
@@ -1353,7 +1353,7 @@ void decomposition::print_col_tactical_decomposition_scheme_incidences_tex(
 	int u, v, y, a, b, c, I;
 	int *col_scheme;
 	int *S;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "decomposition::print_col_tactical_decomposition_scheme_incidences_tex" << endl;
@@ -2220,8 +2220,8 @@ void decomposition::get_and_report_classes(
 		cout << "decomposition::get_and_report_classes" << endl;
 	}
 
-	other::data_structures::set_of_sets *SoS_points;
-	other::data_structures::set_of_sets *SoS_lines;
+	miscellaneous::data_structures::set_of_sets *SoS_points;
+	miscellaneous::data_structures::set_of_sets *SoS_lines;
 
 
 	Stack->get_row_classes(
@@ -2256,7 +2256,7 @@ void decomposition::print_schemes(
 		cout << "decomposition::print_schemes" << endl;
 	}
 
-	other::graphics::draw_incidence_structure_description *Draw_incidence_options;
+	miscellaneous::graphics::draw_incidence_structure_description *Draw_incidence_options;
 
 	if (Report_options->f_incidence_draw_options) {
 		Draw_incidence_options = Get_draw_incidence_structure_options(

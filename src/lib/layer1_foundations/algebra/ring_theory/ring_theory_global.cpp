@@ -72,7 +72,7 @@ void ring_theory_global::write_code_for_division(
 
 
 		string str;
-		other::orbiter_kernel_system::os_interface Os;
+		miscellaneous::orbiter_kernel_system::os_interface Os;
 
 		Os.get_date(str);
 
@@ -348,7 +348,7 @@ void ring_theory_global::write_code_for_division(
 
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	cout << "Written file " << fname_code << " of size " << Fio.file_size(fname_code) << endl;
 
@@ -744,7 +744,7 @@ void ring_theory_global::polynomial_power_mod(
 	long int n;
 	int *data_M;
 	int sz_A, sz_M;
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 
 	Get_int_vector_from_label(A_coeffs, data_A, sz_A, verbose_level);
@@ -1034,7 +1034,7 @@ void ring_theory_global::mult_polynomials(
 
 		{
 			ofstream ost(fname);
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			L.head(ost,
 					false /* f_book*/,
@@ -1066,7 +1066,7 @@ void ring_theory_global::mult_polynomials(
 			L.foot(ost);
 
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		cout << "ring_theory_global::mult_polynomials written file " << fname << " of size "
 				<< Fio.file_size(fname) << endl;
@@ -1113,7 +1113,7 @@ void ring_theory_global::polynomial_division_coefficient_table_with_report(
 
 		{
 			ofstream ost(fname);
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			L.head(ost,
 					false /* f_book*/,
@@ -1189,7 +1189,7 @@ void ring_theory_global::polynomial_division_coefficient_table_with_report(
 			L.foot(ost);
 
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		cout << "ring_theory_global::polynomial_division_coefficient_table_with_report "
 				"written file " << fname << " of size "
@@ -1231,7 +1231,7 @@ void ring_theory_global::polynomial_division_with_report(
 
 		{
 			ofstream ost(fname);
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			L.head(ost,
 					false /* f_book*/,
@@ -1267,7 +1267,7 @@ void ring_theory_global::polynomial_division_with_report(
 			L.foot(ost);
 
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		cout << "ring_theory_global::polynomial_division_with_report "
 				"written file " << fname << " of size "
@@ -1376,7 +1376,7 @@ void ring_theory_global::polynomial_division_from_file_with_report(
 
 		{
 			ofstream ost(fname);
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			L.head(ost,
 					false /* f_book*/,
@@ -1415,7 +1415,7 @@ void ring_theory_global::polynomial_division_from_file_with_report(
 			L.foot(ost);
 
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		cout << "ring_theory_global::polynomial_division_from_file_with_report "
 				"written file " << fname << " of size "
@@ -1457,7 +1457,7 @@ void ring_theory_global::polynomial_division_from_file_all_k_error_patterns_with
 
 		{
 			ofstream ost(fname);
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			L.head(ost,
 					false /* f_book*/,
@@ -1514,7 +1514,7 @@ void ring_theory_global::polynomial_division_from_file_all_k_error_patterns_with
 			L.foot(ost);
 
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		cout << "ring_theory_global::polynomial_division_from_file_all_k_error_patterns_with_report "
 				"written file " << fname << " of size "
@@ -2345,7 +2345,7 @@ void ring_theory_global::do_make_table_of_irreducible_polynomials(
 	cout << "The " << nb << " irreducible polynomials of "
 			"degree " << deg << " over F_" << F->q << " are:" << endl;
 
-	other::orbiter_kernel_system::Orbiter->Int_vec->vec_print(Table);
+	miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->vec_print(Table);
 
 
 	int *T;
@@ -2377,7 +2377,7 @@ void ring_theory_global::do_make_table_of_irreducible_polynomials(
 
 		{
 			ofstream ost(fname);
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 			geometry::other_geometry::geometry_global GG;
 			long int rk;
 
@@ -2507,7 +2507,7 @@ void ring_theory_global::do_make_table_of_irreducible_polynomials(
 			L.foot(ost);
 
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		cout << "ring_theory_global::do_make_table_of_irreducible_polynomials "
 				"written file " << fname << " of size "
@@ -2627,7 +2627,7 @@ void ring_theory_global::search_for_primitive_polynomials(
 	algebra::number_theory::number_theory_domain NT;
 
 
-	other::orbiter_kernel_system::Orbiter->longinteger_f_print_scientific = false;
+	miscellaneous::orbiter_kernel_system::Orbiter->longinteger_f_print_scientific = false;
 
 
 	if (f_v) {
@@ -2809,7 +2809,7 @@ void ring_theory_global::factor_cyclotomic(
 
 	longinteger_domain D;
 	longinteger_object C, N, A, B, G, U, V;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	for (c = 0; c < n; c++) {
 		if (NT.gcd_lint(c, n) != 1)
@@ -3953,7 +3953,7 @@ void ring_theory_global::make_table_of_monomials(
 
 	fname = name_of_formula + "_coefficients.csv";
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	Fio.Csv_file_support->write_table_of_strings_with_col_headings(
@@ -4160,9 +4160,9 @@ void ring_theory_global::do_export_partials(
 
 
 void ring_theory_global::multiply_int_matrices(
-		other::data_structures::int_matrix *A,
-		other::data_structures::int_matrix *B,
-		other::data_structures::int_matrix *&C,
+		miscellaneous::data_structures::int_matrix *A,
+		miscellaneous::data_structures::int_matrix *B,
+		miscellaneous::data_structures::int_matrix *&C,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -4184,7 +4184,7 @@ void ring_theory_global::multiply_int_matrices(
 	}
 	o = B->n;
 
-	C = NEW_OBJECT(other::data_structures::int_matrix);
+	C = NEW_OBJECT(miscellaneous::data_structures::int_matrix);
 	C->allocate(m, o);
 	for (i = 0; i < m; i++) {
 		for (j = 0; j < o; j++) {

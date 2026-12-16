@@ -136,14 +136,14 @@ public:
 			std::string &fname,
 			int depth,
 			int f_has_cost, int cost,
-			other::graphics::draw_options *Draw_options,
+			miscellaneous::graphics::draw_options *Draw_options,
 			int verbose_level);
 	void draw_domino_matrix2(
 			std::string &fname,
 			int f_has_cost, int cost,
 		int f_frame, int f_grid, int f_B, int *B,
 		int f_numbers, int f_gray,
-		other::graphics::draw_options *Draw_options,
+		miscellaneous::graphics::draw_options *Draw_options,
 		int verbose_level);
 	void read_photo(
 			std::string &photo_fname, int verbose_level);
@@ -314,7 +314,7 @@ class pentomino_puzzle {
 	void draw_it(
 			std::ostream &ost, long int *sol);
 	void compute_image_function(
-			other::data_structures::set_of_sets *S,
+			miscellaneous::data_structures::set_of_sets *S,
 			int elt_idx,
 			int gen_idx, int &idx_of_image, int verbose_level);
 	void turn_piece(

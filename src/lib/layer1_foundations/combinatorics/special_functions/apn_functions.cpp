@@ -103,7 +103,7 @@ void apn_functions::search_APN(
 
 
 	string fname;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	fname = "APN_functions_q" + std::to_string(F->q) + ".csv";
 
@@ -386,7 +386,7 @@ void apn_functions::search_APN_old(
 	FREE_int(f);
 
 	string fname;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	fname = "APN_functions_q" + std::to_string(F->q) + ".csv";
 

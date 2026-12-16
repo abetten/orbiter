@@ -59,7 +59,7 @@ formula::~formula()
 
 
 void formula::collect_terms_and_coefficients(
-		other::data_structures::int_matrix *&I, int *&Coeff,
+		miscellaneous::data_structures::int_matrix *&I, int *&Coeff,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -483,7 +483,7 @@ void formula::init_formula_int(
 	formula::Fq = Fq;
 	formula::f_is_commutative = f_is_commutative;
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	tree = NEW_OBJECT(syntax_tree);
 
@@ -528,7 +528,7 @@ void formula::init_formula_monopoly(
 	formula::Fq = Fq;
 	formula::f_is_commutative = f_is_commutative;
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	tree = NEW_OBJECT(syntax_tree);
 	if (f_v) {
@@ -627,7 +627,7 @@ void formula::init_formula_Sajeeb(
 	}
 
 	f_Sajeeb = true;
-	Expression_parser_sajeeb = new other::l1_interfaces::expression_parser_sajeeb;
+	Expression_parser_sajeeb = new miscellaneous::l1_interfaces::expression_parser_sajeeb;
 
 	if (f_v) {
 		cout << "formula::init_formula_Sajeeb "
@@ -817,7 +817,7 @@ void formula::evaluate(
 		cout << "formula::evaluate" << endl;
 	}
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 	std::map<std::string, std::string> symbol_table;
 
 	ST.parse_value_pairs(symbol_table,
@@ -1694,7 +1694,7 @@ void formula::collect_variables(
 }
 
 void formula::collect_monomial_terms(
-		other::data_structures::int_matrix *&I, int *&Coeff,
+		miscellaneous::data_structures::int_matrix *&I, int *&Coeff,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -1751,7 +1751,7 @@ void formula::collect_coefficients_of_equation(
 		cout << "formula::collect_coefficients_of_equation" << endl;
 	}
 
-	other::data_structures::int_matrix *I;
+	miscellaneous::data_structures::int_matrix *I;
 
 	int *Coeff;
 	int nb_vars;
@@ -1857,7 +1857,7 @@ void formula::collect_subtrees_by_monomials(
 		cout << "formula::collect_subtrees_by_monomials" << endl;
 	}
 
-	other::data_structures::int_matrix *I;
+	miscellaneous::data_structures::int_matrix *I;
 
 	int *Coeff;
 	int nb_vars;

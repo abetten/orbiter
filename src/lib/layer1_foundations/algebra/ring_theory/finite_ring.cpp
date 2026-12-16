@@ -227,7 +227,7 @@ int finite_ring::Gauss_int(
 	int f_vvv = (verbose_level >= 3);
 	int rank, i, j, k, jj;
 	int pivot, pivot_inv = 0, a, b, c, z, f;
-	other::data_structures::algorithms Algo;
+	miscellaneous::data_structures::algorithms Algo;
 	
 	if (f_v) {
 		cout << "finite_ring::Gauss_int Gauss algorithm for matrix:" << endl;

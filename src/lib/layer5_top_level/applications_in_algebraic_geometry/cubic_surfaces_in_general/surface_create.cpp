@@ -1229,7 +1229,7 @@ void surface_create::create_surface_by_rank(
 
 	int coeffs20[20];
 	long int rank;
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	rank = ST.strtolint(rank_text);
 
@@ -1835,7 +1835,7 @@ void surface_create::create_surface_by_equation(
 				"after Surf->create_surface_by_equation" << endl;
 	}
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	f_has_group = false;
 
@@ -1915,7 +1915,7 @@ int surface_create::create_surface_by_symbolic_object(
 		return false;
 	}
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	f_has_group = false;
 
@@ -1925,7 +1925,7 @@ int surface_create::create_surface_by_symbolic_object(
 	label_txt = "equation_" + name_of_formula + "_q" + std::to_string(F->q);
 
 
-	other::data_structures::string_tools String;
+	miscellaneous::data_structures::string_tools String;
 
 
 
@@ -2177,7 +2177,7 @@ void surface_create::create_surface_at_random(
 
 	int nb_surfaces;
 	int iso;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 	combinatorics::knowledge_base::knowledge_base K;
 	actions::action_global AG;
 	int *Elt;
@@ -2626,7 +2626,7 @@ void surface_create::apply_single_transformation(
 		}
 
 	}
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	Sorting.lint_vec_heapsort(
 			SO->Variety_object->Point_sets->Sets[0],
@@ -2651,7 +2651,7 @@ void surface_create::export_something(
 		cout << "surface_create::export_something" << endl;
 	}
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	string fname_base;
 
@@ -2694,9 +2694,9 @@ void surface_create::export_something_with_group_element(
 
 
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 	string fname;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	if (ST.stringcmp(what, "action_on_tritangent_planes") == 0) {
@@ -2991,7 +2991,7 @@ void surface_create::export_gap(
 		cout << "surface_create::export_gap" << endl;
 	}
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	string fname_base;
 
@@ -3028,7 +3028,7 @@ void surface_create::export_gap(
 
 
 	}
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "surface_create::export_gap "
@@ -3044,7 +3044,7 @@ void surface_create::export_gap(
 
 
 void surface_create::do_report(
-		other::graphics::draw_options *Draw_options,
+		miscellaneous::graphics::draw_options *Draw_options,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -3073,7 +3073,7 @@ void surface_create::do_report(
 					+ " over GF(" + std::to_string(F->q) + ")";
 
 
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			//latex_head_easy(fp);
 			L.head(ost,
@@ -3118,7 +3118,7 @@ void surface_create::do_report(
 
 			L.foot(ost);
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		cout << "Written file " << fname_report << " of size "
 			<< Fio.file_size(fname_report) << endl;
@@ -3160,7 +3160,7 @@ void surface_create::do_report_group_elements(
 			title = SO->label_tex + " over GF(" + std::to_string(F->q) + ")";
 
 
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			//latex_head_easy(fp);
 			L.head(ost,
@@ -3193,7 +3193,7 @@ void surface_create::do_report_group_elements(
 
 			L.foot(ost);
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		cout << "Written file " << fname_report << " of size "
 			<< Fio.file_size(fname_report) << endl;
@@ -3210,7 +3210,7 @@ void surface_create::do_report_group_elements(
 
 void surface_create::do_report2(
 		std::ostream &ost,
-		other::graphics::draw_options *Draw_options,
+		miscellaneous::graphics::draw_options *Draw_options,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -3306,7 +3306,7 @@ void surface_create::do_report2(
 
 void surface_create::do_report_creation(
 		std::ostream &ost,
-		other::graphics::draw_options *Draw_options,
+		miscellaneous::graphics::draw_options *Draw_options,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -3814,7 +3814,7 @@ void surface_create::do_report_group_elements2(
 
 
 void surface_create::report_with_group(
-		other::graphics::draw_options *Draw_options,
+		miscellaneous::graphics::draw_options *Draw_options,
 		std::string &Control_six_arcs_label,
 		int verbose_level)
 {
@@ -4022,7 +4022,7 @@ void surface_create::report_all_flag_orbits(
 	{
 		ofstream ost(fname_tex);
 
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 
 		L.head_easy(ost);
 
@@ -4041,7 +4041,7 @@ void surface_create::report_all_flag_orbits(
 
 		L.foot(ost);
 	}
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	cout << "Written file " << fname_tex << " of size "
 			<< Fio.file_size(fname_tex) << endl;

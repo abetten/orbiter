@@ -724,7 +724,7 @@ public:
 	int *Equations;
 	int nb_equations;
 
-	other::data_structures::int_matrix *Table_of_equations;
+	miscellaneous::data_structures::int_matrix *Table_of_equations;
 
 	action_on_homogeneous_polynomials();
 	~action_on_homogeneous_polynomials();
@@ -1179,7 +1179,7 @@ public:
 	uchar *elt1, *elt2, *elt3;
 		// temporary storage, used in element_store()
 
-	other::data_structures::page_storage *Elts;
+	miscellaneous::data_structures::page_storage *Elts;
 	
 	product_action();
 	~product_action();

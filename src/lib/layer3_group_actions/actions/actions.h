@@ -248,7 +248,7 @@ public:
 			data_structures_groups::vector_ge &gen,
 			int verbose_level);
 	void compute_stabilizer_orbits(
-			other::data_structures::partitionstack *&Staborbits,
+			miscellaneous::data_structures::partitionstack *&Staborbits,
 			int verbose_level);
 	void find_strong_generators_at_level(
 			int base_len,
@@ -430,7 +430,7 @@ public:
 			std::string &txt, std::string &tex,
 			symmetry_group_type a);
 	void automorphism_group_as_permutation_group(
-			other::l1_interfaces::nauty_output *NO,
+			miscellaneous::l1_interfaces::nauty_output *NO,
 			actions::action *&A_perm,
 			int verbose_level);
 	void reverse_engineer_linear_group_from_permutation_group(
@@ -438,7 +438,7 @@ public:
 			geometry::projective_geometry::projective_space *P,
 			groups::strong_generators *&SG,
 			actions::action *&A_perm,
-			other::l1_interfaces::nauty_output *NO,
+			miscellaneous::l1_interfaces::nauty_output *NO,
 			int verbose_level);
 	void make_generators_stabilizer_of_three_components(
 		action *A_PGL_n_q, action *A_PGL_k_q,
@@ -533,7 +533,7 @@ public:
 			action *A_linear,
 			geometry::projective_geometry::projective_space *P,
 		long int *set, int set_size,
-		other::l1_interfaces::nauty_interface_control *Nauty_control,
+		miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 		int verbose_level);
 	// assuming we are in a linear action.
 	void stabilizer_of_dual_hyperoval_representative(
@@ -768,10 +768,10 @@ public:
 
 
 
-	other::data_structures::set_of_sets *set_of_sets_copy_and_apply(
+	miscellaneous::data_structures::set_of_sets *set_of_sets_copy_and_apply(
 			action *A,
 			int *Elt,
-			other::data_structures::set_of_sets *old_one,
+			miscellaneous::data_structures::set_of_sets *old_one,
 		int verbose_level);
 	actions::action *create_action_on_k_subspaces(
 			actions::action *A_previous,
@@ -876,7 +876,7 @@ public:
 	void report(
 			std::ostream &ost, int f_sims, groups::sims *S,
 			int f_strong_gens, groups::strong_generators *SG,
-			other::graphics::draw_options *LG_Draw_options,
+			miscellaneous::graphics::draw_options *LG_Draw_options,
 			int verbose_level);
 	// reports the sims object from the arguments
 	// ToDo: there are two report functions in this class
@@ -939,7 +939,7 @@ public:
 			actions::action *A,
 			groups::strong_generators *Strong_gens,
 			groups::sims *Sims,
-			other::graphics::draw_options *LG_Draw_options,
+			miscellaneous::graphics::draw_options *LG_Draw_options,
 			int verbose_level);
 	// ToDo: there are two report functions in this class
 	void report_order_invariant(
@@ -956,7 +956,7 @@ public:
 			std::string &label_tex,
 			actions::action *A,
 			groups::strong_generators *Strong_gens,
-			other::graphics::draw_options *LG_Draw_options,
+			miscellaneous::graphics::draw_options *LG_Draw_options,
 			int verbose_level);
 	void report_sylow(
 			std::ostream &ost,
@@ -1064,7 +1064,7 @@ public:
 
 	/** counters for how often a function has been called */
 
-	other::orbiter_kernel_system::action_pointer_stats *Action_pointer_stats;
+	miscellaneous::orbiter_kernel_system::action_pointer_stats *Action_pointer_stats;
 
 #if 0
 	int nb_times_image_of_called;
@@ -1168,7 +1168,7 @@ public:
 	void init_permutation_group(
 			int degree, int f_no_base, int verbose_level);
 	void init_permutation_group_from_nauty_output(
-			other::l1_interfaces::nauty_output *NO,
+			miscellaneous::l1_interfaces::nauty_output *NO,
 		int verbose_level);
 	void init_permutation_group_from_generators(
 			int degree,
@@ -1465,11 +1465,11 @@ public:
 			std::string &fname, int verbose_level);
 	void element_write_to_memory_object(
 			int *Elt,
-			other::orbiter_kernel_system::memory_object *m,
+			miscellaneous::orbiter_kernel_system::memory_object *m,
 			int verbose_level);
 	void element_read_from_memory_object(
 			int *Elt,
-			other::orbiter_kernel_system::memory_object *m,
+			miscellaneous::orbiter_kernel_system::memory_object *m,
 			int verbose_level);
 	void element_write_to_file_binary(
 			int *Elt,

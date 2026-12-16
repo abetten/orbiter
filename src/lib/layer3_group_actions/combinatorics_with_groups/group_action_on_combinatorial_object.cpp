@@ -462,7 +462,7 @@ void group_action_on_combinatorial_object::export_TDA_with_flag_orbits(
 		cout << "group_action_on_combinatorial_object::export_TDA_with_flag_orbits" << endl;
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	string fname;
 
 
@@ -592,7 +592,7 @@ void group_action_on_combinatorial_object::export_INP_with_flag_orbits(
 	}
 
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	string fname;
 
 

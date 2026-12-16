@@ -3019,7 +3019,7 @@ void knowledge_base::retrieve_BLT_set_from_database(
 #endif
 
 
-	other::data_structures::string_tools String;
+	miscellaneous::data_structures::string_tools String;
 
 	String.name_of_BLT_set(
 			label_txt,
@@ -3078,7 +3078,7 @@ int knowledge_base::get_small_generating_set_PGL(
 
 	if (n == 3) {
 
-		other::data_structures::sorting Sorting;
+		miscellaneous::data_structures::sorting Sorting;
 		int idx;
 
 		if (f_v) {
@@ -3103,7 +3103,7 @@ int knowledge_base::get_small_generating_set_PGL(
 	}
 	else if (n == 4) {
 
-		other::data_structures::sorting Sorting;
+		miscellaneous::data_structures::sorting Sorting;
 		int idx;
 
 		if (f_v) {

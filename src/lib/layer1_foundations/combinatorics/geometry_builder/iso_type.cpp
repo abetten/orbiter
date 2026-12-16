@@ -45,7 +45,7 @@ iso_type::iso_type()
 
 	Canonical_forms = NULL;
 
-	Nauty_control = NEW_OBJECT(other::l1_interfaces::nauty_interface_control);
+	Nauty_control = NEW_OBJECT(miscellaneous::l1_interfaces::nauty_interface_control);
 
 	f_print_mod = true;
 	print_mod = 1;
@@ -162,7 +162,7 @@ void iso_type::add_geometry(
 
 int iso_type::identify_object(
 		canonical_form_classification::any_combinatorial_object *Any_combo,
-		other::l1_interfaces::nauty_interface_control *Nauty_control,
+		miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 		int &object_idx, uint32_t &hash,
 		int verbose_level)
 {
@@ -337,7 +337,7 @@ void iso_type::print_geos(
 		}
 		cout << -1 << " " << Canonical_forms->Bitvector_array.size() << endl;
 
-		other::data_structures::tally T;
+		miscellaneous::data_structures::tally T;
 		long int *Ago;
 
 		Ago = NEW_lint(nb_geo);
@@ -385,7 +385,7 @@ void iso_type::write_inc_file(
 		}
 		ost << -1 << " " << Canonical_forms->Bitvector_array.size() << endl;
 
-		other::data_structures::tally T;
+		miscellaneous::data_structures::tally T;
 		long int *Ago;
 
 		Ago = NEW_lint(nb_geo);
@@ -421,7 +421,7 @@ void iso_type::write_sage_file(
 		ost << "# Geometries with " << v << " points and " << gg->inc->Encoding->b << " blocks and " << sum_R << " flags" << endl;
 		ost << "# Number of geometries = " << Canonical_forms->Bitvector_array.size() << endl;
 		ost << "# Distribution of automorphism group orders: ";
-		other::data_structures::tally T;
+		miscellaneous::data_structures::tally T;
 		long int *Ago;
 
 		Ago = NEW_lint(nb_geo);
@@ -516,7 +516,7 @@ void iso_type::write_blocks_file(
 		}
 		ost << -1 << " " << Canonical_forms->Bitvector_array.size() << endl;
 
-		other::data_structures::tally T;
+		miscellaneous::data_structures::tally T;
 		long int *Ago;
 
 		Ago = NEW_lint(nb_geo);
@@ -611,7 +611,7 @@ void iso_type::write_blocks_file_long(
 		}
 		ost << -1 << " " << Canonical_forms->Bitvector_array.size() << endl;
 
-		other::data_structures::tally T;
+		miscellaneous::data_structures::tally T;
 		long int *Ago;
 
 		Ago = NEW_lint(nb_geo);

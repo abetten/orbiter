@@ -49,7 +49,7 @@ void cyclic_codes::make_cyclic_code(
 	algebra::ring_theory::longinteger_object Qm1, Index;
 	algebra::ring_theory::longinteger_domain D;
 	algebra::number_theory::number_theory_domain NT;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	NT.factor_prime_power(q, p, e);
 	if (f_v) {
@@ -457,7 +457,7 @@ void cyclic_codes::make_cyclic_code(
 	}
 
 
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	int k = n - degree;
 

@@ -103,7 +103,7 @@ public:
 		int *transporter, int verbose_level);
 	void report(
 			std::ostream &ost,
-			other::graphics::draw_options
+			miscellaneous::graphics::draw_options
 				*draw_options,
 				layer4_classification::poset_classification::poset_classification_report_options
 				*Opt,
@@ -166,7 +166,7 @@ public:
 		int *transporter, int &orbit_index,
 		int verbose_level);
 	void make_spreadsheet_of_fiveplusone_configurations(
-			other::data_structures::spreadsheet *&Sp,
+			miscellaneous::data_structures::spreadsheet *&Sp,
 		int verbose_level);
 	void write_file(
 			std::ofstream &fp, int verbose_level);
@@ -210,7 +210,7 @@ public:
 
 	int *Adj; // line intersection graph
 
-	other::data_structures::set_of_sets *line_intersections;
+	miscellaneous::data_structures::set_of_sets *line_intersections;
 
 	int *Starter_Table; // [nb_starter * 2]
 	int nb_starter;
@@ -364,7 +364,7 @@ public:
 	void latex_surfaces(
 			std::ostream &ost,
 			int f_print_orbits, std::string &fname_mask,
-			other::graphics::draw_options *draw_options,
+			miscellaneous::graphics::draw_options *draw_options,
 			layer4_classification::poset_classification::poset_classification_report_options *Opt,
 			int max_nb_elements_printed,
 			int verbose_level);
@@ -464,7 +464,7 @@ public:
 			std::ostream &ost,
 			int orbit_index,
 			int f_print_orbits, std::string &fname_mask,
-			other::graphics::draw_options *draw_options,
+			miscellaneous::graphics::draw_options *draw_options,
 			int max_nb_elements_printed,
 			int verbose_level);
 

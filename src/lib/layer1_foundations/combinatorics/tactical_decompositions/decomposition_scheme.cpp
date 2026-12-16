@@ -495,7 +495,7 @@ void decomposition_scheme::print_row_tactical_decomposition_scheme_tex(
 		}
 	}
 
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	L.print_decomposition_matrix(
 			ost,
@@ -554,7 +554,7 @@ void decomposition_scheme::print_column_tactical_decomposition_scheme_tex(
 		}
 	}
 
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	L.print_decomposition_matrix(
 			ost,
@@ -687,7 +687,7 @@ void decomposition_scheme::write_csv(
 		}
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "decomposition_scheme::write_csv "
@@ -860,7 +860,7 @@ void decomposition_scheme::report_classes_with_external_files(
 
 	//nb_points = Decomposition->nb_points;
 
-	other::data_structures::set_of_sets *SoS_lines2;
+	miscellaneous::data_structures::set_of_sets *SoS_lines2;
 
 	SoS_lines2 = SoS_lines->copy();
 

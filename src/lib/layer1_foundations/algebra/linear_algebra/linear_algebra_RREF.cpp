@@ -32,7 +32,7 @@ int linear_algebra::Gauss_int(
 	int f_vvv = false; //(verbose_level >= 3);
 	int rank, i, j, k, jj;
 	int pivot, pivot_inv = 0, a, b, c, z, f;
-	other::data_structures::algorithms Algo;
+	miscellaneous::data_structures::algorithms Algo;
 
 	if (f_v) {
 		cout << "linear_algebra::Gauss_int m=" << m << " n=" << n<< endl;
@@ -303,7 +303,7 @@ int linear_algebra::Gauss_int_with_pivot_strategy(
 	int f_vvv = false; //(verbose_level >= 3);
 	int rank, i, j, k, jj;
 	int pivot, pivot_inv = 0, a, b, c, z, f, pi;
-	other::data_structures::algorithms Algo;
+	miscellaneous::data_structures::algorithms Algo;
 
 	if (f_v) {
 		cout << "linear_algebra::Gauss_int_with_pivot_strategy" << endl;
@@ -497,7 +497,7 @@ int linear_algebra::Gauss_int_with_given_pivots(
 	int f_vvv = false; //(verbose_level >= 3);
 	int i, j, k, jj;
 	int pivot, pivot_inv = 0, a, b, c, z, f;
-	other::data_structures::algorithms Algo;
+	miscellaneous::data_structures::algorithms Algo;
 
 	if (f_v) {
 		cout << "linear_algebra::Gauss_int_with_given_pivots" << endl;
@@ -679,7 +679,7 @@ int linear_algebra::RREF_search_pivot(
 	int f_v = (verbose_level >= 1);
 	int f_vv = (verbose_level >= 2);
 	int k, jj;
-	other::data_structures::algorithms Algo;
+	miscellaneous::data_structures::algorithms Algo;
 
 	if (f_v) {
 		cout << "linear_algebra::RREF_search_pivot" << endl;
@@ -1387,7 +1387,7 @@ int linear_algebra::base_cols_and_embedding(
 	int f_vv = false; //(verbose_level >= 2);
 	int *B;
 	int i, j, rk, idx;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "linear_algebra::base_cols_and_embedding" << endl;
@@ -1514,14 +1514,14 @@ void linear_algebra::kernel_columns(
 // the kernel columns are the columns which are not base columns.
 // The function computes the set-wise complement of the base columns.
 {
-	other::orbiter_kernel_system::Orbiter->Int_vec->complement(
+	miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->complement(
 			base_cols, kernel_cols, n, nb_base_cols);
 }
 
 void linear_algebra::matrix_get_kernel_as_int_matrix(
 		int *M,
 	int m, int n, int *base_cols, int nb_base_cols,
-	other::data_structures::int_matrix *kernel,
+	miscellaneous::data_structures::int_matrix *kernel,
 	int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -1852,9 +1852,9 @@ int linear_algebra::perp_standard_with_temporary_data(
 }
 
 void linear_algebra::subspace_intersection(
-		other::data_structures::int_matrix *U,
-		other::data_structures::int_matrix *V,
-		other::data_structures::int_matrix *&UcapV,
+		miscellaneous::data_structures::int_matrix *U,
+		miscellaneous::data_structures::int_matrix *V,
+		miscellaneous::data_structures::int_matrix *&UcapV,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -1888,7 +1888,7 @@ void linear_algebra::subspace_intersection(
 		cout << "linear_algebra::subspace_intersection "
 				"after intersect_subspaces, k3=" << k3 << endl;
 	}
-	UcapV = NEW_OBJECT(other::data_structures::int_matrix);
+	UcapV = NEW_OBJECT(miscellaneous::data_structures::int_matrix);
 	UcapV->allocate_and_init(k3, n, intersection);
 
 	FREE_int(intersection);
@@ -2375,7 +2375,7 @@ int linear_algebra::lexleast_canonical_form_ranked(
 	long int rk;
 	number_theory::number_theory_domain NT;
 	geometry::other_geometry::geometry_global Gg;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "linear_algebra::lexleast_canonical_form_ranked" << endl;
@@ -2849,7 +2849,7 @@ void linear_algebra::adjust_basis(
 	int i, j, ii, b;
 	int *base_cols;
 	int *M;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "linear_algebra::adjust_basis" << endl;
@@ -2943,8 +2943,8 @@ void linear_algebra::adjust_basis(
 }
 
 void linear_algebra::choose_vector_in_here_but_not_in_here_column_spaces(
-		other::data_structures::int_matrix *V,
-		other::data_structures::int_matrix *W, int *v,
+		miscellaneous::data_structures::int_matrix *V,
+		miscellaneous::data_structures::int_matrix *W, int *v,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -2952,7 +2952,7 @@ void linear_algebra::choose_vector_in_here_but_not_in_here_column_spaces(
 	int *Gen;
 	int *base_cols;
 	int i, j, ii, b;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "linear_algebra::choose_vector_in_here_but_not_in_here_"
@@ -3021,9 +3021,9 @@ void linear_algebra::choose_vector_in_here_but_not_in_here_column_spaces(
 }
 
 void linear_algebra::choose_vector_in_here_but_not_in_here_or_here_column_spaces(
-		other::data_structures::int_matrix *V,
-		other::data_structures::int_matrix *W1,
-		other::data_structures::int_matrix *W2, int *v,
+		miscellaneous::data_structures::int_matrix *V,
+		miscellaneous::data_structures::int_matrix *W1,
+		miscellaneous::data_structures::int_matrix *W2, int *v,
 	int verbose_level)
 {
 
@@ -3036,9 +3036,9 @@ void linear_algebra::choose_vector_in_here_but_not_in_here_or_here_column_spaces
 
 int linear_algebra::choose_vector_in_here_but_not_in_here_or_here_column_spaces_coset(
 	int &coset,
-	other::data_structures::int_matrix *V,
-	other::data_structures::int_matrix *W1,
-	other::data_structures::int_matrix *W2, int *v,
+	miscellaneous::data_structures::int_matrix *V,
+	miscellaneous::data_structures::int_matrix *W1,
+	miscellaneous::data_structures::int_matrix *W2, int *v,
 	int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -3052,7 +3052,7 @@ int linear_algebra::choose_vector_in_here_but_not_in_here_or_here_column_spaces_
 	int ret = true;
 	number_theory::number_theory_domain NT;
 	geometry::other_geometry::geometry_global Gg;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "linear_algebra::choose_vector_in_here_but_not_in_here_or_here_"

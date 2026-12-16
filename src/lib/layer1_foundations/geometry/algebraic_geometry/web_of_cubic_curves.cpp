@@ -216,7 +216,7 @@ void web_of_cubic_curves::init(
 
 	rank_of_foursubsets(Rk, N, 0 /*verbose_level*/);
 	{
-		other::data_structures::tally C;
+		miscellaneous::data_structures::tally C;
 		C.init(Rk, N, false, 0 /* verbose_level */);
 		cout << "web_of_cubic_curves::init "
 				"classification of ranks of 4-subsets:" << endl;
@@ -261,7 +261,7 @@ void web_of_cubic_curves::init(
 	The_plane_rank = NEW_lint(45);
 	The_plane_duals = NEW_lint(45);
 
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	int Basis[16];
 	for (i = 0; i < 45; i++) {
@@ -449,7 +449,7 @@ void web_of_cubic_curves::create_web_and_equations_based_on_four_tritangent_plan
 	int *base_curves;
 	int *curves;
 	int *curves_t;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "web_of_cubic_curves::create_web_and_equations_based_on_four_tritangent_planes" << endl;
@@ -858,7 +858,7 @@ void web_of_cubic_curves::find_point_not_on_six_curves(
 	int v[3];
 	int i;
 	int idx, a;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "web_of_cubic_curves::find_point_not_on_six_curves" << endl;
@@ -918,7 +918,7 @@ void web_of_cubic_curves::print_lines(
 void web_of_cubic_curves::print_trihedral_plane_equations(
 		std::ostream &ost)
 {
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 	int i;
 
 	ost << "The chosen abstract trihedral pair is no "
@@ -1019,7 +1019,7 @@ void web_of_cubic_curves::print_the_six_plane_equations(
 	int *The_six_plane_equations,
 	long int *plane6, std::ostream &ost)
 {
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 	int i, h;
 
 	ost << "The six plane equations are:" << endl;
@@ -1042,7 +1042,7 @@ void web_of_cubic_curves::print_surface_equations_on_line(
 	int *The_surface_equations,
 	int lambda, int lambda_rk, std::ostream &ost)
 {
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 	int i;
 	int v[2];
 
@@ -1103,7 +1103,7 @@ void web_of_cubic_curves::print_surface_equations_on_line(
 void web_of_cubic_curves::print_dual_point_ranks(
 		std::ostream &ost)
 {
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	ost << "Dual point ranks:\\\\";
 	ost << "$$" << endl;
@@ -1184,7 +1184,7 @@ void web_of_cubic_curves::print_web_of_cubic_curves(
 		long int *arc6, std::ostream &ost)
 {
 	combinatorics::other_combinatorics::combinatorics_domain Combi;
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	ost << "The web of cubic curves is:\\\\" << endl;
 

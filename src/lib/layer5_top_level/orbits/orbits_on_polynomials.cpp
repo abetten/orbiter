@@ -602,8 +602,8 @@ void orbits_on_polynomials::init_memory_efficient(
 	}
 
 	// Allocate bitvector for tracking visited points
-	other::data_structures::bitvector *visited;
-	visited = NEW_OBJECT(other::data_structures::bitvector);
+	miscellaneous::data_structures::bitvector *visited;
+	visited = NEW_OBJECT(miscellaneous::data_structures::bitvector);
 	visited->allocate(degree);
 	visited->zero();
 
@@ -615,7 +615,7 @@ void orbits_on_polynomials::init_memory_efficient(
 	long int total_covered = 0;
 	int nb_gens = generating_set_small->len;
 
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 	int t0 = Os.os_ticks();
 
 	if (f_v) {
@@ -932,7 +932,7 @@ void orbits_on_polynomials::init_bitvector_first(
 
 
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	orbits_schreier::orbit_of_sets *OrbOnSets;
 
 	OrbOnSets = NEW_OBJECT(orbits_schreier::orbit_of_sets);
@@ -978,7 +978,7 @@ void orbits_on_polynomials::init_bitvector_first(
 
 
 	{
-		other::data_structures::bitvector *B;
+		miscellaneous::data_structures::bitvector *B;
 		std::string fname;
 
 		if (f_v) {
@@ -1154,7 +1154,7 @@ int orbits_on_polynomials::complete_orbits(
 				"idx_of_last_orbit = " << idx_of_last_orbit << endl;
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	std::string fname_reps_old;
 
 
@@ -1186,10 +1186,10 @@ int orbits_on_polynomials::complete_orbits(
 
 
 
-	other::data_structures::bitvector *B;
+	miscellaneous::data_structures::bitvector *B;
 	//long int length;
 
-	B = NEW_OBJECT(other::data_structures::bitvector);
+	B = NEW_OBJECT(miscellaneous::data_structures::bitvector);
 
 	B->read_file(fname_bitvector_old, verbose_level);
 
@@ -1557,7 +1557,7 @@ void orbits_on_polynomials::report(
 
 	{
 		ofstream ost(fname_report);
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 
 		L.head(ost,
 				false /* f_book*/,
@@ -1635,7 +1635,7 @@ void orbits_on_polynomials::report(
 
 
 
-		other::data_structures::tally T_nb_pts;
+		miscellaneous::data_structures::tally T_nb_pts;
 		int h, j, f, l, a;
 
 		T_nb_pts.init(Nb_pts, T->nb_orbits, false, 0);
@@ -1656,7 +1656,7 @@ void orbits_on_polynomials::report(
 			T_nb_pts.get_class_by_value(Idx, len, a, 0 /*verbose_level*/);
 
 
-			other::data_structures::sorting Sorting;
+			miscellaneous::data_structures::sorting Sorting;
 
 			Sorting.int_vec_heapsort(Idx, l);
 
@@ -1754,7 +1754,7 @@ void orbits_on_polynomials::report(
 		L.foot(ost);
 
 	}
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	cout << "Written file " << fname_report << " of size " << Fio.file_size(fname_report) << endl;
 	if (f_v) {
@@ -2160,7 +2160,7 @@ void orbits_on_polynomials::report_detailed_list(
 
 
 
-	other::data_structures::tally T1;
+	miscellaneous::data_structures::tally T1;
 
 	T1.init(Nb_pts, T->nb_orbits, false, 0);
 	ost << "Distribution of the number of points: $";
@@ -2276,7 +2276,7 @@ void orbits_on_polynomials::export_something(
 		//cout << "orbits_on_polynomials::export_something this = " << this << endl;
 	}
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	string fname_base;
 
@@ -2315,8 +2315,8 @@ void orbits_on_polynomials::export_something_worker(
 		cout << "orbits_on_polynomials::export_something_worker" << endl;
 	}
 
-	other::data_structures::string_tools ST;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::data_structures::string_tools ST;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	if (ST.stringcmp(what, "orbit") == 0) {
@@ -2425,7 +2425,7 @@ void orbits_on_polynomials::export_something_worker(
 					Headings,
 					verbose_level);
 
-			other::data_structures::tally *Ago_dist;
+			miscellaneous::data_structures::tally *Ago_dist;
 			long int *Ago;
 
 
@@ -2500,7 +2500,7 @@ void orbits_on_polynomials::export_something_worker(
 					Headings,
 					verbose_level);
 
-			other::data_structures::tally *Ago_dist;
+			miscellaneous::data_structures::tally *Ago_dist;
 			long int *Ago;
 
 

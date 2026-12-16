@@ -724,7 +724,7 @@ void linear_set_classify::calculate_intersections(
 					Intersection_dimensions[level] + i * D->N, D->N);
 			cout << " : ";
 			{
-				other::data_structures::tally C;
+				miscellaneous::data_structures::tally C;
 
 				C.init(Intersection_dimensions[level] + i * D->N, D->N, false, 0);
 				C.print_bare(true);
@@ -1060,7 +1060,7 @@ void linear_set_classify::do_classify_secondary(
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	if (f_v) {
 		cout << "linear_set_classify::do_classify_secondary" << endl;
@@ -1475,7 +1475,7 @@ void linear_set_classify::do_compute_stabilizer(
 	int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	if (f_v) {
 		cout << "linear_set_classify::do_compute_stabilizer" << endl;
@@ -1736,7 +1736,7 @@ void linear_set_classify::construct_semifield(int orbit_for_W, int verbose_level
 	int f_v = (verbose_level >= 1);
 	int f_vv = (verbose_level >= 2);
 	int f_v3 = (verbose_level >= 3);
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "linear_set_classify::construct_semifield orbit_for_W=" << orbit_for_W << endl;

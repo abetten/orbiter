@@ -54,6 +54,7 @@ surface_object_properties::surface_object_properties()
 	Type_lines_on_point = NULL;
 
 	Hesse_planes = NULL;
+	Hesse_planes_sorted = NULL;
 	nb_Hesse_planes = 0;
 	Eckardt_point_Hesse_plane_incidence = NULL;
 
@@ -301,8 +302,8 @@ void surface_object_properties::compute_properties(
 {
 	int f_v = (verbose_level >= 1);
 	int f_vvv = (verbose_level >= 3);
-	other::data_structures::sorting Sorting;
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::data_structures::sorting Sorting;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	if (f_v) {
 		cout << "surface_object_properties::compute_properties" << endl;
@@ -403,7 +404,7 @@ void surface_object_properties::compute_properties(
 		pts_on_lines->print_table();
 	}
 
-	Type_pts_on_lines = NEW_OBJECT(other::data_structures::tally);
+	Type_pts_on_lines = NEW_OBJECT(miscellaneous::data_structures::tally);
 	Type_pts_on_lines->init_lint(pts_on_lines->Set_size,
 		pts_on_lines->nb_sets, false, 0);
 	if (f_v) {
@@ -418,7 +419,7 @@ void surface_object_properties::compute_properties(
 		lines_on_point->print_table();
 	}
 
-	Type_lines_on_point = NEW_OBJECT(other::data_structures::tally);
+	Type_lines_on_point = NEW_OBJECT(miscellaneous::data_structures::tally);
 	Type_lines_on_point->init_lint(lines_on_point->Set_size,
 		lines_on_point->nb_sets, false, 0);
 	if (f_v) {
@@ -655,9 +656,9 @@ void surface_object_properties::compute_properties(
 	}
 
 	{
-		other::data_structures::tally T_planes;
+		miscellaneous::data_structures::tally T_planes;
 		int *H_planes;
-		other::data_structures::sorting Sorting;
+		miscellaneous::data_structures::sorting Sorting;
 
 		T_planes.init(
 				Eckardt_points_plane_type,
@@ -904,7 +905,7 @@ void surface_object_properties::compute_singular_points_and_tangent_planes(
 		}
 	}
 
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	int nb_tangent_planes;
 
 	nb_tangent_planes = nb_non_singular_pts;
@@ -927,7 +928,7 @@ void surface_object_properties::compute_singular_points_and_tangent_planes(
 #endif
 
 
-	other::data_structures::int_matrix *Kernel;
+	miscellaneous::data_structures::int_matrix *Kernel;
 	//int *Kernel;
 	int *w1;
 	int *w2;
@@ -999,7 +1000,7 @@ void surface_object_properties::compute_adjacency_matrix_of_line_intersection_gr
 				"after Surf->compute_adjacency_matrix_of_line_intersection_graph" << endl;
 	}
 
-	Line_neighbors = NEW_OBJECT(other::data_structures::set_of_sets);
+	Line_neighbors = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 	Line_neighbors->init_from_adjacency_matrix(nb_lines,
 		Adj_line_intersection_graph, 0 /* verbose_level*/);
 
@@ -1059,7 +1060,7 @@ void surface_object_properties::compute_plane_type_by_points(
 			plane_type_by_points, 0 /* verbose_level */);
 
 
-		C_plane_type_by_points = NEW_OBJECT(other::data_structures::tally);
+		C_plane_type_by_points = NEW_OBJECT(miscellaneous::data_structures::tally);
 
 		C_plane_type_by_points->init(
 				plane_type_by_points, nb_planes,
@@ -1655,7 +1656,7 @@ void surface_object_properties::print_neighbor_sets(
 		std::ostream &ost)
 {
 	int i, j, h, p;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	int nb_lines;
 
@@ -1735,7 +1736,7 @@ void surface_object_properties::print_lines(
 void surface_object_properties::print_lines_with_points_on_them(
 		std::ostream &ost)
 {
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	int nb_lines;
 
@@ -2264,7 +2265,7 @@ void surface_object_properties::print_Hesse_planes(
 void surface_object_properties::print_axes(
 		std::ostream &ost)
 {
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 	int i, j, idx, t_idx, t_r, a;
 
 	ost << "\\subsection*{Axes}" << endl;
@@ -2292,7 +2293,7 @@ void surface_object_properties::print_axes(
 void surface_object_properties::print_singular_points(
 		std::ostream &ost)
 {
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 	int i, j, p;
 	int v[4];
 
@@ -2340,7 +2341,7 @@ void surface_object_properties::print_singular_points(
 void surface_object_properties::print_double_points(
 		std::ostream &ost)
 {
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 	int i, p, a, b;
 	int v[4];
 
@@ -2469,7 +2470,7 @@ void surface_object_properties::print_double_points(
 void surface_object_properties::print_single_points(
 		std::ostream &ost)
 {
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 	int i, p, a;
 	int v[4];
 
@@ -2626,7 +2627,7 @@ void surface_object_properties::print_all_points_on_surface(
 void surface_object_properties::print_points_on_lines(
 		std::ostream &ost)
 {
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 	int i;
 
 	//ost << "\\clearpage" << endl;
@@ -2659,7 +2660,7 @@ void surface_object_properties::print_points_on_lines(
 void surface_object_properties::print_points_on_surface_but_not_on_a_line(
 			std::ostream &ost)
 {
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 	int i;
 	int v[4];
 
@@ -2773,7 +2774,7 @@ void surface_object_properties::print_trihedral_pairs(
 void surface_object_properties::print_trihedral_pairs_numerically(
 		std::ostream &ost)
 {
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	//ost << "\\clearpage" << endl;
 	ost << "\\subsection*{Trihedral pairs}" << endl;
@@ -3114,7 +3115,7 @@ void surface_object_properties::create_summary_file(
 #endif
 
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	{
 		ofstream f(fname);

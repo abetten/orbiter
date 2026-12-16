@@ -129,7 +129,7 @@ void partial_derivative::do_export(
 		cout << "partial_derivative::do_export "
 				"size of matrix is " << H->get_nb_monomials() << " x " << Hd->get_nb_monomials() << endl;
 	}
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	string fname;
 
 

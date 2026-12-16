@@ -119,7 +119,7 @@ void hall_system_classify::init(
 {
 	int f_v = (verbose_level >= 1);
 	int i;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "hall_system_classify::init" << endl;
@@ -293,7 +293,7 @@ void hall_system_classify::init(
 	int f_debug = false;
 	int schreier_depth = INT_MAX;
 	int t0;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	t0 = Os.os_ticks();
 
@@ -321,7 +321,7 @@ void hall_system_classify::orbits_on_triples(
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "hall_system_classify::orbits_on_triples" << endl;

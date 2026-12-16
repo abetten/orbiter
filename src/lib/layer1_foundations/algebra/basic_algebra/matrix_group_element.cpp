@@ -233,7 +233,7 @@ void matrix_group_element::setup_page_storage(
 				"Warning: Page_storage != NULL" << endl;
 		FREE_OBJECT(Page_storage);
 	}
-	Page_storage = NEW_OBJECT(other::data_structures::page_storage);
+	Page_storage = NEW_OBJECT(miscellaneous::data_structures::page_storage);
 
 	if (f_vv) {
 		cout << "matrix_group_element::setup_page_storage "

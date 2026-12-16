@@ -110,7 +110,7 @@ void packing_was_fixpoints_activity::perform_activity(
 					"f_compare_files_of_packings" << endl;
 		}
 
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 		int *M1;
 		int *M2;
 		int m1, n1;
@@ -129,7 +129,7 @@ void packing_was_fixpoints_activity::perform_activity(
 		len1 = m1 * n1;
 		len2 = m2 * n2;
 
-		other::data_structures::sorting Sorting;
+		miscellaneous::data_structures::sorting Sorting;
 
 		Sorting.int_vec_sort_and_remove_duplicates(M1, len1);
 		Sorting.int_vec_sort_and_remove_duplicates(M2, len2);

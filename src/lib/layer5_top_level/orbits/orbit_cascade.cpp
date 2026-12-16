@@ -342,7 +342,7 @@ void orbit_cascade::init(
 
 
 
-	other::data_structures::tally_lint T;
+	miscellaneous::data_structures::tally_lint T;
 
 	T.init_vector_lint(Ago,
 			false /* f_second */, 0 /* verbose_level */);
@@ -884,7 +884,7 @@ void orbit_cascade::upstep(
 			cout << i << " : " << Ago[i] << endl;
 		}
 
-		other::data_structures::tally_lint T;
+		miscellaneous::data_structures::tally_lint T;
 
 		T.init_vector_lint(Ago,
 				false /* f_second */, 0 /* verbose_level */);

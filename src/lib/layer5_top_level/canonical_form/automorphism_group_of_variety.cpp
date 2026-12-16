@@ -90,7 +90,7 @@ void automorphism_group_of_variety::init_and_compute(
 		int *equation,
 		long int *Pts_on_object,
 		int nb_pts,
-		other::l1_interfaces::nauty_interface_control *Nauty_control,
+		miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 		int verbose_level)
 // called from:
 // canonical_form_global::compute_stabilizer_of_quartic_curve

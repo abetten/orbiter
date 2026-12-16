@@ -72,7 +72,7 @@ void orbits_on_something::init(
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "orbits_on_something::init" << endl;
@@ -208,7 +208,7 @@ void orbits_on_something::init_from_vector_ge(
 // compute orbits given generators as vector_ge, not as strong generating set.
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "orbits_on_something::init_from_vector_ge" << endl;
@@ -494,7 +494,7 @@ void orbits_on_something::orbit_type_of_set(
 	int i, j, b, c, l, orbit_type_sz;
 	long int a;
 	int *v;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "orbits_on_something::orbit_type_of_set" << endl;
@@ -554,7 +554,7 @@ void orbits_on_something::report_type(
 	ost << "\\right]" << endl;
 #else
 
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 #if 0
 	ost << "\\left[" << endl;
@@ -665,7 +665,7 @@ void orbits_on_something::report_orbit_lengths(
 
 void orbits_on_something::print_orbits_based_on_filtered_orbits(
 		std::ostream &ost,
-		other::data_structures::set_of_sets *Filtered_orbits)
+		miscellaneous::data_structures::set_of_sets *Filtered_orbits)
 {
 	int i, j;
 	int a;
@@ -705,7 +705,7 @@ void orbits_on_something::classify_orbits_by_length(
 	if (f_v) {
 		cout << "orbits_on_something::classify_orbits_by_length" << endl;
 	}
-	Classify_orbits_by_length = NEW_OBJECT(other::data_structures::tally);
+	Classify_orbits_by_length = NEW_OBJECT(miscellaneous::data_structures::tally);
 	Classify_orbits_by_length->init(Sch->Forest->orbit_len, Sch->Forest->nb_orbits, false, 0);
 
 	if (f_v) {
@@ -766,7 +766,7 @@ void orbits_on_something::report_classified_orbits_by_lengths(
 {
 	int i, j;
 	long int a;
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	for (i = 0; i < Classify_orbits_by_length->Set_partition->nb_sets; i++) {
 		ost << "Set " << i << " has size " << Classify_orbits_by_length->Set_partition->Set_size[i] << " : ";
@@ -1038,7 +1038,7 @@ void orbits_on_something::create_graph_on_orbits_of_a_certain_length_after_filte
 
 
 	int nb_points_original;
-	other::data_structures::bitvector *Bitvec;
+	miscellaneous::data_structures::bitvector *Bitvec;
 	long int L, L100;
 	long int i, j, k;
 	int a, b, c;
@@ -1048,7 +1048,7 @@ void orbits_on_something::create_graph_on_orbits_of_a_certain_length_after_filte
 	int l1, l2;
 	int t0, t1, dt;
 	int *point_color;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	type_idx = get_orbit_type_index(orbit_length);
 	nb_points_original = Classify_orbits_by_length->Set_partition->Set_size[type_idx];
@@ -1181,7 +1181,7 @@ void orbits_on_something::create_graph_on_orbits_of_a_certain_length_after_filte
 		cout << "L100 = " << L100 << endl;
 	}
 
-	Bitvec = NEW_OBJECT(other::data_structures::bitvector);
+	Bitvec = NEW_OBJECT(miscellaneous::data_structures::bitvector);
 	Bitvec->allocate(L);
 
 	if (false) {
@@ -1341,7 +1341,7 @@ void orbits_on_something::create_graph_on_orbits_of_a_certain_length(
 				"orbit_length=" << orbit_length << endl;
 	}
 	int nb_points;
-	other::data_structures::bitvector *Bitvec;
+	miscellaneous::data_structures::bitvector *Bitvec;
 	long int L, L100;
 	long int i, j, k;
 	int a, b, c;
@@ -1352,7 +1352,7 @@ void orbits_on_something::create_graph_on_orbits_of_a_certain_length(
 	int t0, t1, dt;
 	int *point_color = NULL;
 	int nb_colors_per_vertex;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	type_idx = get_orbit_type_index(orbit_length);
 	nb_points = Classify_orbits_by_length->Set_partition->Set_size[type_idx];
@@ -1398,7 +1398,7 @@ void orbits_on_something::create_graph_on_orbits_of_a_certain_length(
 		cout << "L100 = " << L100 << endl;
 	}
 
-	Bitvec = NEW_OBJECT(other::data_structures::bitvector);
+	Bitvec = NEW_OBJECT(miscellaneous::data_structures::bitvector);
 	Bitvec->allocate(L);
 
 	if (false) {
@@ -1639,7 +1639,7 @@ void orbits_on_something::create_graph_on_orbits_of_a_certain_length_override_or
 			long int *orbit1, int orbit_length1,
 			long int *orbit2, int orbit_length2, void *data),
 	void *test_function_data,
-	other::data_structures::set_of_sets *my_orbits_classified,
+	miscellaneous::data_structures::set_of_sets *my_orbits_classified,
 	int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -1649,7 +1649,7 @@ void orbits_on_something::create_graph_on_orbits_of_a_certain_length_override_or
 				"orbit_length=" << orbit_length << endl;
 	}
 	int nb_points;
-	other::data_structures::bitvector *Bitvec;
+	miscellaneous::data_structures::bitvector *Bitvec;
 	long int L, L100;
 	long int i, j, k;
 	int a, b;
@@ -1658,7 +1658,7 @@ void orbits_on_something::create_graph_on_orbits_of_a_certain_length_override_or
 	long int *orbit2;
 	int l1, l2;
 	int t0, t1, dt;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	type_idx = get_orbit_type_index(orbit_length);
 	if (f_v) {
@@ -1683,7 +1683,7 @@ void orbits_on_something::create_graph_on_orbits_of_a_certain_length_override_or
 		cout << "L100 = " << L100 << endl;
 	}
 
-	Bitvec = NEW_OBJECT(other::data_structures::bitvector);
+	Bitvec = NEW_OBJECT(miscellaneous::data_structures::bitvector);
 	Bitvec->allocate(L);
 
 	t0 = Os.os_ticks();
@@ -1823,7 +1823,7 @@ void orbits_on_something::create_weighted_graph_on_orbits(
 			long int *orbit1, int orbit_length1,
 			long int *orbit2, int orbit_length2, void *data),
 	void *test_function_data,
-	other::data_structures::set_of_sets *my_orbits_classified,
+	miscellaneous::data_structures::set_of_sets *my_orbits_classified,
 	int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -1840,7 +1840,7 @@ void orbits_on_something::create_weighted_graph_on_orbits(
 	int *Pts_fst;
 	int *Pts_len;
 	int max_orbit_length;
-	other::data_structures::bitvector *Bitvec;
+	miscellaneous::data_structures::bitvector *Bitvec;
 	long int L, L100;
 	long int i, j, k;
 	int a, b;
@@ -1849,7 +1849,7 @@ void orbits_on_something::create_weighted_graph_on_orbits(
 	long int *orbit2;
 	int l1, l2;
 	int t0, t1, dt;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 	int I, J, j0, fst, t;
 	int ol1, ol2;
 
@@ -1919,7 +1919,7 @@ void orbits_on_something::create_weighted_graph_on_orbits(
 		cout << "L100 = " << L100 << endl;
 	}
 
-	Bitvec = NEW_OBJECT(other::data_structures::bitvector);
+	Bitvec = NEW_OBJECT(miscellaneous::data_structures::bitvector);
 	Bitvec->allocate(L);
 
 	if (f_v) {
@@ -2063,7 +2063,7 @@ void orbits_on_something::create_weighted_graph_on_orbits(
 
 
 void orbits_on_something::compute_orbit_invariant_after_classification(
-		other::data_structures::set_of_sets *&Orbit_invariant,
+		miscellaneous::data_structures::set_of_sets *&Orbit_invariant,
 		int (*evaluate_orbit_invariant_function)(
 				int a, int i, int j,
 				void *evaluate_data, int verbose_level),
@@ -2241,7 +2241,7 @@ void orbits_on_something::create_latex_report(
 
 		{
 			ofstream ost(fname_tex);
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			L.head(ost,
 					false /* f_book*/,
@@ -2267,7 +2267,7 @@ void orbits_on_something::create_latex_report(
 			L.foot(ost);
 
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		cout << "written file " << fname_tex << " of size "
 				<< Fio.file_size(fname_tex) << endl;
@@ -2574,7 +2574,7 @@ void orbits_on_something::report_quick(
 	}
 
 
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	ost << "$$" << endl;
 	if (f_v) {
@@ -2604,7 +2604,7 @@ void orbits_on_something::export_something(
 		cout << "orbits_on_something::export_something" << endl;
 	}
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	string fname_base;
 
@@ -2642,8 +2642,8 @@ void orbits_on_something::export_something_worker(
 	data1 = std::stoi(extra);
 
 
-	other::data_structures::string_tools ST;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::data_structures::string_tools ST;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	if (ST.stringcmp(what, "orbit") == 0) {

@@ -176,7 +176,7 @@ void interface_algebra::print_help(
 		int argc,
 		std::string *argv, int i, int verbose_level)
 {
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (ST.stringcmp(argv[i], "-primitive_root") == 0) {
 		cout << "-primitive_root <int : p>" << endl;
@@ -287,7 +287,7 @@ int interface_algebra::recognize_keyword(
 		std::string *argv, int i, int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (f_v) {
 		cout << "interface_algebra::recognize_keyword" << endl;
@@ -410,7 +410,7 @@ void interface_algebra::read_arguments(
 		std::string *argv, int &i, int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (f_v) {
 		cout << "interface_algebra::read_arguments" << endl;
@@ -563,7 +563,7 @@ void interface_algebra::read_arguments(
 		f_draw_mod_n = true;
 		cout << "-draw_mod_n " << endl;
 		Draw_mod_n_options.assign(argv[++i]);
-		Draw_mod_n_description = NEW_OBJECT(other::graphics::draw_mod_n_description);
+		Draw_mod_n_description = NEW_OBJECT(miscellaneous::graphics::draw_mod_n_description);
 		i += Draw_mod_n_description->read_arguments(argc - (i + 1),
 			argv + i + 1, verbose_level);
 
@@ -1149,7 +1149,7 @@ void interface_algebra::worker(
 
 	}
 	else if (f_draw_mod_n) {
-		other::graphics::plot_tools PT;
+		miscellaneous::graphics::plot_tools PT;
 
 
 		if (f_v) {
@@ -1357,11 +1357,11 @@ void interface_algebra::worker(
 
 		Get_matrix(smith_normal_form_matrix, A, m, n);
 
-		other::data_structures::int_matrix *M;
-		other::data_structures::int_matrix *P;
-		other::data_structures::int_matrix *Pv;
-		other::data_structures::int_matrix *Q;
-		other::data_structures::int_matrix *Qv;
+		miscellaneous::data_structures::int_matrix *M;
+		miscellaneous::data_structures::int_matrix *P;
+		miscellaneous::data_structures::int_matrix *Pv;
+		miscellaneous::data_structures::int_matrix *Q;
+		miscellaneous::data_structures::int_matrix *Qv;
 
 		if (f_v) {
 			cout << "interface_algebra::worker "
@@ -1440,9 +1440,9 @@ void interface_algebra::worker(
 
 		Get_matrix(smith_normal_form_from_the_left_only_matrix, A, m, n);
 
-		other::data_structures::int_matrix *M;
-		other::data_structures::int_matrix *P;
-		other::data_structures::int_matrix *Pv;
+		miscellaneous::data_structures::int_matrix *M;
+		miscellaneous::data_structures::int_matrix *P;
+		miscellaneous::data_structures::int_matrix *Pv;
 
 		if (f_v) {
 			cout << "interface_algebra::worker "
@@ -1470,7 +1470,7 @@ void interface_algebra::worker(
 
 		algebra::ring_theory::ring_theory_global Ring_theory_global;
 
-		other::data_structures::int_matrix *C;
+		miscellaneous::data_structures::int_matrix *C;
 
 		if (f_v) {
 			cout << "interface_algebra::worker "
@@ -1605,7 +1605,7 @@ void interface_algebra::worker(
 		cout << "The polynomial representation is " << endl;
 		cout << s << endl;
 
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		string fname;
 

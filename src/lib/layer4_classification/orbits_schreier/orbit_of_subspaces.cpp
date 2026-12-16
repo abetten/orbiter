@@ -367,7 +367,7 @@ void orbit_of_subspaces::rank_subspace(
 uint32_t orbit_of_subspaces::hash_subspace()
 {
 	uint32_t h;
-	other::data_structures::data_structures_global Data;
+	miscellaneous::data_structures::data_structures_global Data;
 
 	if (f_lint) {
 		h = Data.lint_vec_hash(subspace_by_rank_lint, sz);
@@ -575,7 +575,7 @@ int orbit_of_subspaces::rank_hash_and_find(
 		int &idx, uint32_t &h, int verbose_level)
 {
 	int f_found;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	rank_subspace(subspace, verbose_level - 2);
 
@@ -939,7 +939,7 @@ void orbit_of_subspaces::get_random_schreier_generator(
 	uint32_t h;
 	//int *cur_basis;
 	//int *new_basis;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 	
 	if (f_v) {
 		cout << "orbit_of_subspaces::get_random_schreier_generator" << endl;

@@ -53,7 +53,7 @@ void projective_space_activity::perform_activity(
 
 	if (Descr->f_cheat_sheet) {
 
-		other::graphics::draw_options *O;
+		miscellaneous::graphics::draw_options *O;
 
 		O = Get_draw_options(Descr->cheat_sheet_draw_options_label);
 
@@ -303,7 +303,7 @@ void projective_space_activity::perform_activity(
 		}
 
 		string fname_map;
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		fname_map = Descr->map_formula_label + "_map.csv";
 
@@ -361,7 +361,7 @@ void projective_space_activity::perform_activity(
 		}
 
 		string fname_map;
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		fname_map = Descr->affine_map_formula_label + "_affine_map.csv";
 
@@ -421,7 +421,7 @@ void projective_space_activity::perform_activity(
 		}
 
 		string fname;
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		fname = Descr->projective_variety_formula_label + "_projective_variety.csv";
 
@@ -850,7 +850,7 @@ void projective_space_activity::perform_activity(
 
 
 		nb_output = 1;
-		Output = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+		Output = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 
 		string output_label;
 
@@ -1283,7 +1283,7 @@ void projective_space_activity::perform_activity(
 		}
 
 		string fname, fname_base;
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		fname_base = "evaluation_matrix_deg"
 				+ std::to_string(Ring->degree)
@@ -1433,7 +1433,7 @@ void projective_space_activity::perform_activity(
 
 
 
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 		std::string fname;
 
 		fname = "transvection.csv";
@@ -1533,7 +1533,7 @@ void projective_space_activity::perform_activity(
 		layer5_applications::applications_in_algebraic_geometry::cubic_surfaces_in_general::surface_domain_high_level SH;
 
 
-		other::graphics::draw_options *Draw_options;
+		miscellaneous::graphics::draw_options *Draw_options;
 
 		Draw_options = Get_draw_options(Descr->classify_surfaces_through_arcs_and_trihedral_pairs_draw_options_label);
 

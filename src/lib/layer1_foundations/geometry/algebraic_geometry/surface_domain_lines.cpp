@@ -425,7 +425,7 @@ void surface_domain::compute_intersection_points_and_indices(
 	int j1, j2;
 	long int a1, a2, pt;
 	int idx;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "surface_domain::compute_intersection_points_and_indices" << endl;
@@ -924,7 +924,7 @@ int surface_domain::create_double_six_from_six_disjoint_lines(
 	int i, j;
 	int ret = false;
 	combinatorics::other_combinatorics::combinatorics_domain Combi;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "surface_domain::create_double_six_from_six_disjoint_lines" << endl;
@@ -1385,7 +1385,7 @@ void surface_domain::compute_adjacency_matrix_of_line_disjointness_graph(
 void surface_domain::compute_points_on_lines(
 		long int *Pts_on_surface, int nb_points_on_surface,
 		long int *Lines, int nb_lines,
-		other::data_structures::set_of_sets *&pts_on_lines,
+		miscellaneous::data_structures::set_of_sets *&pts_on_lines,
 		int *&f_is_on_line,
 		int verbose_level)
 {
@@ -1401,7 +1401,7 @@ void surface_domain::compute_points_on_lines(
 	f_is_on_line = NEW_int(nb_points_on_surface);
 	Int_vec_zero(f_is_on_line, nb_points_on_surface);
 
-	pts_on_lines = NEW_OBJECT(other::data_structures::set_of_sets);
+	pts_on_lines = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 	pts_on_lines->init_basic_constant_size(
 			nb_points_on_surface,
 		nb_lines, q + 1, 0 /* verbose_level */);
@@ -1583,11 +1583,11 @@ void surface_domain::rearrange_lines_according_to_double_six(
 		Lines, nb_lines, 0 /* verbose_level */);
 
 
-	other::data_structures::set_of_sets *line_intersections;
+	miscellaneous::data_structures::set_of_sets *line_intersections;
 	int *Starter_Table;
 	int nb_starter;
 
-	line_intersections = NEW_OBJECT(other::data_structures::set_of_sets);
+	line_intersections = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 
 	if (f_v) {
 		cout << "surface_domain::rearrange_lines_according_to_double_six "
@@ -1640,14 +1640,14 @@ void surface_domain::rearrange_lines_according_to_double_six(
 void surface_domain::rearrange_lines_according_to_starter_configuration(
 	long int *Lines, long int *New_lines,
 	int line_idx, int subset_idx, int *Adj,
-	other::data_structures::set_of_sets *line_intersections,
+	miscellaneous::data_structures::set_of_sets *line_intersections,
 	int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
 	long int S3[6];
 	int i, idx;
 	int nb_lines = 27;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 
 	if (f_v) {
@@ -2145,7 +2145,7 @@ int surface_domain::create_double_six_safely(
 	long int double_six1[12];
 	long int double_six2[12];
 	int r1, r2, c;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "surface_domain::create_double_six_safely" << endl;

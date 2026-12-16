@@ -112,7 +112,7 @@ void orbit_tracer::recognize_start_over(
 {
 	int f_v = (verbose_level >= 1);
 	int f_vv = (verbose_level >= 2);
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "orbit_tracer::recognize_start_over" << endl;

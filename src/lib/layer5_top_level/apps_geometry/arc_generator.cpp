@@ -306,7 +306,7 @@ void arc_generator::compute_starter(
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 	int t0 = Os.os_ticks();
 	
 
@@ -498,7 +498,7 @@ void arc_generator::print(
 	Lint_vec_print(cout, S, len);
 	cout << " has line type ";
 
-	other::data_structures::tally C;
+	miscellaneous::data_structures::tally C;
 
 	C.init(
 			line_type, PA->P->Subspaces->N_lines, false, 0);
@@ -679,7 +679,7 @@ void arc_generator::lifting_prepare_function_new(
 
 
 
-	other::data_structures::tally C;
+	miscellaneous::data_structures::tally C;
 
 	C.init(line_type, PA->P->Subspaces->N_lines, false, 0);
 	if (f_v) {
@@ -854,7 +854,7 @@ void arc_generator::report_easy(
 {
 	int f_v = (verbose_level >= 1);
 	string fname;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "arc_generator::report_easy" << endl;
@@ -880,7 +880,7 @@ void arc_generator::report_easy(
 		int f_12pt = false;
 		int f_enlarged_page = true;
 		int f_pagenumbers = true;
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 
 		if (Descr->target_size == PA->q + 2) {
 			title = "Hyperovals over ${\\mathbb F}_{" + std::to_string(PA->q) + "}$";
@@ -965,7 +965,7 @@ void arc_generator::report_with_isomorph(
 {
 	int f_v = (verbose_level >= 1);
 	string fname;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "arc_generator::report_with_isomorph" << endl;
@@ -991,7 +991,7 @@ void arc_generator::report_with_isomorph(
 		int f_12pt = false;
 		int f_enlarged_page = true;
 		int f_pagenumbers = true;
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 
 		if (Descr->target_size == PA->q + 2) {
 			title = "Hyperovals over ${\\mathbb F}_{" + std::to_string(PA->q) + "}$";
@@ -1032,7 +1032,7 @@ void arc_generator::report_do_the_work(
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "arc_generator::report_do_the_work" << endl;
@@ -1086,7 +1086,7 @@ void arc_generator::report_do_the_work(
 	}
 
 
-	other::data_structures::tally C_ago;
+	miscellaneous::data_structures::tally C_ago;
 
 	C_ago.init(Ago_int, Iso.Folding->Reps->count, false, 0);
 	cout << "Classification by ago:" << endl;
@@ -1273,7 +1273,7 @@ void arc_generator::report_do_the_work(
 		ost << "With " << Orb.Forest->nb_orbits
 				<< " orbits on the set.\\\\" << endl;
 
-		other::data_structures::tally C_ol;
+		miscellaneous::data_structures::tally C_ol;
 
 		C_ol.init(Orb.Forest->orbit_len, Orb.Forest->nb_orbits, false, 0);
 

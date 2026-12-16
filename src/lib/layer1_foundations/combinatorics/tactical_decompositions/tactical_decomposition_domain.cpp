@@ -46,14 +46,14 @@ void tactical_decomposition_domain::do_widor(
 	}
 
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 
 	std::string fname_out;
 
 	fname_out = ST.without_extension(widor_fname) + ".tdo";
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	{
 		geo_parameter GP;
@@ -244,7 +244,7 @@ void tactical_decomposition_domain::do_tdo_report(
 	tactical_decompositions::tdo_scheme_synthetic G;
 
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 	string fname_report;
 
 	fname_report = fname;
@@ -264,7 +264,7 @@ void tactical_decomposition_domain::do_tdo_report(
 		title = "TDO";
 
 
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 
 		//latex_head_easy(fp);
 		L.head(ost,
@@ -343,7 +343,7 @@ void tactical_decomposition_domain::do_tdo_report(
 		L.foot(ost);
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	cout << "Written file " << fname_report << " of size "
 			<< Fio.file_size(fname_report) << endl;
@@ -365,7 +365,7 @@ void tactical_decomposition_domain::convert_stack_to_tdo(
 	string fname;
 	string fname_out;
 	string label;
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (f_v) {
 		cout << "tactical_decomposition_domain::convert_stack_to_tdo" << endl;
@@ -427,7 +427,7 @@ void tactical_decomposition_domain::convert_stack_to_tdo(
 		g << "-1 " << i << endl;
 	}
 	if (f_v) {
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 		cout << "tactical_decomposition_domain::convert_stack_to_tdo "
 				"written file " << fname_out
 				<< " of size " << Fio.file_size(fname_out) << endl;
@@ -445,7 +445,7 @@ void tactical_decomposition_domain::do_parameters_maximal_arc(
 	int v[2], b[2], aij[4];
 	int Q;
 	string fname;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "tactical_decomposition_domain::do_parameters_maximal_arc "
@@ -469,7 +469,7 @@ void tactical_decomposition_domain::do_parameters_maximal_arc(
 			fname, m, n, v, b, aij, verbose_level - 1);
 
 	if (f_v) {
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 		cout << "tactical_decomposition_domain::do_parameters_maximal_arc "
 				"written file " << fname
 				<< " of size " << Fio.file_size(fname) << endl;
@@ -486,7 +486,7 @@ void tactical_decomposition_domain::do_parameters_arc(
 	int m = 2, n = 1;
 	int v[2], b[1], aij[2];
 	string fname;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "tactical_decomposition_domain::do_parameters_arc "
@@ -506,7 +506,7 @@ void tactical_decomposition_domain::do_parameters_arc(
 	Fio.write_decomposition_stack(
 			fname, m, n, v, b, aij, verbose_level - 1);
 	if (f_v) {
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 		cout << "tactical_decomposition_domain::do_parameters_arc "
 				"written file " << fname
 				<< " of size " << Fio.file_size(fname) << endl;
@@ -757,8 +757,8 @@ void tactical_decomposition_domain::refine_the_partition(
 				f_print_subscripts);
 		}
 
-		other::data_structures::set_of_sets *Row_classes;
-		other::data_structures::set_of_sets *Col_classes;
+		miscellaneous::data_structures::set_of_sets *Row_classes;
+		miscellaneous::data_structures::set_of_sets *Col_classes;
 
 		Decomposition->Stack->get_row_classes(Row_classes, verbose_level);
 		if (f_v) {

@@ -72,7 +72,7 @@ void orbit_of_elements::init(
 	orbit_of_elements::idx = idx;
 
 
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 
 	//long int rk;

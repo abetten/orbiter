@@ -109,8 +109,8 @@ long int error_pattern_generator::number_of_bit_error_patters(
 
 void error_pattern_generator::first_bit_error_pattern_of_given_weight(
 		combinatorics::other_combinatorics::combinatorics_domain &Combi,
-		other::data_structures::algorithms &Algo,
-		other::data_structures::data_structures_global &DataStructures,
+		miscellaneous::data_structures::algorithms &Algo,
+		miscellaneous::data_structures::data_structures_global &DataStructures,
 		int wt,
 		int verbose_level)
 {
@@ -132,8 +132,8 @@ void error_pattern_generator::first_bit_error_pattern_of_given_weight(
 
 int error_pattern_generator::next_bit_error_pattern_of_given_weight(
 		combinatorics::other_combinatorics::combinatorics_domain &Combi,
-		other::data_structures::algorithms &Algo,
-		other::data_structures::data_structures_global &DataStructures,
+		miscellaneous::data_structures::algorithms &Algo,
+		miscellaneous::data_structures::data_structures_global &DataStructures,
 		int wt,
 		int verbose_level)
 {
@@ -149,7 +149,7 @@ int error_pattern_generator::next_bit_error_pattern_of_given_weight(
 		Algo.uchar_zero(Error_in_bytes, Crc_object->Len_total_in_bytes);
 
 		int i, bit_pos;
-		other::data_structures::data_structures_global DataStructures;
+		miscellaneous::data_structures::data_structures_global DataStructures;
 
 		for (i = 0; i < wt; i++) {
 			bit_pos = A[i];
@@ -171,8 +171,8 @@ void error_pattern_generator::create_error_pattern(
 		cout << "error_pattern_generator::create_error_pattern" << endl;
 	}
 
-	other::orbiter_kernel_system::os_interface Os;
-	other::data_structures::algorithms Algo;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
+	miscellaneous::data_structures::algorithms Algo;
 
 	Algo.uchar_zero(Error_in_symbols, Crc_object->Len_total_in_symbols);
 	Algo.uchar_zero(Error_in_bytes, Crc_object->Len_total_in_bytes);

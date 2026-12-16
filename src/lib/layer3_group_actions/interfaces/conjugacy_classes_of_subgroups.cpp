@@ -205,7 +205,7 @@ void conjugacy_classes_of_subgroups::report(
 	}
 
 	int i;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 #if 0
 	cout << "i : class_order_of_element : class_normalizer_order" << endl;
@@ -231,7 +231,7 @@ void conjugacy_classes_of_subgroups::report(
 	{
 		ofstream ost(fname_report);
 		string title, author, extra_praeamble;
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 
 		title = "Conjugacy classes of subgroups of $" + label_latex + "$";
 
@@ -394,7 +394,7 @@ void conjugacy_classes_of_subgroups::export_csv(
 		cout << "conjugacy_classes_of_subgroups::export_csv" << endl;
 	}
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 	string fname_csv;
 
 	fname_csv.assign(fname);
@@ -520,7 +520,7 @@ void conjugacy_classes_of_subgroups::export_csv(
 
 
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	string fname_csv;
@@ -530,7 +530,7 @@ void conjugacy_classes_of_subgroups::export_csv(
 
 	fname_csv = fname;
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 	ST.replace_extension_with(fname_csv, "_classes.csv");
 
 	if (f_v) {

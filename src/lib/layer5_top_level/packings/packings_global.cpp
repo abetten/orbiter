@@ -141,7 +141,7 @@ void packings_global::create_subgroups(
 	int f, l, rep;
 	long int *the_set_sorted;
 	long int *position;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	algebra::ring_theory::longinteger_object go;
 
 	SG->group_order(go);
@@ -502,7 +502,7 @@ void packings_global::create_subgroups(
 
 		{
 			ofstream ost(fname);
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			L.head(ost,
 					false /* f_book*/,
@@ -605,7 +605,7 @@ void packings_global::create_subgroups(
 			L.foot(ost);
 
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		cout << "written file " << fname << " of size "
 				<< Fio.file_size(fname) << endl;

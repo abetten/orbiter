@@ -260,7 +260,7 @@ void flock_from_blt_set::init(
 		exit(1);
 	}
 
-	Table_of_ABC = NEW_OBJECT(other::data_structures::int_matrix);
+	Table_of_ABC = NEW_OBJECT(miscellaneous::data_structures::int_matrix);
 
 	if (f_v) {
 		cout << "flock_from_blt_set::init "
@@ -340,7 +340,7 @@ void flock_from_blt_set::init(
 		}
 
 
-		other::data_structures::tally T;
+		miscellaneous::data_structures::tally T;
 
 		T.init(outcome, N, false, 0);
 
@@ -474,7 +474,7 @@ void flock_from_blt_set::report(
 			Blt_set->Blt_set_domain->F,
 			ABC, outcome, N, verbose_level - 2);
 
-	other::data_structures::tally T;
+	miscellaneous::data_structures::tally T;
 
 	T.init(outcome, N, false, 0);
 	ost << "flock condition : ";

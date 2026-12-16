@@ -197,7 +197,7 @@ void algebraic_geometry_global::report_grassmannian(
 
 	{
 		ofstream ost(fname);
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 
 		L.head(ost,
 				false /* f_book*/,
@@ -225,7 +225,7 @@ void algebraic_geometry_global::report_grassmannian(
 		L.foot(ost);
 
 	}
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "algebraic_geometry_global::report_grassmannian "
@@ -470,7 +470,7 @@ void algebraic_geometry_global::evaluate_regular_map(
 	w2 = NEW_int(len);
 
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 	std::map<std::string, std::string> symbol_table;
 
 	ST.parse_value_pairs(
@@ -589,7 +589,7 @@ void algebraic_geometry_global::evaluate_affine_map(
 	output = NEW_int(len);
 
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 	std::map<std::string, std::string> symbol_table;
 
 	ST.parse_value_pairs(symbol_table,
@@ -707,7 +707,7 @@ void algebraic_geometry_global::compute_projective_variety(
 	output = NEW_int(output_len);
 
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 	std::map<std::string, std::string> symbol_table;
 
 	ST.parse_value_pairs(symbol_table,
@@ -1460,7 +1460,7 @@ void algebraic_geometry_global::hyperplane_lifting_with_two_lines_fixed(
 	int abgd[4];
 	int i, j;
 	int f_swap; // does A3 swap P1 and P2?
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "algebraic_geometry_global::hyperplane_lifting_with_two_lines_fixed" << endl;
@@ -1765,7 +1765,7 @@ void algebraic_geometry_global::hyperplane_lifting_with_two_lines_moved(
 	int lambda, mu; //, epsilon, iota;
 	int abgd[4];
 	int i, j;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "algebraic_geometry_global::hyperplane_lifting_with_two_lines_moved" << endl;

@@ -323,7 +323,7 @@ void compute_stabilizer::compute_automorphism_group(
 {
 	int f_v = (verbose_level >= 1);
 	int cnt2;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "compute_stabilizer::compute_automorphism_group" << endl;
@@ -365,7 +365,7 @@ void compute_stabilizer::compute_automorphism_group_handle_case(
 	int f_v = (verbose_level >= 1);
 	int f_vv = (verbose_level >= 2);
 	int cnt;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 
 	if (f_v) {
@@ -874,7 +874,7 @@ void compute_stabilizer::compute_canonical_form(
 {
 	int f_v = (verbose_level >= 1);
 	int cnt;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "compute_stabilizer::compute_canonical_form" << endl;
@@ -924,7 +924,7 @@ void compute_stabilizer::compute_canonical_form(
 
 	if (f_v) {
 		cout << "Canonical forms:" << endl;
-		other::orbiter_kernel_system::Orbiter->Lint_vec->matrix_print(
+		miscellaneous::orbiter_kernel_system::Orbiter->Lint_vec->matrix_print(
 				Canonical_forms,
 				Stab_orbits->nb_interesting_subsets_reduced,
 				Stab_orbits->reduced_set_size, 2);
@@ -969,7 +969,7 @@ void compute_stabilizer::compute_canonical_form(
 #if 1
 	if (f_v) {
 		cout << "canonical form : " << endl;
-		other::orbiter_kernel_system::Orbiter->Lint_vec->matrix_print(
+		miscellaneous::orbiter_kernel_system::Orbiter->Lint_vec->matrix_print(
 				Stab_orbits->canonical_set2, 1, Stab_orbits->reduced_set_size, 2);
 		cout << "nb_interesting_subsets_rr = " << nb_interesting_subsets_rr << endl;
 		cout << "interesting_subsets_rr:" << endl;

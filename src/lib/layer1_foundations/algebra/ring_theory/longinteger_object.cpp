@@ -300,7 +300,7 @@ ostream& longinteger_object::print(
 			c = '0' + r[i];
 			ost << c;
 		}
-		if (other::orbiter_kernel_system::Orbiter->longinteger_f_print_scientific) {
+		if (miscellaneous::orbiter_kernel_system::Orbiter->longinteger_f_print_scientific) {
 			if (l > 5) {
 				char c1, c2;
 

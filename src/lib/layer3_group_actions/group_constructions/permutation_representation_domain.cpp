@@ -107,7 +107,7 @@ void permutation_representation_domain::allocate()
 	Eltrk2 = NEW_int(elt_size_int);
 	Eltrk3 = NEW_int(elt_size_int);
 
-	Page_storage = NEW_OBJECT(other::data_structures::page_storage);
+	Page_storage = NEW_OBJECT(miscellaneous::data_structures::page_storage);
 
 	Combi = NEW_OBJECT(combinatorics::other_combinatorics::combinatorics_domain);
 }

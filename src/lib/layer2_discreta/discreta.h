@@ -1998,7 +1998,7 @@ typedef page_table *ppage_table;
 
 class page_table {
 public:
-	layer1_foundations::other::data_structures::page_storage *btree_pages;
+	layer1_foundations::miscellaneous::data_structures::page_storage *btree_pages;
 	int btree_page_registry_length;
 	int btree_page_registry_allocated_length;
 	btree_page_registry_key_pair *btree_table;

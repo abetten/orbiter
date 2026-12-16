@@ -30,7 +30,7 @@ public:
 	data_structures_group_global();
 	~data_structures_group_global();
 	data_structures_groups::orbit_rep *orbiter_data_file_extract_representative_with_group(
-			other::data_structures::orbiter_data_file *Orbiter_data_file,
+			miscellaneous::data_structures::orbiter_data_file *Orbiter_data_file,
 			actions::action *A,
 			//std::string &fname,
 		int orbit_idx,
@@ -38,7 +38,7 @@ public:
 		//groups::strong_generators *&Strong_gens,
 		int verbose_level);
 	data_structures_groups::orbit_rep *orbiter_data_file_get_orbit_rep_and_candidates(
-			other::data_structures::orbiter_data_file *Orbiter_data_file,
+			miscellaneous::data_structures::orbiter_data_file *Orbiter_data_file,
 			actions::action *A,
 			std::string &prefix,
 		int level, int orbit_at_level, int level_of_candidates_file,
@@ -317,7 +317,7 @@ public:
 	orbit_rep();
 	~orbit_rep();
 	void init_from_file(
-			other::data_structures::orbiter_data_file *Orbiter_data_file,
+			miscellaneous::data_structures::orbiter_data_file *Orbiter_data_file,
 			actions::action *A,
 			std::string &prefix,
 		int level, int orbit_at_level,
@@ -329,7 +329,7 @@ public:
 		void *early_test_func_callback_data,
 		int verbose_level);
 	void read_orbit_rep_and_candidates_from_files_and_process(
-			other::data_structures::orbiter_data_file *Orbiter_data_file,
+			miscellaneous::data_structures::orbiter_data_file *Orbiter_data_file,
 			actions::action *A,
 			std::string &prefix,
 		int level, int orbit_at_level, int level_of_candidates_file,
@@ -347,30 +347,6 @@ public:
 		int &nb_cases,
 		int verbose_level);
 	// A needs to be the base action
-#if 0
-	void read_orbit_rep_and_candidates_from_files(
-			other::data_structures::orbiter_data_file *Orbiter_data_file,
-			actions::action *A,
-			std::string &prefix,
-		int level, int orbit_at_level, int level_of_candidates_file,
-		long int *&starter,
-		int &starter_sz,
-		groups::sims *&Stab,
-		groups::strong_generators *&Strong_gens,
-		long int *&candidates,
-		int &nb_candidates,
-		int &nb_cases,
-		int verbose_level);
-	void read_set_and_stabilizer(
-			other::data_structures::orbiter_data_file *Orbiter_data_file,
-			actions::action *A,
-			std::string &fname,
-		int no, long int *&set, int &set_sz, groups::sims *&stab,
-		groups::strong_generators *&Strong_gens,
-		int &nb_cases,
-		int verbose_level);
-	// reads an orbiter data file
-#endif
 
 };
 
@@ -418,7 +394,7 @@ public:
 			int case_nr,
 			set_and_stabilizer *&Rep,
 			int verbose_level);
-	other::data_structures::tally *get_ago_distribution(
+	miscellaneous::data_structures::tally *get_ago_distribution(
 			long int *&ago,
 			int verbose_level);
 	void report_ago_distribution(
@@ -492,7 +468,7 @@ public:
 	void sv_write_file(
 			schreier_vector *Sv,
 			std::ofstream &fp, int verbose_level);
-	other::data_structures::set_of_sets *get_orbits_as_set_of_sets(
+	miscellaneous::data_structures::set_of_sets *get_orbits_as_set_of_sets(
 			schreier_vector *Sv,
 			int verbose_level);
 
@@ -883,10 +859,10 @@ public:
 	void print_for_make_element(
 			std::ostream &ost);
 	void write_to_memory_object(
-			other::orbiter_kernel_system::memory_object *m,
+			miscellaneous::orbiter_kernel_system::memory_object *m,
 		int verbose_level);
 	void read_from_memory_object(
-			other::orbiter_kernel_system::memory_object *m,
+			miscellaneous::orbiter_kernel_system::memory_object *m,
 		int verbose_level);
 	void write_to_file_binary(
 			std::ofstream &fp,

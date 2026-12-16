@@ -466,7 +466,7 @@ public:
 			int level_min, int level_max, int verbose_level);
 	void draw_graphs(
 			int level,
-			other::graphics::draw_options *draw_options,
+			miscellaneous::graphics::draw_options *draw_options,
 			int verbose_level);
 	void recognize_graph_from_adjacency_list(
 			int *Adj, int N2,

@@ -109,7 +109,7 @@ int delandtsheer_doyen_description::read_arguments(
 
 
 	int i, j;
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (f_v) {
 		cout << "delandtsheer_doyen_description::read_arguments" << endl;

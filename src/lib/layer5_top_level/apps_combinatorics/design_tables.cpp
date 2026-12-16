@@ -154,7 +154,7 @@ void design_tables::create_table(
 
 	long int **Sets;
 	int i;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	combinatorics::other_combinatorics::combinatorics_domain Combi;
 
 	if (f_v) {
@@ -282,7 +282,7 @@ void design_tables::extract_solutions_by_index(
 	int f_v = (verbose_level >= 1);
 	long int i, j, k, idx, N;
 	long int *Sol;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "design_tables::extract_solutions_by_index" << endl;
@@ -436,7 +436,7 @@ int design_tables::test_if_table_exists(
 
 	fname_design_table = label + "_design_table.csv";
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (Fio.file_size(fname_design_table) > 0) {
 		if (f_v) {
@@ -460,7 +460,7 @@ void design_tables::save(
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "design_tables::save" << endl;
@@ -491,7 +491,7 @@ void design_tables::load(
 {
 	int f_v = (verbose_level >= 1);
 	int b;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "design_tables::load" << endl;
@@ -529,7 +529,7 @@ int design_tables::test_if_designs_are_disjoint(
 		int i, int j)
 {
 	long int *p1, *p2;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	p1 = the_table + i * design_size;
 	p2 = the_table + j * design_size;
@@ -550,7 +550,7 @@ int design_tables::test_set_within_itself(
 	int i, j, a, b;
 	long int *p1;
 	long int *p2;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	for (i = 0; i < set_size; i++) {
 		a = set_of_designs_by_index[i];
@@ -574,7 +574,7 @@ int design_tables::test_between_two_sets(
 	int i, j, a, b;
 	long int *p1;
 	long int *p2;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	for (i = 0; i < set_size1; i++) {
 		a = set_of_designs_by_index1[i];
@@ -601,7 +601,7 @@ static int design_tables_compare_func(
 	design_tables *D = (design_tables *) extra_data;
 	int **Sets = (int **) data;
 	int ret;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	ret = Sorting.int_vec_compare(Sets[i], Sets[j], D->design_size);
 	return ret;

@@ -342,14 +342,14 @@ void layered_graph::add_node_data3(
 
 void layered_graph::draw_with_options(
 		std::string &fname,
-		other::graphics::draw_options *Draw_options,
+		miscellaneous::graphics::draw_options *Draw_options,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
 
 	int factor_1000 = 1000;
 	string fname_full;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	
 	fname_full = fname + ".mp";
 
@@ -374,7 +374,7 @@ void layered_graph::draw_with_options(
 			cout << "layered_graph::draw_with_options f_embedded = " << Draw_options->f_embedded << endl;
 		}
 
-		other::graphics::mp_graphics G;
+		miscellaneous::graphics::mp_graphics G;
 
 		G.init(fname_full, Draw_options, verbose_level - 1);
 
@@ -470,8 +470,8 @@ void layered_graph::draw_with_options(
 }
 
 void layered_graph::draw_edges(
-		other::graphics::draw_options *Draw_options,
-		other::graphics::mp_graphics *G,
+		miscellaneous::graphics::draw_options *Draw_options,
+		miscellaneous::graphics::mp_graphics *G,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -529,8 +529,8 @@ void layered_graph::draw_edges(
 }
 
 void layered_graph::draw_edges_from_one_node(
-		other::graphics::draw_options *Draw_options,
-		other::graphics::mp_graphics *G,
+		miscellaneous::graphics::draw_options *Draw_options,
+		miscellaneous::graphics::mp_graphics *G,
 		int i, int j,
 		int verbose_level)
 {
@@ -544,8 +544,8 @@ void layered_graph::draw_edges_from_one_node(
 		cout << "layered_graph::draw_edges_from_one_node i = " << i << " j=" << j << endl;
 	}
 
-	other::orbiter_kernel_system::numerics Num;
-	other::data_structures::sorting Sorting;
+	miscellaneous::orbiter_kernel_system::numerics Num;
+	miscellaneous::data_structures::sorting Sorting;
 
 
 
@@ -926,7 +926,7 @@ void layered_graph::draw_edges_from_one_node(
 }
 
 void layered_graph::make_edge_label(
-		other::graphics::mp_graphics *G,
+		miscellaneous::graphics::mp_graphics *G,
 		int *Px, int *Py, int edge_label,
 		int xoffset, int  yoffset)
 {
@@ -944,9 +944,9 @@ void layered_graph::make_edge_label(
 }
 int layered_graph::skip_layer(
 		int l,
-		other::graphics::draw_options *Draw_options)
+		miscellaneous::graphics::draw_options *Draw_options)
 {
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (Draw_options->f_select_layers) {
 		int idx;
@@ -961,8 +961,8 @@ int layered_graph::skip_layer(
 }
 
 void layered_graph::draw_vertices(
-		other::graphics::draw_options *Draw_options,
-		other::graphics::mp_graphics *G,
+		miscellaneous::graphics::draw_options *Draw_options,
+		miscellaneous::graphics::mp_graphics *G,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -971,7 +971,7 @@ void layered_graph::draw_vertices(
 		cout << "layered_graph::draw_vertices" << endl;
 	}
 
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	int i, j;
 	int x, y;
 	int Px[10], Py[10];
@@ -1122,8 +1122,8 @@ void layered_graph::draw_vertices(
 }
 
 void layered_graph::draw_level_info(
-		other::graphics::draw_options *Draw_options,
-		other::graphics::mp_graphics *G,
+		miscellaneous::graphics::draw_options *Draw_options,
+		miscellaneous::graphics::mp_graphics *G,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -1231,7 +1231,7 @@ void layered_graph::coordinates_direct(
 
 void layered_graph::get_coordinates(
 		int id,
-		other::graphics::draw_options *Draw_options,
+		miscellaneous::graphics::draw_options *Draw_options,
 		int &x, int &y)
 {
 
@@ -1289,7 +1289,7 @@ void layered_graph::write_file(
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::memory_object M;
+	miscellaneous::orbiter_kernel_system::memory_object M;
 	
 	if (f_v) {
 		cout << "layered_graph::write_file" << endl;
@@ -1309,8 +1309,8 @@ void layered_graph::read_file(
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::memory_object M;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::memory_object M;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	
 	if (f_v) {
 		cout << "layered_graph::read_file "
@@ -1330,7 +1330,7 @@ void layered_graph::read_file(
 }
 
 void layered_graph::write_memory_object(
-		other::orbiter_kernel_system::memory_object *m,
+		miscellaneous::orbiter_kernel_system::memory_object *m,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -1370,7 +1370,7 @@ void layered_graph::write_memory_object(
 }
 
 void layered_graph::read_memory_object(
-		other::orbiter_kernel_system::memory_object *m,
+		miscellaneous::orbiter_kernel_system::memory_object *m,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -1527,7 +1527,7 @@ void layered_graph::find_all_paths_between(
 	for (i = 0; i < All_Paths.size(); i++) {
 		cout << "path " << i << " is: ";
 
-		other::orbiter_kernel_system::Orbiter->Int_vec->print(cout, All_Paths[i]);
+		miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->print(cout, All_Paths[i]);
 
 		cout << "\\\\" << endl;
 
@@ -1565,7 +1565,7 @@ void layered_graph::find_all_paths_between_recursion(
 	N->find_all_parents(this, All_Parents, verbose_level);
 	if (f_v) {
 		cout << "layered_graph::find_all_paths_between_recursion All_Parents=";
-		other::orbiter_kernel_system::Orbiter->Int_vec->print(cout, All_Parents);
+		miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->print(cout, All_Parents);
 		cout << endl;
 	}
 
@@ -1946,9 +1946,9 @@ int layered_graph::test_if_distance_regular(
 	}
 
 
-	other::data_structures::tally_vector_data *T;
+	miscellaneous::data_structures::tally_vector_data *T;
 
-	T = NEW_OBJECTS(other::data_structures::tally_vector_data, nb_layers);
+	T = NEW_OBJECTS(miscellaneous::data_structures::tally_vector_data, nb_layers);
 
 	int l, fst;
 
@@ -2063,7 +2063,7 @@ int layered_graph::test_if_distance_regular(
 int layered_graph::test_if_almost_distance_regular(
 		int *&ABC_by_layer, int &nb_layers,
 		int *&NABC_last_layer, int &nb_types,
-		other::data_structures::tally_vector_data *&T,
+		miscellaneous::data_structures::tally_vector_data *&T,
 		int verbose_level)
 // we are assuming that the graph is vertex transitive
 // ABC_by_layer[(nb_layers - 1) * 3]
@@ -2116,9 +2116,9 @@ int layered_graph::test_if_almost_distance_regular(
 
 	nb_layers = Distance_information->Set_partition->nb_classes;
 
-	//other::data_structures::tally_vector_data *T;
+	//miscellaneous::data_structures::tally_vector_data *T;
 
-	T = NEW_OBJECTS(other::data_structures::tally_vector_data, nb_layers);
+	T = NEW_OBJECTS(miscellaneous::data_structures::tally_vector_data, nb_layers);
 
 	int l, fst;
 

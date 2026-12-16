@@ -35,7 +35,7 @@ data_structures_group_global::~data_structures_group_global()
 
 
 data_structures_groups::orbit_rep *data_structures_group_global::orbiter_data_file_extract_representative_with_group(
-		other::data_structures::orbiter_data_file *Orbiter_data_file,
+		miscellaneous::data_structures::orbiter_data_file *Orbiter_data_file,
 		actions::action *A,
 		//std::string &fname,
 	int orbit_idx,
@@ -134,7 +134,7 @@ data_structures_groups::orbit_rep *data_structures_group_global::orbiter_data_fi
 }
 
 data_structures_groups::orbit_rep *data_structures_group_global::orbiter_data_file_get_orbit_rep_and_candidates(
-		other::data_structures::orbiter_data_file *Orbiter_data_file,
+		miscellaneous::data_structures::orbiter_data_file *Orbiter_data_file,
 		actions::action *A,
 		std::string &prefix,
 	int level, int orbit_at_level, int level_of_candidates_file,
@@ -152,7 +152,7 @@ data_structures_groups::orbit_rep *data_structures_group_global::orbiter_data_fi
 {
 	int f_v = (verbose_level >= 1);
 	int orbit_at_candidate_level = -1;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	if (f_v) {
@@ -523,7 +523,7 @@ void data_structures_group_global::create_all_transvections(
 	// save the data to a csv file:
 
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	std::string fname;
 
 	fname = "PG_" + std::to_string(d - 1) + "_" + std::to_string(q) + "_all_transvections.csv";

@@ -319,11 +319,11 @@ public:
 	int *isotype; // [nCk]
 	int *orbit_frequencies; // [nb_orbits]
 	int nb_orbits;
-	other::data_structures::tally *T;
+	miscellaneous::data_structures::tally *T;
 	// for orbit_frequencies[]
 
 
-	other::data_structures::set_of_sets *SoS;
+	miscellaneous::data_structures::set_of_sets *SoS;
 	int *types;
 	int nb_types;
 	int selected_type;

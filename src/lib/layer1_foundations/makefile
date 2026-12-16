@@ -18,7 +18,7 @@ all: \
 	combinatorics \
 	expression_parser_sajeeb \
 	geometry \
-	other
+	miscellaneous
 
 
 
@@ -27,20 +27,20 @@ algebra : algebra2
 combinatorics : combinatorics2  
 expression_parser_sajeeb : expression_parser_sajeeb2
 geometry : geometry2 
-other : other2 
+miscellaneous : miscellaneous2 
 
 algebra2 : ; cd algebra; $(MAKE)
 combinatorics2 : ; cd combinatorics; $(MAKE)
 expression_parser_sajeeb2 : ; $(MAKE) -C expression_parser_sajeeb all
 geometry2 : ; cd geometry; $(MAKE)
-other2 : ; cd other; $(MAKE)
+miscellaneous2 : ; cd miscellaneous; $(MAKE)
 
 clean:
 	cd algebra; $(MAKE) clean
 	cd combinatorics; $(MAKE) clean
 	cd expression_parser_sajeeb; $(MAKE) clean
 	cd geometry; $(MAKE) clean
-	cd other; $(MAKE) clean
+	cd miscellaneous; $(MAKE) clean
 	- rm *.o *.a 
 
 

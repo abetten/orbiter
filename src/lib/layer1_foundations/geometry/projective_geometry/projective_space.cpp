@@ -25,7 +25,7 @@ namespace projective_geometry {
 projective_space::projective_space()
 {
 	Record_birth();
-	other::orbiter_kernel_system::Orbiter->nb_times_projective_space_created++;
+	miscellaneous::orbiter_kernel_system::Orbiter->nb_times_projective_space_created++;
 
 	Subspaces = NULL;
 

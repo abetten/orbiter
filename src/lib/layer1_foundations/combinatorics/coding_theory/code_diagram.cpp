@@ -440,7 +440,7 @@ void code_diagram::save_distance(
 
 	fname = label + "_distance_" + std::to_string(n) + "_" + std::to_string(nb_words) + ".csv";
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	Fio.Csv_file_support->int_matrix_write_csv(
 			fname, Distance, nb_rows, nb_cols);
@@ -457,7 +457,7 @@ void code_diagram::save_distance_H(
 	fname.assign(label);
 
 	fname = label + "_distance_H_" + std::to_string(n) + "_" + std::to_string(nb_words) + ".csv";
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	Fio.Csv_file_support->int_matrix_write_csv(
 			fname, Distance_H, nb_rows, nb_cols);
@@ -472,7 +472,7 @@ void code_diagram::save_diagram(
 
 	fname = label + "_idx_" + std::to_string(n) + "_" + std::to_string(nb_words) + ".csv";
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	Fio.Csv_file_support->int_matrix_write_csv(
 			fname, Index_of_codeword, nb_rows, nb_cols);
@@ -489,7 +489,7 @@ void code_diagram::save_char_func(
 
 	fname = label + "_char_func_" + std::to_string(n) + "_" + std::to_string(nb_words) + ".csv";
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	Fio.Csv_file_support->int_matrix_write_csv(
 			fname, Characteristic_function, nb_rows, nb_cols);
@@ -501,7 +501,7 @@ void code_diagram::save_char_func(
 void code_diagram::report(
 		int verbose_level)
 {
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	string fname;
 
@@ -509,7 +509,7 @@ void code_diagram::report(
 
 	{
 		ofstream fp(fname);
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 
 		L.head_easy(fp);
 		fp << "Place values:" << endl;

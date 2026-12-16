@@ -112,7 +112,7 @@ void surfaces_arc_lifting_definition_node::tally_f2(
 	for (i = 0; i < 45 * 72; i++) {
 		F2[i] = Seventytwo[i].f2;
 	}
-	tally_F2 = NEW_OBJECT(other::data_structures::tally);
+	tally_F2 = NEW_OBJECT(miscellaneous::data_structures::tally);
 	tally_F2->init(F2, 45 * 72, false, 0);
 
 	f_has_F2 = true;
@@ -124,7 +124,7 @@ void surfaces_arc_lifting_definition_node::tally_f2(
 void surfaces_arc_lifting_definition_node::report(
 		int verbose_level)
 {
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	string fname_base;
 
@@ -158,7 +158,7 @@ void surfaces_arc_lifting_definition_node::report(
 		L.foot(fp);
 
 	}
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	cout << "Written file " << fname_report << " of size "
 			<< Fio.file_size(fname_report) << endl;

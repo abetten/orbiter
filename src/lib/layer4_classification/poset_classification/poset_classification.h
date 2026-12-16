@@ -211,25 +211,25 @@ public:
 			poset_classification *PC,
 			int verbose_level);
 	void compute_incidence_matrix_stack(
-			other::data_structures::lint_matrix **&Matrix_stack,
+			miscellaneous::data_structures::lint_matrix **&Matrix_stack,
 			int k,
 			int verbose_level);
 	void compute_Kramer_Mesner_matrix(
 			int t, int k,
 			int verbose_level);
 	void Plesken_matrices(
-			other::data_structures::lint_matrix **&Matrix_stack,
+			miscellaneous::data_structures::lint_matrix **&Matrix_stack,
 			int *&Pup,
 			int *&Pdown,
 			int &N,
 			int verbose_level);
 	void Plesken_matrix_up(
 			int depth,
-			other::data_structures::lint_matrix **Matrix_stack,
+			miscellaneous::data_structures::lint_matrix **Matrix_stack,
 		int *&P, int &N, int verbose_level);
 	void Plesken_matrix_down(
 			int depth,
-			other::data_structures::lint_matrix **Matrix_stack,
+			miscellaneous::data_structures::lint_matrix **Matrix_stack,
 			int *&P, int &N, int verbose_level);
 #if 0
 	void Plesken_submatrix_up(
@@ -247,14 +247,14 @@ public:
 #endif
 	void Asup_to_Ainf(
 			int t, int k,
-			other::data_structures::lint_matrix *M_sup,
-			other::data_structures::lint_matrix *&M_inf,
+			miscellaneous::data_structures::lint_matrix *M_sup,
+			miscellaneous::data_structures::lint_matrix *&M_inf,
 		int verbose_level);
 	void test_for_multi_edge_in_classification_graph(
 		int depth, int verbose_level);
 	void Kramer_Mesner_matrix_neighboring(
 			int level,
-			other::data_structures::lint_matrix *&M,
+			miscellaneous::data_structures::lint_matrix *&M,
 			int verbose_level);
 	void Mtk_via_Mtr_Mrk(
 			int t, int r, int k,
@@ -273,9 +273,9 @@ public:
 		int verbose_level);
 #endif
 	void Mtk_from_Matrix_stack(
-			other::data_structures::lint_matrix **Matrix_stack,
+			miscellaneous::data_structures::lint_matrix **Matrix_stack,
 		int t, int k,
-		other::data_structures::lint_matrix *&Mtk,
+		miscellaneous::data_structures::lint_matrix *&Mtk,
 		int verbose_level);
 	void pairwise_join_and_identify(
 			int lvl, int po, int *&M, int &ol,
@@ -322,13 +322,13 @@ public:
 		// This is only good for actions on sets, not for actions on subspaces
 	void make_full_poset_graph_edges(
 			layer1_foundations::combinatorics::graph_theory::factor_poset *Factor_poset,
-			other::data_structures::set_of_sets *All_orbits,
+			miscellaneous::data_structures::set_of_sets *All_orbits,
 			int type_of_poset,
 			int f_poset_with_horizontal_lines,
 			int verbose_level);
 	void make_full_poset_graph_vertex_labels(
 			layer1_foundations::combinatorics::graph_theory::factor_poset *Factor_poset,
-			other::data_structures::set_of_sets *All_orbits,
+			miscellaneous::data_structures::set_of_sets *All_orbits,
 			int verbose_level);
 	void make_auxiliary_graph(
 			int depth,
@@ -352,7 +352,7 @@ public:
 		// creates the poset graph, with two middle layers at each level.
 		// In total, the graph that is created will have 3 * depth + 1 layers.
 	void make_spreadsheet_of_level_info(
-			other::data_structures::spreadsheet *&Sp, int max_depth,
+			miscellaneous::data_structures::spreadsheet *&Sp, int max_depth,
 			int verbose_level);
 
 };
@@ -374,7 +374,7 @@ public:
 	int lvl;
 
 	poset_classification_report_options *Opt;
-	other::graphics::draw_options *Draw_options;
+	miscellaneous::graphics::draw_options *Draw_options;
 
 	std::string fname;
 	std::string fname_latex;
@@ -433,8 +433,8 @@ public:
 
 	int lvl;
 
-	other::graphics::tree_draw_options *Tree_draw_options;
-	other::graphics::draw_options *Draw_options;
+	miscellaneous::graphics::tree_draw_options *Tree_draw_options;
+	miscellaneous::graphics::draw_options *Draw_options;
 
 	std::string fname;
 	std::string fname_tree;
@@ -444,7 +444,7 @@ public:
 	void init(
 			poset_classification *PC,
 			int lvl,
-			other::graphics::draw_options *Draw_options,
+			miscellaneous::graphics::draw_options *Draw_options,
 			int verbose_level);
 	int write_treefile(
 			int lvl,
@@ -462,7 +462,7 @@ public:
 		int f_sideways,
 		int verbose_level);
 	void draw_tree_low_level1(
-			other::graphics::mp_graphics &G, int nb_nodes,
+			miscellaneous::graphics::mp_graphics &G, int nb_nodes,
 		int *coords, int *perm, int *perm_inv,
 		int f_draw_points, int f_draw_extension_points,
 		int f_draw_aut_group_order,
@@ -826,17 +826,17 @@ public:
 	void draw_poset_full(
 			std::string &fname_base,
 			int depth, int data,
-			other::graphics::draw_options *LG_Draw_options,
+			miscellaneous::graphics::draw_options *LG_Draw_options,
 			int verbose_level);
 	void draw_poset(
 			std::string &fname_base,
 			int depth, int data,
-			other::graphics::draw_options *LG_Draw_options,
+			miscellaneous::graphics::draw_options *LG_Draw_options,
 			int verbose_level);
 	void draw_level_graph(
 			std::string &fname_base,
 			int depth, int data, int level,
-			other::graphics::draw_options *LG_Draw_options,
+			miscellaneous::graphics::draw_options *LG_Draw_options,
 			int verbose_level);
 
 
@@ -1055,7 +1055,7 @@ public:
 		int &orbit_idx, int verbose_level);
 	void classify_k_subsets(
 			long int *the_set, int n, int k,
-			other::data_structures::tally *&C, int verbose_level);
+			miscellaneous::data_structures::tally *&C, int verbose_level);
 	void trace_all_k_subsets_and_compute_frequencies(
 			long int *the_set,
 			int n, int k, int &nCk,
@@ -1295,12 +1295,12 @@ public:
 		int *&perm, int *&perm_inv, int verbose_level);
 	void read_memory_object(
 			int &depth_completed,
-			other::orbiter_kernel_system::memory_object *m,
+			miscellaneous::orbiter_kernel_system::memory_object *m,
 			int &nb_group_elements,
 			int verbose_level);
 	void write_memory_object(
 			int depth_completed,
-			other::orbiter_kernel_system::memory_object *m,
+			miscellaneous::orbiter_kernel_system::memory_object *m,
 			int &nb_group_elements,
 			int verbose_level);
 	long int calc_size_on_file(
@@ -1361,7 +1361,7 @@ public:
 			std::string &fname,
 			int lvl, int verbose_level);
 	void get_set_orbits_at_level(
-			int lvl, other::data_structures::set_of_sets *&SoS,
+			int lvl, miscellaneous::data_structures::set_of_sets *&SoS,
 			int verbose_level);
 	int find_poset_orbit_node_for_set_basic(
 			int from,
@@ -1452,22 +1452,22 @@ public:
 			int level, int &nb_orbits,
 		long int *&Orbit_reps, int verbose_level);
 	void get_all_orbits(
-			other::data_structures::set_of_sets *&All_orbits,
+			miscellaneous::data_structures::set_of_sets *&All_orbits,
 			int *&Nb_orbits,
 			int &nb_orbits_total,
 			int verbose_level);
 	void get_all_orbits_expanded(
-			other::data_structures::set_of_sets *&All_orbits,
+			miscellaneous::data_structures::set_of_sets *&All_orbits,
 			int *&Nb_orbits,
 			int *&Orbit_first,
 			int &nb_orbits_total,
 			int &nb_sets_total,
 			int verbose_level);
-	other::data_structures::lint_matrix *get_all_orbit_elements(
+	miscellaneous::data_structures::lint_matrix *get_all_orbit_elements(
 			int lvl, int po,
 			int verbose_level);
 	void get_all_orbits_expanded_table(
-			other::data_structures::set_of_sets *&All_orbits,
+			miscellaneous::data_structures::set_of_sets *&All_orbits,
 			int *&Nb_orbits,
 			int *&Orbit_first,
 			int &nb_orbits_total,
@@ -1707,14 +1707,14 @@ public:
 	void read_memory_object(
 		poset_classification *PC,
 		actions::action *A,
-		other::orbiter_kernel_system::memory_object *m,
+		miscellaneous::orbiter_kernel_system::memory_object *m,
 		int &nb_group_elements,
 		int *Elt_tmp,
 		int verbose_level);
 	void write_memory_object(
 		poset_classification *PC,
 		actions::action *A,
-		other::orbiter_kernel_system::memory_object *m,
+		miscellaneous::orbiter_kernel_system::memory_object *m,
 		int &nb_group_elements,
 		int *Elt_tmp,
 		int verbose_level);

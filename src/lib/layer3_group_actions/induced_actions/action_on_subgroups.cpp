@@ -82,7 +82,7 @@ void action_on_subgroups::init(
 	int f_v = (verbose_level >= 1);
 	//int f_vv = false; //(verbose_level >= 5);
 	combinatorics::other_combinatorics::combinatorics_domain Combi;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	
 	if (f_v) {
 		cout << "action_on_subgroups::init" << endl;

@@ -69,7 +69,7 @@ void schlaefli_labels::init(
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	int i, j, h, h2;
 

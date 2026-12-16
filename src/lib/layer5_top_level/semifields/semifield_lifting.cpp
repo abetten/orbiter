@@ -745,7 +745,7 @@ void semifield_lifting::downstep(
 		for (orbit = 0; orbit < prev_level_nb_orbits; orbit++) {
 			Nb_orbits[orbit] = Downstep_nodes[orbit].Sch->Forest->nb_orbits;
 		}
-		other::data_structures::tally C;
+		miscellaneous::data_structures::tally C;
 
 		C.init(Nb_orbits, prev_level_nb_orbits, false, 0);
 		cout << "semifield_lifting::downstep "
@@ -947,7 +947,7 @@ void semifield_lifting::compute_flag_orbits(
 			//Go[i] = M[i].gens->group_order_as_int();
 			//cout << i << " : " << Go[i] << endl;
 		}
-		other::data_structures::tally C;
+		miscellaneous::data_structures::tally C;
 
 		C.init_lint(Go, nb_flag_orbits, false, 0);
 		cout << "semifield_lifting::compute_flag_orbits "
@@ -1392,7 +1392,7 @@ void semifield_lifting::find_all_candidates(
 #endif
 
 	if (f_v) {
-		other::data_structures::tally C;
+		miscellaneous::data_structures::tally C;
 
 		C.init(Nb_candidates, prev_level_nb_orbits, false, 0);
 		cout << "semifield_lifting::find_all_candidates "
@@ -2258,7 +2258,7 @@ void semifield_lifting::deep_search_at_level_three(
 	//int *pivots;
 	int i;
 	string fname;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "semifield_lifting::deep_search_at_level_three" << endl;
@@ -2346,7 +2346,7 @@ void semifield_lifting::print_stabilizer_orders()
 		Go[i] = Stabilizer_gens[i].group_order_as_lint();
 		}
 #endif
-	other::data_structures::tally C;
+	miscellaneous::data_structures::tally C;
 
 	C.init_lint(Go, nb_orbits, false, 0);
 	cout << "distribution of stabilizer orders at level " << cur_level << " : ";
@@ -2372,10 +2372,10 @@ void semifield_lifting::deep_search_at_level_three_orbit(
 	long int a1, a2, a3;
 	int cur_pivot_row;
 	int u;
-	other::data_structures::set_of_sets_lint *C3; // Level two candidates sorted by type
-	other::data_structures::set_of_sets_lint *C4; // those that are compatible with A_3
-	other::data_structures::set_of_sets_lint *C5; // those that are compatible with A_4
-	other::data_structures::set_of_sets_lint *C6; // those that are compatible with A_5
+	miscellaneous::data_structures::set_of_sets_lint *C3; // Level two candidates sorted by type
+	miscellaneous::data_structures::set_of_sets_lint *C4; // those that are compatible with A_3
+	miscellaneous::data_structures::set_of_sets_lint *C5; // those that are compatible with A_4
+	miscellaneous::data_structures::set_of_sets_lint *C6; // those that are compatible with A_5
 
 
 	if (f_v) {
@@ -2427,9 +2427,9 @@ void semifield_lifting::deep_search_at_level_three_orbit(
 		// reads the files "C2_orbit%d_type%d_int4.bin"
 		// this function allocates C3
 
-	C4 = NEW_OBJECT(other::data_structures::set_of_sets_lint);
-	C5 = NEW_OBJECT(other::data_structures::set_of_sets_lint);
-	C6 = NEW_OBJECT(other::data_structures::set_of_sets_lint);
+	C4 = NEW_OBJECT(miscellaneous::data_structures::set_of_sets_lint);
+	C5 = NEW_OBJECT(miscellaneous::data_structures::set_of_sets_lint);
+	C6 = NEW_OBJECT(miscellaneous::data_structures::set_of_sets_lint);
 
 	long int underlying_set_size;
 	int max_l = 0;
@@ -2653,7 +2653,7 @@ done4:
 	FREE_lint(Tmp2);
 
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "semifield_lifting::deep_search_at_level_three_orbit "
@@ -2665,8 +2665,8 @@ done4:
 int semifield_lifting::candidate_testing(
 	int orbit,
 	int *last_mtx, int window_bottom, int window_size,
-	other::data_structures::set_of_sets_lint *C_in,
-	other::data_structures::set_of_sets_lint *C_out,
+	miscellaneous::data_structures::set_of_sets_lint *C_in,
+	miscellaneous::data_structures::set_of_sets_lint *C_out,
 	long int *Tmp1, long int *Tmp2,
 	int verbose_level)
 {
@@ -2679,7 +2679,7 @@ int semifield_lifting::candidate_testing(
 	long int last_mtx_numeric;
 	algebra::number_theory::number_theory_domain NT;
 	geometry::other_geometry::geometry_global Gg;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "semifield_lifting::candidate_testing" << endl;
@@ -2803,7 +2803,7 @@ void semifield_lifting::write_level_info_file(
 	int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "semifield_lifting::write_level_info_file "
@@ -2859,7 +2859,7 @@ void semifield_lifting::read_level_info_file(
 	string fname;
 	long int *M;
 	int m, n, i;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "semifield_lifting::read_level_info_file" << endl;
@@ -2914,7 +2914,7 @@ void semifield_lifting::save_flag_orbits(
 	}
 	string fname;
 	int i;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	make_fname_flag_orbits(fname);
 	{
@@ -2946,7 +2946,7 @@ void semifield_lifting::read_flag_orbits(
 	}
 	string fname;
 	int i;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	make_fname_flag_orbits(fname);
@@ -3002,7 +3002,7 @@ void semifield_lifting::save_stabilizers(
 	}
 	string fname;
 	int i;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	make_fname_stabilizers(fname);
 	{
@@ -3033,7 +3033,7 @@ void semifield_lifting::read_stabilizers(
 	}
 	string fname;
 	int i;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	make_fname_stabilizers(fname);

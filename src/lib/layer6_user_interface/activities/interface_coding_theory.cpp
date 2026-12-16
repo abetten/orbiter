@@ -78,7 +78,7 @@ void interface_coding_theory::print_help(
 		int argc,
 		std::string *argv, int i, int verbose_level)
 {
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (ST.stringcmp(argv[i], "-make_macwilliams_system") == 0) {
 		cout << "-make_macwilliams_system <int : q> <int : n> <int k>" << endl;
@@ -117,7 +117,7 @@ int interface_coding_theory::recognize_keyword(
 		std::string *argv, int i, int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (i >= argc) {
 		return false;
@@ -166,7 +166,7 @@ void interface_coding_theory::read_arguments(
 		std::string *argv, int &i, int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (f_v) {
 		cout << "interface_coding_theory::read_arguments" << endl;
@@ -478,7 +478,7 @@ void interface_coding_theory::worker(
 
 		cout << "-random_noise_in_bitmap_file" << endl;
 
-		other::l1_interfaces::easy_BMP_interface BMP;
+		miscellaneous::l1_interfaces::easy_BMP_interface BMP;
 
 		BMP.random_noise_in_bitmap_file(
 				random_noise_in_bitmap_file_input,
@@ -491,7 +491,7 @@ void interface_coding_theory::worker(
 
 		cout << "-random_noise_of_burst_type_in_bitmap_file" << endl;
 
-		other::l1_interfaces::easy_BMP_interface BMP;
+		miscellaneous::l1_interfaces::easy_BMP_interface BMP;
 
 		BMP.random_noise_in_bitmap_file_burst(
 				random_noise_of_burst_type_in_bitmap_file_input,

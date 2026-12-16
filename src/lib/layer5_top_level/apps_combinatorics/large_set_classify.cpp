@@ -239,7 +239,7 @@ void large_set_classify::compute(
 	int f_use_invariant_subset_if_available = true;
 	int f_debug = false;
 	int t0;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	t0 = Os.os_ticks();
 

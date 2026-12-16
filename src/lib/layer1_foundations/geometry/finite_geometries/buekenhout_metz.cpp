@@ -844,7 +844,7 @@ void buekenhout_metz::compute_the_design(
 	int f_v = (verbose_level >= 1);
 	int f_vv = (verbose_level >= 2);
 	int i, j, h, a, b;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "buekenhout_metz::compute_the_design" << endl;
@@ -1367,7 +1367,7 @@ void buekenhout_metz::investigate_line_orbit(int h, int verbose_level)
 void buekenhout_metz::write_unital_to_file()
 {
 	string fname_unital;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	
 	get_name(fname_unital);
 	fname_unital += ".txt";

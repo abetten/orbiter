@@ -184,13 +184,13 @@ void linear_group::linear_group_import_group_of_plane(
 
 	int idx;
 
-	idx = other::orbiter_kernel_system::Orbiter->Orbiter_symbol_table->find_symbol(
+	idx = miscellaneous::orbiter_kernel_system::Orbiter->Orbiter_symbol_table->find_symbol(
 			description->import_group_of_plane_label);
 
 	combinatorics_with_groups::translation_plane_via_andre_model *TP;
 
 	TP = (combinatorics_with_groups::translation_plane_via_andre_model *)
-		other::orbiter_kernel_system::Orbiter->Orbiter_symbol_table->get_object(idx);
+		miscellaneous::orbiter_kernel_system::Orbiter->Orbiter_symbol_table->get_object(idx);
 
 #if 0
 	std::string label_txt;
@@ -1576,7 +1576,7 @@ void linear_group::init_subgroup_by_generators(
 	A2 = A_linear;
 
 	stringstream str;
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 	int max_len = 80;
 	int line_skip = 0;
 

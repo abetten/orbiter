@@ -197,7 +197,7 @@ void points_and_lines::print_lines_tex(
 		std::ostream &ost)
 {
 	int i;
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 	long int *Rk;
 
 	Rk = NEW_lint(nb_lines);

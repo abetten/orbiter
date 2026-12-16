@@ -317,9 +317,9 @@ void classification_of_cubic_surfaces_with_double_sixes_activity::get_plane5_ran
 		cout << "classification_of_cubic_surfaces_with_double_sixes_activity::get_plane5_ranks" << endl;
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
-	other::data_structures::set_of_sets *SoS;
+	miscellaneous::data_structures::set_of_sets *SoS;
 
 	if (f_v) {
 		cout << "classification_of_cubic_surfaces_with_double_sixes_activity::get_plane5_ranks fname = " << fname << endl;
@@ -340,7 +340,7 @@ void classification_of_cubic_surfaces_with_double_sixes_activity::get_plane5_ran
 		exit(1);
 	}
 
-	other::data_structures::set_of_sets *SoS_ago;
+	miscellaneous::data_structures::set_of_sets *SoS_ago;
 
 	Fio.Csv_file_support->read_column_as_set_of_sets(
 			fname, col_ago_label,

@@ -276,17 +276,17 @@ public:
 			int n, int verbose_level);
 	void smith_normal_form(
 			int *A, int m, int n, std::string &label,
-			other::data_structures::int_matrix *&M,
-			other::data_structures::int_matrix *&P,
-			other::data_structures::int_matrix *&Pv,
-			other::data_structures::int_matrix *&Q,
-			other::data_structures::int_matrix *&Qv,
+			miscellaneous::data_structures::int_matrix *&M,
+			miscellaneous::data_structures::int_matrix *&P,
+			miscellaneous::data_structures::int_matrix *&Pv,
+			miscellaneous::data_structures::int_matrix *&Q,
+			miscellaneous::data_structures::int_matrix *&Qv,
 			int verbose_level);
 	void smith_normal_form_from_the_left_only(
 			int *A, int m, int n, std::string &label,
-			other::data_structures::int_matrix *&M,
-			other::data_structures::int_matrix *&P,
-			other::data_structures::int_matrix *&Pv,
+			miscellaneous::data_structures::int_matrix *&M,
+			miscellaneous::data_structures::int_matrix *&P,
+			miscellaneous::data_structures::int_matrix *&Pv,
 			int verbose_level);
 	void scan_equation_in_pairs_in_characteristic_p(
 			int *eqn, int eqn_sz, int characteristic_p,
@@ -693,7 +693,7 @@ private:
 	uchar *elt1, *elt2, *elt3;
 		// temporary storage, used in element_store()
 
-	other::data_structures::page_storage *Page_storage;
+	miscellaneous::data_structures::page_storage *Page_storage;
 
 public:
 

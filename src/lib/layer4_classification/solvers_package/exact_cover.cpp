@@ -72,7 +72,7 @@ void exact_cover::init_basic(
 {
 	int f_v = (verbose_level >= 1);
 	int f_vv = (verbose_level >= 3);
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "exact_cover::init_basic" << endl;
@@ -228,7 +228,7 @@ void exact_cover::randomize(
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "exact_cover::randomize" << endl;
@@ -309,8 +309,8 @@ void exact_cover::compute_liftings_new(
 	int nb_deleted_solutions = 0;
 	int starter_case;
 	int the_starter_case;
-	other::orbiter_kernel_system::file_io Fio;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 
 
@@ -576,8 +576,8 @@ void exact_cover::compute_liftings_single_case_new(
 	int f_vv = (verbose_level >= 2);
 	int f_v4 = (verbose_level >= 4);
 	string prefix;
-	other::orbiter_kernel_system::file_io Fio;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 
 	if (f_v) {
@@ -611,7 +611,7 @@ void exact_cover::compute_liftings_single_case_new(
 
 
 
-	other::data_structures::orbiter_data_file *Orbiter_data_file;
+	miscellaneous::data_structures::orbiter_data_file *Orbiter_data_file;
 
 	Orbiter_data_file = read_orbiter_file(
 			prefix,
@@ -718,7 +718,7 @@ void exact_cover::compute_liftings_single_case_new(
 			int ymax_out = 1000000;
 #endif
 
-			other::graphics::draw_options *Draw_options;
+			miscellaneous::graphics::draw_options *Draw_options;
 
 			Draw_options = Get_draw_options(draw_options_label);
 
@@ -904,7 +904,7 @@ void exact_cover::compute_liftings_single_case_new(
 }
 
 
-other::data_structures::orbiter_data_file *exact_cover::read_orbiter_file(
+miscellaneous::data_structures::orbiter_data_file *exact_cover::read_orbiter_file(
 		std::string &prefix,
 		int level,
 		int verbose_level)
@@ -916,10 +916,10 @@ other::data_structures::orbiter_data_file *exact_cover::read_orbiter_file(
 		cout << "exact_cover::read_orbiter_file" << endl;
 	}
 
-	other::data_structures::orbiter_data_file *Orbiter_data_file;
+	miscellaneous::data_structures::orbiter_data_file *Orbiter_data_file;
 
 
-	Orbiter_data_file = NEW_OBJECT(other::data_structures::orbiter_data_file);
+	Orbiter_data_file = NEW_OBJECT(miscellaneous::data_structures::orbiter_data_file);
 
 	string fname;
 

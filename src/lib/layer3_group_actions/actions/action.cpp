@@ -22,7 +22,7 @@ action::action()
 	Record_birth();
 	int verbose_level = 0;
 
-	other::orbiter_kernel_system::Orbiter->nb_times_action_created++;
+	miscellaneous::orbiter_kernel_system::Orbiter->nb_times_action_created++;
 
 	null();
 
@@ -682,7 +682,7 @@ void action::strong_generators_at_depth(
 
 
 void action::compute_stabilizer_orbits(
-		other::data_structures::partitionstack *&Staborbits,
+		miscellaneous::data_structures::partitionstack *&Staborbits,
 		int verbose_level)
 // used in backtrack.cpp
 {
@@ -702,7 +702,7 @@ void action::compute_stabilizer_orbits(
 		}
 		cout << "degree = " << degree << endl;
 	}
-	Staborbits = NEW_OBJECTS(other::data_structures::partitionstack, base_len());
+	Staborbits = NEW_OBJECTS(miscellaneous::data_structures::partitionstack, base_len());
 		// where is this freed??? in backtrack.cpp
 
 	for (i = 0; i < base_len(); i++) {
@@ -715,7 +715,7 @@ void action::compute_stabilizer_orbits(
 			gen.print(cout);
 		}
 
-		other::data_structures::partitionstack *S;
+		miscellaneous::data_structures::partitionstack *S;
 		groups::schreier Schreier;
 
 

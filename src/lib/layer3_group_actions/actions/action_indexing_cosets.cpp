@@ -30,7 +30,7 @@ void action::coset_unrank(
 	algebra::ring_theory::longinteger_object G0_order, G_order;
 	algebra::ring_theory::longinteger_object U_order, index, rem, a, b, c, d, Uk_order;
 	groups::schreier G_orb, U_orb;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "action::coset_unrank rank=" << rank << endl;
@@ -310,7 +310,7 @@ long int action::coset_rank(
 	algebra::ring_theory::longinteger_domain D;
 	algebra::ring_theory::longinteger_object G0_order, G_order, U_order, index, rem, a, b, c, d, Uk_order;
 	groups::schreier G_orb, U_orb;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "##################################" << endl;

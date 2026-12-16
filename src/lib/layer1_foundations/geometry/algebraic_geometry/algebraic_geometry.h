@@ -548,18 +548,18 @@ public:
 	// inherited:
 	quartic_curve_object *QO;
 
-	other::data_structures::set_of_sets *pts_on_lines;
+	miscellaneous::data_structures::set_of_sets *pts_on_lines;
 		// points are stored as indices into Pts[]
 
 	int *f_is_on_line; // [QO->nb_pts]
 
 	int **Contact_multiplicity;
 
-	other::data_structures::tally *Bitangent_line_type;
+	miscellaneous::data_structures::tally *Bitangent_line_type;
 	int line_type_distribution[3];
 
-	other::data_structures::set_of_sets *lines_on_point;
-	other::data_structures::tally *Point_type;
+	miscellaneous::data_structures::set_of_sets *lines_on_point;
+	miscellaneous::data_structures::tally *Point_type;
 
 	int f_fullness_has_been_established;
 	int f_is_full;
@@ -573,16 +573,16 @@ public:
 	long int *Pts_off;
 	int nb_pts_off;
 
-	other::data_structures::set_of_sets *pts_off_on_lines;
+	miscellaneous::data_structures::set_of_sets *pts_off_on_lines;
 	int *f_is_on_line2; // [nb_pts_off]
 		// f_is_on_line2[j] is true if the j-th point
 		// off the curve is on any of the bitangents
 
-	other::data_structures::set_of_sets *lines_on_points_off;
+	miscellaneous::data_structures::set_of_sets *lines_on_points_off;
 		// index of bitangents passing through a given point
 		// (not necessarily a Kovalevski point)
 
-	other::data_structures::tally *Point_off_type;
+	miscellaneous::data_structures::tally *Point_off_type;
 
 	combinatorics::design_theory::incidence_structure_by_flags *Incidence_structure_by_flags;
 
@@ -599,12 +599,12 @@ public:
 	void compute_points_on_lines_worker(
 			long int *Pts, int nb_points,
 			long int *Lines, int nb_lines,
-			other::data_structures::set_of_sets *&pts_on_lines,
+			miscellaneous::data_structures::set_of_sets *&pts_on_lines,
 			int *&f_is_on_line,
 			int verbose_level);
 	void compute_contact_multiplicity(
 			long int *Lines, int nb_lines,
-			other::data_structures::set_of_sets *Pts_on_line,
+			miscellaneous::data_structures::set_of_sets *Pts_on_line,
 			int verbose_level);
 	void print_general(
 			std::ostream &ost);
@@ -614,7 +614,7 @@ public:
 			combinatorics::design_theory::incidence_structure_by_flags *&Incidence_structure_by_flags,
 			int verbose_level);
 	void get_incidence_structure(
-			other::data_structures::set_of_sets *&SoS,
+			miscellaneous::data_structures::set_of_sets *&SoS,
 			int verbose_level);
 	std::string export_flags(
 			int verbose_level);
@@ -874,7 +874,7 @@ public:
 
 
 	long int *dual_of_bitangents;
-	other::data_structures::int_matrix *Kernel;
+	miscellaneous::data_structures::int_matrix *Kernel;
 	// (nb_monomials - rank) x nb_monomials
 
 
@@ -1138,8 +1138,8 @@ public:
 	int *Triads;
 	int nb_triads; // = 40
 
-	other::data_structures::tally *Classify_trihedral_pairs_row_values;
-	other::data_structures::tally *Classify_trihedral_pairs_col_values;
+	miscellaneous::data_structures::tally *Classify_trihedral_pairs_row_values;
+	miscellaneous::data_structures::tally *Classify_trihedral_pairs_col_values;
 
 	// these are the axes:
 	//int nb_trihedral_to_Eckardt; // nb_trihedral_pairs * 6
@@ -1154,7 +1154,7 @@ public:
 
 	int nb_axes; // = nb_trihedral_pairs * 2 = 240
 
-	other::data_structures::int_matrix *Axes_sorted;
+	miscellaneous::data_structures::int_matrix *Axes_sorted;
 	 // [nb_axes * 3];
 
 
@@ -1163,7 +1163,7 @@ public:
 	int *collinear_Eckardt_triples_rank;
 		// as three subsets of 45 = nb_Eckardt_points
 
-	other::data_structures::tally *Classify_collinear_Eckardt_triples;
+	miscellaneous::data_structures::tally *Classify_collinear_Eckardt_triples;
 
 
 	schlaefli_trihedral_pairs();
@@ -1640,12 +1640,12 @@ public:
 		int verbose_level);
 	void list_starter_configurations(
 			long int *Lines, int nb_lines,
-			other::data_structures::set_of_sets *line_intersections,
+			miscellaneous::data_structures::set_of_sets *line_intersections,
 			int *&Table, int &N,
 		int verbose_level);
 	void create_starter_configuration(
 			int line_idx, int subset_idx,
-			other::data_structures::set_of_sets *line_neighbors,
+			miscellaneous::data_structures::set_of_sets *line_neighbors,
 			long int *Lines, long int *S,
 		int verbose_level);
 	void wedge_to_klein(
@@ -1815,7 +1815,7 @@ public:
 			long int *Pts_on_surface,
 			int nb_points_on_surface,
 			long int *Lines, int nb_lines,
-			other::data_structures::set_of_sets *&pts_on_lines,
+			miscellaneous::data_structures::set_of_sets *&pts_on_lines,
 			int *&f_is_on_line,
 			int verbose_level);
 	int compute_rank_of_any_four(
@@ -1832,7 +1832,7 @@ public:
 	void rearrange_lines_according_to_starter_configuration(
 		long int *Lines, long int *New_lines,
 		int line_idx, int subset_idx, int *Adj,
-		other::data_structures::set_of_sets *line_intersections,
+		miscellaneous::data_structures::set_of_sets *line_intersections,
 		int verbose_level);
 	int intersection_of_four_lines_but_not_b6(
 			int *Adj,
@@ -1876,7 +1876,7 @@ public:
 	void latex_double_six(
 			std::ostream &ost, long int *double_six);
 	void make_spreadsheet_of_lines_in_three_kinds(
-			other::data_structures::spreadsheet *&Sp,
+			miscellaneous::data_structures::spreadsheet *&Sp,
 		long int *Wedge_rk, long int *Line_rk,
 		long int *Klein_rk, int nb_lines,
 		int verbose_level);
@@ -1980,7 +1980,7 @@ public:
 
 	// point properties:
 
-	other::data_structures::set_of_sets *pts_on_lines;
+	miscellaneous::data_structures::set_of_sets *pts_on_lines;
 		// points are stored as indices into Pts[]
 	int *f_is_on_line; // [SO->nb_pts]
 
@@ -2009,9 +2009,9 @@ public:
 
 
 
-	other::data_structures::set_of_sets *lines_on_point;
-	other::data_structures::tally *Type_pts_on_lines;
-	other::data_structures::tally *Type_lines_on_point;
+	miscellaneous::data_structures::set_of_sets *lines_on_point;
+	miscellaneous::data_structures::tally *Type_pts_on_lines;
+	miscellaneous::data_structures::tally *Type_lines_on_point;
 
 
 	long int *Hesse_planes; // [Hesse_planes_sorted]
@@ -2045,7 +2045,7 @@ public:
 	int nb_planes;
 	int *plane_type_by_points; // [nb_planes]
 	int *plane_type_by_lines; // [nb_planes]
-	other::data_structures::tally *C_plane_type_by_points;
+	miscellaneous::data_structures::tally *C_plane_type_by_points;
 
 
 	// only for surfaces with 27 lines:
@@ -2060,7 +2060,7 @@ public:
 
 	int *Adj_line_intersection_graph;
 		// [SO->nb_lines * SO->nb_lines]
-	other::data_structures::set_of_sets *Line_neighbors;
+	miscellaneous::data_structures::set_of_sets *Line_neighbors;
 	int *Line_intersection_pt;
 		// [SO->nb_lines * SO->nb_lines]
 	int *Line_intersection_pt_idx;
@@ -2549,9 +2549,9 @@ public:
 	// must be invariant under the group.
 	// must be sorted if find_point() or identify_lines() is invoked.
 
-	other::data_structures::set_of_sets *Point_sets;
+	miscellaneous::data_structures::set_of_sets *Point_sets;
 
-	other::data_structures::set_of_sets *Line_sets;
+	miscellaneous::data_structures::set_of_sets *Line_sets;
 
 	int f_has_singular_points;
 	std::vector<long int> Singular_points;
@@ -2619,8 +2619,8 @@ public:
 			geometry::projective_geometry::projective_space *Projective_space,
 			algebra::ring_theory::homogeneous_polynomial_domain *Ring,
 			int *equation,
-			other::data_structures::set_of_sets *Point_sets,
-			other::data_structures::set_of_sets *Line_sets,
+			miscellaneous::data_structures::set_of_sets *Point_sets,
+			miscellaneous::data_structures::set_of_sets *Line_sets,
 			int verbose_level);
 	void enumerate_points(
 			int verbose_level);

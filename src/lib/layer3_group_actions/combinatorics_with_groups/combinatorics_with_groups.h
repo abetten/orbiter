@@ -77,13 +77,13 @@ public:
 			geometry::projective_geometry::projective_space *P,
 			groups::schreier *Sch1, groups::schreier *Sch2,
 			geometry::other_geometry::incidence_structure *&Inc,
-			other::data_structures::partitionstack *&Stack,
+			miscellaneous::data_structures::partitionstack *&Stack,
 			int verbose_level);
 	void compute_decomposition_based_on_orbit_length(
 			geometry::projective_geometry::projective_space *P,
 			groups::schreier *Sch1, groups::schreier *Sch2,
 			geometry::other_geometry::incidence_structure *&Inc,
-			other::data_structures::partitionstack *&Stack,
+			miscellaneous::data_structures::partitionstack *&Stack,
 			int verbose_level);
 
 };
@@ -519,7 +519,7 @@ public:
 	groups::strong_generators *strong_gens;
 
 	geometry::other_geometry::incidence_structure *Inc;
-	other::data_structures::partitionstack *Stack;
+	miscellaneous::data_structures::partitionstack *Stack;
 
 	translation_plane_via_andre_model();
 	~translation_plane_via_andre_model();

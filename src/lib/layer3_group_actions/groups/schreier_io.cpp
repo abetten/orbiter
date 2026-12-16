@@ -23,7 +23,7 @@ void schreier::latex(
 
 	{
 		ofstream fp(fname);
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 
 		L.head_easy(fp);
 
@@ -169,7 +169,7 @@ void schreier::write_orbit_summary(
 
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	long int *Vec[3];
 	string *column_label;
 
@@ -224,8 +224,8 @@ void schreier::print_and_list_orbit_and_stabilizer_with_list_of_elements_tex(
 	int i, actions::action *default_action,
 	strong_generators *gens, std::ostream &ost)
 {
-	other::data_structures::sorting Sorting;
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::data_structures::sorting Sorting;
+	miscellaneous::l1_interfaces::latex_interface L;
 	algebra::ring_theory::longinteger_object full_group_order;
 
 	gens->group_order(full_group_order);
@@ -294,7 +294,7 @@ void schreier::print_and_list_orbits_and_stabilizer_sorted_by_length(
 	int *Len;
 	int *Perm;
 	int *Perm_inv;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	Len = NEW_int(Forest->nb_orbits);
 	Perm = NEW_int(Forest->nb_orbits);
@@ -353,7 +353,7 @@ void schreier::print_fancy(
 	int *Perm;
 	int *Perm_inv;
 	algebra::ring_theory::longinteger_object full_group_order;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	gens_full_group->group_order(full_group_order);
 	Len = NEW_int(Forest->nb_orbits);
@@ -586,11 +586,11 @@ void schreier::print_orbit_sorted_with_original_labels_tex(
 		std::ostream &ost,
 		int orbit_no, int f_truncate, int max_length)
 {
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 	int i, first, len;
 	long int *v;
 	long int *w;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	first = Forest->orbit_first[orbit_no];
 	len = Forest->orbit_len[orbit_no];

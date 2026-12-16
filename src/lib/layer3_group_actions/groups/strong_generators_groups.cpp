@@ -250,7 +250,7 @@ void strong_generators::init_linear_group_from_scratch(
 
 		if (Descr->f_projective) {
 
-			other::data_structures::string_tools String;
+			miscellaneous::data_structures::string_tools String;
 
 			String.name_of_group_projective(
 					label,
@@ -261,7 +261,7 @@ void strong_generators::init_linear_group_from_scratch(
 		}
 		else if (Descr->f_affine) {
 
-			other::data_structures::string_tools String;
+			miscellaneous::data_structures::string_tools String;
 
 			String.name_of_group_affine(
 					label,
@@ -272,7 +272,7 @@ void strong_generators::init_linear_group_from_scratch(
 		}
 		else if (Descr->f_general) {
 
-			other::data_structures::string_tools String;
+			miscellaneous::data_structures::string_tools String;
 
 			String.name_of_group_general_linear(
 					label,

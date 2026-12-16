@@ -81,7 +81,7 @@ void andre_construction::init(
 	int i, j, a;
 	algebra::number_theory::number_theory_domain NT;
 	combinatorics::other_combinatorics::combinatorics_domain Combi;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "andre_construction::init" << endl;

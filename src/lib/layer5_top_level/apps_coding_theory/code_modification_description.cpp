@@ -36,7 +36,7 @@ int code_modification_description::check_and_parse_argument(
 	int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (f_v) {
 		cout << "code_modification_description::check_and_parse_argument" << endl;
@@ -61,7 +61,7 @@ int code_modification_description::read_arguments(
 {
 	int f_v = (verbose_level >= 1);
 	int i;
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (f_v) {
 		cout << "code_modification_description::read_arguments" << endl;

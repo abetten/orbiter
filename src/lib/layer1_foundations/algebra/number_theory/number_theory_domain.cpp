@@ -142,7 +142,7 @@ void number_theory_domain::do_discrete_log(
 {
 	int f_v = (verbose_level >= 1);
 	int t0, t1, dt;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	if (f_v) {
 		cout << "do_discrete_log" << endl;
@@ -184,7 +184,7 @@ void number_theory_domain::do_primitive_root(
 {
 	long int a;
 	int t0, t1, dt;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	t0 = Os.os_ticks();
 
@@ -204,7 +204,7 @@ void number_theory_domain::do_primitive_root_longinteger(
 {
 	long int a;
 	int t0, t1, dt;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	t0 = Os.os_ticks();
 
@@ -225,7 +225,7 @@ void number_theory_domain::do_smallest_primitive_root(
 	int f_v = (verbose_level >= 1);
 	long int a;
 	int t0, t1, dt;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	t0 = Os.os_ticks();
 	if (f_v) {
@@ -254,8 +254,8 @@ void number_theory_domain::do_smallest_primitive_root_interval(
 	long int a, p, i;
 	long int *T;
 	int t0, t1, dt;
-	other::orbiter_kernel_system::os_interface Os;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	t0 = Os.os_ticks();
 	if (f_v) {
@@ -316,8 +316,8 @@ void number_theory_domain::do_number_of_primitive_roots_interval(
 	long int a, p, i;
 	long int *T;
 	int t0, t1, dt;
-	other::orbiter_kernel_system::os_interface Os;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	t0 = Os.os_ticks();
 	if (f_v) {
@@ -375,7 +375,7 @@ void number_theory_domain::do_inverse_mod(
 {
 	long int b;
 	int t0, t1, dt;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	t0 = Os.os_ticks();
 
@@ -420,7 +420,7 @@ void number_theory_domain::do_power_mod(
 	//number_theory_domain NT;
 	ring_theory::longinteger_object b;
 	int t0, t1, dt;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	t0 = Os.os_ticks();
 
@@ -501,7 +501,7 @@ void number_theory_domain::all_square_roots_mod_n_by_exhaustive_search_lint(
 {
 	int f_v = (verbose_level >= 1);
 	long int i, a, n;
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (f_v) {
 		cout << "number_theory_domain::all_square_roots_mod_n_by_exhaustive_search_lint" << endl;
@@ -1133,8 +1133,8 @@ void number_theory_domain::do_eulerfunction_interval(
 	long int n, i;
 	long int *T;
 	int t0, t1, dt;
-	other::orbiter_kernel_system::os_interface Os;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	t0 = Os.os_ticks();
 	if (f_v) {
@@ -1700,7 +1700,7 @@ long int number_theory_domain::primitive_root_randomized(
 	long int i, pm1, a, n, b;
 	vector<long int> primes;
 	vector<int> exponents;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 	int cnt = 0;
 
 	if (f_v) {
@@ -2558,7 +2558,7 @@ int number_theory_domain::choose_a_prime_greater_than(
 {
 	int p, r;
 	int nb_primes = sizeof(the_first_thousand_primes) / sizeof(int);
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	while (true) {
 		r = Os.random_integer(nb_primes);
@@ -2574,7 +2574,7 @@ int number_theory_domain::choose_a_prime_in_interval(
 {
 	int p, r;
 	int nb_primes = sizeof(the_first_thousand_primes) / sizeof(int);
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	while (true) {
 		r = Os.random_integer(nb_primes);
@@ -2589,7 +2589,7 @@ int number_theory_domain::random_integer_greater_than(
 		int n, int lower_bound)
 {
 	int r;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	while (true) {
 		r = Os.random_integer(n);
@@ -2602,7 +2602,7 @@ int number_theory_domain::random_integer_greater_than(
 int number_theory_domain::random_integer_in_interval(
 		int lower_bound, int upper_bound)
 {
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 	int r, n;
 
 	if (upper_bound <= lower_bound) {
@@ -3390,7 +3390,7 @@ void number_theory_domain::do_jacobi(
 	ofstream f(fname);
 
 
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 
 	L.head(f, false /* f_book*/, true /* f_title */,
@@ -3419,7 +3419,7 @@ void number_theory_domain::do_jacobi(
 	L.foot(f);
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	cout << "written file " << fname << " of size " << Fio.file_size(fname) << endl;
 
@@ -3442,7 +3442,7 @@ void number_theory_domain::elliptic_curve_addition_table(
 	}
 	int i, j, k;
 	int pi, pj, pk;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	Table = NEW_int(nb_pts * nb_pts);
 
@@ -3717,11 +3717,11 @@ void number_theory_domain::create_gcd_worksheet(
 	}
 	fname += ".tex";
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	{
 		ofstream ost(fname);
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 
 		L.head_easy(ost);
 
@@ -3765,7 +3765,7 @@ void number_theory_domain::make_gcd_problem(
 {
 	int a, b, c, g;
 	number_theory_domain NT;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 
 	int nb_steps;

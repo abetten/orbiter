@@ -217,7 +217,7 @@ void vector_ge_activity::perform_activity(
 			vec[0]->print_generators_gap(
 					ost, verbose_level);
 
-			other::orbiter_kernel_system::file_io Fio;
+			miscellaneous::orbiter_kernel_system::file_io Fio;
 
 			if (f_v) {
 				cout << "vector_ge_activity::perform_activity "
@@ -277,7 +277,7 @@ void vector_ge_activity::perform_activity(
 				0 /* verbose_level */);
 
 		nb_output = 1;
-		Output = NEW_OBJECTS(other::orbiter_kernel_system::orbiter_symbol_table_entry, nb_output);
+		Output = NEW_OBJECTS(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry, nb_output);
 
 		string output_label;
 
@@ -353,7 +353,7 @@ void vector_ge_activity::perform_activity(
 		FREE_int(conjugate_data);
 
 		nb_output = 1;
-		Output = NEW_OBJECTS(other::orbiter_kernel_system::orbiter_symbol_table_entry, nb_output);
+		Output = NEW_OBJECTS(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry, nb_output);
 
 		string output_label;
 
@@ -435,7 +435,7 @@ void vector_ge_activity::perform_activity(
 		FREE_int(Elt);
 
 		nb_output = 1;
-		Output = NEW_OBJECTS(other::orbiter_kernel_system::orbiter_symbol_table_entry, nb_output);
+		Output = NEW_OBJECTS(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry, nb_output);
 
 		string output_label;
 
@@ -481,7 +481,7 @@ void vector_ge_activity::perform_activity(
 				0 /* verbose_level */);
 
 		nb_output = 1;
-		Output = NEW_OBJECTS(other::orbiter_kernel_system::orbiter_symbol_table_entry, nb_output);
+		Output = NEW_OBJECTS(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry, nb_output);
 
 		string output_label;
 
@@ -531,7 +531,7 @@ void vector_ge_activity::perform_activity(
 		}
 
 		nb_output = 1;
-		Output = NEW_OBJECTS(other::orbiter_kernel_system::orbiter_symbol_table_entry, nb_output);
+		Output = NEW_OBJECTS(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry, nb_output);
 
 		string output_label;
 
@@ -588,7 +588,7 @@ void vector_ge_activity::perform_activity(
 		}
 
 		nb_output = 2;
-		Output = NEW_OBJECTS(other::orbiter_kernel_system::orbiter_symbol_table_entry, nb_output);
+		Output = NEW_OBJECTS(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry, nb_output);
 
 		string output_label0;
 		string output_label1;
@@ -637,7 +637,7 @@ void vector_ge_activity::perform_activity(
 					"after Action_global.products_of_pairs" << endl;
 		}
 
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 		string fname;
 
 		fname = (*with_labels)[0] + "_pairs.csv";
@@ -660,7 +660,7 @@ void vector_ge_activity::perform_activity(
 		}
 
 		nb_output = 1;
-		Output = NEW_OBJECTS(other::orbiter_kernel_system::orbiter_symbol_table_entry, nb_output);
+		Output = NEW_OBJECTS(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry, nb_output);
 
 		string output_label0;
 
@@ -706,7 +706,7 @@ void vector_ge_activity::perform_activity(
 		}
 
 #if 0
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 		string fname;
 
 		fname = (*with_labels)[0] + "_order_of_pairs.csv";
@@ -728,7 +728,7 @@ void vector_ge_activity::perform_activity(
 						<< Fio.file_size(fname) << endl;
 		}
 		nb_output = 1;
-		Output = NEW_OBJECTS(other::orbiter_kernel_system::orbiter_symbol_table_entry, nb_output);
+		Output = NEW_OBJECTS(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry, nb_output);
 
 		string output_label0;
 
@@ -848,7 +848,7 @@ void vector_ge_activity::perform_activity(
 		}
 
 		nb_output = 1;
-		Output = NEW_OBJECTS(other::orbiter_kernel_system::orbiter_symbol_table_entry, nb_output);
+		Output = NEW_OBJECTS(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry, nb_output);
 
 		string output_label;
 

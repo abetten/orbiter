@@ -225,7 +225,7 @@ void variety_activity::do_compute_group(
 		int f_has_output_fname_base,
 		std::string &output_fname_base,
 		int f_nauty_control,
-		other::l1_interfaces::nauty_interface_control *Nauty_interface_control,
+		miscellaneous::l1_interfaces::nauty_interface_control *Nauty_interface_control,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -310,7 +310,7 @@ void variety_activity::do_test_isomorphism(
 		int f_has_output_fname_base,
 		std::string &output_fname_base,
 		int f_nauty_control,
-		other::l1_interfaces::nauty_interface_control *Nauty_interface_control,
+		miscellaneous::l1_interfaces::nauty_interface_control *Nauty_interface_control,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -394,7 +394,7 @@ void variety_activity::do_compute_set_stabilizer(
 		int f_has_output_fname_base,
 		std::string &output_fname_base,
 		int f_nauty_control,
-		other::l1_interfaces::nauty_interface_control *Nauty_interface_control,
+		miscellaneous::l1_interfaces::nauty_interface_control *Nauty_interface_control,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -636,7 +636,7 @@ void variety_activity::do_singular_points(
 		cout << endl;
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	string fname;
 
 	fname = Input_Vo[0]->Variety_object->label_txt + "_singular_pts.csv";

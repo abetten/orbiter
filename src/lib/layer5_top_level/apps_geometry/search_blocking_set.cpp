@@ -118,7 +118,7 @@ void search_blocking_set::init(
 	search_blocking_set::Inc = Inc;
 	search_blocking_set::A = A;
 
-	Line_intersections = NEW_OBJECTS(other::data_structures::fancy_set, Inc->nb_cols);
+	Line_intersections = NEW_OBJECTS(miscellaneous::data_structures::fancy_set, Inc->nb_cols);
 	for (j = 0; j < Inc->nb_cols; j++) {
 		Line_intersections[j].init(Inc->nb_rows, 0);
 	}
@@ -126,7 +126,7 @@ void search_blocking_set::init(
 	blocking_set = NEW_lint(Inc->nb_rows);
 	sz = NEW_int(Inc->nb_cols);
 
-	active_set = NEW_OBJECT(other::data_structures::fancy_set);
+	active_set = NEW_OBJECT(miscellaneous::data_structures::fancy_set);
 	active_set->init(Inc->nb_rows, 0);
 	sz_active_set = NEW_int(Inc->nb_cols + 1);
 }
@@ -136,7 +136,7 @@ void search_blocking_set::find_partial_blocking_sets(
 {
 	int f_v = (verbose_level >= 1);
 	int t0;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	t0 = Os.os_ticks();
 
@@ -291,7 +291,7 @@ int search_blocking_set::test_blocking_set(
 	}
 
 	if (f_v) {
-		other::data_structures::tally C;
+		miscellaneous::data_structures::tally C;
 
 		C.init(sz, Inc->nb_cols, false, 0);
 
@@ -370,7 +370,7 @@ int search_blocking_set::test_blocking_set_upper_bound_only(
 	}
 
 	if (f_v) {
-		other::data_structures::tally C;
+		miscellaneous::data_structures::tally C;
 
 		C.init(sz, Inc->nb_cols, false, 0);
 
@@ -543,7 +543,7 @@ int search_blocking_set::recursive_search_for_blocking_set(
 	for (j = 0; j < Inc->nb_cols; j++) {
 		sz[j] = Line_intersections[j].k;
 	}
-	other::data_structures::tally C;
+	miscellaneous::data_structures::tally C;
 
 	C.init(sz, Inc->nb_cols, false, 0);
 

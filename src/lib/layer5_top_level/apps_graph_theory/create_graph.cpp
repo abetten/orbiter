@@ -183,7 +183,7 @@ void create_graph::init(
 					"after load_csv_without_border" << endl;
 		}
 
-		other::data_structures::string_tools String;
+		miscellaneous::data_structures::string_tools String;
 		string fname_base;
 
 		fname_base = description->load_csv_no_border_fname;
@@ -201,7 +201,7 @@ void create_graph::init(
 					"f_load_adjacency_matrix_from_csv_and_select_value" << endl;
 		}
 
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 		int *M;
 		int m, n;
 		int i;
@@ -230,7 +230,7 @@ void create_graph::init(
 
 		fname = description->load_adjacency_matrix_from_csv_and_select_value_fname;
 
-		other::data_structures::string_tools String;
+		miscellaneous::data_structures::string_tools String;
 		String.chop_off_extension(fname);
 
 
@@ -845,7 +845,7 @@ void create_graph::load(
 				"label = " << label << endl;
 	}
 
-	other::data_structures::string_tools String;
+	miscellaneous::data_structures::string_tools String;
 	String.chop_off_extension(label);
 
 	label_tex = "File\\_" + label;
@@ -981,7 +981,7 @@ void create_graph::make_Cayley_graph(
 		cout << "create_graph::init label = " << label << endl;
 	}
 
-	other::data_structures::string_tools String;
+	miscellaneous::data_structures::string_tools String;
 	String.chop_off_extension(label);
 
 	label_tex = "{\\rm Cayley\\_graph\\_}" + G->A->label_tex;
@@ -998,7 +998,7 @@ void create_graph::load_csv_without_border(
 		cout << "create_graph::load_csv_without_border" << endl;
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	int *M;
 	int m, n;
 
@@ -1009,7 +1009,7 @@ void create_graph::load_csv_without_border(
 
 	label = description->fname;
 
-	other::data_structures::string_tools String;
+	miscellaneous::data_structures::string_tools String;
 	String.chop_off_extension(label);
 
 
@@ -1045,7 +1045,7 @@ void create_graph::load_dimacs(
 
 	label = fname;
 
-	other::data_structures::string_tools String;
+	miscellaneous::data_structures::string_tools String;
 	String.chop_off_extension_and_path(label);
 
 
@@ -1063,7 +1063,7 @@ void create_graph::load_Brouwer(
 		cout << "create_graph::load_Brouwer" << endl;
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	int nb_V;
 
 	if (f_v) {
@@ -1087,7 +1087,7 @@ void create_graph::load_Brouwer(
 
 	label = description->load_Brouwer_fname;
 
-	other::data_structures::string_tools String;
+	miscellaneous::data_structures::string_tools String;
 	String.chop_off_extension_and_path(label);
 
 
@@ -1930,7 +1930,7 @@ void create_graph::make_disjoint_sets_graph(
 	}
 
 	string L;
-	other::data_structures::string_tools String;
+	miscellaneous::data_structures::string_tools String;
 
 	L = fname;
 	String.chop_off_extension(L);

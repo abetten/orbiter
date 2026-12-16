@@ -62,7 +62,7 @@ int arc_generator_description::read_arguments(
 {
 	int f_v = (verbose_level >= 1);
 	int i;
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 
 	if (f_v) {
@@ -127,7 +127,7 @@ int arc_generator_description::read_arguments(
 		}
 		else if (ST.stringcmp(argv[i], "-forbidden_point_set") == 0) {
 			f_has_forbidden_point_set = true;
-			other::orbiter_kernel_system::os_interface Os;
+			miscellaneous::orbiter_kernel_system::os_interface Os;
 
 			i++;
 

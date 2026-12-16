@@ -369,7 +369,7 @@ void any_group::create_latex_report(
 
 
 void any_group::create_latex_report(
-		other::graphics::draw_options *LG_Draw_options,
+		miscellaneous::graphics::draw_options *LG_Draw_options,
 		groups::sims *Sims,
 		int verbose_level)
 {
@@ -398,7 +398,7 @@ void any_group::create_latex_report(
 
 		{
 			ofstream ost(fname);
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			L.head(ost,
 					false /* f_book*/,
@@ -460,7 +460,7 @@ void any_group::create_latex_report(
 			L.foot(ost);
 
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		cout << "written file " << fname << " of size "
 				<< Fio.file_size(fname) << endl;
@@ -499,7 +499,7 @@ void any_group::create_order_invariant(
 
 		{
 			ofstream ost(fname);
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			L.head(ost,
 					false /* f_book*/,
@@ -562,7 +562,7 @@ void any_group::create_order_invariant(
 			L.foot(ost);
 
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		cout << "written file " << fname << " of size "
 				<< Fio.file_size(fname) << endl;
@@ -574,7 +574,7 @@ void any_group::create_order_invariant(
 }
 
 void any_group::create_group_table_report(
-		other::graphics::draw_options *LG_Draw_options,
+		miscellaneous::graphics::draw_options *LG_Draw_options,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -602,7 +602,7 @@ void any_group::create_group_table_report(
 
 		{
 			ofstream ost(fname);
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			L.head(ost,
 					false /* f_book*/,
@@ -641,7 +641,7 @@ void any_group::create_group_table_report(
 			L.foot(ost);
 
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		cout << "written file " << fname << " of size "
 				<< Fio.file_size(fname) << endl;
@@ -686,7 +686,7 @@ void any_group::create_report_sylow_subgroups(
 
 		{
 			ofstream ost(fname);
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			L.head(ost,
 					false /* f_book*/,
@@ -724,7 +724,7 @@ void any_group::create_report_sylow_subgroups(
 			L.foot(ost);
 
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		cout << "written file " << fname << " of size "
 				<< Fio.file_size(fname) << endl;
@@ -768,7 +768,7 @@ void any_group::export_group_table(
 	}
 
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	fname = label + "_group_table.csv";
@@ -799,7 +799,7 @@ void any_group::do_export_orbiter(
 	}
 
 	string fname;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "any_group::do_export_orbiter label=" << label << endl;
@@ -851,7 +851,7 @@ void any_group::do_export_gap(
 	}
 
 	string fname;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	fname = label + "_generators.gap";
 	{
@@ -898,7 +898,7 @@ void any_group::do_export_magma(
 	}
 
 	string fname;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	fname = label + "_generators.magma";
 	{
@@ -931,7 +931,7 @@ void any_group::do_canonical_image_GAP(
 	}
 
 	string fname;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	fname = label + "_canonical_image.gap";
 	{
@@ -1128,7 +1128,7 @@ void any_group::normalizer(
 
 		{
 			ofstream ost(fname);
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			L.head(ost,
 					false /* f_book*/,
@@ -1162,7 +1162,7 @@ void any_group::normalizer(
 			L.foot(ost);
 
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		cout << "written file " << fname << " of size "
 				<< Fio.file_size(fname) << endl;
@@ -1339,7 +1339,7 @@ void any_group::do_find_subgroups(
 	author.assign("Orbiter");
 	string extras_for_preamble;
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	fname = A->label + "_report.tex";
 
@@ -1350,7 +1350,7 @@ void any_group::do_find_subgroups(
 
 	{
 		ofstream fp(fname);
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 
 		L.head(
 				fp,
@@ -1562,7 +1562,7 @@ void any_group::proportion_of_generating_sets_of_size_k_using_orbits(
 
 	Sims->group_order(target_go);
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	std::string *col_label;
 	std::string *Table;
 	int m, nb_cols;
@@ -1629,7 +1629,7 @@ void any_group::proportion_of_generating_sets_of_size_k_using_orbits(
 
 	//nb_total = N;
 
-	other::data_structures::string_tools String_tools;
+	miscellaneous::data_structures::string_tools String_tools;
 
 
 	nb_good_orbits = 0;
@@ -1993,7 +1993,7 @@ void any_group::print_elements_tex(
 		cout << "any_group::print_elements_tex" << endl;
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	//groups::strong_generators *SG;
 
@@ -2023,7 +2023,7 @@ void any_group::print_elements_tex(
 
 	{
 		ofstream fp(fname);
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 		L.head_easy(fp);
 
 		H->print_all_group_elements_tex(fp,
@@ -2064,7 +2064,7 @@ void any_group::make_element_tree(
 		cout << "any_group::make_element_tree" << endl;
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	//groups::strong_generators *SG;
 
@@ -2093,7 +2093,7 @@ void any_group::make_element_tree(
 
 	{
 		ofstream fp(fname);
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 		//L.head_easy(fp);
 
 		//H->print_all_group_elements_tex(fp);
@@ -2160,7 +2160,7 @@ void any_group::order_of_products_of_elements_by_rank(
 
 	{
 		ofstream fp(fname);
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 		L.head_easy(fp);
 
 		int f_override_action = false;
@@ -2484,7 +2484,7 @@ void any_group::random_element_and_csv_file(
 	Table[0 * nb_cols + 8] = std::to_string(ord);
 
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	string fname;
 
 	fname = elt_label + ".csv";
@@ -2776,7 +2776,7 @@ void any_group::automorphism_by_generator_images_save(
 		Table[h * nb_c + 3] = "\"" + Int_vec_stringify(Perms + h * go, go) + "\"";
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	string fname;
 
 	fname = label + "_elements.csv";
@@ -3028,7 +3028,7 @@ void any_group::report_coset_reps(
 
 	{
 		ofstream fp(fname);
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 		L.head_easy(fp);
 
 		//H->print_all_group_elements_tex(fp);
@@ -3073,7 +3073,7 @@ void any_group::print_given_elements_tex(
 		cout << "any_group::print_given_elements_tex" << endl;
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 
@@ -3088,7 +3088,7 @@ void any_group::print_given_elements_tex(
 
 	{
 		ofstream ost(fname);
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 		int i, ord;
 
 		L.head_easy(ost);
@@ -3322,7 +3322,7 @@ void any_group::order_of_products_of_pairs(
 	}
 
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	Fio.Csv_file_support->int_matrix_write_csv(
 			fname, Order_table, nb_elements, nb_elements);
@@ -3415,7 +3415,7 @@ void any_group::conjugate_and_write_to_file(
 	}
 
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 
@@ -3679,7 +3679,7 @@ void any_group::subgroup_lattice_load(
 }
 
 void any_group::subgroup_lattice_draw(
-		other::graphics::draw_options *Draw_options,
+		miscellaneous::graphics::draw_options *Draw_options,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -3735,7 +3735,7 @@ void any_group::subgroup_lattice_draw(
 
 
 void any_group::subgroup_lattice_draw_by_orbits(
-		other::graphics::draw_options *Draw_options,
+		miscellaneous::graphics::draw_options *Draw_options,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);

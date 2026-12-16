@@ -170,9 +170,9 @@ void crc_process::encode_file(
 				"block_length=" << block_length << endl;
 	}
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	//long int N, L, nb_blocks, cnt;
 	//char *buffer;

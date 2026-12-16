@@ -83,7 +83,7 @@ public:
 	void do_export_incidence_matrix_csv(
 			int verbose_level);
 	void do_export_incidence_matrix_latex(
-			other::graphics::draw_incidence_structure_description *Draw_incidence_structure_description,
+			miscellaneous::graphics::draw_incidence_structure_description *Draw_incidence_structure_description,
 			int verbose_level);
 	void do_intersection_matrix(
 			int f_save,

@@ -225,10 +225,10 @@ void ring_with_action::apply(
 
 void ring_with_action::nauty_interface(
 		canonical_form::variety_object_with_action *Variety_object_with_action,
-		other::l1_interfaces::nauty_interface_control *Nauty_control,
+		miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 		groups::strong_generators *&Set_stab,
-		other::data_structures::bitvector *&Canonical_form,
-		other::l1_interfaces::nauty_output *&NO,
+		miscellaneous::data_structures::bitvector *&Canonical_form,
+		miscellaneous::l1_interfaces::nauty_output *&NO,
 		int verbose_level)
 // called from variety_stabilizer_compute::compute_canonical_form_of_variety
 {
@@ -296,10 +296,10 @@ void ring_with_action::nauty_interface(
 
 void ring_with_action::nauty_interface_with_precomputed_data(
 		canonical_form::variety_object_with_action *Variety_object_with_action,
-		other::l1_interfaces::nauty_interface_control *Nauty_control,
+		miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 		groups::strong_generators *&Set_stab,
-		other::data_structures::bitvector *&Canonical_form,
-		other::l1_interfaces::nauty_output *&NO,
+		miscellaneous::data_structures::bitvector *&Canonical_form,
+		miscellaneous::l1_interfaces::nauty_output *&NO,
 		int verbose_level)
 // Nauty interface with precomputed data
 {
@@ -346,10 +346,10 @@ void ring_with_action::nauty_interface_with_precomputed_data(
 
 void ring_with_action::nauty_interface_from_scratch(
 		canonical_form::variety_object_with_action *Variety_object_with_action,
-		other::l1_interfaces::nauty_interface_control *Nauty_control,
+		miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 		groups::strong_generators *&Set_stab,
-		other::data_structures::bitvector *&Canonical_form,
-		other::l1_interfaces::nauty_output *&NO,
+		miscellaneous::data_structures::bitvector *&Canonical_form,
+		miscellaneous::l1_interfaces::nauty_output *&NO,
 		int verbose_level)
 // Nauty interface without precomputed data
 {

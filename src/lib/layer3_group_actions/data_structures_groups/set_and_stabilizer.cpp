@@ -215,7 +215,7 @@ void set_and_stabilizer::init_stab_from_file(
 	int f_v = (verbose_level >= 1);
 	int i, j;
 	vector_ge *gens;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "set_and_stabilizer::init_stab_from_file" << endl;
@@ -281,7 +281,7 @@ void set_and_stabilizer::init_stab_from_file(
 void set_and_stabilizer::print_set_tex(
 		std::ostream &ost)
 {
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	L.lint_set_print_tex(ost, data, sz);
 	ost << "_{";
@@ -292,7 +292,7 @@ void set_and_stabilizer::print_set_tex(
 void set_and_stabilizer::print_set_tex_for_inline_text(
 		std::ostream &ost)
 {
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	L.lint_set_print_tex_for_inline_text(ost, data, sz);
 	ost << "_{";
@@ -492,7 +492,7 @@ void set_and_stabilizer::rearrange_by_orbits(
 	orbit_first[0] = 0;
 
 
-	other::data_structures::tally C;
+	miscellaneous::data_structures::tally C;
 	int t, ff, c, d;
 	//int d;
 
@@ -627,7 +627,7 @@ void set_and_stabilizer::test_if_group_acts(
 int set_and_stabilizer::find(
 		long int pt)
 {
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	int idx;
 
 	if (!Sorting.lint_vec_search(

@@ -227,7 +227,7 @@ void classification_step::generate_source_code(
 		generate_source_code(f, prefix, verbose_level - 2);
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	cout << "written file " << fname << " of size "
 			<< Fio.file_size(fname) << endl;
@@ -448,7 +448,7 @@ void classification_step::print_summary(
 {
 	int verbose_level = 0;
 	int f_v = (verbose_level >= 1);
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	if (f_v) {
 		cout << "classification_step::print_summary" << endl;
@@ -477,7 +477,7 @@ void classification_step::print_latex(
 {
 	int verbose_level = 0;
 	int f_v = (verbose_level >= 1);
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	if (f_v) {
 		cout << "classification_step::print_latex" << endl;

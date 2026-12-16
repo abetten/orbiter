@@ -138,7 +138,7 @@ void eckardt_point_info::init(
 	//int_matrix_print(Intersections, 15, 15);
 
 
-	other::data_structures::tally C;
+	miscellaneous::data_structures::tally C;
 	C.init(Intersections, 15 * 15, false, 0);
 	C.get_data_by_multiplicity(B_pts, nb_B_pts,
 		multiplicity, 0 /* verbose_level */);
@@ -185,7 +185,7 @@ void eckardt_point_info::init(
 				cout << endl;
 			}
 
-			other::data_structures::tally C2;
+			miscellaneous::data_structures::tally C2;
 			int *Labels;
 			int nb_labels;
 
@@ -435,7 +435,7 @@ void eckardt_point_info::print_intersections(
 		std::ostream &ost, int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 	int labels[15];
 	int fst[1];
 	int len[1];

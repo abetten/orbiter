@@ -149,8 +149,8 @@ void orthogonal::report_lines(
 	int len;
 	int i, a, d = Quadratic_form->n;
 	long int p1, p2;
-	other::l1_interfaces::latex_interface Li;
-	other::data_structures::sorting Sorting;
+	miscellaneous::l1_interfaces::latex_interface Li;
+	miscellaneous::data_structures::sorting Sorting;
 
 	ost << "The number of lines is " << Hyperbolic_pair->nb_lines << "\\\\" << endl;
 
@@ -249,8 +249,8 @@ void orthogonal::report_given_line_set(
 	}
 	int i, a, d = Quadratic_form->n;
 	long int p1, p2, rk;
-	other::l1_interfaces::latex_interface Li;
-	other::data_structures::sorting Sorting;
+	miscellaneous::l1_interfaces::latex_interface Li;
+	miscellaneous::data_structures::sorting Sorting;
 
 	ost << "A set of lines of size " << nb_lines << "\\\\" << endl;
 	ost << "The Lines:\\\\" << endl;
@@ -473,7 +473,7 @@ void orthogonal::report_schemes(
 	int f, l;
 	int nb_rows = 0;
 	int nb_cols = 0;
-	other::data_structures::partitionstack *Stack;
+	miscellaneous::data_structures::partitionstack *Stack;
 	int *set;
 	//int *row_classes;
 	//int *col_classes;
@@ -486,7 +486,7 @@ void orthogonal::report_schemes(
 
 
 	if (Hyperbolic_pair->nb_points < 10000 && Hyperbolic_pair->nb_lines < 1000) {
-		Stack = NEW_OBJECT(other::data_structures::partitionstack);
+		Stack = NEW_OBJECT(miscellaneous::data_structures::partitionstack);
 
 
 		if (f_v) {
@@ -644,7 +644,7 @@ void orthogonal::report_schemes(
 void orthogonal::report_schemes_easy(
 		std::ostream &ost)
 {
-	other::l1_interfaces::latex_interface Li;
+	miscellaneous::l1_interfaces::latex_interface Li;
 
 	Li.print_row_tactical_decomposition_scheme_tex(
 			ost, true /* f_enter_math_mode */,
@@ -688,7 +688,7 @@ void orthogonal::create_latex_report(
 
 		{
 			ofstream ost(fname);
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			L.head(ost,
 					false /* f_book*/,
@@ -714,7 +714,7 @@ void orthogonal::create_latex_report(
 			L.foot(ost);
 
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		cout << "written file " << fname << " of size "
 				<< Fio.file_size(fname) << endl;
@@ -742,7 +742,7 @@ void orthogonal::export_incidence_matrix_to_csv(
 
 	long int pt, line_rk, h;
 	int *T;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	points_on_line = NEW_lint(Quadratic_form->q + 1);
 	T = NEW_int(N_points * N_lines);
@@ -834,8 +834,8 @@ void orthogonal::report_point_set(
 
 		fname_report = label_txt + "_set_report.tex";
 
-		other::l1_interfaces::latex_interface L;
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::l1_interfaces::latex_interface L;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		{
 			ofstream ost(fname_report);
@@ -888,8 +888,8 @@ void orthogonal::report_line_set(
 
 		fname_report = label_txt+ "_set_of_lines_report.tex";
 
-		other::l1_interfaces::latex_interface L;
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::l1_interfaces::latex_interface L;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		{
 			ofstream ost(fname_report);

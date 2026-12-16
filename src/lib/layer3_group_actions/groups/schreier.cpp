@@ -113,7 +113,7 @@ void schreier::init(
 				"after Generators_and_images->init" << endl;
 	}
 
-	Forest = NEW_OBJECT(other::data_structures::forest);
+	Forest = NEW_OBJECT(miscellaneous::data_structures::forest);
 
 	if (f_v) {
 		cout << "schreier::init "
@@ -400,7 +400,7 @@ void schreier::compute_all_point_orbits(
 	if (f_v) {
 		cout << "schreier::compute_all_point_orbits found "
 				<< Forest->nb_orbits << " orbits" << endl;
-		other::data_structures::tally Cl;
+		miscellaneous::data_structures::tally Cl;
 
 		Cl.init(Forest->orbit_len, Forest->nb_orbits, false, 0);
 		cout << "The distribution of orbit lengths is: ";
@@ -411,7 +411,7 @@ void schreier::compute_all_point_orbits(
 
 
 
-other::data_structures::bitvector *schreier::compute_bitvector(
+miscellaneous::data_structures::bitvector *schreier::compute_bitvector(
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -419,9 +419,9 @@ other::data_structures::bitvector *schreier::compute_bitvector(
 	if (f_v) {
 		cout << "schreier::compute_bitvector" << endl;
 	}
-	other::data_structures::bitvector *B;
+	miscellaneous::data_structures::bitvector *B;
 
-	B = NEW_OBJECT(other::data_structures::bitvector);
+	B = NEW_OBJECT(miscellaneous::data_structures::bitvector);
 
 	B->allocate(Generators_and_images->degree);
 
@@ -632,7 +632,7 @@ void schreier::compute_all_point_orbits_with_preferred_labels(
 
 	int pt, pt_loc, cur, a;
 	int *labels, *perm, *perm_inv;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	int print_interval = 10000;
 
 	Forest->initialize_tables(verbose_level - 2);
@@ -2149,7 +2149,7 @@ void schreier::shallow_tree_generators(
 	int *Elt1, *Elt2;
 	int *candidates;
 	int nb_candidates;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	fst = Forest->orbit_first[orbit_idx];
 	len = Forest->orbit_len[orbit_idx];

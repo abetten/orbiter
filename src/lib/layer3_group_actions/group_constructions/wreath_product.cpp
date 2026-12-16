@@ -344,7 +344,7 @@ void wreath_product::init_tensor_wreath_product(
 		cout << endl;
 	}
 
-	Page_storage = NEW_OBJECT(other::data_structures::page_storage);
+	Page_storage = NEW_OBJECT(miscellaneous::data_structures::page_storage);
 	Page_storage->init(char_per_elt /* entry_size */,
 			10 /* page_length_log */, verbose_level);
 
@@ -852,7 +852,7 @@ void wreath_product::element_unpack(
 void wreath_product::put_digit(
 		uchar *elt, int f, int i, int j, int d)
 {
-	other::data_structures::data_structures_global D;
+	miscellaneous::data_structures::data_structures_global D;
 	int h0 = (int) (f * dimension_of_matrix_group * dimension_of_matrix_group +
 			(i * dimension_of_matrix_group + j)) * bits_per_digit;
 	int h, h1, a;
@@ -874,7 +874,7 @@ void wreath_product::put_digit(
 int wreath_product::get_digit(
 		uchar *elt, int f, int i, int j)
 {
-	other::data_structures::data_structures_global D;
+	miscellaneous::data_structures::data_structures_global D;
 	int h0 = (int) (f * dimension_of_matrix_group * dimension_of_matrix_group +
 			(i * dimension_of_matrix_group + j)) * bits_per_digit;
 	int h, h1, a, d;
@@ -1180,7 +1180,7 @@ void wreath_product::report_rank_one_tensors(
 	combinatorics::other_combinatorics::combinatorics_domain Combi;
 	algebra::number_theory::number_theory_domain NT;
 	geometry::other_geometry::geometry_global Gg;
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 	int *coords;
 	int *Proj;
 	int *projections;
@@ -1448,7 +1448,7 @@ void wreath_product::create_all_rank_one_tensors(
 	}
 	Lint_vec_copy(rank_one_tensors_in_PG, rank_one_tensors_in_PG_sorted, nb_rank_one_tensors);
 
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	Sorting.lint_vec_heapsort(rank_one_tensors_in_PG_sorted, nb_rank_one_tensors);
 
@@ -1572,7 +1572,7 @@ void wreath_product::compute_tensor_ranks(
 	std::deque<uint32_t> D;
 	uint32_t a, b, c;
 	long int one_percent;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "wreath_product::compute_tensor_ranks" << endl;
@@ -1822,8 +1822,8 @@ void wreath_product::compute_tensor_ranks(
 			cout << endl;
 		}
 
-		other::data_structures::tally C;
-		other::data_structures::set_of_sets *SoS;
+		miscellaneous::data_structures::tally C;
+		miscellaneous::data_structures::set_of_sets *SoS;
 		int *types;
 		int nb_types;
 
@@ -1849,8 +1849,8 @@ void wreath_product::compute_tensor_ranks(
 				//L[s] = w5_reps[3 * a + 2];
 				Ago[s] = 933120 / L[s];
 			}
-			other::data_structures::tally C1;
-			other::data_structures::tally C2;
+			miscellaneous::data_structures::tally C1;
+			miscellaneous::data_structures::tally C2;
 
 			C1.init(L, SoS->Set_size[t], false, 0);
 			cout << "classification of orbit lengths for tensor rank " << types[t] << ":" << endl;
@@ -1921,8 +1921,8 @@ void wreath_product::compute_tensor_ranks(
 			cout << endl;
 		}
 
-		other::data_structures::tally C;
-		other::data_structures::set_of_sets *SoS;
+		miscellaneous::data_structures::tally C;
+		miscellaneous::data_structures::set_of_sets *SoS;
 		int *types;
 		int nb_types;
 
@@ -1948,8 +1948,8 @@ void wreath_product::compute_tensor_ranks(
 				//L[s] = w4_reps[3 * a + 2];
 				Ago[s] = 31104 / L[s];
 			}
-			other::data_structures::tally C1;
-			other::data_structures::tally C2;
+			miscellaneous::data_structures::tally C1;
+			miscellaneous::data_structures::tally C2;
 
 			C1.init(L, SoS->Set_size[t], false, 0);
 			cout << "classification of orbit lengths for tensor rank " << types[t] << ":" << endl;
@@ -2223,9 +2223,9 @@ void wreath_product::compute_permutations_and_write_to_file(
 
 		//linalg::Matrix<char> M  (l, mtx_n);
 
-		other::data_structures::bitmatrix *M;
+		miscellaneous::data_structures::bitmatrix *M;
 
-		M = NEW_OBJECT(other::data_structures::bitmatrix);
+		M = NEW_OBJECT(miscellaneous::data_structures::bitmatrix);
 		M->init(mtx_n, l, 0 /*verbose_level*/);
 
 		if (f_v) {
@@ -2262,9 +2262,9 @@ void wreath_product::compute_permutations_and_write_to_file(
 
 		//linalg::Matrix<char> MN (l, mtx_n);
 
-		other::data_structures::bitmatrix *NM;
+		miscellaneous::data_structures::bitmatrix *NM;
 
-		NM = NEW_OBJECT(other::data_structures::bitmatrix);
+		NM = NEW_OBJECT(miscellaneous::data_structures::bitmatrix);
 		NM->init(mtx_n, l, 0 /*verbose_level*/);
 
 
@@ -2297,7 +2297,7 @@ void wreath_product::compute_permutations_and_write_to_file(
 							"before CPU multiplication" << endl;
 				}
 				int t0, t1, dt;
-				other::orbiter_kernel_system::os_interface Os;
+				miscellaneous::orbiter_kernel_system::os_interface Os;
 				t0 = Os.os_ticks();
 				//linalg::cpu_mod_mat_mul_block_AB(M, N[h], MN, W->q);
 				M->mult_int_matrix_from_the_left(
@@ -2468,7 +2468,7 @@ int wreath_product::test_if_file_exists(
 		int nb_factors, int h, int b)
 {
 	std::string fname;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	make_fname(fname, nb_factors, h, b);
 	if (Fio.file_size(fname) > 0) {
@@ -2495,7 +2495,7 @@ void wreath_product::orbits_using_files_and_union_find(
 	long int i, b, h;
 	long int j, r, orbit_idx, rep;
 	long int nb_orbits = 0;
-	other::data_structures::algorithms Algo;
+	miscellaneous::data_structures::algorithms Algo;
 
 	//int mtx_n;
 
@@ -2780,8 +2780,8 @@ void wreath_product::orbits_restricted(
 				"orbits_restricted_fname=" << orbits_restricted_fname << endl;
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
-	other::data_structures::sorting Sorting;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
+	miscellaneous::data_structures::sorting Sorting;
 
 	//int mtx_n;
 	long int *Set;
@@ -2987,7 +2987,7 @@ void wreath_product::orbits_restricted(
 	} // next h
 
 	string fname;
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	fname = orbits_restricted_fname;
 	ST.chop_off_extension(fname);
@@ -3018,8 +3018,8 @@ void wreath_product::orbits_restricted_compute(
 				"orbits_restricted_fname=" << orbits_restricted_fname << endl;
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
-	other::data_structures::sorting Sorting;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
+	miscellaneous::data_structures::sorting Sorting;
 
 	long int *Set;
 	long int *Set_in_PG;
@@ -3068,7 +3068,7 @@ void wreath_product::orbits_restricted_compute(
 
 
 	string fname;
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	int *Perms;
 	int perms_m, perms_n;
@@ -3165,7 +3165,7 @@ void wreath_product::orbits_restricted_compute(
 	Sch->Forest->print_orbit_lengths_tex(cout);
 	Sch->Forest->print_and_list_orbits_tex(cout);
 
-	other::data_structures::set_of_sets *Orbits;
+	miscellaneous::data_structures::set_of_sets *Orbits;
 	Sch->Forest->orbits_as_set_of_sets(Orbits, verbose_level);
 
 	A->group_order(go);

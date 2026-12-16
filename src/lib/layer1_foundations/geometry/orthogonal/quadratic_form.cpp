@@ -508,7 +508,7 @@ void quadratic_form::report_quadratic_form(
 	if (f_v) {
 		cout << "quadratic_form::report_quadratic_form" << endl;
 	}
-	other::l1_interfaces::latex_interface Li;
+	miscellaneous::l1_interfaces::latex_interface Li;
 
 	ost << "The quadratic form is: " << endl;
 	ost << "$$" << endl;

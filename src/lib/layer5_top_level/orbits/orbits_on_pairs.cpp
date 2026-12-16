@@ -100,7 +100,7 @@ void orbits_on_pairs::compute_orbits_on_pairs(
 {
 	int f_v = (verbose_level >= 1);
 	int i;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 	int t0 = Os.os_ticks();
 
 	if (f_v) {

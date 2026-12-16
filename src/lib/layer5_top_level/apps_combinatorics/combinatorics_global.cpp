@@ -40,7 +40,7 @@ void combinatorics_global::create_design_table(
 	if (f_v) {
 		cout << "combinatorics_global::create_design_table" << endl;
 	}
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	apps_combinatorics::design_create *DC;
 
@@ -110,7 +110,7 @@ void combinatorics_global::load_design_table(
 		cout << "combinatorics_global::load_design_table" << endl;
 	}
 
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	//actions::action *A;
 	//int *Elt1;
@@ -163,7 +163,7 @@ void combinatorics_global::load_design_table(
 
 void combinatorics_global::span_base_blocks(
 		groups::any_group *AG,
-		other::data_structures::set_of_sets *SoS_base_blocks,
+		miscellaneous::data_structures::set_of_sets *SoS_base_blocks,
 		int *Base_block_selection, int nb_base_blocks,
 		int &v, int &b, int &k,
 		long int *&Blocks,

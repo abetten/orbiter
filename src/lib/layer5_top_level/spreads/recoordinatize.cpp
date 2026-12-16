@@ -445,7 +445,7 @@ void recoordinatize::compute_live_points_low_level(
 	algebra::ring_theory::longinteger_object go_linear;
 	long int gos;
 	long int i, h, a;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 
 	if (f_v) {

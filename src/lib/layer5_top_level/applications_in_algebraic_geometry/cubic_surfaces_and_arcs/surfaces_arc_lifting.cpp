@@ -841,7 +841,7 @@ void surfaces_arc_lifting::report(
 		exit(1);
 	}
 
-	other::graphics::draw_options *Draw_options;
+	miscellaneous::graphics::draw_options *Draw_options;
 
 
 	Draw_options = Get_draw_options(Control->draw_options_label);
@@ -850,7 +850,7 @@ void surfaces_arc_lifting::report(
 
 	{
 		ofstream fp(fname_arc_lifting.c_str());
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 
 		L.head(fp,
 			false /* f_book */,
@@ -884,7 +884,7 @@ void surfaces_arc_lifting::report(
 
 
 	}
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	cout << "Written file " << fname_arc_lifting << " of size "
 			<< Fio.file_size(fname_arc_lifting.c_str()) << endl;
@@ -896,7 +896,7 @@ void surfaces_arc_lifting::report(
 
 void surfaces_arc_lifting::report2(
 		std::ostream &ost,
-		other::graphics::draw_options *draw_options,
+		miscellaneous::graphics::draw_options *draw_options,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -1077,7 +1077,7 @@ void surfaces_arc_lifting::report_flag_orbits(
 {
 	int flag_orbit_idx;
 	int i;
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	ost << "Flag orbits: \\\\" << endl;
 	ost << "The number of flag orbits is " << Flag_orbits->nb_flag_orbits << " \\\\" << endl;
@@ -1568,7 +1568,7 @@ void surfaces_arc_lifting::report_surfaces_in_detail(
 	int f_v = (verbose_level >= 1);
 	int i;
 	int f_print_stabilizer_gens = true;
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 	surfaces_arc_lifting_definition_node *D;
 	algebra::ring_theory::longinteger_domain Dom;
 	algebra::ring_theory::longinteger_object go1, ol;

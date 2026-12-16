@@ -213,7 +213,7 @@ void action::print_bare_base(
 		std::ofstream &ost)
 {
 	if (Stabilizer_chain) {
-		other::orbiter_kernel_system::Orbiter->Lint_vec->print_bare_fully(ost, get_base(), base_len());
+		miscellaneous::orbiter_kernel_system::Orbiter->Lint_vec->print_bare_fully(ost, get_base(), base_len());
 	}
 	else {
 		cout << "action " << label << " does not have a base" << endl;
@@ -288,7 +288,7 @@ void action::export_to_orbiter(
 	int f_v = (verbose_level >= 1);
 	int i, j;
 	long int a;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	algebra::ring_theory::longinteger_object go;
 
 	if (f_v) {

@@ -58,7 +58,7 @@ void plesken_ring_activity::init(
 
 void plesken_ring_activity::perform_activity(
 		int &nb_output,
-		other::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
+		miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -74,7 +74,7 @@ void plesken_ring_activity::perform_activity(
 		}
 
 
-		other::graphics::draw_options *Draw_options;
+		miscellaneous::graphics::draw_options *Draw_options;
 
 		Draw_options = Get_draw_options(Descr->report_draw_options_label);
 

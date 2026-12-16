@@ -37,7 +37,7 @@ void permutations::random_permutation(
 {
 	long int i, l, a;
 	int *available_digits;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	if (n == 0) {
 		return;
@@ -449,7 +449,7 @@ void permutations::perm_print_offset(
 	}
 	if (f_orbit_structure) {
 
-		other::data_structures::tally C;
+		miscellaneous::data_structures::tally C;
 
 		C.init(orbit_length, nb_orbits, false, 0);
 
@@ -585,7 +585,7 @@ std::string permutations::perm_stringify_offset(
 	}
 	if (f_orbit_structure) {
 
-		other::data_structures::tally C;
+		miscellaneous::data_structures::tally C;
 
 		C.init(orbit_length, nb_orbits, false, 0);
 
@@ -897,7 +897,7 @@ int permutations::number_of_cycles_and_cycle_partition(
 
 void permutations::cycle_decomposition(
 		int *perm, long int n,
-		other::data_structures::set_of_sets *&SoS,
+		miscellaneous::data_structures::set_of_sets *&SoS,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -921,7 +921,7 @@ void permutations::cycle_decomposition(
 
 
 
-	SoS = NEW_OBJECT(other::data_structures::set_of_sets);
+	SoS = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 
 	SoS->init_basic_with_Sz_in_int(
 					n /* underlying_set_size */,
@@ -1107,7 +1107,7 @@ int permutations::is_permutation(
 {
 	int *perm2;
 	long int i;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	perm2 = NEW_int(n);
 	Int_vec_copy(perm, perm2, n);
@@ -1131,7 +1131,7 @@ int permutations::is_permutation_lint(
 {
 	long int *perm2;
 	long int i;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	perm2 = NEW_lint(n);
 	Lint_vec_copy(perm, perm2, n);

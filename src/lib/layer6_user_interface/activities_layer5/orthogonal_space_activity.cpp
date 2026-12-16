@@ -79,7 +79,7 @@ void orthogonal_space_activity::perform_activity(
 			cout << "orthogonal_space_activity::perform_activity before OA->report" << endl;
 		}
 
-		other::graphics::draw_options *Draw_options;
+		miscellaneous::graphics::draw_options *Draw_options;
 
 		Draw_options = Get_draw_options(Descr->cheat_sheet_orthogonal_draw_options_label);
 
@@ -173,7 +173,7 @@ void orthogonal_space_activity::perform_activity(
 		long int p1;
 		long int p2;
 		long int rk;
-		other::data_structures::string_tools ST;
+		miscellaneous::data_structures::string_tools ST;
 
 		p1 = ST.strtolint(Descr->unrank_line_through_two_points_p1);
 		p2 = ST.strtolint(Descr->unrank_line_through_two_points_p2);
@@ -286,7 +286,7 @@ void orthogonal_space_activity::perform_activity(
 		cout << endl;
 
 
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		string fname;
 
@@ -521,7 +521,7 @@ void orthogonal_space_activity::perform_activity(
 
 
 
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 		std::string fname;
 
 		fname = OA->O->label_txt + "_orthogonal_reflections.csv";
@@ -637,7 +637,7 @@ void orthogonal_space_activity::perform_activity(
 				Points[h] = Pts[h];
 			}
 
-			other::data_structures::sorting Sorting;
+			miscellaneous::data_structures::sorting Sorting;
 			Sorting.lint_vec_heapsort(Points, nb_points);
 
 			if (f_v) {
@@ -707,7 +707,7 @@ void orthogonal_space_activity::perform_activity(
 
 
 
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 		std::string fname;
 
 		fname = OA->O->label_txt + "_Siegel_transformation.csv";
@@ -791,7 +791,7 @@ void orthogonal_space_activity::perform_activity(
 
 
 
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 		std::string fname;
 
 

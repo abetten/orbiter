@@ -984,7 +984,7 @@ void create_code::export_magma(
 
 	//interfaces::magma_interface M;
 
-	other::l1_interfaces::interface_magma_low Magma;
+	miscellaneous::l1_interfaces::interface_magma_low Magma;
 
 	if (f_v) {
 		cout << "create_code::export_magma "
@@ -1171,7 +1171,7 @@ void create_code::export_codewords(
 		cout << endl;
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	Fio.Csv_file_support->lint_matrix_write_csv(
 			fname, codewords, N, 1);
@@ -1257,7 +1257,7 @@ void create_code::all_pairwise_distances(
 		}
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	Fio.Csv_file_support->int_matrix_write_csv(
 			fname, Distances, N, N);
@@ -1373,7 +1373,7 @@ void create_code::all_external_distances(
 		Distances[j] = d_min;
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	Fio.Csv_file_support->int_matrix_write_csv(
 			fname, Distances, size_complement, 1);
@@ -1535,7 +1535,7 @@ void create_code::export_codewords_long(
 
 	headings = "Idx,Message,Codeword,CodewordRank";
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	Fio.Csv_file_support->write_table_of_strings(
@@ -1639,12 +1639,12 @@ void create_code::export_codewords_by_weight(
 	}
 
 
-	other::data_structures::tally *T;
-	other::data_structures::set_of_sets *SoS;
+	miscellaneous::data_structures::tally *T;
+	miscellaneous::data_structures::set_of_sets *SoS;
 	int *types;
 	int nb_types;
 
-	T = NEW_OBJECT(other::data_structures::tally);
+	T = NEW_OBJECT(miscellaneous::data_structures::tally);
 	T->init(Wt, N, false, 0 /* verbose_level */);
 
 	SoS = T->get_set_partition_and_types(types, nb_types, 0 /* verbose_level */);
@@ -1703,7 +1703,7 @@ void create_code::export_codewords_by_weight(
 		}
 
 
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 		string fname;
 		std::string headings;
 
@@ -1757,7 +1757,7 @@ void create_code::export_genma(
 		exit(1);
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	Fio.Csv_file_support->int_matrix_write_csv(
 			fname, genma, k, n);
@@ -1794,7 +1794,7 @@ void create_code::export_checkma(
 		exit(1);
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	Fio.Csv_file_support->int_matrix_write_csv(
 			fname, checkma, nmk, n);
@@ -1852,7 +1852,7 @@ void create_code::export_checkma_as_projective_set(
 		cout << endl;
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	Fio.Csv_file_support->lint_matrix_write_csv(
 			fname, Rk, n, 1);
@@ -2129,8 +2129,8 @@ void create_code::report(
 
 	string label;
 	//coding_theory_domain Codes;
-	other::l1_interfaces::latex_interface Li;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::l1_interfaces::latex_interface Li;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	{
 
@@ -2153,7 +2153,7 @@ void create_code::report(
 			algebra::number_theory::number_theory_domain NT;
 
 
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			L.head(ost,
 					false /* f_book*/,
@@ -2207,7 +2207,7 @@ void create_code::report2(
 			Create_RS_code->report(ost, verbose_level);
 		}
 		else {
-			other::l1_interfaces::latex_interface Li;
+			miscellaneous::l1_interfaces::latex_interface Li;
 
 			ost << "The generator matrix is:" << endl;
 			ost << "$$" << endl;

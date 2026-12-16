@@ -42,12 +42,12 @@ void nauty_interface_with_group::set_stabilizer_in_projective_space_using_precom
 		geometry::projective_geometry::projective_space *P,
 		actions::action *A_linear,
 		long int *Pts, int sz,
-		other::l1_interfaces::nauty_interface_control *Nauty_control,
+		miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 		int nauty_output_index_start,
 		std::vector<std::string> &Carrying_through,
 		groups::strong_generators *&Set_stab,
-		other::data_structures::bitvector *&Canonical_form,
-		other::l1_interfaces::nauty_output *&NO,
+		miscellaneous::data_structures::bitvector *&Canonical_form,
+		miscellaneous::l1_interfaces::nauty_output *&NO,
 		int verbose_level)
 // creates a any_combinatorial_object object. Calls set_stabilizer_of_object
 // called from
@@ -95,7 +95,7 @@ void nauty_interface_with_group::set_stabilizer_in_projective_space_using_precom
 
 	combinatorics::canonical_form_classification::encoded_combinatorial_object *Enc;
 
-	NO = NEW_OBJECT(other::l1_interfaces::nauty_output);
+	NO = NEW_OBJECT(miscellaneous::l1_interfaces::nauty_output);
 
 
 
@@ -153,10 +153,10 @@ void nauty_interface_with_group::set_stabilizer_in_projective_space_using_nauty(
 		geometry::projective_geometry::projective_space *P,
 		actions::action *A_linear,
 		long int *Pts, int sz,
-		other::l1_interfaces::nauty_interface_control *Nauty_control,
+		miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 		groups::strong_generators *&Set_stab,
-		other::data_structures::bitvector *&Canonical_form,
-		other::l1_interfaces::nauty_output *&NO,
+		miscellaneous::data_structures::bitvector *&Canonical_form,
+		miscellaneous::l1_interfaces::nauty_output *&NO,
 		int verbose_level)
 // creates a OwCF object. Calls set_stabilizer_of_object
 // called from action_global::set_stabilizer_in_projective_space
@@ -276,9 +276,9 @@ groups::strong_generators *nauty_interface_with_group::set_stabilizer_of_object(
 		combinatorics::canonical_form_classification::any_combinatorial_object *Any_combo,
 		actions::action *A_linear,
 	int f_compute_canonical_form,
-	other::l1_interfaces::nauty_interface_control *Nauty_control,
-	other::data_structures::bitvector *&Canonical_form,
-	other::l1_interfaces::nauty_output *&NO,
+	miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
+	miscellaneous::data_structures::bitvector *&Canonical_form,
+	miscellaneous::l1_interfaces::nauty_output *&NO,
 	combinatorics::canonical_form_classification::encoded_combinatorial_object *&Enc,
 	int verbose_level)
 // called from:
@@ -298,7 +298,7 @@ groups::strong_generators *nauty_interface_with_group::set_stabilizer_of_object(
 	}
 
 
-	other::l1_interfaces::nauty_interface_for_combo NI;
+	miscellaneous::l1_interfaces::nauty_interface_for_combo NI;
 
 
 	if (f_v) {

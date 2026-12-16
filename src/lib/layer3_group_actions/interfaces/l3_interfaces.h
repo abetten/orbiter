@@ -451,48 +451,48 @@ public:
 	~nauty_interface_for_graphs();
 	actions::action *create_automorphism_group_of_colored_graph_object(
 			combinatorics::graph_theory::colored_graph *CG,
-			other::l1_interfaces::nauty_interface_control *Nauty_control,
+			miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 			int verbose_level);
 	actions::action *create_automorphism_group_and_canonical_labeling_of_colored_graph_object(
 			combinatorics::graph_theory::colored_graph *CG,
 			int *labeling,
-			other::l1_interfaces::nauty_interface_control *Nauty_control,
+			miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 			int verbose_level);
 	actions::action *create_automorphism_group_and_canonical_labeling_of_colored_graph(
 		int n,
 		int f_bitvec,
-		other::data_structures::bitvector *Bitvec,
+		miscellaneous::data_structures::bitvector *Bitvec,
 		int *Adj,
 		int *vertex_colors,
 		int *labeling,
-		other::l1_interfaces::nauty_interface_control *Nauty_control,
+		miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 		int verbose_level);
 	actions::action *create_automorphism_group_of_colored_graph_ignoring_colors(
 			combinatorics::graph_theory::colored_graph *CG,
-			other::l1_interfaces::nauty_interface_control *Nauty_control,
+			miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 			int verbose_level);
 	actions::action *create_automorphism_group_of_graph_bitvec(
 		int n,
-		other::data_structures::bitvector *Bitvec,
-		other::l1_interfaces::nauty_interface_control *Nauty_control,
+		miscellaneous::data_structures::bitvector *Bitvec,
+		miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 		int verbose_level);
 	actions::action *create_automorphism_group_of_graph_with_partition_and_labeling(
 		int n,
 		int f_bitvector,
-		other::data_structures::bitvector *Bitvec,
+		miscellaneous::data_structures::bitvector *Bitvec,
 		int *Adj,
 		int nb_parts, int *parts,
 		int *labeling,
-		other::l1_interfaces::nauty_interface_control *Nauty_control,
+		miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 		int verbose_level);
 	actions::action *create_automorphism_group_of_graph(
 			int *Adj,
 		int n,
-		other::l1_interfaces::nauty_interface_control *Nauty_control,
+		miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 		int verbose_level);
 	actions::action *create_automorphism_group_and_canonical_labeling_of_graph(
 		int *Adj, int n, int *labeling,
-		other::l1_interfaces::nauty_interface_control *Nauty_control,
+		miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 		int verbose_level);
 	// labeling[n]
 
@@ -518,21 +518,21 @@ public:
 			geometry::projective_geometry::projective_space *P,
 			actions::action *A_linear,
 			long int *Pts, int sz,
-			other::l1_interfaces::nauty_interface_control *Nauty_control,
+			miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 			int nauty_output_index_start,
 			std::vector<std::string> &Carrying_through,
 			groups::strong_generators *&Set_stab,
-			other::data_structures::bitvector *&Canonical_form,
-			other::l1_interfaces::nauty_output *&NO,
+			miscellaneous::data_structures::bitvector *&Canonical_form,
+			miscellaneous::l1_interfaces::nauty_output *&NO,
 			int verbose_level);
 	void set_stabilizer_in_projective_space_using_nauty(
 			geometry::projective_geometry::projective_space *P,
 			actions::action *A_linear,
 			long int *Pts, int sz,
-			other::l1_interfaces::nauty_interface_control *Nauty_control,
+			miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
 			groups::strong_generators *&Set_stab,
-			other::data_structures::bitvector *&Canonical_form,
-			other::l1_interfaces::nauty_output *&NO,
+			miscellaneous::data_structures::bitvector *&Canonical_form,
+			miscellaneous::l1_interfaces::nauty_output *&NO,
 			int verbose_level);
 
 
@@ -540,9 +540,9 @@ public:
 			combinatorics::canonical_form_classification::any_combinatorial_object *Any_combo,
 			actions::action *A_linear,
 		int f_compute_canonical_form,
-		other::l1_interfaces::nauty_interface_control *Nauty_control,
-		other::data_structures::bitvector *&Canonical_form,
-		other::l1_interfaces::nauty_output *&NO,
+		miscellaneous::l1_interfaces::nauty_interface_control *Nauty_control,
+		miscellaneous::data_structures::bitvector *&Canonical_form,
+		miscellaneous::l1_interfaces::nauty_output *&NO,
 		combinatorics::canonical_form_classification::encoded_combinatorial_object *&Enc,
 		int verbose_level);
 	// called from:

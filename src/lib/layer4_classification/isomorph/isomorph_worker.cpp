@@ -116,7 +116,7 @@ void isomorph_worker::execute(
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "isomorph_worker::execute" << endl;
@@ -158,7 +158,7 @@ void isomorph_worker::execute(
 
 	int i;
 	List_of_cases = NEW_int(nb_rows);
-	other::data_structures::string_tools String;
+	miscellaneous::data_structures::string_tools String;
 
 	string header;
 
@@ -375,7 +375,7 @@ void isomorph_worker::execute(
 
 	if (f_summary_file_has_changed) {
 
-		other::data_structures::string_tools ST;
+		miscellaneous::data_structures::string_tools ST;
 
 		string fname_summary2;
 
@@ -404,7 +404,7 @@ void isomorph_worker::execute(
 		}
 
 
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		cout << "isomorph_worker::execute "
 				"Written file " << fname_summary2 << " of size "
@@ -557,7 +557,7 @@ void isomorph_worker::read_solutions(
 		cout << "isomorph_worker::read_solutions" << endl;
 	}
 
-	other::data_structures::string_tools String;
+	miscellaneous::data_structures::string_tools String;
 
 	string *fname_array;
 	int nb_files;
@@ -933,7 +933,7 @@ void isomorph_worker::isomorph_testing(
 	}
 
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	long int data1[1000];
 	int id, orbit;
@@ -1059,7 +1059,7 @@ void isomorph_worker::isomorph_report(
 
 		{
 			ofstream ost(fname);
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			L.head(ost,
 					false /* f_book*/,
@@ -1087,7 +1087,7 @@ void isomorph_worker::isomorph_report(
 			L.foot(ost);
 
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		cout << "written file " << fname << " of size "
 				<< Fio.file_size(fname) << endl;
@@ -1142,7 +1142,7 @@ void isomorph_worker::export_source_code(
 				selection[i] = i;
 			}
 
-			other::orbiter_kernel_system::os_interface Os;
+			miscellaneous::orbiter_kernel_system::os_interface Os;
 			string str;
 
 			Os.get_date(str);
@@ -1169,7 +1169,7 @@ void isomorph_worker::export_source_code(
 
 
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		cout << "written file " << fname << " of size "
 				<< Fio.file_size(fname) << endl;
@@ -1488,7 +1488,7 @@ void isomorph_worker::recognize(
 
 		{
 			ofstream ost(fname);
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			L.head(ost,
 					false /* f_book*/,
@@ -1517,7 +1517,7 @@ void isomorph_worker::recognize(
 			L.foot(ost);
 
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		cout << "written file " << fname << " of size "
 				<< Fio.file_size(fname) << endl;
@@ -1541,7 +1541,7 @@ void isomorph_worker::delete_graph_files(
 		cout << "isomorph_worker::delete_graph_files" << endl;
 	}
 
-	other::data_structures::string_tools String;
+	miscellaneous::data_structures::string_tools String;
 
 	string *fname_array;
 	int nb_files;
@@ -1624,7 +1624,7 @@ void isomorph_worker::delete_solution_files(
 		cout << "isomorph_worker::delete_solution_files" << endl;
 	}
 
-	other::data_structures::string_tools String;
+	miscellaneous::data_structures::string_tools String;
 
 	string *fname_array;
 	int nb_files;
@@ -1712,7 +1712,7 @@ void isomorph_worker::distribute_graph_files(
 		cout << "isomorph_worker::distribute_graph_files modulus = " << modulus << endl;
 	}
 
-	other::data_structures::string_tools String;
+	miscellaneous::data_structures::string_tools String;
 
 	string *fname_array;
 	int nb_files;

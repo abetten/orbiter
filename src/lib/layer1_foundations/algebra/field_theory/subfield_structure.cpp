@@ -816,7 +816,7 @@ void subfield_structure::create_adelaide_hyperoval(
 	int f_v = (verbose_level >= 1);
 	finite_field *F = Fq;
 	int q = F->q;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "subfield_structure::create_adelaide_hyperoval" << endl;

@@ -98,7 +98,7 @@ void special_functions_domain::make_polynomial_representation(
 		exit(1);
 	}
 
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	Lint_vec_copy(Pts, Pts_complement, nb_pts);
 

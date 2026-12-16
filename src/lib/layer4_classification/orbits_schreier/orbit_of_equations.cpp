@@ -641,7 +641,7 @@ void orbit_of_equations::get_random_schreier_generator(
 	int *E1, *E2, *E3, *E4, *E5;
 	int *cur_object;
 	int *new_object;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	if (f_v) {
 		cout << "orbit_of_equations::get_random_schreier_generator" << endl;
@@ -1136,7 +1136,7 @@ int orbit_of_equations::search_equation(
 		int *eqn, int &idx_equation, int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	int p[1];
 	p[0] = sz_for_compare;
 	int ret;
@@ -1188,7 +1188,7 @@ int orbit_of_equations::search_data(
 		int *data, int &idx, int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	int p[1];
 	p[0] = sz_for_compare;
 	int ret;
@@ -1231,7 +1231,7 @@ void orbit_of_equations::save_csv(
 {
 	int i;
 	int *Data;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	Data = NEW_int(used_length * nb_monomials);
 	for (i = 0; i < used_length; i++) {

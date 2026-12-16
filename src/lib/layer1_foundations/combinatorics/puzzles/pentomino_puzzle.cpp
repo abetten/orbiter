@@ -19,7 +19,7 @@ namespace puzzles {
 
 
 static void pentomino_puzzle_compute_image_function(
-		other::data_structures::set_of_sets *S,
+		miscellaneous::data_structures::set_of_sets *S,
 		void *compute_image_data, int elt_idx,
 		int gen_idx, int &idx_of_image, int verbose_level);
 static int pentomino_puzzle_compare_func(
@@ -84,10 +84,10 @@ void pentomino_puzzle::main(
 	D->get_solutions_index_set(Sol, nb_sol, verbose_level);
 
 
-	other::data_structures::set_of_sets *L;
+	miscellaneous::data_structures::set_of_sets *L;
 	int l;
 
-	L = NEW_OBJECT(other::data_structures::set_of_sets);
+	L = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 	L->init_basic_constant_size(nb_vars,
 		nb_sol, sol_length, 0 /* verbose_level */);
 
@@ -135,7 +135,7 @@ void pentomino_puzzle::main(
 	{
 		const char *fname = "pentomino_all.tex";
 		ofstream fp(fname);
-		other::l1_interfaces::latex_interface La;
+		miscellaneous::l1_interfaces::latex_interface La;
 
 		La.head_easy(fp);
 
@@ -184,7 +184,7 @@ void pentomino_puzzle::main(
 	{
 		const char *fname = "pentomino_orbits.tex";
 		ofstream fp(fname);
-		other::l1_interfaces::latex_interface La;
+		miscellaneous::l1_interfaces::latex_interface La;
 
 		La.head_easy(fp);
 
@@ -242,7 +242,7 @@ void pentomino_puzzle::main(
 	{
 	const char *fname = "pentomino_orbits_reduced.tex";
 	ofstream fp(fname);
-	other::l1_interfaces::latex_interface La;
+	miscellaneous::l1_interfaces::latex_interface La;
 
 
 	La.head_easy(fp);
@@ -592,7 +592,7 @@ void pentomino_puzzle::draw_it(
 }
 
 void pentomino_puzzle::compute_image_function(
-		other::data_structures::set_of_sets *S,
+		miscellaneous::data_structures::set_of_sets *S,
 		int elt_idx,
 		int gen_idx, int &idx_of_image, int verbose_level)
 // implements a rotation by 90 degree:
@@ -603,7 +603,7 @@ void pentomino_puzzle::compute_image_function(
 	long int *set1;
 	long int *set2;
 	int sz, i, a, b, h, r, t, idx;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	set1 = S->Sets[elt_idx];
 	sz = S->Set_size[elt_idx];
@@ -664,7 +664,7 @@ void pentomino_puzzle::turn_piece(
 		int &h, int &r, int &t, int verbose_level)
 {
 	int tx, ty, txx = 0, tyy = 0, tt;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	tt = T[h][t];
 	tx = tt % 5;
@@ -703,7 +703,7 @@ void pentomino_puzzle::flip_piece(
 	//int verbose_level = 0;
 	int f_v = (verbose_level >= 1);
 	int tx, ty, txx = 0, tyy = 0, tt;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "flip_piece" << endl;
@@ -1182,7 +1182,7 @@ void pentomino_puzzle::make_coefficient_matrix(
 
 
 static void pentomino_puzzle_compute_image_function(
-		other::data_structures::set_of_sets *S,
+		miscellaneous::data_structures::set_of_sets *S,
 		void *compute_image_data, int elt_idx,
 		int gen_idx, int &idx_of_image, int verbose_level)
 {
@@ -1196,9 +1196,9 @@ static int pentomino_puzzle_compare_func(
 		void *vec, void *a, int b, void *data_for_compare)
 {
 	//pentomino_puzzle *PP = (pentomino_puzzle *) data_for_compare;
-	other::data_structures::set_of_sets *S = (other::data_structures::set_of_sets *) vec;
+	miscellaneous::data_structures::set_of_sets *S = (miscellaneous::data_structures::set_of_sets *) vec;
 	int sz, c;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	sz = S->Set_size[b];
 	c = Sorting.lint_vec_compare((long int *) a, S->Sets[b], sz);

@@ -141,7 +141,7 @@ void surface_domain::latex_double_six(
 
 
 void surface_domain::make_spreadsheet_of_lines_in_three_kinds(
-		other::data_structures::spreadsheet *&Sp,
+		miscellaneous::data_structures::spreadsheet *&Sp,
 	long int *Wedge_rk, long int *Line_rk,
 	long int *Klein_rk, int nb_lines,
 	int verbose_level)
@@ -182,7 +182,7 @@ void surface_domain::make_spreadsheet_of_lines_in_three_kinds(
 		Int_vec_print_to_str(Text_klein[i], w, 6);
 	}
 
-	Sp = NEW_OBJECT(other::data_structures::spreadsheet);
+	Sp = NEW_OBJECT(miscellaneous::data_structures::spreadsheet);
 	Sp->init_empty_table(nb_lines + 1, 7);
 	Sp->fill_column_with_row_index(0, "Idx");
 	Sp->fill_column_with_lint(1, Wedge_rk, "Wedge_rk");
@@ -420,7 +420,7 @@ void surface_domain::print_one_line_tex(
 		std::ostream &ost,
 		long int *Lines, int nb_lines, int idx)
 {
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 	int vv[6];
 	long int line_rk;
 	int Basis1[8];
@@ -497,7 +497,7 @@ void surface_domain::print_a_line_tex(
 		std::ostream &ost,
 		long int line_rk)
 {
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 	int vv[6];
 	int Basis1[8];
 	int Basis2[8];

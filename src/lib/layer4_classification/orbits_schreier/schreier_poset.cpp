@@ -68,7 +68,7 @@ void schreier_poset::init(
 	}
 
 
-	other::data_structures::set_of_sets *SoS;
+	miscellaneous::data_structures::set_of_sets *SoS;
 
 	if (f_v) {
 		cout << "schreier_poset::init "
@@ -185,9 +185,9 @@ void schreier_poset::init(
 	Layered_graph->place(0 /*verbose_level*/);
 
 
-	other::graphics::draw_options *O;
+	miscellaneous::graphics::draw_options *O;
 
-	O = NEW_OBJECT(other::graphics::draw_options);
+	O = NEW_OBJECT(miscellaneous::graphics::draw_options);
 
 	O->f_embedded = true;
 
@@ -206,7 +206,7 @@ void schreier_poset::init(
 			verbose_level);
 
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	fname = fname_base + "_poset.layered_graph";
 
@@ -232,7 +232,7 @@ void schreier_poset::init(
 }
 
 void schreier_poset::make_table_of_shortest_words(
-		other::data_structures::set_of_sets *SoS,
+		miscellaneous::data_structures::set_of_sets *SoS,
 		std::string &fname_base,
 		int verbose_level)
 {
@@ -322,7 +322,7 @@ void schreier_poset::make_table_of_shortest_words(
 
 	headings = "Idx,depth,local,node,path,labels,word";
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	Fio.Csv_file_support->write_table_of_strings(

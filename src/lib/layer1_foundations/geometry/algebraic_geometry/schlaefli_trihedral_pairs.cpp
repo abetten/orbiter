@@ -178,7 +178,7 @@ void schlaefli_trihedral_pairs::make_trihedral_pairs(
 	int subset_complement[6];
 	int size_complement;
 	combinatorics::other_combinatorics::combinatorics_domain Combi;
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	if (f_v) {
 		cout << "schlaefli_trihedral_pairs::make_trihedral_pairs" << endl;
@@ -297,7 +297,7 @@ void schlaefli_trihedral_pairs::make_Tlmnp(
 	int size_complement;
 	int r, s;
 	combinatorics::other_combinatorics::combinatorics_domain Combi;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	subset[0] = l;
 	subset[1] = m;
@@ -337,7 +337,7 @@ void schlaefli_trihedral_pairs::make_Tdefght(
 void schlaefli_trihedral_pairs::make_triads(int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	int *Adj;
 	int i, j, h, u;
 
@@ -384,7 +384,7 @@ void schlaefli_trihedral_pairs::make_trihedral_pair_disjointness_graph(
 		int *&Adj, int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	int *T;
 	int i, j;
 
@@ -424,8 +424,8 @@ void schlaefli_trihedral_pairs::process_trihedral_pairs(
 	int subset[3];
 	int i, j, h, rk, a;
 	combinatorics::other_combinatorics::combinatorics_domain Combi;
-	other::data_structures::sorting Sorting;
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::data_structures::sorting Sorting;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	if (f_v) {
 		cout << "schlaefli_trihedral_pairs::process_trihedral_pairs" << endl;
@@ -470,7 +470,7 @@ void schlaefli_trihedral_pairs::process_trihedral_pairs(
 			false /* f_tex */);
 	}
 
-	Classify_trihedral_pairs_row_values = NEW_OBJECT(other::data_structures::tally);
+	Classify_trihedral_pairs_row_values = NEW_OBJECT(miscellaneous::data_structures::tally);
 	Classify_trihedral_pairs_row_values->init(
 		Trihedral_pairs_row_sets, 120 * 3, false, 0);
 
@@ -482,7 +482,7 @@ void schlaefli_trihedral_pairs::process_trihedral_pairs(
 			120 * 3 / 10, 10, false /* f_tex */);
 	}
 
-	Classify_trihedral_pairs_col_values = NEW_OBJECT(other::data_structures::tally);
+	Classify_trihedral_pairs_col_values = NEW_OBJECT(miscellaneous::data_structures::tally);
 	Classify_trihedral_pairs_col_values->init(
 		Trihedral_pairs_col_sets,
 		120 * 3, false, 0);
@@ -505,7 +505,7 @@ void schlaefli_trihedral_pairs::init_axes(
 	int f_v = (verbose_level >= 1);
 	int t, i, j, rk;
 	int tritangent_plane[3];
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	if (f_v) {
 		cout << "schlaefli_trihedral_pairs::init_axes" << endl;
@@ -537,10 +537,10 @@ void schlaefli_trihedral_pairs::init_axes(
 			false /* f_tex */);
 	}
 
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 
-	Axes_sorted = NEW_OBJECT(other::data_structures::int_matrix);
+	Axes_sorted = NEW_OBJECT(miscellaneous::data_structures::int_matrix);
 	Axes_sorted->allocate(nb_axes, 3);
 
 	for (t = 0; t < nb_trihedral_pairs; t++) {
@@ -573,7 +573,7 @@ int schlaefli_trihedral_pairs::identify_axis(
 		cout << "schlaefli_trihedral_pairs::identify_axis" << endl;
 	}
 	int v[3];
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	Int_vec_copy(axis_E_idx, v, 3);
 
@@ -598,8 +598,8 @@ void schlaefli_trihedral_pairs::init_collinear_Eckardt_triples(
 	int t, i, rk, h;
 	int subset[3];
 	combinatorics::other_combinatorics::combinatorics_domain Combi;
-	other::data_structures::sorting Sorting;
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::data_structures::sorting Sorting;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	if (f_v) {
 		cout << "schlaefli_trihedral_pairs::init_collinear_Eckardt_triples" << endl;
@@ -626,7 +626,7 @@ void schlaefli_trihedral_pairs::init_collinear_Eckardt_triples(
 			false /* f_tex */);
 	}
 
-	Classify_collinear_Eckardt_triples = NEW_OBJECT(other::data_structures::tally);
+	Classify_collinear_Eckardt_triples = NEW_OBJECT(miscellaneous::data_structures::tally);
 	Classify_collinear_Eckardt_triples->init(
 		collinear_Eckardt_triples_rank, nb_collinear_Eckardt_triples,
 		false, 0);
@@ -645,7 +645,7 @@ void schlaefli_trihedral_pairs::find_trihedral_pairs_from_collinear_triples_of_E
 	int subset[3];
 	int set[3];
 	combinatorics::other_combinatorics::combinatorics_domain Combi;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "schlaefli_trihedral_pairs::find_trihedral_pairs_from_collinear_triples_of_Eckardt_points" << endl;
@@ -711,7 +711,7 @@ void schlaefli_trihedral_pairs::find_trihedral_pairs_from_collinear_triples_of_E
 
 
 #if 1
-	other::data_structures::tally C;
+	miscellaneous::data_structures::tally C;
 
 	C.init(T_idx, nb_T, true, 0);
 	cout << "The trihedral pairs come in these multiplicities: ";
@@ -842,7 +842,7 @@ void schlaefli_trihedral_pairs::latex_table_of_trihedral_pairs(
 void schlaefli_trihedral_pairs::latex_triads(
 		std::ostream &ost)
 {
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 	int i, j, a;
 
 	cout << "schlaefli_trihedral_pairs::latex_triads" << endl;
@@ -876,7 +876,7 @@ void schlaefli_trihedral_pairs::latex_triads(
 void schlaefli_trihedral_pairs::print_trihedral_pairs(
 		std::ostream &ost)
 {
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 	int i, j;
 
 	//ost << "\\clearpage" << endl;

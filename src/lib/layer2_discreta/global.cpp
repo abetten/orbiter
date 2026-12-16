@@ -47,7 +47,7 @@ void discreta_init()
 	int verbose_level = 0;
 	int f_v = (verbose_level >= 1);
 	char str[1000];
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	
 	discreta_home = getenv("DISCRETA_HOME");
 	if (discreta_home == NULL) {
@@ -1759,7 +1759,7 @@ int Gauss_int(
 	int f_v = (verbose_level >= 1);
 	int rank, i, j, k, jj;
 	int pivot, pivot_inv = 0, a, b, c, z, f;
-	other::data_structures::algorithms Algo;
+	miscellaneous::data_structures::algorithms Algo;
 	
 	if (f_v) {
 		cout << "Gauss_int Gauss algorithm for matrix:" << endl;

@@ -59,7 +59,7 @@ void l3_interface_gap::canonical_image_GAP(
 	}
 	ost << "]);" << endl;
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 	std::string output;
 
 	long int *set2;
@@ -94,7 +94,7 @@ void l3_interface_gap::export_collineation_group_to_fining(
 		cout << "l3_interface_gap::export_collineation_group_to_fining" << endl;
 	}
 	int h;
-	other::l1_interfaces::interface_gap_low Interface_low;
+	miscellaneous::l1_interfaces::interface_gap_low Interface_low;
 	algebra::field_theory::finite_field *F;
 	algebra::basic_algebra::matrix_group *M;
 	int *Elt;
@@ -164,7 +164,7 @@ void l3_interface_gap::export_surface(
 		cout << "l3_interface_gap::export_surface" << endl;
 	}
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	ost << "# Cubic surface " << label_txt << endl;
 	ost << "# Group:" << endl;
@@ -193,7 +193,7 @@ void l3_interface_gap::export_surface(
 
 	//SO->Surf->print_equation_with_line_breaks_tex(ost, SO->eqn);
 
-	other::data_structures::string_tools String;
+	miscellaneous::data_structures::string_tools String;
 	std::stringstream ss;
 	string s;
 
@@ -273,7 +273,7 @@ void l3_interface_gap::export_BLT_set(
 	int sz;
 	int d = 5;
 	int v[5];
-	other::l1_interfaces::interface_gap_low Interface;
+	miscellaneous::l1_interfaces::interface_gap_low Interface;
 
 	sz = Blt_set_domain->target_size;
 
@@ -321,7 +321,7 @@ void l3_interface_gap::export_group_to_GAP_and_copy_to_latex(
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	if (f_v) {
@@ -375,7 +375,7 @@ void l3_interface_gap::export_permutation_group_to_GAP(
 {
 	int f_v = (verbose_level >= 1);
 	int i;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "l3_interface_gap::export_permutation_group_to_GAP" << endl;

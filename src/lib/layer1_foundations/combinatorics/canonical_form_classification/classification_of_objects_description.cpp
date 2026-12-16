@@ -60,7 +60,7 @@ int classification_of_objects_description::read_arguments(
 		cout << "classification_of_objects_description::read_arguments" << endl;
 	}
 	int i;
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (f_v) {
 		cout << "classification_of_objects_description::read_arguments" << endl;
@@ -120,7 +120,7 @@ int classification_of_objects_description::read_arguments(
 				cout << "-nauty_control " << endl;
 			}
 			f_nauty_control = true;
-			Nauty_control = NEW_OBJECT(other::l1_interfaces::nauty_interface_control);
+			Nauty_control = NEW_OBJECT(miscellaneous::l1_interfaces::nauty_interface_control);
 
 			i += Nauty_control->parse_arguments(
 					argc - (i + 1), argv + i + 1,

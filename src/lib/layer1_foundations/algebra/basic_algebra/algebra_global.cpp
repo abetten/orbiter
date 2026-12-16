@@ -578,7 +578,7 @@ void algebra_global::order_of_q_mod_n(
 
 
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		cout << "algebra_global::order_of_q_mod_n written file " << fname << " of size "
 				<< Fio.file_size(fname) << endl;
@@ -643,7 +643,7 @@ void algebra_global::power_function_mod_n(
 
 
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		cout << "algebra_global::power_function_mod_n "
 				"written file " << fname << " of size "
@@ -720,7 +720,7 @@ void algebra_global::do_trace(
 	cout << endl;
 
 	string fname_csv;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	fname_csv = "F_q" + std::to_string(F->q) + "_trace.csv";
 	Fio.Csv_file_support->int_matrix_write_csv(fname_csv, T, 1, F->q);
@@ -788,7 +788,7 @@ void algebra_global::do_norm(
 
 
 	string fname_csv;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	string label;
 
 	fname_csv = "F_q" + std::to_string(F->q) + "_norm_0.csv";
@@ -837,7 +837,7 @@ void algebra_global::do_cheat_sheet_GF(
 		ofstream ost(fname);
 
 
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 
 
 		L.head(ost,
@@ -877,7 +877,7 @@ void algebra_global::do_cheat_sheet_GF(
 		L.foot(ost);
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "written file " << fname << " of size " << Fio.file_size(fname) << endl;
@@ -943,7 +943,7 @@ void algebra_global::do_cheat_sheet_ring(
 		ofstream ost(fname);
 
 
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 
 
 		L.head(ost,
@@ -962,7 +962,7 @@ void algebra_global::do_cheat_sheet_ring(
 		L.foot(ost);
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "written file " << fname << " of size " << Fio.file_size(fname) << endl;
@@ -1045,12 +1045,12 @@ void algebra_global::apply_Walsh_Hadamard_transform(
 	BF->init(F, n, verbose_level);
 
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	int *M;
 	int m, nb_cols;
 	int len;
 	string fname_csv_out;
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	fname_csv_out = fname_csv_in;
 	ST.chop_off_extension(fname_csv_out);
@@ -1157,7 +1157,7 @@ void algebra_global::algebraic_normal_form(
 		Int_vec_content_analysis(func, len, 0 /* verbose_level*/);
 
 #if 0
-		other::data_structures::tally T;
+		miscellaneous::data_structures::tally T;
 
 		T.init(func,
 				len, false /* f_second */,
@@ -1167,7 +1167,7 @@ void algebra_global::algebraic_normal_form(
 				"place values of the given function:" << endl;
 		T.print(true /* f_backwards*/);
 
-		other::data_structures::set_of_sets *SoS;
+		miscellaneous::data_structures::set_of_sets *SoS;
 
 		int *types;
 		int nb_types;
@@ -1291,12 +1291,12 @@ void algebra_global::algebraic_normal_form_of_boolean_function(
 	}
 
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	int *M;
 	int m, nb_cols;
 	int len;
 	string fname_csv_out;
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	fname_csv_out.assign(fname_csv_in);
 	ST.chop_off_extension(fname_csv_out);
@@ -1371,12 +1371,12 @@ void algebra_global::apply_trace_function(
 	}
 
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	int *M;
 	int m, nb_cols;
 	int len, i;
 	string fname_csv_out;
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	fname_csv_out = fname_csv_in;
 	ST.chop_off_extension(fname_csv_out);
@@ -1408,12 +1408,12 @@ void algebra_global::apply_power_function(
 	}
 
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	int *M;
 	int m, nb_cols;
 	int len, i;
 	string fname_csv_out;
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	fname_csv_out.assign(fname_csv_in);
 	ST.chop_off_extension(fname_csv_out);
@@ -1448,7 +1448,7 @@ void algebra_global::identity_function(
 	}
 
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	int *M;
 	int i;
 
@@ -1505,7 +1505,7 @@ void algebra_global::Walsh_matrix(
 		}
 	}
 	string fname_csv;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	fname_csv = "Walsh_pm_" + std::to_string(n) + ".csv";
 	Fio.Csv_file_support->int_matrix_write_csv(
@@ -1565,7 +1565,7 @@ void algebra_global::Vandermonde_matrix(
 	}
 
 	string fname_csv;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	fname_csv = "Vandermonde_q" + std::to_string(q) + ".csv";
 	Fio.Csv_file_support->int_matrix_write_csv(
@@ -2134,7 +2134,7 @@ void algebra_global::create_Nth_roots_and_write_report(
 
 	Nth->init(F, n, verbose_level);
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	{
 
 		string fname;
@@ -2155,7 +2155,7 @@ void algebra_global::create_Nth_roots_and_write_report(
 
 
 
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			L.head(ost,
 					false /* f_book*/,
@@ -2189,11 +2189,11 @@ void algebra_global::create_Nth_roots_and_write_report(
 
 void algebra_global::smith_normal_form(
 		int *A, int m, int n, std::string &label,
-		other::data_structures::int_matrix *&M,
-		other::data_structures::int_matrix *&P,
-		other::data_structures::int_matrix *&Pv,
-		other::data_structures::int_matrix *&Q,
-		other::data_structures::int_matrix *&Qv,
+		miscellaneous::data_structures::int_matrix *&M,
+		miscellaneous::data_structures::int_matrix *&P,
+		miscellaneous::data_structures::int_matrix *&Pv,
+		miscellaneous::data_structures::int_matrix *&Q,
+		miscellaneous::data_structures::int_matrix *&Qv,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -2205,7 +2205,7 @@ void algebra_global::smith_normal_form(
 
 	algebra::ring_theory::module_over_Z Module;
 
-	M = NEW_OBJECT(other::data_structures::int_matrix);
+	M = NEW_OBJECT(miscellaneous::data_structures::int_matrix);
 	M->allocate_and_init(m, n, A);
 
 
@@ -2215,7 +2215,7 @@ void algebra_global::smith_normal_form(
 	}
 
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	string fname;
 
 	fname = label + "_SNF_M_original.csv";
@@ -2337,9 +2337,9 @@ void algebra_global::smith_normal_form(
 
 void algebra_global::smith_normal_form_from_the_left_only(
 		int *A, int m, int n, std::string &label,
-		other::data_structures::int_matrix *&M,
-		other::data_structures::int_matrix *&P,
-		other::data_structures::int_matrix *&Pv,
+		miscellaneous::data_structures::int_matrix *&M,
+		miscellaneous::data_structures::int_matrix *&P,
+		miscellaneous::data_structures::int_matrix *&Pv,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -2351,7 +2351,7 @@ void algebra_global::smith_normal_form_from_the_left_only(
 
 	algebra::ring_theory::module_over_Z Module;
 
-	M = NEW_OBJECT(other::data_structures::int_matrix);
+	M = NEW_OBJECT(miscellaneous::data_structures::int_matrix);
 	M->allocate_and_init(m, n, A);
 
 
@@ -2361,7 +2361,7 @@ void algebra_global::smith_normal_form_from_the_left_only(
 	}
 
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	string fname;
 
 	fname = label + "_SNF_M_original.csv";

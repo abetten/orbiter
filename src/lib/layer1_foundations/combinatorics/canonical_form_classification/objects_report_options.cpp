@@ -67,7 +67,7 @@ int objects_report_options::read_arguments(
 		cout << "objects_report_options::read_arguments" << endl;
 	}
 	int i;
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (f_v) {
 		cout << "objects_report_options::read_arguments" << endl;

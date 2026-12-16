@@ -164,7 +164,7 @@ void interface_combinatorics::print_help(
 		int argc,
 		std::string *argv, int i, int verbose_level)
 {
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 
 	// Section 12.1
@@ -277,7 +277,7 @@ int interface_combinatorics::recognize_keyword(
 		int argc,
 		std::string *argv, int i, int verbose_level)
 {
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 	if (i >= argc) {
 		return false;
 	}
@@ -394,7 +394,7 @@ void interface_combinatorics::read_arguments(
 		std::string *argv, int &i, int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (f_v) {
 		cout << "interface_combinatorics::read_arguments" << endl;
@@ -736,7 +736,7 @@ void interface_combinatorics::read_arguments(
 		domino_portrait_D = ST.strtoi(argv[++i]);
 		domino_portrait_s = ST.strtoi(argv[++i]);
 		domino_portrait_fname.assign(argv[++i]);
-		domino_portrait_draw_options = NEW_OBJECT(other::graphics::draw_options);
+		domino_portrait_draw_options = NEW_OBJECT(miscellaneous::graphics::draw_options);
 		i += domino_portrait_draw_options->read_arguments(argc - i - 1,
 				argv + i + 1, verbose_level);
 		if (f_v) {
@@ -1096,7 +1096,7 @@ void interface_combinatorics::worker(
 #if 0
 	else if (f_read_solutions_and_tally) {
 
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		Fio.read_solutions_and_tally(
 				read_solutions_and_tally_fname,
@@ -1202,7 +1202,7 @@ void interface_combinatorics::worker(
 			cout << "interface_combinatorics::worker -union" << endl;
 		}
 
-		other::data_structures::algorithms Algo;
+		miscellaneous::data_structures::algorithms Algo;
 
 
 		Algo.union_of_sets(
@@ -1216,7 +1216,7 @@ void interface_combinatorics::worker(
 			cout << "interface_combinatorics::worker -dot_product_of_columns" << endl;
 		}
 
-		other::data_structures::algorithms Algo;
+		miscellaneous::data_structures::algorithms Algo;
 
 
 
@@ -1230,7 +1230,7 @@ void interface_combinatorics::worker(
 			cout << "interface_combinatorics::worker -dot_product_of_rows" << endl;
 		}
 
-		other::data_structures::algorithms Algo;
+		miscellaneous::data_structures::algorithms Algo;
 
 
 
@@ -1245,7 +1245,7 @@ void interface_combinatorics::worker(
 			cout << "interface_combinatorics::worker -matrix_multiply_over_Z" << endl;
 		}
 
-		other::data_structures::algorithms Algo;
+		miscellaneous::data_structures::algorithms Algo;
 
 
 
@@ -1260,7 +1260,7 @@ void interface_combinatorics::worker(
 			cout << "interface_combinatorics::worker -rowspan_over_R" << endl;
 		}
 
-		other::data_structures::algorithms Algo;
+		miscellaneous::data_structures::algorithms Algo;
 
 
 
@@ -1298,14 +1298,14 @@ void interface_combinatorics::worker(
 			cout << "interface_combinatorics::worker "
 					"before Dirk_Kaempfer_main" << endl;
 		}
-		other::l1_interfaces::Dirk_Kaempfer_main();
+		miscellaneous::l1_interfaces::Dirk_Kaempfer_main();
 		if (f_v) {
 			cout << "interface_combinatorics::worker "
 					"after Dirk_Kaempfer_main" << endl;
 		}
 	}
 	else if (f_domino_portrait) {
-		other::graphics::graphical_output GO;
+		miscellaneous::graphics::graphical_output GO;
 
 		GO.do_domino_portrait(
 				domino_portrait_D,
@@ -1617,7 +1617,7 @@ void interface_combinatorics::do_conjugacy_classes_Sym_n_file(
 
 	fname = "classes_Sym_" + std::to_string(n) + ".csv";
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	cout << "Written file " << fname << " of size " << Fio.file_size(fname) << endl;
 

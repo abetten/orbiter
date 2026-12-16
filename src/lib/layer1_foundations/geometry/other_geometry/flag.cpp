@@ -306,7 +306,7 @@ long int flag::rank_recursion(
 {
 	int f_v = (verbose_level >= 1);
 	long int a, b, rk, r, i, j;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "flag::rank_recursion idx=" << idx << endl;

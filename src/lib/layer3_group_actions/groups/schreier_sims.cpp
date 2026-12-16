@@ -355,7 +355,7 @@ void schreier_sims::get_generator_external_from_generators(
 {
 	int f_v = (verbose_level >= 1);
 	int r;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 	
 	if (f_v) {
 		cout << "schreier_sims::get_generator_external_from_generators" << endl;

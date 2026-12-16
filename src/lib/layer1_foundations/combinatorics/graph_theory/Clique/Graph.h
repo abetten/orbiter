@@ -6,7 +6,7 @@
  */
 
 
-#include "../../../other/BitSet/bitset.h"
+#include "../../../miscellaneous/BitSet/bitset.h"
 #include "../../../foundations.h"
 #include <fstream>
 #include <thread>
@@ -122,7 +122,7 @@ public:
      * The following function sets the edges in the graph from the bitvector
      * adjacency. 'vl' is the verbose level.
      */
-    __forceinline__ void set_edge_from_bitvector_adjacency(orbiter::layer1_foundations::other::data_structures::bitvector *Bitvec, int vl=0) {
+    __forceinline__ void set_edge_from_bitvector_adjacency(orbiter::layer1_foundations::miscellaneous::data_structures::bitvector *Bitvec, int vl=0) {
         if (vl - 2) printf("%s: %d: set_edge_from_bitvector_adjacency\n", __FILE__, __LINE__);
         size_t nThreads = std::thread::hardware_concurrency();
         printf("%s: %d: hardware_concurrency = %ld\n",

@@ -107,7 +107,7 @@ public:
 	void do_poset_classification_activity(
 			std::string &activity_label,
 			int &nb_output,
-			other::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
+			miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry *&Output,
 			int verbose_level);
 	void create_graphs(
 		int orbit_at_level_r, int orbit_at_level_m,
@@ -122,11 +122,11 @@ public:
 		int f_lexorder_test, int f_eliminate_graphs_if_possible,
 		int verbose_level);
 #endif
-	other::data_structures::orbiter_data_file *read_orbiter_file(
+	miscellaneous::data_structures::orbiter_data_file *read_orbiter_file(
 		int level,
 		int verbose_level);
 	data_structures_groups::orbit_rep *get_orbit_rep_from_file(
-			other::data_structures::orbiter_data_file *Orbiter_data_file,
+			miscellaneous::data_structures::orbiter_data_file *Orbiter_data_file,
 			int orbit_at_level, int level_of_candidates_file,
 			int verbose_level);
 	int create_graph(
@@ -477,11 +477,11 @@ public:
 	void init_group(
 			int verbose_level);
 	void report(
-			other::graphics::draw_options *Draw_options,
+			miscellaneous::graphics::draw_options *Draw_options,
 			int verbose_level);
 	void report2(
 			std::ostream &ost,
-			other::graphics::draw_options *Draw_options,
+			miscellaneous::graphics::draw_options *Draw_options,
 			int verbose_level);
 	void make_table_of_blt_sets(
 			int verbose_level);

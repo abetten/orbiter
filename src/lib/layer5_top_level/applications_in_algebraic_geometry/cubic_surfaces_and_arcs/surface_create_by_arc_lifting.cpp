@@ -115,7 +115,7 @@ void surface_create_by_arc_lifting::init(
 	}
 
 	string magma_fname;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	magma_fname = "surface_q" + std::to_string(SCA->Surf_A->PA->F->q)
 			+ "_iso" + std::to_string(SCA->nb_surfaces)
@@ -334,7 +334,7 @@ void surface_create_by_arc_lifting::report_summary(
 
 void surface_create_by_arc_lifting::report(
 		std::ostream &ost,
-		other::graphics::draw_options *Opt,
+		miscellaneous::graphics::draw_options *Opt,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);

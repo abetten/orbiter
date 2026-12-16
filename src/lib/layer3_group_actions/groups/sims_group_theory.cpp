@@ -30,7 +30,7 @@ void sims::random_element(
 {
 	int f_v = (verbose_level >= 1);
 	int i;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	if (f_v) {
 		cout << "sims::random_element" << endl;
@@ -64,7 +64,7 @@ void sims::random_element_with_documentation(
 {
 	int f_v = (verbose_level >= 1);
 	int i;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	if (f_v) {
 		cout << "sims::random_element_with_documentation" << endl;
@@ -177,7 +177,7 @@ int sims::transitive_extension_tolerant(
 	algebra::ring_theory::longinteger_object go, ol, ego, cur_ego, rgo, rem;
 	int orbit_len, j;
 	algebra::ring_theory::longinteger_domain D;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	orbit_len = O.Forest->orbit_len[0];
 	if (f_v) {
@@ -303,7 +303,7 @@ void sims::transitive_extension_using_coset_representatives(
 	algebra::ring_theory::longinteger_object go, ol, ego, cur_ego, rgo, rem;
 	int orbit_len, j;
 	algebra::ring_theory::longinteger_domain D;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	orbit_len = nb_cosets;
 	if (f_v) {
@@ -397,7 +397,7 @@ void sims::transitive_extension_using_generators(
 	algebra::ring_theory::longinteger_object go, ol, ego, cur_ego, rgo, rem;
 	int j;
 	algebra::ring_theory::longinteger_domain D;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	if (f_v) {
 		cout << "sims::transitive_extension_using_generators "
@@ -1509,7 +1509,7 @@ void sims::all_cosets(
 	}
 	if (f_v) {
 		cout << "sims::all_cosets finished" << endl;
-		other::orbiter_kernel_system::Orbiter->Lint_vec->matrix_print_width(cout,
+		miscellaneous::orbiter_kernel_system::Orbiter->Lint_vec->matrix_print_width(cout,
 				all_cosets, nb_cosets, size, size, 2);
 		cout << endl;
 	}
@@ -2207,7 +2207,7 @@ void sims::conjugate_numerical_set(
 	if (f_v) {
 		cout << "sims::conjugate_numerical_set" << endl;
 	}
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	int *Eltv;
 
 
@@ -2271,7 +2271,7 @@ void sims::right_translate_numerical_set(
 	if (f_v) {
 		cout << "sims::right_translate_numerical_set" << endl;
 	}
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 
 	int j;
@@ -2449,7 +2449,7 @@ void sims::dimino(
 	int f_v = (verbose_level >= 1);
 	int f_vv = (verbose_level >= 2);
 	int i, j, k, c, idx, new_coset_rep, nb_cosets;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "sims::dimino new_gen = " << new_gen << endl;
@@ -2517,7 +2517,7 @@ void sims::dimino_with_multiple_generators(
 	int f_v = (verbose_level >= 1);
 	int f_vv = (verbose_level >= 2);
 	int i, j, k, c, idx, new_coset_rep;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "sims::dimino_with_multiple_generators "
@@ -2670,7 +2670,7 @@ void sims::subgroup_make_characteristic_vector(
 	if (f_v) {
 		cout << "The characteristic vector of the "
 				"subgroup of order " << go_sub << " is:" << endl;
-		other::orbiter_kernel_system::Orbiter->Int_vec->print_as_table(cout, C, go, 25);
+		miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->print_as_table(cout, C, go, 25);
 	}
 	if (f_v) {
 		cout << "sims::subgroup_make_characteristic_vector done" << endl;

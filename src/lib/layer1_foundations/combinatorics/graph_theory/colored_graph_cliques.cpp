@@ -1179,9 +1179,9 @@ int colored_graph_cliques::test_if_clique_is_regular(
 
 	ret = true;
 
-	other::data_structures::fancy_set *F;
+	miscellaneous::data_structures::fancy_set *F;
 
-	F = NEW_OBJECT(other::data_structures::fancy_set);
+	F = NEW_OBJECT(miscellaneous::data_structures::fancy_set);
 
 	F->init_with_set(
 			CG->nb_points, sz, clique, 0 /* verbose_level */);

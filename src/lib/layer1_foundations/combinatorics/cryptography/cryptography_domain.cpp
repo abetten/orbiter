@@ -729,7 +729,7 @@ void cryptography_domain::get_random_permutation(
 {
 	char digits[100];
 	int i, j, k, l;
-	other::orbiter_kernel_system::os_interface OS;
+	miscellaneous::orbiter_kernel_system::os_interface OS;
 
 	for (i = 0; i < 26; i++) {
 		digits[i] = 'a' + i;
@@ -829,7 +829,7 @@ void cryptography_domain::make_2D_plot(
 		M[x * m + y] = 1;
 	}
 	string fname;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	fname = "orbit_cnt" + std::to_string(cnt) + "_m" + std::to_string(m)
 			+ "_a" + std::to_string(a) + "_c" + std::to_string(c) + ".csv";
@@ -893,7 +893,7 @@ void cryptography_domain::do_random(
 		R[i] = rand();
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	string label;
 
@@ -1005,7 +1005,7 @@ void cryptography_domain::do_EC_Koblitz_encoding(
 	int Dx, Dy, Dz;
 	int msRx, msRy, msRz;
 	int m, k, plain;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 	algebra::number_theory::number_theory_domain NT;
 
 	Int_vec_scan(pt_text, v, len);
@@ -1331,7 +1331,7 @@ void cryptography_domain::do_EC_points(
 			}
 		}
 		string fname;
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		fname = label + "_points_xy.csv";
 		Fio.Csv_file_support->int_matrix_write_csv(
@@ -1365,7 +1365,7 @@ void cryptography_domain::do_EC_points(
 			}
 		}
 		string fname;
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		fname = label + "_points_xy_affine_pts.csv";
 		Fio.Csv_file_support->int_matrix_write_csv(
@@ -2299,7 +2299,7 @@ void cryptography_domain::do_solovay_strassen(
 	ofstream f(fname);
 
 
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 
 	L.head(f, false /* f_book*/, true /* f_title */,
@@ -2329,7 +2329,7 @@ void cryptography_domain::do_solovay_strassen(
 	L.foot(f);
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	cout << "written file " << fname << " of size " << Fio.file_size(fname) << endl;
 
@@ -2362,7 +2362,7 @@ void cryptography_domain::do_miller_rabin(
 		ofstream f(fname);
 
 
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 
 
 		L.head(f, false /* f_book*/, true /* f_title */,
@@ -2401,7 +2401,7 @@ void cryptography_domain::do_miller_rabin(
 		L.foot(f);
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	cout << "written file " << fname << " of size " << Fio.file_size(fname) << endl;
 
@@ -2433,7 +2433,7 @@ void cryptography_domain::do_fermat_test(
 		ofstream f(fname);
 
 
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 
 
 		L.head(f, false /* f_book*/, true /* f_title */,
@@ -2462,7 +2462,7 @@ void cryptography_domain::do_fermat_test(
 		L.foot(f);
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	cout << "written file " << fname << " of size " << Fio.file_size(fname) << endl;
 
@@ -2500,7 +2500,7 @@ void cryptography_domain::do_find_pseudoprime(
 		ofstream ost(fname);
 
 
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 
 
 		L.head(ost, false /* f_book*/, true /* f_title */,
@@ -2599,7 +2599,7 @@ void cryptography_domain::do_find_pseudoprime(
 		L.foot(ost);
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	cout << "written file " << fname << " of size " << Fio.file_size(fname) << endl;
 
@@ -2632,7 +2632,7 @@ void cryptography_domain::do_find_strong_pseudoprime(
 		ofstream f(fname);
 
 
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 
 
 		L.head(f, false /* f_book*/, true /* f_title */,
@@ -2707,7 +2707,7 @@ void cryptography_domain::do_find_strong_pseudoprime(
 		L.foot(f);
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	cout << "written file " << fname << " of size " << Fio.file_size(fname) << endl;
 
@@ -2740,7 +2740,7 @@ void cryptography_domain::do_miller_rabin_text(
 		ofstream f(fname);
 
 
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 
 
 		L.head(f, false /* f_book*/, true /* f_title */,
@@ -2784,7 +2784,7 @@ void cryptography_domain::do_miller_rabin_text(
 		L.foot(f);
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	cout << "written file " << fname << " of size " << Fio.file_size(fname) << endl;
 	if (f_v) {
@@ -2994,7 +2994,7 @@ void cryptography_domain::do_sift_smooth(
 	int sz;
 	int a, i, j, nb, p, idx, cnt;
 	algebra::number_theory::number_theory_domain NT;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "do_sift_smooth" << endl;
@@ -4232,7 +4232,7 @@ void cryptography_domain::do_babystep_giantstep(
 	long int gn, gmn, hgmn;
 	long int i, r;
 	algebra::number_theory::number_theory_domain NT;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "cryptography_domain::do_babystep_giantstep "

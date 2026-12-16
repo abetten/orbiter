@@ -152,7 +152,7 @@ void homogeneous_polynomial_domain::init(
 
 
 	if (Descr->f_variables) {
-		other::data_structures::string_tools ST;
+		miscellaneous::data_structures::string_tools ST;
 		std::vector<std::string> managed_variables_txt;
 		std::vector<std::string> managed_variables_tex;
 
@@ -471,7 +471,7 @@ void homogeneous_polynomial_domain::remake_symbols(
 		cout << "homogeneous_polynomial_domain::remake_symbols symbol_mask_latex = " << symbol_mask_latex << endl;
 	}
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	int i;
 
@@ -517,7 +517,7 @@ void homogeneous_polynomial_domain::remake_symbols_interval(
 		cout << "homogeneous_polynomial_domain::remake_symbols_interval" << endl;
 	}
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	int i, j;
 
@@ -1002,7 +1002,7 @@ void homogeneous_polynomial_domain::rearrange_monomials_by_partition_type(
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "homogeneous_polynomial_domain::rearrange_monomials_by_partition_type" << endl;
@@ -1031,7 +1031,7 @@ void homogeneous_polynomial_domain::rearrange_monomials_by_partition_type(
 int homogeneous_polynomial_domain::index_of_monomial(
 		int *v)
 {
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 #if 0
 	int i, j;
@@ -2720,7 +2720,7 @@ int homogeneous_polynomial_domain::test_potential_algebraic_degree(
 		int *eqn, int eqn_size,
 		long int *Pts, int nb_pts,
 		int d,
-		other::data_structures::int_matrix *Subspace_wgr,
+		miscellaneous::data_structures::int_matrix *Subspace_wgr,
 		int *eqn_reduced,
 		int *eqn_kernel,
 		int verbose_level)
@@ -2751,7 +2751,7 @@ int homogeneous_polynomial_domain::test_potential_algebraic_degree(
 
 	}
 
-	other::data_structures::int_matrix *Ideal;
+	miscellaneous::data_structures::int_matrix *Ideal;
 	int rk;
 
 	if (f_v) {
@@ -2787,7 +2787,7 @@ int homogeneous_polynomial_domain::test_potential_algebraic_degree(
 	Linear_algebra.init(
 			F, verbose_level);
 
-	other::data_structures::int_matrix *Intersection;
+	miscellaneous::data_structures::int_matrix *Intersection;
 
 	if (f_v) {
 		cout << "homogeneous_polynomial_domain::test_potential_algebraic_degree Ideal=" << endl;
@@ -3017,7 +3017,7 @@ int homogeneous_polynomial_domain::dimension_of_ideal(
 		//P->print_set_numerical(cout, GOC->Pts, GOC->nb_pts);
 	}
 
-	other::data_structures::int_matrix *Kernel;
+	miscellaneous::data_structures::int_matrix *Kernel;
 	int rk, r;
 
 	if (f_v) {
@@ -3070,7 +3070,7 @@ void homogeneous_polynomial_domain::explore_vanishing_ideal(
 		//P->print_set_numerical(cout, GOC->Pts, GOC->nb_pts);
 	}
 
-	other::data_structures::int_matrix *Kernel;
+	miscellaneous::data_structures::int_matrix *Kernel;
 	int rk, r;
 
 	if (f_v) {
@@ -3204,7 +3204,7 @@ void homogeneous_polynomial_domain::make_system(
 
 void homogeneous_polynomial_domain::vanishing_ideal(
 		long int *Pts, int nb_pts, int &rank,
-		other::data_structures::int_matrix *&Kernel,
+		miscellaneous::data_structures::int_matrix *&Kernel,
 		int verbose_level)
 // Kernel[(nb_monomials - r) * nb_monomials]
 {
@@ -3274,7 +3274,7 @@ void homogeneous_polynomial_domain::vanishing_ideal(
 #endif
 
 
-	Kernel = NEW_OBJECT(other::data_structures::int_matrix);
+	Kernel = NEW_OBJECT(miscellaneous::data_structures::int_matrix);
 
 	Kernel->allocate_and_init(
 			nb_monomials - rank /* m */, nb_monomials /* n */,
@@ -3289,7 +3289,7 @@ void homogeneous_polynomial_domain::vanishing_ideal(
 
 void homogeneous_polynomial_domain::subspace_with_good_reduction(
 		int degree, int modulus,
-		other::data_structures::int_matrix *&Subspace_wgr,
+		miscellaneous::data_structures::int_matrix *&Subspace_wgr,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -3329,7 +3329,7 @@ void homogeneous_polynomial_domain::subspace_with_good_reduction(
 				"rk = " << rk << endl;
 	}
 
-	Subspace_wgr = NEW_OBJECT(other::data_structures::int_matrix);
+	Subspace_wgr = NEW_OBJECT(miscellaneous::data_structures::int_matrix);
 
 	if (f_v) {
 		cout << "homogeneous_polynomial_domain::subspace_with_good_reduction "
@@ -3514,7 +3514,7 @@ void homogeneous_polynomial_domain::equation_reduce(
 int homogeneous_polynomial_domain::compare_monomials(
 		int *M1, int *M2)
 {
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (Monomial_ordering_type == t_PART) {
 		return compare_monomials_PART(M1, M2);
@@ -3731,7 +3731,7 @@ void homogeneous_polynomial_domain::number_of_conditions_satisfied(
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "homogeneous_polynomial_domain::number_of_conditions_satisfied" << endl;
@@ -3800,7 +3800,7 @@ void homogeneous_polynomial_domain::number_of_conditions_satisfied(
 	} // next h
 
 
-	other::data_structures::tally T;
+	miscellaneous::data_structures::tally T;
 
 	T.init(Cnt, nb_pts, false, 0);
 
@@ -3882,7 +3882,7 @@ void homogeneous_polynomial_domain::create_intersection_of_zariski_open_sets(
 	int sz1;
 	long int *Pts2;
 	int sz2;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	long int N_points;
 	geometry::other_geometry::geometry_global Gg;
 
@@ -4071,7 +4071,7 @@ void homogeneous_polynomial_domain::create_ideal(
 		std::string &ideal_label_tex,
 		std::string &ideal_point_set_label,
 		int &dim_kernel, int &nb_monomials,
-		other::data_structures::int_matrix *&Kernel,
+		miscellaneous::data_structures::int_matrix *&Kernel,
 		//int *&Kernel,
 		int verbose_level)
 {
@@ -4593,7 +4593,7 @@ void homogeneous_polynomial_domain::parse_equation_wo_parameters(
 	// collect the coefficients of the monomials:
 
 
-	other::data_structures::int_matrix *I;
+	miscellaneous::data_structures::int_matrix *I;
 	int *Coeff;
 
 	if (f_v) {
@@ -4886,7 +4886,7 @@ void homogeneous_polynomial_domain::parse_equation_and_substitute_parameters(
 	// collect the coefficients of the monomials:
 
 
-	other::data_structures::int_matrix *I;
+	miscellaneous::data_structures::int_matrix *I;
 	int *Coeff;
 
 	if (f_v) {

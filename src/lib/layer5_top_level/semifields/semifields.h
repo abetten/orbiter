@@ -239,7 +239,7 @@ public:
 			std::ostream &ost, int level,
 			semifield_level_two *L2,
 			semifield_lifting *L3,
-			other::graphics::draw_options *draw_options,
+			miscellaneous::graphics::draw_options *draw_options,
 			int verbose_level);
 	void init_poset_classification(
 			layer4_classification::poset_classification::poset_classification_control *Control,
@@ -491,7 +491,7 @@ public:
 		long int *Candidates, int Nb_candidates, int orbit,
 		int verbose_level);
 	void read_candidates_at_level_two_by_type(
-			other::data_structures::set_of_sets_lint *&Candidates_by_type,
+			miscellaneous::data_structures::set_of_sets_lint *&Candidates_by_type,
 			int orbit,
 			int verbose_level);
 	void get_basis_and_pivots(
@@ -670,8 +670,8 @@ public:
 	int candidate_testing(
 		int orbit,
 		int *last_mtx, int window_bottom, int window_size,
-		other::data_structures::set_of_sets_lint *C_in,
-		other::data_structures::set_of_sets_lint *C_out,
+		miscellaneous::data_structures::set_of_sets_lint *C_in,
+		miscellaneous::data_structures::set_of_sets_lint *C_out,
 		long int *Tmp1, long int *Tmp2,
 		int verbose_level);
 	void level_three_get_a1_a2_a3(

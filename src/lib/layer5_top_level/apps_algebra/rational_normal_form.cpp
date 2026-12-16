@@ -134,7 +134,7 @@ void rational_normal_form::make_classes_GL(
 
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	string fname;
@@ -143,7 +143,7 @@ void rational_normal_form::make_classes_GL(
 		fname = "Class_reps_GL_" + std::to_string(d)
 				+ "_" + std::to_string(F->q) + "_classes.csv";
 
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 		Fio.Csv_file_support->write_table_of_strings_with_col_headings(
@@ -170,7 +170,7 @@ void rational_normal_form::make_classes_GL(
 			+ "_" + std::to_string(F->q) + ".tex";
 	{
 		ofstream ost(fname);
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 
 		L.head_easy(ost);
 		if (f_v) {
@@ -1379,7 +1379,7 @@ void rational_normal_form::do_eigenstuff_from_file(
 		cout << "rational_normal_form::do_eigenstuff_from_file" << endl;
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	int *Data;
 	int mtx_m, mtx_n;
 

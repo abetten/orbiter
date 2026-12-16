@@ -90,7 +90,7 @@ void orbit_type_repository::init(
 	orbit_type_repository::goi = goi;
 
 	int i, f; //, l;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	orbit_type_size = (goi + 1) * goi;
 	Type_repository = NEW_lint(nb_sets * orbit_type_size);
@@ -262,7 +262,7 @@ void orbit_type_repository::create_latex_report(
 
 		{
 			ofstream ost(fname_tex);
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			L.head(ost,
 					false /* f_book*/,
@@ -288,7 +288,7 @@ void orbit_type_repository::create_latex_report(
 			L.foot(ost);
 
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		cout << "written file " << fname_tex << " of size "
 				<< Fio.file_size(fname_tex) << endl;
@@ -405,11 +405,11 @@ void orbit_type_repository::report_one_type(
 							b = Oos->Sch->Forest->orbit_number(a);
 							v[h] = b;
 						}
-						other::data_structures::tally By_orbit_number;
+						miscellaneous::data_structures::tally By_orbit_number;
 
 						By_orbit_number.init(v, len, false, 0);
 
-						other::data_structures::set_of_sets *SoS;
+						miscellaneous::data_structures::set_of_sets *SoS;
 						int *types;
 						int nb_types;
 						int u;
@@ -467,7 +467,7 @@ static int orbit_type_repository_compare_types(
 	orbit_type_repository *OTR = (orbit_type_repository *) extra_data;
 	long int *Types = (long int *) data;
 	int len = OTR->orbit_type_size;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	return Sorting.lint_vec_compare(Types + i * len, Types + j * len, len);
 }
@@ -480,7 +480,7 @@ static int orbit_type_repository_compare_type_with(
 	orbit_type_repository *OTR = (orbit_type_repository *) extra_data;
 	long int *Types = (long int *) data;
 	int len = OTR->orbit_type_size;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	return Sorting.lint_vec_compare(Types + i * len, (long int *) type, len);
 }

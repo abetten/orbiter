@@ -379,7 +379,7 @@ int poset_with_group_action::is_contained(
 	int f_vv = (verbose_level >= 2);
 	int f_contained;
 	int i, rk1, rk2;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "poset_with_group_action::is_contained" << endl;

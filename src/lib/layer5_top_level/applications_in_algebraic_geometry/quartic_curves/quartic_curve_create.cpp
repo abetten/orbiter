@@ -1079,7 +1079,7 @@ void quartic_curve_create::create_quartic_curve_by_equation(
 
 
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 
 	f_has_group = false;
@@ -1180,7 +1180,7 @@ int quartic_curve_create::create_quartic_curve_by_symbolic_object(
 		return false;
 	}
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	f_has_group = false;
 
@@ -1799,7 +1799,7 @@ void quartic_curve_create::apply_single_transformation(
 #endif
 
 	}
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	Sorting.lint_vec_heapsort(QO->get_points(), QO->get_nb_points());
 
@@ -1821,7 +1821,7 @@ void quartic_curve_create::do_export(
 		cout << "quartic_curve_create::do_export" << endl;
 	}
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	string fname_base;
 
@@ -1870,7 +1870,7 @@ void quartic_curve_create::do_export(
 
 	fname = fname_base + "_data.csv";
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	Fio.Csv_file_support->write_table_of_strings_with_col_headings(
@@ -1899,7 +1899,7 @@ void quartic_curve_create::export_something(
 		cout << "quartic_curve_create::export_something" << endl;
 	}
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	string fname_base;
 
@@ -1954,7 +1954,7 @@ void quartic_curve_create::do_report(
 			title = label_tex + " over GF(" + std::to_string(F->q) + ")";
 
 
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			//latex_head_easy(fp);
 			L.head(ost,
@@ -2006,7 +2006,7 @@ void quartic_curve_create::do_report(
 
 			L.foot(ost);
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		if (f_v) {
 			cout << "Written file " << fname_report << " of size "

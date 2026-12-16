@@ -154,7 +154,7 @@ void symbolic_object_activity::perform_activity(
 		Int_vec_print(cout, v, len);
 		cout << endl;
 
-		other::data_structures::algorithms Algorithms;
+		miscellaneous::data_structures::algorithms Algorithms;
 
 		Algorithms.print_homogenized(
 				v, len,
@@ -530,7 +530,7 @@ void symbolic_object_activity::evaluate_affine(
 
 	fname = f->label + "_evaluation.csv";
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	std::string col_heading;
 
@@ -552,7 +552,7 @@ void symbolic_object_activity::evaluate_affine(
 
 	if (true) {
 
-		other::data_structures::algorithms Algorithms;
+		miscellaneous::data_structures::algorithms Algorithms;
 
 		Algorithms.content_analysis_by_Hamming_weight(
 				Values_out, N,
@@ -604,7 +604,7 @@ void symbolic_object_activity::collect_monomials_binary(
 	Formula_vector = f->Formula_vector;
 
 
-	other::data_structures::int_matrix *I;
+	miscellaneous::data_structures::int_matrix *I;
 	int *Coeff;
 
 	if (f_v) {
@@ -636,7 +636,7 @@ void symbolic_object_activity::collect_monomials_binary(
 		}
 
 	}
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	string fname_monomial_table;
 

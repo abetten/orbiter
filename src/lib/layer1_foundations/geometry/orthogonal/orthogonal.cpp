@@ -156,7 +156,7 @@ void orthogonal::init(
 		cout << "orthogonal::init epsilon=" << epsilon << " n=" << n << endl;
 	}
 
-	other::data_structures::string_tools String;
+	miscellaneous::data_structures::string_tools String;
 
 	String.name_of_orthogonal_space(
 			label_txt,
@@ -784,7 +784,7 @@ void orthogonal::lines_on_point_by_line_rank(
 	int f_vv = (verbose_level >= 2);
 	int t, i;
 	long int rk, rk1, root1, root2, pt2;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	
 	if (f_v) {
 		cout << "orthogonal::lines_on_point_by_line_rank " << endl;
@@ -917,7 +917,7 @@ void orthogonal::lines_on_point_by_line_rank(
 }
 
 void orthogonal::make_initial_partition(
-		other::data_structures::partitionstack &S,
+		miscellaneous::data_structures::partitionstack &S,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -1212,7 +1212,7 @@ void orthogonal::perp(
 	int f_v = (verbose_level >= 1);
 	int f_vv = (verbose_level >= 2);
 	int i, j;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	
 	if (f_v) {
 		cout << "orthogonal::perp "
@@ -1338,7 +1338,7 @@ void orthogonal::perp_of_two_points(
 	long int *Perp2;
 	long int *Perp3;
 	int sz1, sz2;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	
 	if (f_v) {
 		cout << "orthogonal::perp_of_two_points "
@@ -1408,7 +1408,7 @@ void orthogonal::perp_of_k_points(
 	long int *Intersection2 = NULL;
 	int sz2;
 	int sz0, perp_sz = 0;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 
 	if (f_v) {

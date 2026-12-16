@@ -163,7 +163,7 @@ void clique_finder::init(
 		std::string &label, int n,
 		int f_has_adj_list, int *adj_list_coded,
 		int f_has_bitvector,
-		other::data_structures::bitvector *Bitvec_adjacency,
+		miscellaneous::data_structures::bitvector *Bitvec_adjacency,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -284,7 +284,7 @@ void clique_finder::init_suspicious_points(
 {
 	int i, j, idx;
 	int *point_list_ordered;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	
 	point_list_ordered = NEW_int(nb);
 	for (i = 0; i < nb; i++) {
@@ -1422,7 +1422,7 @@ void clique_finder::open_tree_file(
 
 void clique_finder::close_tree_file()
 {
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	*fp_tree << -1 << endl;
 	fp_tree->close();
@@ -1547,7 +1547,7 @@ void clique_finder::log_position_and_choice(
 	cout << " nb_sol=" << solutions.size() << " ";
 	if (false) {
 		cout << " clique ";
-		other::orbiter_kernel_system::Orbiter->Int_vec->set_print(cout, current_clique, depth);
+		miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->set_print(cout, current_clique, depth);
 	}
 }
 
@@ -1560,7 +1560,7 @@ void clique_finder::log_position(
 	log_choice(depth);
 	if (false) {
 		cout << " clique ";
-		other::orbiter_kernel_system::Orbiter->Int_vec->set_print(cout, current_clique, depth);
+		miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->set_print(cout, current_clique, depth);
 	}
 }
 
@@ -1584,7 +1584,7 @@ void clique_finder::log_choice(
 void clique_finder::swap_point(
 		int idx1, int idx2)
 {
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	Sorting.int_vec_swap_points(pt_list, pt_list_inv, idx1, idx2);
 }
@@ -1600,7 +1600,7 @@ void clique_finder::degree_of_point_statistic(
 	for (i = 0; i < nb_points; i++) {
 		D[i] = degree_of_point(depth, i, nb_points);
 	}
-	other::data_structures::tally C;
+	miscellaneous::data_structures::tally C;
 	int f_second = false;
 
 	C.init(D, nb_points, f_second, verbose_level);
@@ -1868,7 +1868,7 @@ void clique_finder::write_solutions(
 		Table[i * nb_cols + 0] = "\"" + Int_vec_stringify(Sol + i * sz, sz) + "\"";
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	Fio.Csv_file_support->write_table_of_strings(
 			fname,

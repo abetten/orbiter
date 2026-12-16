@@ -385,18 +385,18 @@ public:
 			int bit_depth, int verbose_level);
 	void draw_it(
 			std::string &fname_base,
-			other::graphics::draw_options *Draw_options,
+			miscellaneous::graphics::draw_options *Draw_options,
 			int verbose_level);
 	void draw_partitioned(
 			std::string &fname_base,
-			other::graphics::draw_options *Draw_options,
+			miscellaneous::graphics::draw_options *Draw_options,
 		int f_solution, int *solution, int solution_sz, 
 		int verbose_level);
 	int test_solution(
 			int *sol, int len, int verbose_level);
 	void get_columns(
 			int *col, int nb_col,
-			other::data_structures::set_of_sets *&S,
+			miscellaneous::data_structures::set_of_sets *&S,
 			int verbose_level);
 	void test_solution_file(
 			std::string &solution_file,
@@ -405,7 +405,7 @@ public:
 			int verbose_level);
 	int is_of_Steiner_type();
 	void make_clique_graph_adjacency_matrix(
-			other::data_structures::bitvector *&Adj,
+			miscellaneous::data_structures::bitvector *&Adj,
 		int verbose_level);
 	void make_clique_graph(
 			combinatorics::graph_theory::colored_graph *&CG,

@@ -102,7 +102,7 @@ int design_create_description::read_arguments(
 {
 	int f_v = (verbose_level >= 1);
 	int i;
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	cout << "design_create_description::read_arguments" << endl;
 	for (i = 0; i < argc; i++) {

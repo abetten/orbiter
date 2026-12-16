@@ -231,7 +231,7 @@ int schreier_vector::determine_depth_recursion(
 	int *depth, int *ancestor, int pos)
 {
 	int pt, pt_loc, d;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	pt = prev[pos];
 	if (pt == -1) {
@@ -295,7 +295,7 @@ void schreier_vector::relabel_points(
 
 	int nb_old_orbit_reps = 0, idx, j;
 	int *old_orbit_reps = NULL;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "schreier_vector::relabel_points" << endl;
@@ -551,7 +551,7 @@ void schreier_vector::orbit_stats(
 	int *pts;
 	int *depth;
 	int *ancestor;
-	other::data_structures::algorithms Algorithms;
+	miscellaneous::data_structures::algorithms Algorithms;
 
 
 	n = sv[0];
@@ -626,7 +626,7 @@ void schreier_vector::orbit_stats(
 	orbit_length = NEW_int(nb_orbits);
 	total_depth = NEW_int(nb_orbits);
 
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 	int nb_orb, a;
 
 	nb_orb = 0;
@@ -663,8 +663,8 @@ void schreier_vector::orbit_of_point(
 	int f_v = (verbose_level >= 1);
 	int f_vv = (verbose_level >= 2);
 	int f_vvv = (verbose_level >= 3);
-	other::data_structures::sorting Sorting;
-	other::data_structures::algorithms Algorithms;
+	miscellaneous::data_structures::sorting Sorting;
+	miscellaneous::data_structures::algorithms Algorithms;
 
 	if (f_v) {
 		cout << "schreier_vector::orbit_of_point "
@@ -856,7 +856,7 @@ void schreier_vector::init_shallow_schreier_forest(
 	int n;
 	int *point_list;
 	int *svec;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "schreier_vector::init_shallow_schreier_forest" << endl;
@@ -989,7 +989,7 @@ void schreier_vector::export_tree_as_layered_graph(
 	int *points;
 	int orbit_len;
 	int idx_of_root_node;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "schreier_vector::export_tree_as_layered_graph" << endl;
@@ -1169,7 +1169,7 @@ void schreier_vector::export_tree_as_layered_graph(
 				text2, 0/*verbose_level*/);
 	}
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 
 	string fname;
@@ -1200,7 +1200,7 @@ void schreier_vector::trace_back(
 	int pr, n, pos;
 	int *points;
 	int *prev;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	n = sv[0];
 	points = sv + 1;

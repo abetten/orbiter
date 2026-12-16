@@ -258,7 +258,7 @@ void conjugacy_classes_and_normalizers::report(
 	}
 
 	int i;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	cout << "i : class_order_of_element : class_normalizer_order" << endl;
 	for (i = 0; i < nb_classes; i++) {
@@ -282,7 +282,7 @@ void conjugacy_classes_and_normalizers::report(
 	{
 		ofstream ost(fname_report);
 		string title, author, extra_praeamble;
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 
 		title = "Conjugacy classes of $" + label_latex + "$";
 
@@ -348,7 +348,7 @@ void conjugacy_classes_and_normalizers::export_csv(
 		cout << "conjugacy_classes_and_normalizers::export_csv" << endl;
 	}
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 	string fname_csv;
 
 	fname_csv.assign(fname);
@@ -628,7 +628,7 @@ void conjugacy_classes_and_normalizers::report_summary_table(
 	ost << endl;
 
 
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 
 
@@ -691,7 +691,7 @@ void conjugacy_classes_and_normalizers::export_csv(
 
 
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	string fname_csv;

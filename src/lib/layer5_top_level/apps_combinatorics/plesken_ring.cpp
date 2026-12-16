@@ -244,7 +244,7 @@ void plesken_ring::RREF_elimination_above(
 
 
 void plesken_ring::do_report(
-		other::graphics::draw_options *Draw_options,
+		miscellaneous::graphics::draw_options *Draw_options,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -269,7 +269,7 @@ void plesken_ring::do_report(
 			title = "Plesken Ring ";
 
 
-			other::l1_interfaces::latex_interface L;
+			miscellaneous::l1_interfaces::latex_interface L;
 
 			//latex_head_easy(fp);
 			L.head(ost,
@@ -301,7 +301,7 @@ void plesken_ring::do_report(
 
 			L.foot(ost);
 		}
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 		cout << "Written file " << fname_report << " of size "
 			<< Fio.file_size(fname_report) << endl;
@@ -317,7 +317,7 @@ void plesken_ring::do_report(
 
 void plesken_ring::do_report2(
 		std::ostream &ost,
-		other::graphics::draw_options *Draw_options,
+		miscellaneous::graphics::draw_options *Draw_options,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -333,7 +333,7 @@ void plesken_ring::do_report2(
 	c = NEW_int(N);
 	C = NEW_int(N * N);
 
-	other::l1_interfaces::latex_interface Latex_interface;
+	miscellaneous::l1_interfaces::latex_interface Latex_interface;
 
 	ost << "$$" << endl;
 	ost << "N=" << N << endl;
@@ -794,7 +794,7 @@ void plesken_ring::syntax_tree_node_terminal_evaluate(
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (f_v) {
 		cout << "plesken_ring::syntax_tree_node_terminal_evaluate" << endl;

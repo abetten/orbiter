@@ -111,7 +111,7 @@ void surface_classify_wedge::generate_history(
 int surface_classify_wedge::test_if_surfaces_have_been_computed_already()
 {
 	string fname;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	int ret;
 
 	fname = "Surfaces_q" + std::to_string(q) + ".data";
@@ -134,7 +134,7 @@ void surface_classify_wedge::write_surfaces(
 		cout << "surface_classify_wedge::write_surfaces" << endl;
 	}
 	string fname;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	fname = "Surfaces_q" + std::to_string(q) + ".data";
 	{
@@ -165,7 +165,7 @@ void surface_classify_wedge::read_surfaces(
 		cout << "surface_classify_wedge::read_surfaces" << endl;
 	}
 	string fname;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	fname = "Surfaces_q" + std::to_string(q) + ".data";
 	cout << "Reading file " << fname << " of size "
@@ -201,7 +201,7 @@ void surface_classify_wedge::read_surfaces(
 int surface_classify_wedge::test_if_double_sixes_have_been_computed_already()
 {
 	string fname;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	int ret;
 
 	fname = "Double_sixes_q" + std::to_string(q) + ".data";
@@ -224,7 +224,7 @@ void surface_classify_wedge::write_double_sixes(
 		cout << "surface_classify_wedge::write_double_sixes" << endl;
 	}
 	string fname;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	fname = "Double_sixes_q" + std::to_string(q) + ".data";
 	{
@@ -257,7 +257,7 @@ void surface_classify_wedge::read_double_sixes(
 		cout << "surface_classify_wedge::read_double_sixes" << endl;
 	}
 	string fname;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	fname = "Double_sixes_q" + std::to_string(q) + ".data";
 	if (f_v) {
@@ -294,7 +294,7 @@ void surface_classify_wedge::create_report(
 		cout << "surface_classify_wedge::create_report" << endl;
 	}
 	string fname, title, author, extra_praeamble;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	title = "Cubic Surfaces with 27 Lines over GF(" + std::to_string(q) + ") ";
 
@@ -306,7 +306,7 @@ void surface_classify_wedge::create_report(
 
 	{
 		ofstream fp(fname);
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 
 		//latex_head_easy(fp);
 		L.head(fp,
@@ -351,7 +351,7 @@ void surface_classify_wedge::report(
 
 	std::map<std::string, std::string> symbol_table;
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	int f_5plus1 = false;
 	int f_double_six = false;
@@ -543,7 +543,7 @@ void surface_classify_wedge::report(
 		exit(1);
 	}
 
-	other::graphics::draw_options *Draw_options;
+	miscellaneous::graphics::draw_options *Draw_options;
 
 	Draw_options = Get_draw_options(Opt->draw_options_label);
 
@@ -551,7 +551,7 @@ void surface_classify_wedge::report(
 
 
 
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 
 #if 0
@@ -742,7 +742,7 @@ void surface_classify_wedge::report(
 void surface_classify_wedge::latex_surfaces(
 		std::ostream &ost,
 		int f_print_orbits, std::string &fname_mask,
-		other::graphics::draw_options *draw_options,
+		miscellaneous::graphics::draw_options *draw_options,
 		poset_classification::poset_classification_report_options *Opt,
 		int max_nb_elements_printed,
 		int verbose_level)
@@ -831,7 +831,7 @@ void surface_classify_wedge::create_report_double_sixes(
 
 	{
 		ofstream fp(fname);
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 
 		//latex_head_easy(fp);
 		L.head(fp,
@@ -876,7 +876,7 @@ void surface_classify_wedge::create_report_double_sixes(
 
 		L.foot(fp);
 	}
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "Written file " << fname << " of size "

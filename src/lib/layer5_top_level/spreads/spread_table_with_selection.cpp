@@ -319,7 +319,7 @@ void spread_table_with_selection::init_restricted_table(
 
 	long int *subset;
 	int subset_sz;
-	other::data_structures::vector_builder *vb_Subset;
+	miscellaneous::data_structures::vector_builder *vb_Subset;
 
 	vb_Subset = Get_vector(Spread_table_description->restricted_table_subset);
 	subset = vb_Subset->v;
@@ -581,7 +581,7 @@ void spread_table_with_selection::compute_spread_table_from_scratch(
 	int *First;
 	int *Len;
 	int *isomorphism_type_of_spread;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 
 	nb_spreads = Spread_table->nb_spreads;
@@ -678,7 +678,7 @@ void spread_table_with_selection::compute_spread_table_from_scratch(
 	{
 		std::ofstream ost(fname);
 
-		layer1_foundations::other::l1_interfaces::latex_interface Latex;
+		layer1_foundations::miscellaneous::l1_interfaces::latex_interface Latex;
 
 
 		Latex.head_easy(ost);
@@ -880,7 +880,7 @@ int spread_table_with_selection::test_if_packing_is_self_dual(
 	int f_v = (verbose_level >= 1);
 	int ret = false;
 	int i, a, b;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "spread_table_with_selection::test_if_packing_is_self_dual" << endl;
@@ -920,7 +920,7 @@ void spread_table_with_selection::predict_spread_table_length(
 	algebra::ring_theory::longinteger_object go, stab_go;
 	algebra::ring_theory::longinteger_domain D;
 	combinatorics::knowledge_base::knowledge_base K;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "spread_table_with_selection::predict_spread_table_length" << endl;
@@ -1038,7 +1038,7 @@ void spread_table_with_selection::make_spread_table(
 	int f_v = (verbose_level >= 1);
 	int i, j;
 	int nb_spreads1;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (f_v) {
 		cout << "spread_table_with_selection::make_spread_table "
@@ -1339,7 +1339,7 @@ static int spread_table_with_selection_compare_func(
 	spread_table_with_selection *S = (spread_table_with_selection *) extra_data;
 	long int **Sets = (long int **) data;
 	int ret;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	ret = Sorting.lint_vec_compare(Sets[i], Sets[j], S->spread_size);
 	return ret;

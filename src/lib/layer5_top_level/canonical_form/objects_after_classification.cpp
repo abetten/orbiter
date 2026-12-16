@@ -129,7 +129,7 @@ void objects_after_classification::classification_write_file(
 		cout << "objects_after_classification::classification_write_file" << endl;
 	}
 
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 	int iso;
 
 	combinatorics::canonical_form_classification::encoded_combinatorial_object **Enc;
@@ -146,7 +146,7 @@ void objects_after_classification::classification_write_file(
 			<< Classification_of_objects->Output->CB->Type_mult[iso] << " times: \\\\" << endl;
 
 
-		other::data_structures::sorting Sorting;
+		miscellaneous::data_structures::sorting Sorting;
 		int *Input_objects;
 		int nb_input_objects;
 		//int object_idx;
@@ -239,7 +239,7 @@ void objects_after_classification::classification_write_file(
 	string headings;
 
 	headings.assign("input,nb_rows,nb_cols,nb_flags,ago,flags");
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	fname = fname_base + "_classification_data.csv";
 
@@ -328,14 +328,14 @@ void objects_after_classification::latex_report(
 				"CB->nb_types=" << Classification_of_objects->Output->CB->nb_types << endl;
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 
 
 
 	{
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 
 		ofstream ost(fname);
 
@@ -426,7 +426,7 @@ void objects_after_classification::report_all_isomorphism_types(
 	ost << "\\subsubsection*{objects\\_after\\_classification::report\\_all\\_isomorphism\\_types}" << endl;
 
 
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	for (iso_idx = 0; iso_idx < Classification_of_objects->Output->CB->nb_types; iso_idx++) {
 
@@ -498,7 +498,7 @@ void objects_after_classification::report_isomorphisms(
 
 	ost << "\\section*{Isomorphisms}" << endl;
 
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 	int input_idx;
 
 
@@ -519,7 +519,7 @@ void objects_after_classification::report_isomorphisms(
 			cout << "objects_after_classification::report_isomorphisms "
 					"retrieving Classification_of_objects->Output->NO[input_idx]" << endl;
 		}
-		other::l1_interfaces::nauty_output *NO =
+		miscellaneous::l1_interfaces::nauty_output *NO =
 				Classification_of_objects->Output->NO[input_idx];
 
 		if (f_v) {
@@ -659,10 +659,10 @@ void objects_after_classification::report_input_objects(
 		cout << "objects_after_classification::report_input_objects" << endl;
 	}
 
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	{
-		other::data_structures::sorting Sorting;
+		miscellaneous::data_structures::sorting Sorting;
 		int *Input_objects;
 		int nb_input_objects;
 
@@ -705,7 +705,7 @@ void objects_after_classification::get_input_objects(
 		int j, int *&Input_objects,
 		int &nb_input_objects)
 {
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	Classification_of_objects->Output->CB->C_type_of->get_class_by_value(
 			Input_objects,
@@ -727,7 +727,7 @@ void objects_after_classification::report_all_canonical_forms(
 	}
 
 
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 	int input_idx;
 
 
@@ -780,7 +780,7 @@ void objects_after_classification::report_isomorphism_type_representative(
 				"iso_idx=" << iso_idx << endl;
 	}
 	int j;
-	other::l1_interfaces::latex_interface L;
+	miscellaneous::l1_interfaces::latex_interface L;
 
 	ost << "\\subsubsection*{objects\\_after\\_classification::report\\_isomorphism\\_type\\_representative}" << endl;
 
@@ -979,7 +979,7 @@ void objects_after_classification::report_input_object_only(
 	combinatorics::canonical_form_classification::any_combinatorial_object
 		*Any_Combo = Classification_of_objects->Output->OWCF[input_idx];
 
-	other::l1_interfaces::nauty_output *NO =
+	miscellaneous::l1_interfaces::nauty_output *NO =
 			Classification_of_objects->Output->NO[input_idx];
 	if (f_v) {
 		cout << "objects_after_classification::report_input_object_only "
@@ -1062,7 +1062,7 @@ void objects_after_classification::report_input_object_only(
 				Any_Combo->set /* flags_in */, flags_out, Any_Combo->sz /* nb_flags*/,
 				verbose_level);
 
-		other::data_structures::sorting Sorting;
+		miscellaneous::data_structures::sorting Sorting;
 
 		ost << "Output flags before sorting: \\\\" << endl;
 		Lint_vec_print_fully(ost, flags_out, Any_Combo->sz);

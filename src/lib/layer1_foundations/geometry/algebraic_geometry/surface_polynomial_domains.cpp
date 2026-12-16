@@ -1054,7 +1054,7 @@ void surface_polynomial_domains::clebsch_cubics(
 	int Y[3];
 	int M24[24];
 	int h;
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	Clebsch_coeffs = NEW_int(4 * Poly3->get_nb_monomials() * nb_monomials3);
 	Int_vec_zero(Clebsch_coeffs,
@@ -1126,7 +1126,7 @@ void surface_polynomial_domains::multiply_222_27_and_add(
 					continue;
 				}
 				d = Surf->F->mult3(a, b, c);
-				other::orbiter_kernel_system::Orbiter->Int_vec->add3(
+				miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->add3(
 						Poly2_27->get_monomial_pointer(i),
 					Poly2_27->get_monomial_pointer(j),
 					Poly2_27->get_monomial_pointer(k),
@@ -1178,7 +1178,7 @@ void surface_polynomial_domains::minor22(
 				continue;
 			}
 			d = Surf->F->mult(a, b);
-			other::orbiter_kernel_system::Orbiter->Int_vec->add(Poly2_27->get_monomial_pointer(i),
+			miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->add(Poly2_27->get_monomial_pointer(i),
 				Poly2_27->get_monomial_pointer(j),
 				M, 27);
 			idx = Poly4_27->index_of_monomial(M);
@@ -1202,7 +1202,7 @@ void surface_polynomial_domains::minor22(
 				continue;
 			}
 			d = Surf->F->mult(a, b);
-			other::orbiter_kernel_system::Orbiter->Int_vec->add(Poly2_27->get_monomial_pointer(i),
+			miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->add(Poly2_27->get_monomial_pointer(i),
 				Poly2_27->get_monomial_pointer(j),
 				M, 27);
 			idx = Poly4_27->index_of_monomial(M);
@@ -1251,7 +1251,7 @@ void surface_polynomial_domains::multiply42_and_add(
 				continue;
 			}
 			d = Surf->F->mult(a, b);
-			other::orbiter_kernel_system::Orbiter->Int_vec->add(Poly4_27->get_monomial_pointer(i),
+			miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->add(Poly4_27->get_monomial_pointer(i),
 				Poly2_27->get_monomial_pointer(j),
 				M, 27);
 			idx = Poly6_27->index_of_monomial(M);

@@ -527,7 +527,7 @@ void combinatorics_with_action::compute_decomposition_based_on_orbits(
 		geometry::projective_geometry::projective_space *P,
 		groups::schreier *Sch1, groups::schreier *Sch2,
 		geometry::other_geometry::incidence_structure *&Inc,
-		other::data_structures::partitionstack *&Stack,
+		miscellaneous::data_structures::partitionstack *&Stack,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -536,12 +536,12 @@ void combinatorics_with_action::compute_decomposition_based_on_orbits(
 		cout << "combinatorics_with_action::compute_decomposition_based_on_orbits" << endl;
 	}
 
-	other::data_structures::partitionstack *S1;
-	other::data_structures::partitionstack *S2;
+	miscellaneous::data_structures::partitionstack *S1;
+	miscellaneous::data_structures::partitionstack *S2;
 
 
-	S1 = NEW_OBJECT(other::data_structures::partitionstack);
-	S2 = NEW_OBJECT(other::data_structures::partitionstack);
+	S1 = NEW_OBJECT(miscellaneous::data_structures::partitionstack);
+	S2 = NEW_OBJECT(miscellaneous::data_structures::partitionstack);
 
 	if (f_v) {
 		cout << "combinatorics_with_action::compute_decomposition_based_on_orbits "
@@ -592,7 +592,7 @@ void combinatorics_with_action::compute_decomposition_based_on_orbit_length(
 		geometry::projective_geometry::projective_space *P,
 		groups::schreier *Sch1, groups::schreier *Sch2,
 		geometry::other_geometry::incidence_structure *&Inc,
-		other::data_structures::partitionstack *&Stack,
+		miscellaneous::data_structures::partitionstack *&Stack,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -606,7 +606,7 @@ void combinatorics_with_action::compute_decomposition_based_on_orbit_length(
 	Sch1->Forest->get_orbit_length(L1, 0 /* verbose_level */);
 	Sch2->Forest->get_orbit_length(L2, 0 /* verbose_level */);
 
-	other::data_structures::tally T1, T2;
+	miscellaneous::data_structures::tally T1, T2;
 
 	T1.init(L1, Sch1->Generators_and_images->A->degree, false, 0);
 

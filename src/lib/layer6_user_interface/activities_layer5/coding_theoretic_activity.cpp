@@ -97,7 +97,7 @@ void coding_theoretic_activity::perform_activity(
 	if (f_v) {
 		cout << "coding_theoretic_activity::perform_activity" << endl;
 	}
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (Descr->f_report) {
 		if (f_v) {
@@ -677,7 +677,7 @@ void coding_theoretic_activity::perform_activity(
 
 		cout << "CRC value of " << Descr->crc32_text << " is ";
 
-		other::data_structures::algorithms Algo;
+		miscellaneous::data_structures::algorithms Algo;
 
 		Algo.print_uint32_hex(cout, a);
 		cout << endl;
@@ -687,7 +687,7 @@ void coding_theoretic_activity::perform_activity(
 		cout << "-crc32_hexdata " << Descr->crc32_hexdata_text << endl;
 
 		combinatorics::coding_theory::crc_codes Crc_codes;
-		other::data_structures::algorithms Algo;
+		miscellaneous::data_structures::algorithms Algo;
 		uint32_t a;
 		char *data;
 		int data_size;

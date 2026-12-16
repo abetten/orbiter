@@ -68,7 +68,7 @@ void unipoly_domain::print_coeffs_top_down_assuming_one_character_per_digit(
 	int *A = ra + 1;
 	int i;
 
-	other::data_structures::algorithms Algo;
+	miscellaneous::data_structures::algorithms Algo;
 
 	for (i = m; i >= 0; i--) {
 		ost << Algo.make_single_hex_digit(A[i]);
@@ -83,7 +83,7 @@ void unipoly_domain::print_coeffs_top_down_assuming_one_character_per_digit_mult
 	int m = ra[0]; // degree of a
 	int *A = ra + 1;
 	int i;
-	other::data_structures::algorithms Algo;
+	miscellaneous::data_structures::algorithms Algo;
 
 	for (i = m; i >= 0; i--) {
 		ost << Algo.make_single_hex_digit(F->mult(A[i], c));
@@ -99,7 +99,7 @@ void unipoly_domain::print_coeffs_top_down_assuming_one_character_per_digit_with
 	int *A = ra + 1;
 	int i;
 	int d = ra[0];
-	other::data_structures::algorithms Algo;
+	miscellaneous::data_structures::algorithms Algo;
 
 
 	for (i = m; i >= 0; i--) {
@@ -125,7 +125,7 @@ void unipoly_domain::mult_easy_with_report(
 	unipoly_object a;
 	unipoly_object b;
 	unipoly_object c;
-	other::data_structures::algorithms Algo;
+	miscellaneous::data_structures::algorithms Algo;
 
 	if (f_v) {
 		cout << "unipoly_domain::mult_easy_with_report rk_a=" << rk_a << endl;
@@ -260,7 +260,7 @@ void unipoly_domain::division_with_remainder_from_file_with_report(
 	unipoly_object b;
 	unipoly_object q;
 	unipoly_object r;
-	other::data_structures::algorithms Algo;
+	miscellaneous::data_structures::algorithms Algo;
 
 
 	create_object_from_csv_file(
@@ -450,7 +450,7 @@ void unipoly_domain::division_with_remainder_based_on_tables_with_report(
 	unipoly_object b;
 	unipoly_object q;
 	unipoly_object r;
-	other::data_structures::algorithms Algo;
+	miscellaneous::data_structures::algorithms Algo;
 
 
 	create_object_from_table_of_coefficients(
@@ -543,7 +543,7 @@ void unipoly_domain::division_with_remainder_numerically_with_report(
 	unipoly_object b;
 	unipoly_object q;
 	unipoly_object r;
-	other::data_structures::algorithms Algo;
+	miscellaneous::data_structures::algorithms Algo;
 
 	create_object_by_rank(a, rk_a,
 				0 /* verbose_level */);
@@ -656,7 +656,7 @@ void unipoly_domain::division_with_remainder_with_report(
 		pivot_inv = F->inverse(pivot);
 
 		Int_vec_zero(Q, dq + 1);
-		other::data_structures::algorithms Algo;
+		miscellaneous::data_structures::algorithms Algo;
 
 		if (f_report) {
 			Algo.print_repeated_character(ost, ' ', db + 1 + 3);
@@ -735,7 +735,7 @@ void unipoly_domain::division_with_remainder_with_report(
 					ost << " | ";
 				}
 				else {
-					other::data_structures::algorithms Algo;
+					miscellaneous::data_structures::algorithms Algo;
 					Algo.print_repeated_character(ost, ' ', db + 1 + 3);
 				}
 				Algo.print_repeated_character(ost, ' ', da - i);

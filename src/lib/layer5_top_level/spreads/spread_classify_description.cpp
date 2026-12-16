@@ -49,7 +49,7 @@ int spread_classify_description::read_arguments(
 {
 	int f_v = (verbose_level >= 1);
 	int i;
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	if (f_v) {
 		cout << "spread_classify_description::read_arguments" << endl;

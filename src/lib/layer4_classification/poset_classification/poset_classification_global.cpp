@@ -204,7 +204,7 @@ void poset_classification_global::find_interesting_k_subsets(
 	int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
-	other::data_structures::tally *C;
+	miscellaneous::data_structures::tally *C;
 	int j, t, f, l, l_min, t_min = 0;
 
 	if (f_v) {
@@ -260,7 +260,7 @@ void poset_classification_global::find_interesting_k_subsets(
 
 void poset_classification_global::classify_k_subsets(
 		long int *the_set, int n, int k,
-		other::data_structures::tally *&C, int verbose_level)
+		miscellaneous::data_structures::tally *&C, int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
 	//int f_vv = (verbose_level >= 2);
@@ -274,7 +274,7 @@ void poset_classification_global::classify_k_subsets(
 
 	trace_all_k_subsets(the_set, n, k, nCk, isotype, verbose_level);
 
-	C = NEW_OBJECT(other::data_structures::tally);
+	C = NEW_OBJECT(miscellaneous::data_structures::tally);
 
 	C->init(isotype, nCk, false, 0);
 
@@ -939,7 +939,7 @@ poset_classification *poset_classification_global::orbits_on_k_sets_compute(
 	}
 
 
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 	int schreier_depth = k;
 	int f_use_invariant_subset_if_available = true;
 	int f_debug = false;

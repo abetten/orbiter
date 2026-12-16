@@ -66,7 +66,7 @@ void rainbow_cliques::search(
 {
 	int f_v = (verbose_level >= 1);
 	int i;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 	
 	if (f_v) {
 		cout << "rainbow_cliques::search" << endl;
@@ -372,7 +372,7 @@ void call_back_colored_graph_clique_found(
 		int i, j, pt, c;
 		
 		cout << "call_back_colored_graph_clique_found clique";
-		other::orbiter_kernel_system::Orbiter->Int_vec->set_print(
+		miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->set_print(
 				cout, CF->current_clique, CF->Control->target_size);
 		cout << endl;
 		for (i = 0; i < CF->Control->target_size; i++) {
