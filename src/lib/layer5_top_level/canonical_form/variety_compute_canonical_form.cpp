@@ -992,7 +992,7 @@ void variety_compute_canonical_form::prepare_csv_entry_one_line_nauty(
 		int l;
 
 		// we don't have NO, so we create an empty one here:
-		other::l1_interfaces::nauty_output NO;
+		miscellaneous::l1_interfaces::nauty_output NO;
 
 		l = NO.get_output_size(verbose_level);
 		int j;

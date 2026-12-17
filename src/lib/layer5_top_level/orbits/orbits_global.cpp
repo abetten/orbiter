@@ -335,7 +335,7 @@ void orbits_global::orbits_on_set_system_from_file(
 		cout << "computing orbits on set system from file "
 			<< fname_csv << ":" << endl;
 	}
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	int *M;
 	int m, n;
 	long int *Table;
@@ -403,7 +403,7 @@ void orbits_global::orbits_on_set_system_from_file(
 		}
 	}
 	string fname;
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	fname = fname_csv;
 	ST.chop_off_extension(fname);
@@ -447,7 +447,7 @@ void orbits_global::orbits_on_set_from_file(
 				"computing orbit of set from file "
 			<< fname_csv << ":" << endl;
 	}
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	long int *the_set;
 	int set_sz;
 
@@ -462,7 +462,7 @@ void orbits_global::orbits_on_set_from_file(
 
 
 	string label_set;
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 
 	label_set.assign(fname_csv);
 	ST.chop_off_extension(label_set);

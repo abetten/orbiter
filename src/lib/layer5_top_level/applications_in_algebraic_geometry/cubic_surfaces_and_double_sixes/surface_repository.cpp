@@ -383,7 +383,7 @@ void surface_repository::generate_source_code(
 #if 0
 			long int *Pts;
 			int nb_pts;
-			other::data_structures::set_of_sets *pts_on_lines;
+			miscellaneous::data_structures::set_of_sets *pts_on_lines;
 			int nb_E;
 
 			if (f_v) {

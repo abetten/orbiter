@@ -286,7 +286,7 @@ void dd_lifting::perform_lifting(
 #if 0
 			int *subset;
 			int nCk, l;
-			combinatorics::other::combinatorics_domain Combi;
+			combinatorics::other_combinatorics::combinatorics_domain Combi;
 
 			subset = NEW_int(target_depth);
 			nCk = Combi.int_n_choose_k(
@@ -412,7 +412,7 @@ void dd_lifting::search_case_singletons_and_count(
 #if 0
 		int *subset;
 		int nCk, l;
-		combinatorics::other::combinatorics_domain Combi;
+		combinatorics::other_combinatorics::combinatorics_domain Combi;
 
 		subset = NEW_int(target_depth);
 		nCk = Combi.int_n_choose_k(

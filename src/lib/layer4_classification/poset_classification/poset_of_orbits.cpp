@@ -3382,7 +3382,7 @@ void poset_of_orbits::get_all_orbits_expanded_table(
 	}
 
 
-	//other::data_structures::set_of_sets *All_orbits;
+	//miscellaneous::data_structures::set_of_sets *All_orbits;
 
 
 	if (f_v) {

@@ -63,8 +63,6 @@ void pc_latex_interface::init(
 	pc_latex_interface::Opt = Opt;
 
 
-	//other::graphics::draw_options *Draw_options;
-
 	if (!Opt->f_draw_options) {
 		cout << "pc_latex_interface::init "
 				"please use -draw_options" << endl;

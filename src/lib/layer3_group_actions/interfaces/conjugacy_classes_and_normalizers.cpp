@@ -267,7 +267,6 @@ void conjugacy_classes_and_normalizers::report(
 
 
 
-	//other::data_structures::string_tools ST;
 	algebra::ring_theory::longinteger_object go;
 
 	override_sims->group_order(go);

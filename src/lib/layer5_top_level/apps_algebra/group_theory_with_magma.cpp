@@ -721,7 +721,6 @@ void group_theory_with_magma::identify_elements_by_classes(
 
 	}
 
-	//other::orbiter_kernel_system::file_io Fio;
 	std::string new_col_label;
 
 	new_col_label= "class_idx";

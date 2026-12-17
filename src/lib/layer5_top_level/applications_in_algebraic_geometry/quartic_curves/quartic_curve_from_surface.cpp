@@ -203,7 +203,7 @@ void quartic_curve_from_surface::init_labels(
 void cubic_surface_activity::recognize_Fabcd(
 		std::string &classification_of_arcs_label,
 		int &a, int &b, int &c, int &d,
-		other::orbiter_kernel_system::activity_output *&AO,
+		miscellaneous::orbiter_kernel_system::activity_output *&AO,
 		int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -246,7 +246,7 @@ void cubic_surface_activity::recognize_Fabcd(
 			false /* f_extra_point */, -1 /* extra_point_rk */,
 			Classification_of_arcs,
 			a, b, c, d, e, f,
-			//other::orbiter_kernel_system::activity_output *&AO,
+			//miscellaneous::orbiter_kernel_system::activity_output *&AO,
 			verbose_level);
 	if (f_v) {
 		cout << "cubic_surface_activity::recognize_Fabcd "

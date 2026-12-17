@@ -3240,7 +3240,7 @@ void any_group::apply_isomorphism_wedge_product_4to6(
 
 	}
 
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	vec_out->save_csv(
 			fname, verbose_level - 1);
@@ -4011,7 +4011,7 @@ void any_group::subgroup_lattice_create_flag_transitive_geometry_with_partition(
 
 
 
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 
 		L.head(ost,
 				false /* f_book*/,
@@ -4044,7 +4044,7 @@ void any_group::subgroup_lattice_create_flag_transitive_geometry_with_partition(
 		L.foot(ost);
 
 	}
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	cout << "written file " << fname << " of size "
 			<< Fio.file_size(fname) << endl;

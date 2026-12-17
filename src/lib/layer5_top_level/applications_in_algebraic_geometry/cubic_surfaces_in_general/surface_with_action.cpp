@@ -1243,7 +1243,7 @@ void surface_with_action::sweep_4_15_lines(
 		} // alpha
 		//ost_csv << "END" << endl;
 	}
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	cout << "Written file " << sweep_fname_csv << " of size "
 			<< Fio.file_size(sweep_fname_csv) << endl;
 
@@ -1462,7 +1462,7 @@ void surface_with_action::sweep_F_beta_9_lines(
 		} // b
 		//ost_csv << "END" << endl;
 	}
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	cout << "Written file " << sweep_fname_csv << " of size "
 			<< Fio.file_size(sweep_fname_csv) << endl;
 
@@ -3007,7 +3007,7 @@ void surface_with_action::sweep_4_27(
 			T[i * 16 + j] = Properties[i][j];
 		}
 	}
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	std::string fname;
 
 	fname = Surface_Descr->equation_name_of_formula
@@ -3215,7 +3215,7 @@ void surface_with_action::sweep_4_L9_E4(
 		} // alpha
 		ost_csv << "END" << endl;
 	}
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	cout << "Written file " << sweep_fname_csv << " of size "
 			<< Fio.file_size(sweep_fname_csv) << endl;
 

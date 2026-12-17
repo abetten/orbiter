@@ -59,7 +59,7 @@ void shallow_schreier_ai::generate_shallow_tree(
 		//auto total_points_in_old_forest = S->get_num_points();
 
 		//
-		other::orbiter_kernel_system::os_interface Os;
+		miscellaneous::orbiter_kernel_system::os_interface Os;
 		int random_orbit_idx = Os.random_integer(S->Forest->nb_orbits);
 		int random_orbit_idx_cpy = random_orbit_idx;
 		int random_point_idx = Os.random_integer(S->Forest->orbit_len[random_orbit_idx]);

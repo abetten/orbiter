@@ -500,7 +500,7 @@ public:
 #if 0
 	void init_object_in_projective_space(
 			combinatorics::canonical_form_classification::any_combinatorial_object *Any_Combo,
-			other::l1_interfaces::nauty_output *NO,
+			miscellaneous::l1_interfaces::nauty_output *NO,
 			projective_geometry::projective_space_with_action *PA,
 			std::string &label,
 			std::string &label_tex,

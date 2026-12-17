@@ -648,7 +648,7 @@ int quartic_curve_object::find_point(
 
 #if 0
 
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	if (Sorting.lint_vec_search(
 			Variety_object->get_points(), Variety_object->get_nb_points(), P,

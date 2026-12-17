@@ -6363,99 +6363,6 @@ void action_global::compute_projectivity_subgroup(
 }
 
 
-#if 0
-void action_global::all_elements(
-		action *A,
-		data_structures_groups::vector_ge *&vec,
-		int verbose_level)
-{
-
-	int f_v = (verbose_level >= 1);
-
-	if (f_v) {
-		cout << "action_global::all_elements" << endl;
-	}
-
-	if (!A->f_has_sims) {
-		cout << "action_global::all_elements !f_has_sims" << endl;
-		exit(1);
-	}
-
-	algebra::ring_theory::longinteger_object go;
-	long int i, goi;
-
-	A->group_order(go);
-	goi = go.as_int();
-
-	vec = NEW_OBJECT(data_structures_groups::vector_ge);
-	vec->init(A, 0 /*verbose_level*/);
-	vec->allocate(goi, verbose_level);
-
-
-	for (i = 0; i < goi; i++) {
-		A->Sims->element_unrank_lint(i, vec->ith(i));
-	}
-
-	if (f_v) {
-		cout << "action_global::all_elements done" << endl;
-	}
-}
-
-
-void action_global::all_elements_save_csv(
-		action *A,
-		std::string &fname, int verbose_level)
-{
-
-	int f_v = (verbose_level >= 1);
-	other::orbiter_kernel_system::file_io Fio;
-
-	if (f_v) {
-		cout << "action_global::all_elements_save_csv" << endl;
-	}
-
-	if (!A->f_has_sims) {
-		cout << "action_global::all_elements_save_csv !f_has_sims" << endl;
-		exit(1);
-	}
-	data_structures_groups::vector_ge *vec;
-	int i;
-	int *data;
-	int *Elt;
-
-	all_elements(A, vec, verbose_level);
-	data = NEW_int(A->make_element_size);
-
-
-	{
-		ofstream ost(fname);
-
-		ost << "Row,Element" << endl;
-		for (i = 0; i < vec->len; i++) {
-			Elt = vec->ith(i);
-
-			A->Group_element->element_code_for_make_element(Elt, data);
-
-			stringstream ss;
-			Int_vec_print_bare_str(ss, data, A->make_element_size);
-			ost << i << ",\"" << ss.str() << "\"" << endl;
-		}
-		ost << "END" << endl;
-	}
-	if (f_v) {
-		cout << "action_global::all_elements_save_csv "
-				"Written file " << fname << " of size " << Fio.file_size(fname) << endl;
-	}
-
-	FREE_OBJECT(vec);
-	FREE_int(data);
-
-	if (f_v) {
-		cout << "action_global::all_elements_save_csv done" << endl;
-	}
-}
-#endif
-
 
 void action_global::report_induced_action_on_set_and_kernel(
 	std::ostream &file,
@@ -6974,7 +6881,7 @@ void action_global::conjugate_and_write_to_file(
 	}
 
 
-	//other::orbiter_kernel_system::file_io Fio;
+	//miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 

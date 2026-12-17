@@ -190,18 +190,6 @@ public:
 			projective_geometry::projective_space_with_action *PA,
 			int verbose_level);
 
-#if 0
-	// ToDo:
-	void do_activity(
-			user_interface::core_system::activity_description *Activity_description,
-			other::orbiter_kernel_system::activity_output *&AO,
-			int verbose_level);
-	void do_graph_theoretic_activity(
-			user_interface::activities_layer5::graph_theoretic_activity_description
-					*Graph_theoretic_activity_description,
-					other::orbiter_kernel_system::activity_output *&AO,
-			int verbose_level);
-#endif
 
 
 	void do_algebraic_degree(

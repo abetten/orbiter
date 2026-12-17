@@ -558,7 +558,7 @@ void surface_domain_high_level::do_six_arcs(
 	}
 #endif
 
-	other::data_structures::tally C;
+	miscellaneous::data_structures::tally C;
 
 	C.init(Nb_E, nb_orbits, false, 0);
 

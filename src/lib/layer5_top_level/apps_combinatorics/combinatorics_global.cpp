@@ -510,7 +510,7 @@ void combinatorics_global::Hill_cap56(
 
 	int *Sets; // [max_sol * 56]
 	int max_sol = 100;
-	combinatorics::other::combinatorics_domain Combi;
+	combinatorics::other_combinatorics::combinatorics_domain Combi;
 
 	Sets = NEW_int(max_sol * 56);
 

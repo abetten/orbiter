@@ -2726,18 +2726,18 @@ void surface_object_with_group::report_orbits(
 	ost << "\\subsection*{Orbits}" << endl;
 
 
-	//other::data_structures::set_of_sets *SoS_Orbits_on_lines;
-	//other::data_structures::set_of_sets *SoS_Orbits_on_points;
-	//other::data_structures::set_of_sets *SoS_Orbits_on_Eckardt_points;
-	//other::data_structures::set_of_sets *SoS_Orbits_on_Double_points;
-	//other::data_structures::set_of_sets *SoS_Orbits_on_Single_points;
-	//other::data_structures::set_of_sets *SoS_Orbits_on_points_not_on_lines;
-	//other::data_structures::set_of_sets *SoS_Orbits_on_Hesse_planes;
-	//other::data_structures::set_of_sets *SoS_Orbits_on_axes;
-	//other::data_structures::set_of_sets *SoS_Orbits_on_single_sixes;
-	//other::data_structures::set_of_sets *SoS_Orbits_on_double_sixes;
-	//other::data_structures::set_of_sets *SoS_Orbits_on_tritangent_planes;
-	other::data_structures::set_of_sets *SoS_Orbits_on_trihedral_pairs;
+	//miscellaneous::data_structures::set_of_sets *SoS_Orbits_on_lines;
+	//miscellaneous::data_structures::set_of_sets *SoS_Orbits_on_points;
+	//miscellaneous::data_structures::set_of_sets *SoS_Orbits_on_Eckardt_points;
+	//miscellaneous::data_structures::set_of_sets *SoS_Orbits_on_Double_points;
+	//miscellaneous::data_structures::set_of_sets *SoS_Orbits_on_Single_points;
+	//miscellaneous::data_structures::set_of_sets *SoS_Orbits_on_points_not_on_lines;
+	//miscellaneous::data_structures::set_of_sets *SoS_Orbits_on_Hesse_planes;
+	//miscellaneous::data_structures::set_of_sets *SoS_Orbits_on_axes;
+	//miscellaneous::data_structures::set_of_sets *SoS_Orbits_on_single_sixes;
+	//miscellaneous::data_structures::set_of_sets *SoS_Orbits_on_double_sixes;
+	//miscellaneous::data_structures::set_of_sets *SoS_Orbits_on_tritangent_planes;
+	miscellaneous::data_structures::set_of_sets *SoS_Orbits_on_trihedral_pairs;
 
 	//SoS_Orbits_on_lines = Orbits_on_lines->Forest->get_set_of_sets(verbose_level);
 	//SoS_Orbits_on_points = Orbits_on_points->Forest->get_set_of_sets(verbose_level);
@@ -2758,7 +2758,7 @@ void surface_object_with_group::report_orbits(
 	//SoS_Orbits_on_lines->print_table_tex(ost);
 
 	{
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 		int i, j, idx, len;
 
 		//cout << "set of sets with " << nb_sets << " sets :" << endl;
@@ -2836,7 +2836,7 @@ void surface_object_with_group::report_orbits(
 
 
 	{
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 		int i, j, idx, len;
 
 		//cout << "set of sets with " << nb_sets << " sets :" << endl;

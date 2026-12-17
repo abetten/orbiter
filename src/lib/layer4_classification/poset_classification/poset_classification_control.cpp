@@ -744,7 +744,7 @@ void poset_classification_control::early_test_func_for_max_line_intersection(
 			good_candidates[nb_good_candidates++] = candidates[j];
 
 #if 0
-			other::data_structures::tally Tally;
+			miscellaneous::data_structures::tally Tally;
 
 			for (h = 0; h < nb_T; h++) {
 				i = T[h];

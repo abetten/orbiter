@@ -207,7 +207,7 @@ void group_theory_global::conjugacy_classes_based_on_normal_forms(
 	int f_v = (verbose_level >= 1);
 	string prefix;
 	string fname_output;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 	int d;
 	algebra::field_theory::finite_field *F;
 
@@ -312,14 +312,14 @@ void group_theory_global::conjugacy_classes_based_on_normal_forms(
 
 	}
 
-	other::data_structures::tally T_order;
+	miscellaneous::data_structures::tally T_order;
 
 	T_order.init(Order, nb_classes, false, 0);
 
 
 	{
 		ofstream ost(fname_output);
-		other::l1_interfaces::latex_interface L;
+		miscellaneous::l1_interfaces::latex_interface L;
 
 		L.head_easy(ost);
 		//C.report(fp, verbose_level);

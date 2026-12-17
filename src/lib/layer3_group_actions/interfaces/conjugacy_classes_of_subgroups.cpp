@@ -215,7 +215,6 @@ void conjugacy_classes_of_subgroups::report(
 #endif
 
 
-	//other::data_structures::string_tools ST;
 	algebra::ring_theory::longinteger_object go;
 
 	override_sims->group_order(go);
@@ -327,7 +326,7 @@ void conjugacy_classes_of_subgroups::report(
 		ost << endl;
 
 
-		//other::l1_interfaces::latex_interface L;
+		//miscellaneous::l1_interfaces::latex_interface L;
 
 		int nb_pp = 20;
 		int nb_p, nb_r;

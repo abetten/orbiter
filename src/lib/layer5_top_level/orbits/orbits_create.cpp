@@ -1732,7 +1732,7 @@ void orbits_create::do_conjugacy_classes_by_magma(
 
 #if 0
 	nb_output = 1;
-	Output = NEW_OBJECT(other::orbiter_kernel_system::orbiter_symbol_table_entry);
+	Output = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
 
 	string output_label;
 

@@ -86,7 +86,7 @@ void orbit_of_subgroups::init(
 	}
 
 #if 0
-	other::data_structures::sorting Sorting;
+	miscellaneous::data_structures::sorting Sorting;
 
 	int *Elt;
 

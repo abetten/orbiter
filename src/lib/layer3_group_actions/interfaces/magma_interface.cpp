@@ -2851,7 +2851,7 @@ void magma_interface::write_permutation_group(std::string &fname_base,
 {
 	string fname;
 	int i;
-	combinatorics::other::combinatorics_domain Combi;
+	combinatorics::other_combinatorics::combinatorics_domain Combi;
 	file_io Fio;
 
 	fname = fname_base + ".magma";
@@ -2883,7 +2883,7 @@ void magma_interface::orbit_of_matrix_group_on_vector(
 	string fname_magma;
 	string fname_output;
 	int i, j;
-	combinatorics::other::combinatorics_domain Combi;
+	combinatorics::other_combinatorics::combinatorics_domain Combi;
 	file_io Fio;
 
 	fname_magma = fname_base + ".magma";
@@ -2964,7 +2964,7 @@ void magma_interface::orbit_of_matrix_group_on_subspaces(
 	string fname_magma;
 	string fname_output;
 	int i, j;
-	combinatorics::other::combinatorics_domain Combi;
+	combinatorics::other_combinatorics::combinatorics_domain Combi;
 	file_io Fio;
 
 	fname_magma = fname_base + ".magma";

@@ -1692,7 +1692,7 @@ void substructure_lifting_data::count_solutions_from_clique_finder_case_by_case(
 	int f_v = (verbose_level >= 1);
 	int f_vv = (verbose_level >= 2);
 	int i, h;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "substructure_lifting_data::count_solutions_from_clique_finder_case_by_case "
@@ -1765,7 +1765,7 @@ void substructure_lifting_data::count_solutions_from_clique_finder(
 	int f_v = (verbose_level >= 1);
 	int f_vv = (verbose_level >= 2);
 	int i, h, c, n;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	if (f_v) {
 		cout << "substructure_lifting_data::count_solutions_from_clique_finder "
@@ -1848,8 +1848,8 @@ void substructure_lifting_data::read_solutions_from_clique_finder_case_by_case(
 {
 	int f_v = (verbose_level >= 1);
 	int f_vv = (verbose_level >= 2);
-	other::data_structures::sorting Sorting;
-	other::orbiter_kernel_system::file_io Fio;
+	miscellaneous::data_structures::sorting Sorting;
+	miscellaneous::orbiter_kernel_system::file_io Fio;
 
 	int i, no = 0;
 	int print_mod = 1000;
@@ -1912,7 +1912,7 @@ void substructure_lifting_data::read_solutions_from_clique_finder_case_by_case(
 				"sorting hash_vs_id_hash" << endl;
 	}
 	{
-		other::data_structures::tally_lint C;
+		miscellaneous::data_structures::tally_lint C;
 
 		C.init(hash_vs_id_hash, N, true, 0);
 		cout << "substructure_lifting_data::read_solutions_from_clique_finder_case_by_case "

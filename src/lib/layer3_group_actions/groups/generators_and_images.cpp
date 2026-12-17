@@ -1002,7 +1002,7 @@ void generators_and_images::random_schreier_generator(
 	int r1, r2, pt, pt2, pt2b, pt2_coset;
 	int *gen;
 	int pt1, pt1b;
-	other::orbiter_kernel_system::os_interface Os;
+	miscellaneous::orbiter_kernel_system::os_interface Os;
 
 	if (f_images_only) {
 		cout << "generators_and_images::random_schreier_generator is not "

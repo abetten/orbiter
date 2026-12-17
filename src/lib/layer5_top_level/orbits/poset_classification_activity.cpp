@@ -308,7 +308,7 @@ void poset_classification_activity::perform_work(
 
 #if 0
 		{
-			//other::data_structures::spreadsheet *Sp;
+			//miscellaneous::data_structures::spreadsheet *Sp;
 			std::string *Headings;
 			std::string *Table;
 			int nb_rows, nb_cols;
@@ -320,7 +320,7 @@ void poset_classification_activity::perform_work(
 					0 /* level_min */, actual_size /* level_max */,
 					0 /*verbose_level*/);
 
-			other::orbiter_kernel_system::file_io Fio;
+			miscellaneous::orbiter_kernel_system::file_io Fio;
 			string fname_csv;
 
 			fname_csv = PC->get_problem_label_with_path()

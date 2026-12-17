@@ -156,7 +156,7 @@ void algebra_global_with_action::element_processing(
 					"after Any_group->products_of_pairs" << endl;
 		}
 
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 		string fname;
 
 		fname = element_processing_descr->input_label + "_pairs.csv";
@@ -1878,7 +1878,7 @@ void algebra_global_with_action::identify_groups_from_csv_file(
 	miscellaneous::orbiter_kernel_system::file_io Fio;
 	miscellaneous::data_structures::set_of_sets *SoS;
 
-	//SoS = NEW_OBJECT(other::data_structures::set_of_sets);
+	//SoS = NEW_OBJECT(miscellaneous::data_structures::set_of_sets);
 
 
 	//int underlying_set_size = 0;

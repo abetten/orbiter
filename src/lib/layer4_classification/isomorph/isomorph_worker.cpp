@@ -123,7 +123,6 @@ void isomorph_worker::execute(
 	}
 
 
-	//other::orbiter_kernel_system::file_io Fio;
 
 
 	string fname_summary;
@@ -610,7 +609,7 @@ void isomorph_worker::read_solutions(
 		string fname;
 		int m, n;
 		int i, a;
-		other::orbiter_kernel_system::file_io Fio;
+		miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 		if (f_v) {

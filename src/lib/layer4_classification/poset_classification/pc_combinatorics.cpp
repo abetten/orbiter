@@ -118,7 +118,7 @@ void pc_combinatorics::compute_Kramer_Mesner_matrix(
 #if 0
 	int h;
 
-	Matrix_stack = (other::data_structures::lint_matrix **) NEW_pvoid(k);
+	Matrix_stack = (miscellaneous::data_structures::lint_matrix **) NEW_pvoid(k);
 
 	for (h = 0; h < k; h++) {
 
@@ -480,7 +480,7 @@ void pc_combinatorics::Plesken_matrix_down(
 #if 0
 void pc_combinatorics::Plesken_matrix_down(
 		int depth,
-		other::data_structures::lint_matrix **Matrix_stack,
+		miscellaneous::data_structures::lint_matrix **Matrix_stack,
 		int *&P, int &N, int verbose_level)
 {
 	int f_v = (verbose_level >= 1);
@@ -507,7 +507,7 @@ void pc_combinatorics::Plesken_matrix_down(
 		for (j = 0; j <= depth; j++) {
 
 
-			other::data_structures::lint_matrix *Mij;
+			miscellaneous::data_structures::lint_matrix *Mij;
 
 
 			if (f_v) {

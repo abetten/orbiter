@@ -758,7 +758,7 @@ void projective_space_with_action::canonical_form_of_code(
 		cout << endl;
 	}
 
-	other::data_structures::string_tools ST;
+	miscellaneous::data_structures::string_tools ST;
 	string points_as_string;
 
 	ST.create_comma_separated_list(points_as_string, set, n);
@@ -821,7 +821,7 @@ void projective_space_with_action::canonical_form_of_code(
 			verbose_level);
 
 
-	other::orbiter_kernel_system::activity_output *AO;
+	miscellaneous::orbiter_kernel_system::activity_output *AO;
 
 	if (f_v) {
 		cout << "projective_space_with_action::canonical_form_of_code "

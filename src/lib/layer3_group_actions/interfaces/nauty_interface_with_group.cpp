@@ -207,7 +207,7 @@ void nauty_interface_with_group::set_stabilizer_in_projective_space_using_nauty(
 
 #if 0
 	// not needed, since set_stabilizer_of_object allocates the NO object
-	NO = NEW_OBJECT(other::l1_interfaces::nauty_output);
+	NO = NEW_OBJECT(miscellaneous::l1_interfaces::nauty_output);
 	NO->nauty_output_allocate(
 			nb_rows + nb_cols,
 			0,

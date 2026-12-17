@@ -727,7 +727,7 @@ void blt_set_classify::create_graphs(
 
 	fname_cases = Blt_set_domain->prefix +  + "_list_of_cases.csv";
 
-	//other::orbiter_kernel_system::file_io Fio;
+	//miscellaneous::orbiter_kernel_system::file_io Fio;
 
 
 	Fio.Csv_file_support->write_table_of_strings_with_col_headings(
