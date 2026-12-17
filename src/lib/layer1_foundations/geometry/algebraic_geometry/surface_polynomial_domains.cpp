@@ -8,7 +8,7 @@
 
 
 
-#include "foundations.h"
+#include "../../foundations.h"
 
 
 using namespace std;
@@ -1126,7 +1126,7 @@ void surface_polynomial_domains::multiply_222_27_and_add(
 					continue;
 				}
 				d = Surf->F->mult3(a, b, c);
-				miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->add3(
+				OrbiterBaseObject->Int_vec->add3(
 						Poly2_27->get_monomial_pointer(i),
 					Poly2_27->get_monomial_pointer(j),
 					Poly2_27->get_monomial_pointer(k),
@@ -1178,7 +1178,7 @@ void surface_polynomial_domains::minor22(
 				continue;
 			}
 			d = Surf->F->mult(a, b);
-			miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->add(Poly2_27->get_monomial_pointer(i),
+			OrbiterBaseObject->Int_vec->add(Poly2_27->get_monomial_pointer(i),
 				Poly2_27->get_monomial_pointer(j),
 				M, 27);
 			idx = Poly4_27->index_of_monomial(M);
@@ -1202,7 +1202,7 @@ void surface_polynomial_domains::minor22(
 				continue;
 			}
 			d = Surf->F->mult(a, b);
-			miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->add(Poly2_27->get_monomial_pointer(i),
+			OrbiterBaseObject->Int_vec->add(Poly2_27->get_monomial_pointer(i),
 				Poly2_27->get_monomial_pointer(j),
 				M, 27);
 			idx = Poly4_27->index_of_monomial(M);
@@ -1251,7 +1251,7 @@ void surface_polynomial_domains::multiply42_and_add(
 				continue;
 			}
 			d = Surf->F->mult(a, b);
-			miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->add(Poly4_27->get_monomial_pointer(i),
+			OrbiterBaseObject->Int_vec->add(Poly4_27->get_monomial_pointer(i),
 				Poly2_27->get_monomial_pointer(j),
 				M, 27);
 			idx = Poly6_27->index_of_monomial(M);

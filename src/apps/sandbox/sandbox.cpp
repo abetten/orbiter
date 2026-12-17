@@ -662,7 +662,7 @@ int main()
 	for (i = 0; i < 128; i++) {
 		Gg.AG_element_unrank(2, v, 1, n, i);
 		cout << i << " : ";
-		miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->print_dense_bare(
+		OrbiterBaseObject->Int_vec->print_dense_bare(
 				cout, v, n);
 		cout << "\\\\" << endl;
 	}

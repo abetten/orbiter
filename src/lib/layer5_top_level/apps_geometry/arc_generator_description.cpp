@@ -7,7 +7,7 @@
 
 
 
-#include "orbiter.h"
+#include "../../orbiter.h"
 
 using namespace std;
 

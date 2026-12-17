@@ -11,7 +11,7 @@
 //
 //
 
-#include "orbiter.h"
+#include "../../orbiter.h"
 
 using namespace std;
 
@@ -45,8 +45,8 @@ void spread_classify::print_isomorphism_type(
 	fname_klein = Iso->prefix + "_" + std::to_string(iso_cnt) + "_klein.tex";
 
 	
-	int save_longinteger_f_print_scientific = miscellaneous::orbiter_kernel_system::Orbiter->longinteger_f_print_scientific;
-	miscellaneous::orbiter_kernel_system::Orbiter->longinteger_f_print_scientific = false;
+	int save_longinteger_f_print_scientific = OrbiterBaseObject->longinteger_f_print_scientific;
+	OrbiterBaseObject->longinteger_f_print_scientific = false;
 	{
 		ofstream file(fname);
 		miscellaneous::l1_interfaces::latex_interface L;
@@ -76,7 +76,7 @@ void spread_classify::print_isomorphism_type(
 	
 		L.foot(file);
 
-		miscellaneous::orbiter_kernel_system::Orbiter->longinteger_f_print_scientific = save_longinteger_f_print_scientific;
+		OrbiterBaseObject->longinteger_f_print_scientific = save_longinteger_f_print_scientific;
 	}
 
 	miscellaneous::orbiter_kernel_system::file_io Fio;
@@ -1280,7 +1280,7 @@ void spread_classify::cooperstein_thas_quotients(
 			// delete column 'pivot' in the k x n matrix M.
 			// Afterwards, the matrix is k x (n - 1)
 
-			miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->matrix_delete_column_in_place(M, k, n, pivot);
+			OrbiterBaseObject->Int_vec->matrix_delete_column_in_place(M, k, n, pivot);
 #endif
 
 			if (f_vv) {

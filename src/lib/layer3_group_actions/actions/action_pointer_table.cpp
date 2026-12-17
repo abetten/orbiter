@@ -5,9 +5,8 @@
  *      Author: betten
  */
 
-#include "layer1_foundations/foundations.h"
-#include "layer2_discreta/discreta.h"
-#include "group_actions.h"
+#include "../../layer2_discreta/discreta.h"
+#include "../group_actions.h"
 
 using namespace std;
 
@@ -23,7 +22,7 @@ action_pointer_table::action_pointer_table()
 	Record_birth();
 	null_function_pointers();
 
-	Action_pointer_stats = miscellaneous::orbiter_kernel_system::Orbiter->Action_pointer_stats;
+	Action_pointer_stats = OrbiterBaseObject->Action_pointer_stats;
 
 }
 

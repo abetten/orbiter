@@ -6,7 +6,7 @@
  */
 
 
-#include "foundations.h"
+#include "../../foundations.h"
 
 
 #include <../Eigen_interface/Eigen/Eigenvalues>

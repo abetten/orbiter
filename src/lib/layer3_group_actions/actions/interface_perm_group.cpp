@@ -9,9 +9,8 @@
 
 
 
-#include "layer1_foundations/foundations.h"
-#include "layer2_discreta/discreta.h"
-#include "group_actions.h"
+#include "../../layer2_discreta/discreta.h"
+#include "../group_actions.h"
 
 
 using namespace std;

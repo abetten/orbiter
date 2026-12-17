@@ -36,7 +36,7 @@ using namespace std;
 
 
 #include "../combinatorics/graph_theory_nauty/nauty.h"
-#include "foundations.h"
+#include "../../foundations.h"
 
 static nvector *lab; // [n]
 

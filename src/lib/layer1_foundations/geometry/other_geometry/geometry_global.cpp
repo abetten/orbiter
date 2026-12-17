@@ -7,7 +7,7 @@
 
 
 
-#include "foundations.h"
+#include "../../foundations.h"
 
 using namespace std;
 
@@ -1356,7 +1356,7 @@ void geometry_global::do_unrank_points_in_PG(
 		cout << a << " : ";
 		Int_vec_print(cout, M + i * d, d);
 		cout << " : ";
-		miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->print_dense(
+		OrbiterBaseObject->Int_vec->print_dense(
 					cout, M + i * d, d);
 		cout << endl;
 	}
@@ -1368,7 +1368,7 @@ void geometry_global::do_unrank_points_in_PG(
 
 		F->Projective_space_basic->PG_element_unrank_modified_lint(
 				M + i * d, 1, d, a);
-		miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->print_dense(
+		OrbiterBaseObject->Int_vec->print_dense(
 					cout, M + i * d, d);
 		cout << "\\\\" << endl;
 	}
@@ -1767,7 +1767,7 @@ void geometry_global::create_BLT_point(
 	v3 = F->mult(minus_one, F->add(
 			F->mult(F->mult(b, b), quarter), F->negate(F->mult(a, c))));
 	v4 = 1;
-	miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->init5(v5, v0, v1, v2, v3, v4);
+	OrbiterBaseObject->Int_vec->init5(v5, v0, v1, v2, v3, v4);
 	if (f_v) {
 		cout << "geometry_global::create_BLT_point done" << endl;
 	}
@@ -1806,7 +1806,7 @@ void geometry_global::create_BLT_point_from_flock(
 	v2 = 1;
 	v3 = b;
 	v4 = a;
-	miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->init5(v5, v0, v1, v2, v3, v4);
+	OrbiterBaseObject->Int_vec->init5(v5, v0, v1, v2, v3, v4);
 	if (f_v) {
 		cout << "geometry_global::create_BLT_point_from_flock done" << endl;
 	}

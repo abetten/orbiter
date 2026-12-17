@@ -8,7 +8,7 @@
 
 
 
-#include "foundations.h"
+#include "../../foundations.h"
 
 using namespace std;
 
@@ -621,19 +621,19 @@ void evaluator::algebra_evaluate_terminal_node(
 		// look up global symbol table to retrieve a matrix:
 		int idx;
 
-		idx = miscellaneous::orbiter_kernel_system::Orbiter->Orbiter_symbol_table->find_symbol(
+		idx = OrbiterBaseObject->Orbiter_symbol_table->find_symbol(
 				T_Node->value_text);
 
 		miscellaneous::orbiter_kernel_system::symbol_table_object_type type;
 
-		type = miscellaneous::orbiter_kernel_system::Orbiter->Orbiter_symbol_table->get_object_type(
+		type = OrbiterBaseObject->Orbiter_symbol_table->get_object_type(
 				idx);
 
 		if (type == miscellaneous::orbiter_kernel_system::t_vector) {
 			miscellaneous::data_structures::vector_builder *V;
 
 			V = Get_vector(T_Node->value_text);
-			//miscellaneous::orbiter_kernel_system::Orbiter->Orbiter_symbol_table->get_object(idx);
+			//OrbiterBaseObject->Orbiter_symbol_table->get_object(idx);
 
 			if (V->f_has_k) {
 				if (V->k != algebra_dimension) {

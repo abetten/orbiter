@@ -7,7 +7,7 @@
 
 
 
-#include "foundations.h"
+#include "../../foundations.h"
 
 
 using namespace std;
@@ -747,7 +747,7 @@ void quartic_curve_domain::create_surface(
 	Int_vec_copy(conic_squared_15, M1 + 15, 15);
 	Int_vec_copy(four_lines_15, M1 + 30, 15);
 
-	miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->transpose(M1, 3, 15, M2);
+	OrbiterBaseObject->Int_vec->transpose(M1, 3, 15, M2);
 
 	r = F->Linear_algebra->RREF_and_kernel(
 			3, 15, M2, 0 /* verbose_level*/);

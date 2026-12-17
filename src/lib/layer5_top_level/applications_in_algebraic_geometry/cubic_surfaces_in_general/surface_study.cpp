@@ -10,7 +10,7 @@
 
 
 
-#include "orbiter.h"
+#include "../../../orbiter.h"
 
 using namespace std;
 
@@ -915,12 +915,12 @@ void surface_study::study_surface_with_6_eckardt_points(
 
 
 
-	miscellaneous::orbiter_kernel_system::Orbiter->Lint_vec->take_away(Double_pts, nb_double_pts, triangle, nb_pts_triangle);
-	miscellaneous::orbiter_kernel_system::Orbiter->Lint_vec->take_away(Double_pts, nb_double_pts, three_points, 3);
+	OrbiterBaseObject->Lint_vec->take_away(Double_pts, nb_double_pts, triangle, nb_pts_triangle);
+	OrbiterBaseObject->Lint_vec->take_away(Double_pts, nb_double_pts, three_points, 3);
 
 	cout << "After taking away the triangle points, "
 			"we still have " << nb_double_pts << " double points" << endl;
-	miscellaneous::orbiter_kernel_system::Orbiter->Lint_vec->print_as_table(cout, Double_pts, nb_double_pts, 10);
+	OrbiterBaseObject->Lint_vec->print_as_table(cout, Double_pts, nb_double_pts, 10);
 	cout << endl;
 
 

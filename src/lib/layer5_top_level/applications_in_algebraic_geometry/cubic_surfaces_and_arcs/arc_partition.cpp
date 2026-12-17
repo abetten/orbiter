@@ -7,7 +7,7 @@
 
 
 
-#include "orbiter.h"
+#include "../../../orbiter.h"
 
 using namespace std;
 
@@ -86,7 +86,7 @@ void arc_partition::init(
 			0 /* verbose_level */);
 
 
-	miscellaneous::orbiter_kernel_system::Orbiter->Lint_vec->complement(The_pair->data, arc_remainder, 6, 2);
+	OrbiterBaseObject->Lint_vec->complement(The_pair->data, arc_remainder, 6, 2);
 	if (f_v) {
 		cout << "arc_partition::init "
 				"the pair is :";

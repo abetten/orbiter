@@ -7,7 +7,7 @@
 
 
 
-#include "foundations.h"
+#include "../../foundations.h"
 
 using namespace std;
 
@@ -68,7 +68,7 @@ finite_field::finite_field()
 
 	Finite_field_properties = NULL;
 
-	Action_pointer_stats = miscellaneous::orbiter_kernel_system::Orbiter->Action_pointer_stats;
+	Action_pointer_stats = OrbiterBaseObject->Action_pointer_stats;
 
 }
 

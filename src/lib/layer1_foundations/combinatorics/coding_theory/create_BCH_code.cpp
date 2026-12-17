@@ -7,7 +7,7 @@
 
 
 
-#include "foundations.h"
+#include "../../foundations.h"
 
 using namespace std;
 
@@ -279,7 +279,7 @@ void create_BCH_code::report(
 		ost << "The generator matrix as a makefile variable is:" << endl;
 		ost << "\\begin{verbatim}" << endl;
 		ost << "CODE_BCH_F" << F->q << "_N" << n << "_K" << k << "_D" << d << "_GENMA";
-		miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->matrix_print_makefile_style_ost(ost, Genma, k, n);
+		OrbiterBaseObject->Int_vec->matrix_print_makefile_style_ost(ost, Genma, k, n);
 		ost << "\\end{verbatim}" << endl;
 	}
 	else {

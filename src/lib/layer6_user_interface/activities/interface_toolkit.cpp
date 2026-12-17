@@ -10,7 +10,7 @@
 
 
 
-#include "orbiter_user_interface.h"
+#include "../../orbiter_user_interface.h"
 
 using namespace std;
 
@@ -3614,7 +3614,7 @@ int interface_toolkit::worker4(
 					"before save_stats" << endl;
 		}
 
-		miscellaneous::orbiter_kernel_system::Orbiter->Action_pointer_stats->save_stats(
+		OrbiterBaseObject->Action_pointer_stats->save_stats(
 				stats_fname_base,
 				verbose_level - 1);
 

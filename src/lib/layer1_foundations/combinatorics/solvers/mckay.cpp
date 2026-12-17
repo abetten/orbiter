@@ -6,7 +6,7 @@
 // adapted by Anton Betten
 // 1/16/2009
 
-#include "foundations.h"
+#include "../../foundations.h"
 
 using namespace std;
 

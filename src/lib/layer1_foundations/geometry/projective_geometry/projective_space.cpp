@@ -3,7 +3,7 @@
 // Anton Betten
 // Jan 17, 2010
 
-#include "foundations.h"
+#include "../../foundations.h"
 
 
 using namespace std;
@@ -25,7 +25,7 @@ namespace projective_geometry {
 projective_space::projective_space()
 {
 	Record_birth();
-	miscellaneous::orbiter_kernel_system::Orbiter->nb_times_projective_space_created++;
+	OrbiterBaseObject->nb_times_projective_space_created++;
 
 	Subspaces = NULL;
 

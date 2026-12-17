@@ -1,6 +1,6 @@
 // incidence.cpp
 
-#include "foundations.h"
+#include "../../foundations.h"
 
 using namespace std;
 

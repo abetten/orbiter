@@ -5,7 +5,7 @@
 // started: Nov 21, 2010
 // moved to TOP_LEVEL: Nov 29, 2010
 
-#include "orbiter.h"
+#include "../../orbiter.h"
 
 using namespace std;
 

@@ -5,7 +5,7 @@
  *      Author: betten
  */
 
-#include "orbiter_user_interface.h"
+#include "../../orbiter_user_interface.h"
 
 using namespace std;
 
@@ -170,7 +170,7 @@ void orbiter_handle_everything(
 			Os.random_integer(1000);
 		}
 		if (The_Orbiter_top_level_session->Orbiter_session->f_memory_debug) {
-			miscellaneous::orbiter_kernel_system::Orbiter->f_memory_debug = true;
+			OrbiterBaseObject->f_memory_debug = true;
 		}
 
 		// main dispatch:

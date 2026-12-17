@@ -8,10 +8,14 @@
 
 
 
-#include "layer1_foundations/foundations.h"
-#include "layer2_discreta/discreta.h"
-#include "layer3_group_actions/group_actions.h"
-#include "classification.h"
+//
+
+
+#include "../../layer2_discreta/discreta.h"
+#include "../../layer3_group_actions/group_actions.h"
+#include "../classification.h"
+
+
 
 using namespace std;
 
@@ -761,9 +765,9 @@ void pc_latex_interface::report_poset_of_orbits(
 	string cmd;
 
 
-	if (miscellaneous::orbiter_kernel_system::Orbiter->f_orbiter_path) {
+	if (OrbiterBaseObject->f_orbiter_path) {
 
-		cmd.assign(miscellaneous::orbiter_kernel_system::Orbiter->orbiter_path);
+		cmd.assign(OrbiterBaseObject->orbiter_path);
 
 	}
 	else {

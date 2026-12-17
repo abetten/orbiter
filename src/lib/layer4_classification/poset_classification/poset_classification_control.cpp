@@ -8,10 +8,12 @@
 
 
 
-#include "layer1_foundations/foundations.h"
-#include "layer2_discreta/discreta.h"
-#include "layer3_group_actions/group_actions.h"
-#include "classification.h"
+//
+
+#include "../../layer2_discreta/discreta.h"
+#include "../../layer3_group_actions/group_actions.h"
+#include "../classification.h"
+
 
 using namespace std;
 
@@ -428,14 +430,14 @@ void poset_classification_control::prepare(
 
 		int idx;
 
-		idx = miscellaneous::orbiter_kernel_system::Orbiter->find_symbol(clique_test_graph);
+		idx = OrbiterBaseObject->find_symbol(clique_test_graph);
 
 		if (idx == -1) {
 			cout << "poset_classification_control::prepare -clique_test cannot find symbol " << clique_test_graph << endl;
 			exit(1);
 		}
 
-		clique_test_CG = (combinatorics::graph_theory::colored_graph *) miscellaneous::orbiter_kernel_system::Orbiter->get_object(idx);
+		clique_test_CG = (combinatorics::graph_theory::colored_graph *) OrbiterBaseObject->get_object(idx);
 		if (f_v) {
 			cout << "poset_classification_control::prepare -clique_test "
 					"found a graph with " << clique_test_CG->nb_points << " vertices" << endl;

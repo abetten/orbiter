@@ -8,9 +8,10 @@
 
 
 
-#include "layer1_foundations/foundations.h"
-#include "layer2_discreta/discreta.h"
-#include "group_actions.h"
+//
+
+#include "../../layer2_discreta/discreta.h"
+#include "../group_actions.h"
 
 
 using namespace std;
@@ -343,7 +344,7 @@ void magma_interface::centralizer_using_magma2(
 	if (Fio.file_size(fname_output) == 0) {
 		cout << "please run magma on the file " << fname_magma << endl;
 		cout << "for instance, try" << endl;
-		cout << miscellaneous::orbiter_kernel_system::Orbiter->magma_path << "magma " << fname_magma << endl;
+		cout << OrbiterBaseObject->magma_path << "magma " << fname_magma << endl;
 		exit(1);
 	}
 
@@ -638,7 +639,7 @@ void magma_interface::normalizer_using_MAGMA(
 		Magma.run_magma_file(fname_magma, verbose_level);
 		cout << "please run magma on the file " << fname_magma << endl;
 		cout << "for instance, try" << endl;
-		cout << miscellaneous::orbiter_kernel_system::Orbiter->magma_path
+		cout << OrbiterBaseObject->magma_path
 				<< "magma " << fname_magma << endl;
 		exit(1);
 	}
@@ -780,7 +781,7 @@ void magma_interface::conjugacy_classes_using_MAGMA(
 	if (Fio.file_size(fname_output) == 0) {
 		cout << "please run magma on the file " << fname_magma << endl;
 		cout << "for instance, try" << endl;
-		cout << miscellaneous::orbiter_kernel_system::Orbiter->magma_path << "magma " << fname_magma << endl;
+		cout << OrbiterBaseObject->magma_path << "magma " << fname_magma << endl;
 		exit(1);
 	}
 
@@ -918,7 +919,7 @@ void magma_interface::get_conjugacy_classes_and_normalizers(
 
 		cout << "please run magma on the file " << fname_magma << endl;
 		cout << "for instance, try" << endl;
-		cout << miscellaneous::orbiter_kernel_system::Orbiter->magma_path << "magma " << fname_magma << endl;
+		cout << OrbiterBaseObject->magma_path << "magma " << fname_magma << endl;
 		exit(1);
 
 	}
@@ -1028,7 +1029,7 @@ void magma_interface::conjugacy_classes_and_normalizers_using_MAGMA(
 	if (Fio.file_size(fname_output) <= 0) {
 		cout << "please run magma on the file " << fname_magma << endl;
 		cout << "for instance, try" << endl;
-		cout << miscellaneous::orbiter_kernel_system::Orbiter->magma_path << "magma " << fname_magma << endl;
+		cout << OrbiterBaseObject->magma_path << "magma " << fname_magma << endl;
 		exit(1);
 	}
 
@@ -1468,7 +1469,7 @@ void magma_interface::get_subgroup_lattice(
 
 		cout << "please run magma on the file " << fname_magma << endl;
 		cout << "for instance, try" << endl;
-		cout << miscellaneous::orbiter_kernel_system::Orbiter->magma_path << "magma " << fname_magma << endl;
+		cout << OrbiterBaseObject->magma_path << "magma " << fname_magma << endl;
 		exit(1);
 
 	}
@@ -1587,7 +1588,7 @@ void magma_interface::subgroup_lattice_using_MAGMA(
 	if (Fio.file_size(fname_output) <= 0) {
 		cout << "please run magma on the file " << fname_magma << endl;
 		cout << "for instance, try" << endl;
-		cout << miscellaneous::orbiter_kernel_system::Orbiter->magma_path << "magma " << fname_magma << endl;
+		cout << OrbiterBaseObject->magma_path << "magma " << fname_magma << endl;
 		exit(1);
 	}
 
@@ -2054,7 +2055,7 @@ void magma_interface::find_subgroups_using_MAGMA2(
 	if (Fio.file_size(fname_output) == 0) {
 		cout << "please run magma on the file " << fname_magma << endl;
 		cout << "for instance, try" << endl;
-		cout << miscellaneous::orbiter_kernel_system::Orbiter->magma_path << "magma " << fname_magma << endl;
+		cout << OrbiterBaseObject->magma_path << "magma " << fname_magma << endl;
 		exit(1);
 	}
 
@@ -2279,7 +2280,7 @@ void magma_interface::normalizer_in_Sym_n(
 		if (Fio.file_size(fname_output) == 0) {
 			cout << "please run magma on the file " << fname_magma << endl;
 			cout << "for instance, try" << endl;
-			cout << miscellaneous::orbiter_kernel_system::Orbiter->magma_path << "magma " << fname_magma << endl;
+			cout << OrbiterBaseObject->magma_path << "magma " << fname_magma << endl;
 			exit(1);
 		}
 	}

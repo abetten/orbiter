@@ -10,7 +10,7 @@
 //
 // this file was originally developed for the search of BLT-sets
 
-#include "foundations.h"
+#include "../../foundations.h"
 
 using namespace std;
 
@@ -1547,7 +1547,7 @@ void clique_finder::log_position_and_choice(
 	cout << " nb_sol=" << solutions.size() << " ";
 	if (false) {
 		cout << " clique ";
-		miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->set_print(cout, current_clique, depth);
+		OrbiterBaseObject->Int_vec->set_print(cout, current_clique, depth);
 	}
 }
 
@@ -1560,7 +1560,7 @@ void clique_finder::log_position(
 	log_choice(depth);
 	if (false) {
 		cout << " clique ";
-		miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->set_print(cout, current_clique, depth);
+		OrbiterBaseObject->Int_vec->set_print(cout, current_clique, depth);
 	}
 }
 

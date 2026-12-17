@@ -9,7 +9,7 @@
 
 #include "../combinatorics/graph_theory/Clique/KClique.h"
 #include "../combinatorics/graph_theory/Clique/RainbowClique.h"
-#include "foundations.h"
+#include "../../foundations.h"
 
 
 using namespace std;
@@ -208,7 +208,7 @@ long int colored_graph::hash()
 			}
 		}
 	}
-	hash = miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->hash(adj, N, 1);
+	hash = OrbiterBaseObject->Int_vec->hash(adj, N, 1);
 	return hash;
 }
 

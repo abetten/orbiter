@@ -8,7 +8,7 @@
 
 
 
-#include "foundations.h"
+#include "../../foundations.h"
 
 using namespace std;
 
@@ -1313,7 +1313,7 @@ void symbolic_object_builder::do_stack(
 					<< endl;
 		}
 
-		if (!miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->is_constant(
+		if (!OrbiterBaseObject->Int_vec->is_constant(
 				Nb_cols, variables.size())) {
 			cout << "the matrices do not have the same number of columns" << endl;
 			exit(1);
@@ -1380,7 +1380,7 @@ void symbolic_object_builder::do_stack(
 					<< " " << Descr->stack_matrices_label
 					<< endl;
 		}
-		if (!miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->is_constant(
+		if (!OrbiterBaseObject->Int_vec->is_constant(
 				Nb_rows, variables.size())) {
 			cout << "the matrices do not have the same number of rows" << endl;
 			exit(1);

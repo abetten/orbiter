@@ -8,11 +8,11 @@
 
 
 
-#include "layer1_foundations/foundations.h"
-#include "layer2_discreta/discreta.h"
-#include "group_actions.h"
+#include "../../layer2_discreta/discreta.h"
+#include "../group_actions.h"
 
 using namespace std;
+
 
 
 namespace orbiter {
@@ -213,7 +213,7 @@ void action::print_bare_base(
 		std::ofstream &ost)
 {
 	if (Stabilizer_chain) {
-		miscellaneous::orbiter_kernel_system::Orbiter->Lint_vec->print_bare_fully(ost, get_base(), base_len());
+		OrbiterBaseObject->Lint_vec->print_bare_fully(ost, get_base(), base_len());
 	}
 	else {
 		cout << "action " << label << " does not have a base" << endl;

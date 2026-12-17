@@ -52,7 +52,7 @@ void the_end(int t0)
 		 cout << "the_end after free_global_data" << endl;
 	}
 	if (f_v) {
-		if (miscellaneous::orbiter_kernel_system::Orbiter->f_memory_debug) {
+		if (OrbiterBaseObject->f_memory_debug) {
 			//registry_dump();
 			//registry_dump_sorted();
 			}

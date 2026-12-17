@@ -5,7 +5,7 @@
 // started: 4/3/2020
 //
 
-#include "orbiter_user_interface.h"
+#include "../../lib/orbiter_user_interface.h"
 
 using namespace std;
 using namespace orbiter;

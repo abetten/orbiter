@@ -3,7 +3,7 @@
 // Anton Betten
 // April 3, 2003
 
-#include "foundations.h"
+#include "../../foundations.h"
 
 using namespace std;
 
@@ -632,7 +632,7 @@ void combinatorics_domain::print_k_subsets_by_rank(
 	for (i = 0; i < nb; i++) {
 		unrank_k_subset(i, set, v, k);
 		cout << i << " : ";
-		miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->set_print(ost, set, k);
+		OrbiterBaseObject->Int_vec->set_print(ost, set, k);
 		cout << endl;
 	}
 	FREE_int(set);

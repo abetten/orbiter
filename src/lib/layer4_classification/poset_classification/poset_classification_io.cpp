@@ -7,10 +7,9 @@
 // renamed from io.cpp to poset_classification_io.cpp Aug 24, 2011
 
 
-#include "layer1_foundations/foundations.h"
-#include "layer2_discreta/discreta.h"
-#include "layer3_group_actions/group_actions.h"
-#include "classification.h"
+#include "../../layer2_discreta/discreta.h"
+#include "../../layer3_group_actions/group_actions.h"
+#include "../classification.h"
 
 using namespace std;
 

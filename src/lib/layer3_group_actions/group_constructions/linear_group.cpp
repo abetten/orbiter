@@ -3,9 +3,8 @@
 // Anton Betten
 // December 24, 2015
 
-#include "layer1_foundations/foundations.h"
-#include "layer2_discreta/discreta.h"
-#include "group_actions.h"
+#include "../../layer2_discreta/discreta.h"
+#include "../group_actions.h"
 
 
 using namespace std;
@@ -184,13 +183,13 @@ void linear_group::linear_group_import_group_of_plane(
 
 	int idx;
 
-	idx = miscellaneous::orbiter_kernel_system::Orbiter->Orbiter_symbol_table->find_symbol(
+	idx = OrbiterBaseObject->Orbiter_symbol_table->find_symbol(
 			description->import_group_of_plane_label);
 
 	combinatorics_with_groups::translation_plane_via_andre_model *TP;
 
 	TP = (combinatorics_with_groups::translation_plane_via_andre_model *)
-		miscellaneous::orbiter_kernel_system::Orbiter->Orbiter_symbol_table->get_object(idx);
+		OrbiterBaseObject->Orbiter_symbol_table->get_object(idx);
 
 #if 0
 	std::string label_txt;

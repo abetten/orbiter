@@ -10,7 +10,7 @@
 
 
 
-#include "orbiter.h"
+#include "../../../orbiter.h"
 
 using namespace std;
 
@@ -112,7 +112,7 @@ void orbiter_top_level_session::finish_session(
 			cout << "orbiter_top_level_session::finish_session memory_debug "
 					"before global_mem_object_registry->dump" << endl;
 		}
-		miscellaneous::orbiter_kernel_system::Orbiter->global_mem_object_registry->dump();
+		OrbiterBaseObject->global_mem_object_registry->dump();
 		if (f_v) {
 			cout << "orbiter_top_level_session::finish_session memory_debug "
 					"after global_mem_object_registry->dump" << endl;
@@ -126,7 +126,7 @@ void orbiter_top_level_session::finish_session(
 			cout << "orbiter_top_level_session::finish_session memory_debug "
 					"before global_mem_object_registry->dump_to_csv_file" << endl;
 		}
-		miscellaneous::orbiter_kernel_system::Orbiter->global_mem_object_registry->dump_to_csv_file(fname);
+		OrbiterBaseObject->global_mem_object_registry->dump_to_csv_file(fname);
 		if (f_v) {
 			cout << "orbiter_top_level_session::finish_session memory_debug "
 					"after global_mem_object_registry->dump_to_csv_file" << endl;
@@ -136,7 +136,7 @@ void orbiter_top_level_session::finish_session(
 			cout << "orbiter_top_level_session::finish_session memory_debug "
 					"before global_mem_object_registry->sort_by_location_and_get_frequency" << endl;
 		}
-		miscellaneous::orbiter_kernel_system::Orbiter->global_mem_object_registry->sort_by_location_and_get_frequency(verbose_level);
+		OrbiterBaseObject->global_mem_object_registry->sort_by_location_and_get_frequency(verbose_level);
 		if (f_v) {
 			cout << "orbiter_top_level_session::finish_session memory_debug "
 					"after global_mem_object_registry.dump" << endl;
@@ -448,7 +448,7 @@ apps_algebra::vector_ge_builder
 		cout << "orbiter_top_level_session::get_object_of_type_vector_ge "
 				"object type != t_vector_ge" << endl;
 		cout << "object type = ";
-		miscellaneous::orbiter_kernel_system::Orbiter->print_type(get_object_type(idx));
+		OrbiterBaseObject->print_type(get_object_type(idx));
 		exit(1);
 	}
 	return (apps_algebra::vector_ge_builder *) get_object(idx);

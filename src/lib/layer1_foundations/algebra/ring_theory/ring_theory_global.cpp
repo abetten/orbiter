@@ -8,7 +8,7 @@
 
 
 
-#include "foundations.h"
+#include "../../foundations.h"
 
 
 using namespace std;
@@ -2345,7 +2345,7 @@ void ring_theory_global::do_make_table_of_irreducible_polynomials(
 	cout << "The " << nb << " irreducible polynomials of "
 			"degree " << deg << " over F_" << F->q << " are:" << endl;
 
-	miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->vec_print(Table);
+	OrbiterBaseObject->Int_vec->vec_print(Table);
 
 
 	int *T;
@@ -2627,7 +2627,7 @@ void ring_theory_global::search_for_primitive_polynomials(
 	algebra::number_theory::number_theory_domain NT;
 
 
-	miscellaneous::orbiter_kernel_system::Orbiter->longinteger_f_print_scientific = false;
+	OrbiterBaseObject->longinteger_f_print_scientific = false;
 
 
 	if (f_v) {

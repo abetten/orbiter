@@ -21,7 +21,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "layer1_foundations/foundations.h"
+#include "../layer1_foundations/foundations.h"
 
 using namespace orbiter;
 using namespace orbiter::layer1_foundations;

@@ -10,7 +10,7 @@
 //
 //
 
-#include "foundations.h"
+#include "../../foundations.h"
 
 using namespace std;
 
@@ -155,7 +155,7 @@ long int hjelmslev::rank_lint(
 		Int_vec_print(cout, base_cols, rk_mtx);
 		cout << endl;
 		}
-	miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->complement(base_cols, n, k);
+	OrbiterBaseObject->Int_vec->complement(base_cols, n, k);
 	if (rk_mtx != k) {
 		cout << "hjelmslev::rank_lint fatal: rk_mtx != k" << endl;
 		exit(1);

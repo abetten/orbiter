@@ -7,7 +7,7 @@
 
 
 
-#include "orbiter.h"
+#include "../../../orbiter.h"
 
 using namespace std;
 
@@ -3724,20 +3724,20 @@ void symbol_definition::definition_of_design_table(
 
 	groups::any_group *AG;
 
-	idx = miscellaneous::orbiter_kernel_system::Orbiter->find_symbol(design_table_group);
+	idx = OrbiterBaseObject->find_symbol(design_table_group);
 
 	layer1_foundations::miscellaneous::orbiter_kernel_system::symbol_table_object_type t;
 
-	t = miscellaneous::orbiter_kernel_system::Orbiter->get_object_type(idx);
+	t = OrbiterBaseObject->get_object_type(idx);
 
 	if (t != layer1_foundations::miscellaneous::orbiter_kernel_system::symbol_table_object_type::t_any_group) {
 		cout << "object must be of type group, but is ";
-		miscellaneous::orbiter_kernel_system::Orbiter->print_type(t);
+		OrbiterBaseObject->print_type(t);
 		cout << endl;
 		exit(1);
 	}
 	AG = (groups::any_group *)
-		miscellaneous::orbiter_kernel_system::Orbiter->get_object(idx);
+		OrbiterBaseObject->get_object(idx);
 
 
 

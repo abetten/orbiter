@@ -7,7 +7,7 @@
 
 
 
-#include "foundations.h"
+#include "../../foundations.h"
 
 
 using namespace std;
@@ -924,7 +924,7 @@ void gl_classes::identify2(
 				"k = " << k << " q = " << q << endl;
 	}
 
-	nb_irreds = miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->count_number_of_nonzero_entries(
+	nb_irreds = OrbiterBaseObject->Int_vec->count_number_of_nonzero_entries(
 			Mult, Table_of_polynomials->nb_irred);
 
 	// nb_irreds is the number of distinct irreducible factors
@@ -1627,7 +1627,7 @@ void gl_classes::centralizer_generators(
 				"k = " << k << " q = " << q << endl;
 	}
 
-	nb_irreds = miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->count_number_of_nonzero_entries(
+	nb_irreds = OrbiterBaseObject->Int_vec->count_number_of_nonzero_entries(
 			Mult, Table_of_polynomials->nb_irred);
 
 	Irreds = NEW_int(nb_irreds);

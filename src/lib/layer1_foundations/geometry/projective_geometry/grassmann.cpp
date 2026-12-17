@@ -9,7 +9,7 @@
 //
 //
 
-#include "foundations.h"
+#include "../../foundations.h"
 
 using namespace std;
 
@@ -468,7 +468,7 @@ void grassmann::unrank_lint(
 		Int_vec_print(cout, base_cols, k);
 		cout << endl;
 	}
-	miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->complement(base_cols, n, k);
+	OrbiterBaseObject->Int_vec->complement(base_cols, n, k);
 	
 	// fill in the coset:
 	if (k == 1) {
@@ -560,7 +560,7 @@ long int grassmann::rank_lint(
 		Int_vec_print(cout, base_cols, k);
 		cout << endl;
 	}
-	miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->complement(base_cols, n, k);
+	OrbiterBaseObject->Int_vec->complement(base_cols, n, k);
 	if (f_v) {
 		cout << "grassmann::rank_lint complement : ";
 		Int_vec_print(cout, base_cols + k, n - k);
@@ -752,7 +752,7 @@ void grassmann::unrank_longinteger(
 		Int_vec_print(cout, base_cols, k);
 		cout << endl;
 	}
-	miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->complement(base_cols, n, k);
+	OrbiterBaseObject->Int_vec->complement(base_cols, n, k);
 	
 	// fill in the coset:
 	if (k == 1) {
@@ -848,7 +848,7 @@ void grassmann::rank_longinteger(
 		Int_vec_print(cout, base_cols, k);
 		cout << endl;
 	}
-	miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->complement(base_cols, n, k);
+	OrbiterBaseObject->Int_vec->complement(base_cols, n, k);
 	if (f_v) {
 		cout << "yields: ";
 		Int_vec_print(cout, base_cols + k, n - k);
@@ -1750,7 +1750,7 @@ void grassmann::cheat_sheet_subspaces(
 				miscellaneous::data_structures::sorting Sorting;
 
 				Sorting.lint_vec_heapsort(the_points, nb);
-				miscellaneous::orbiter_kernel_system::Orbiter->Lint_vec->print_bare_fully(
+				OrbiterBaseObject->Lint_vec->print_bare_fully(
 						f, the_points, nb);
 				//Lint_vec_print(the_points, nb);
 

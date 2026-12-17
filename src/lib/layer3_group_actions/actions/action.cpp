@@ -3,9 +3,8 @@
 // Anton Betten
 // July 8, 2003
 
-#include "layer1_foundations/foundations.h"
-#include "layer2_discreta/discreta.h"
-#include "group_actions.h"
+#include "../../layer2_discreta/discreta.h"
+#include "../group_actions.h"
 
 
 using namespace std;
@@ -22,7 +21,7 @@ action::action()
 	Record_birth();
 	int verbose_level = 0;
 
-	miscellaneous::orbiter_kernel_system::Orbiter->nb_times_action_created++;
+	OrbiterBaseObject->nb_times_action_created++;
 
 	null();
 

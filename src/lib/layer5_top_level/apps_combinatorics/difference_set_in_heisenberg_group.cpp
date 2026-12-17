@@ -8,7 +8,7 @@
 
 
 
-#include "orbiter.h"
+#include "../../orbiter.h"
 
 using namespace std;
 
@@ -1113,7 +1113,7 @@ void difference_set_in_heisenberg_group::create_minimal_overgroups(
 					//print_integer_matrix_with_standard_labels(cout,
 					// second_generator, Sch_overgroups->nb_orbits,
 					// 1, false /* f_tex */);
-					miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->print_Cpp(cout,
+					OrbiterBaseObject->Int_vec->print_Cpp(cout,
 						second_generator, Sch_overgroups->Forest->nb_orbits);
 					cout << endl;
 				}

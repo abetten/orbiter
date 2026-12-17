@@ -7,7 +7,7 @@
 // for M360 mathematics of information security, Fall 03
 //
 
-#include "orbiter_user_interface.h"
+#include "../../orbiter_user_interface.h"
 
 using namespace std;
 

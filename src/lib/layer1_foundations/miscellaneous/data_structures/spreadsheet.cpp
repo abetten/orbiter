@@ -6,7 +6,7 @@
 // moved to GALOIS: March 15, 2013
 //
 
-#include "foundations.h"
+#include "../../foundations.h"
 
 using namespace std;
 

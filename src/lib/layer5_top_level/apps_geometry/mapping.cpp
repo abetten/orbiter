@@ -8,7 +8,7 @@
 
 
 
-#include "orbiter.h"
+#include "../../orbiter.h"
 
 using namespace std;
 
@@ -115,14 +115,14 @@ void mapping::init(
 					<< Descr->object_in_codomain_cubic_surface_label << endl;
 		}
 
-		object_in_codomain_idx = miscellaneous::orbiter_kernel_system::Orbiter->find_symbol(Descr->object_in_codomain_cubic_surface_label);
+		object_in_codomain_idx = OrbiterBaseObject->find_symbol(Descr->object_in_codomain_cubic_surface_label);
 		if (f_v) {
 			cout << "mapping::init object_in_codomain_idx = "
 					<< object_in_codomain_idx << endl;
 		}
 
 		object_in_codomain_type =
-				miscellaneous::orbiter_kernel_system::Orbiter->get_object_type(object_in_codomain_idx);
+				OrbiterBaseObject->get_object_type(object_in_codomain_idx);
 
 		if (object_in_codomain_type != miscellaneous::orbiter_kernel_system::symbol_table_object_type::t_cubic_surface) {
 			cout << "mapping::init object in codomain must be of type cubic surface" << endl;

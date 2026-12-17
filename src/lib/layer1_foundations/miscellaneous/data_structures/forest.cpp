@@ -8,7 +8,7 @@
 
 
 
-#include "foundations.h"
+#include "../../foundations.h"
 
 
 using namespace std;
@@ -605,7 +605,7 @@ void forest::get_orbit_lengths_once_each(
 {
 	int *val, *mult, len;
 
-	miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->distribution(
+	OrbiterBaseObject->Int_vec->distribution(
 			orbit_len, nb_orbits, val, mult, len);
 	//int_distribution_print(ost, val, mult, len);
 	//ost << endl;

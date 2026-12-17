@@ -8,10 +8,11 @@
 
 
 
-#include "layer1_foundations/foundations.h"
-#include "layer2_discreta/discreta.h"
-#include "layer3_group_actions/group_actions.h"
-#include "classification.h"
+//
+#include "../../layer2_discreta/discreta.h"
+#include "../../layer3_group_actions/group_actions.h"
+#include "../classification.h"
+
 
 using namespace std;
 
@@ -924,7 +925,7 @@ void compute_stabilizer::compute_canonical_form(
 
 	if (f_v) {
 		cout << "Canonical forms:" << endl;
-		miscellaneous::orbiter_kernel_system::Orbiter->Lint_vec->matrix_print(
+		OrbiterBaseObject->Lint_vec->matrix_print(
 				Canonical_forms,
 				Stab_orbits->nb_interesting_subsets_reduced,
 				Stab_orbits->reduced_set_size, 2);
@@ -969,7 +970,7 @@ void compute_stabilizer::compute_canonical_form(
 #if 1
 	if (f_v) {
 		cout << "canonical form : " << endl;
-		miscellaneous::orbiter_kernel_system::Orbiter->Lint_vec->matrix_print(
+		OrbiterBaseObject->Lint_vec->matrix_print(
 				Stab_orbits->canonical_set2, 1, Stab_orbits->reduced_set_size, 2);
 		cout << "nb_interesting_subsets_rr = " << nb_interesting_subsets_rr << endl;
 		cout << "interesting_subsets_rr:" << endl;

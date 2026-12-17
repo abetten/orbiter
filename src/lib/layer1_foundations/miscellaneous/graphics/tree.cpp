@@ -3,7 +3,7 @@
 // Anton Betten
 // February 7, 2003
 
-#include "foundations.h"
+#include "../../foundations.h"
 
 using namespace std;
 

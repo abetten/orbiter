@@ -8,7 +8,7 @@
 
 
 
-#include "foundations.h"
+#include "../../foundations.h"
 
 using namespace std;
 
@@ -331,7 +331,7 @@ void encoded_combinatorial_object::print_incma()
 	cout << "encoded_combinatorial_object::print_incma" << endl;
 
 	if (nb_rows < 20 && nb_cols < 20) {
-		miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->matrix_print_tight(Incma, nb_rows, nb_cols);
+		OrbiterBaseObject->Int_vec->matrix_print_tight(Incma, nb_rows, nb_cols);
 	}
 	else {
 		cout << "too large to print (see encoded_combinatorial_object::print_incma for threshold constants)" << endl;

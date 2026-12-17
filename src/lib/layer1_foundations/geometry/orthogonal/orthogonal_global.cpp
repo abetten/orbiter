@@ -10,7 +10,7 @@
 
 
 
-#include "foundations.h"
+#include "../../foundations.h"
 
 using namespace std;
 
@@ -127,7 +127,7 @@ void orthogonal_global::create_BLT_set_from_flock(
 		set[i] = O->Hyperbolic_pair->rank_point(v, 1, 0);
 
 	}
-	miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->init5(v, 0, 1, 0, 0, 0);
+	OrbiterBaseObject->Int_vec->init5(v, 0, 1, 0, 0, 0);
 	if (f_vv) {
 		cout << "point : ";
 		Int_vec_print(cout, v, 5);
@@ -487,7 +487,7 @@ void orthogonal_global::create_LP_37_72_BLT_set(
 		v2 = coordinates[i * 5 + 4];
 		v3 = coordinates[i * 5 + 1];
 		v4 = coordinates[i * 5 + 3];
-		miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->init5(v, v0, v1, v2, v3, v4);
+		OrbiterBaseObject->Int_vec->init5(v, v0, v1, v2, v3, v4);
 		if (f_vv) {
 			cout << "point " << i << " : ";
 			Int_vec_print(cout, v, 5);
@@ -567,7 +567,7 @@ void orthogonal_global::create_LP_37_4a_BLT_set(
 		v2 = coordinates[i * 5 + 4];
 		v3 = coordinates[i * 5 + 1];
 		v4 = coordinates[i * 5 + 3];
-		miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->init5(v, v0, v1, v2, v3, v4);
+		OrbiterBaseObject->Int_vec->init5(v, v0, v1, v2, v3, v4);
 		if (f_vv) {
 			cout << "point " << i << " : ";
 			Int_vec_print(cout, v, 5);
@@ -647,7 +647,7 @@ void orthogonal_global::create_LP_37_4b_BLT_set(
 		v2 = coordinates[i * 5 + 4];
 		v3 = coordinates[i * 5 + 1];
 		v4 = coordinates[i * 5 + 3];
-		miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->init5(v, v0, v1, v2, v3, v4);
+		OrbiterBaseObject->Int_vec->init5(v, v0, v1, v2, v3, v4);
 		if (f_vv) {
 			cout << "point " << i << " : ";
 			Int_vec_print(cout, v, 5);
@@ -737,7 +737,7 @@ void orthogonal_global::create_Law_71_BLT_set(
 		v2 = coordinates[i * 5 + 4];
 		v3 = coordinates[i * 5 + 1];
 		v4 = coordinates[i * 5 + 3];
-		miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->init5(v, v0, v1, v2, v3, v4);
+		OrbiterBaseObject->Int_vec->init5(v, v0, v1, v2, v3, v4);
 		if (f_vv) {
 			cout << "point " << i << " : ";
 			Int_vec_print(cout, v, 5);

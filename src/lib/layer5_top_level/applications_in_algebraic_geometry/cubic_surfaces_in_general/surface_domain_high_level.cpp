@@ -7,7 +7,7 @@
 
 
 
-#include "orbiter.h"
+#include "../../../orbiter.h"
 
 using namespace std;
 
@@ -1343,7 +1343,7 @@ void surface_domain_high_level::do_create_surface_reports(
 
 
 
-			cmd = miscellaneous::orbiter_kernel_system::Orbiter->orbiter_path
+			cmd = OrbiterBaseObject->orbiter_path
 					+ "/orbiter.out -v 3 "
 					+ "-define F -finite_field -q " + std::to_string(q) + " "
 					+ "-end "

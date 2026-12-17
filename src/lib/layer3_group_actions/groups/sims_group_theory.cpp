@@ -8,9 +8,10 @@
 
 
 
-#include "layer1_foundations/foundations.h"
-#include "layer2_discreta/discreta.h"
-#include "group_actions.h"
+//
+
+#include "../../layer2_discreta/discreta.h"
+#include "../group_actions.h"
 
 
 using namespace std;
@@ -1509,7 +1510,7 @@ void sims::all_cosets(
 	}
 	if (f_v) {
 		cout << "sims::all_cosets finished" << endl;
-		miscellaneous::orbiter_kernel_system::Orbiter->Lint_vec->matrix_print_width(cout,
+		OrbiterBaseObject->Lint_vec->matrix_print_width(cout,
 				all_cosets, nb_cosets, size, size, 2);
 		cout << endl;
 	}
@@ -2670,7 +2671,7 @@ void sims::subgroup_make_characteristic_vector(
 	if (f_v) {
 		cout << "The characteristic vector of the "
 				"subgroup of order " << go_sub << " is:" << endl;
-		miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->print_as_table(cout, C, go, 25);
+		OrbiterBaseObject->Int_vec->print_as_table(cout, C, go, 25);
 	}
 	if (f_v) {
 		cout << "sims::subgroup_make_characteristic_vector done" << endl;

@@ -7,7 +7,7 @@
 
 
 
-#include "foundations.h"
+#include "../../foundations.h"
 
 
 using namespace std;
@@ -372,7 +372,7 @@ void call_back_colored_graph_clique_found(
 		int i, j, pt, c;
 		
 		cout << "call_back_colored_graph_clique_found clique";
-		miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->set_print(
+		OrbiterBaseObject->Int_vec->set_print(
 				cout, CF->current_clique, CF->Control->target_size);
 		cout << endl;
 		for (i = 0; i < CF->Control->target_size; i++) {

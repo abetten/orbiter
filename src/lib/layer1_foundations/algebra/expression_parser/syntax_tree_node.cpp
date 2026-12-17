@@ -8,7 +8,7 @@
 
 
 
-#include "foundations.h"
+#include "../../foundations.h"
 
 using namespace std;
 
@@ -31,16 +31,16 @@ syntax_tree_node::syntax_tree_node()
 {
 	Record_birth();
 	Tree = NULL;
-	idx = miscellaneous::orbiter_kernel_system::Orbiter->syntax_tree_node_index;
+	idx = OrbiterBaseObject->syntax_tree_node_index;
 
 	f_has_exponent = false;
 	exponent = 0;
 
-	miscellaneous::orbiter_kernel_system::Orbiter->syntax_tree_node_index++;
+	OrbiterBaseObject->syntax_tree_node_index++;
 
-	if ((miscellaneous::orbiter_kernel_system::Orbiter->syntax_tree_node_index % 1000000) == 0) {
+	if ((OrbiterBaseObject->syntax_tree_node_index % 1000000) == 0) {
 		cout << "Number of algebra nodes = "
-				<< miscellaneous::orbiter_kernel_system::Orbiter->syntax_tree_node_index << endl;
+				<< OrbiterBaseObject->syntax_tree_node_index << endl;
 	}
 
 	f_terminal = false;

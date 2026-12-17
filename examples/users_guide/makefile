@@ -27271,6 +27271,10 @@ quartic_curves_q13_classify_nauty:
 			surface_catalogue_q13_iso%ld_quartics.csv \
 			quartics_q13.csv
 	$(ORBITER) -v 5 \
+		-define Do -draw_options -embedded \
+			-node_color_offset 1 \
+			-edge_color_offset 0 \
+		-end \
 		-define F -finite_field -q 13 -end \
 		-define P -projective_space -n 2 -field F -v 0 -end \
 		-define R -polynomial_ring \
@@ -27313,9 +27317,20 @@ quartic_curves_q13_classify_nauty:
 			-orbits_activity \
 			-export_source_code \
 		-end \
+		-define ro \
+			-poset_classification_report_options \
+				-draw_poset -type_ordinary \
+				-draw_options Do \
+			-fname quartic_curves_q13 \
+		-end \
+		-with Orb -do \
+			-orbits_activity \
+				-report "" \
+				-report_options ro \
+		-end \
 		-print_symbols
-	#$(PDFLATEX) quartic_curves_q13_orbits.tex
-	#$(OPEN) quartic_curves_q13_orbits.pdf
+	$(PDFLATEX) quartic_curves_q13_orbits.tex
+	$(OPEN) quartic_curves_q13_orbits.pdf
 
 
 # the file quartics_q13.csv does not exist
@@ -31988,3 +32003,93 @@ draw_vector_decomposition:
 
 
 
+Pentahedral_form_Eckardt_q11:
+	$(ORBITER) -v 3 \
+		-define Fq -finite_field -q 11 -end \
+		-define R -polynomial_ring \
+			-field Fq \
+			-number_of_variables 4 \
+			-homogeneous_of_degree 3 \
+			-monomial_ordering_partition \
+			-variables "X0,X1,X2,X3" "X_0,X_1,X_2,X_3" \
+		-end \
+		-define H1 -symbolic_object \
+			-field Fq \
+			-managed_variables "X0,X1,X2,X3" \
+			-text a0*X0+a1*X1+a2*X2+a3*X3 \
+		-end \
+		-define H2 -symbolic_object \
+			-field Fq \
+			-managed_variables "X0,X1,X2,X3" \
+			-text b0*X0+b1*X1+b2*X2+b3*X3 \
+		-end \
+		-define H3 -symbolic_object \
+			-field Fq \
+			-managed_variables "X0,X1,X2,X3" \
+			-text c0*X0+c1*X1+c2*X2+c3*X3 \
+		-end \
+		-define H4 -symbolic_object \
+			-field Fq \
+			-managed_variables "X0,X1,X2,X3" \
+			-text d0*X0+d1*X1+d2*X2+d3*X3 \
+		-end \
+		-define H5 -symbolic_object \
+			-field Fq \
+			-managed_variables "X0,X1,X2,X3" \
+			-text e0*X0+e1*X1+e2*X2+e3*X3 \
+		-end \
+		-define Eqn -symbolic_object \
+			-field Fq \
+			-managed_variables "X0,X1,X2,X3" \
+			-text f*H1^3+g*H2^3+h*H3^3+i*H4^3+j*H5^3 \
+		-end \
+		-define assignment -symbolic_object \
+			-field Fq \
+			-text "2,2,2,1,2,9,9,1,9,9,2,1,9,2,9,1,0,0,0,1" \
+		-end \
+		-define Eqn_sub -symbolic_object \
+			-field Fq \
+			-managed_variables "X0,X1,X2,X3" \
+			-substitute "a0,a1,a2,a3,b0,b1,b2,b3,c0,c1,c2,c3,d0,d1,d2,d3,e0,e1,e2,e3" Eqn assignment \
+		-end \
+		-define Eqn_x -symbolic_object \
+			-field Fq \
+			-managed_variables "X0,X1,X2,X3" \
+			-expand Eqn_sub \
+		-end \
+		-define Eqn_xc -symbolic_object \
+			-field Fq \
+			-collect_by_ring Eqn_x R \
+		-end \
+		-with R -do -ring_theoretic_activity \
+			-table_of_monomials_write_csv Eqn_xc\
+		-end \
+		-with R -do -ring_theoretic_activity \
+			-print_equation Eqn_xc \
+		-end \
+		-print_symbols
+
+
+CUBIC_SURFACE_Q9_ISO1="X0^2*X3 + 8*X1^2*X2 + 6*X1*X2^2 + 6*X0*X3^2 + X0*X1*X2 + 5*X0*X1*X3 + X0*X2*X3 + 8*X1*X2*X3"
+
+
+
+sub_equation_CS_iso1:
+	$(ORBITER) -v 10 \
+		-define Fq -finite_field -q 9 -end \
+		-define eqn -symbolic_object \
+			-field Fq \
+			-text $(CUBIC_SURFACE_Q9_ISO1) \
+		-end \
+		-define values -symbolic_object \
+			-field Fq \
+			-text "6*X0,4*X0+X1,6*X0+X2,X0+X3" \
+		-end \
+		-define eqn2 -symbolic_object \
+			-field Fq \
+			-substitute "X0,X1,X2,X3" eqn values \
+		-end \
+		-define eqn2x -symbolic_object \
+			-field Fq \
+			-expand eqn2 \
+		-end

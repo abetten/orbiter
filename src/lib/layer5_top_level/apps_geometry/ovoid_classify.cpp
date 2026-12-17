@@ -8,7 +8,7 @@
 // pulled out of ovoid: Jul 30, 2018
 //
 
-#include "orbiter.h"
+#include "../../orbiter.h"
 
 using namespace std;
 

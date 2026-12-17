@@ -9,7 +9,7 @@
 // corrected a memory problem in refine_rows_hard: Dec 6 2010
 
 
-#include "foundations.h"
+#include "../../foundations.h"
 
 
 using namespace std;
@@ -778,7 +778,7 @@ miscellaneous::data_structures::partitionstack *tdo_scheme_synthetic::get_column
 		}
 		if (false) {
 			cout << "non descendants of " << i << "/" << ci << " : ";
-			miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->set_print(cout, Col_split->subset, Col_split->subset_size);
+			OrbiterBaseObject->Int_vec->set_print(cout, Col_split->subset, Col_split->subset_size);
 			cout << endl;
 		}
 		if (Col_split->subset_size > 0) {
@@ -860,7 +860,7 @@ miscellaneous::data_structures::partitionstack *tdo_scheme_synthetic::get_row_sp
 		}
 		if (false) {
 			cout << "non descendants of " << i << "/" << ci << " : ";
-			miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->set_print(
+			OrbiterBaseObject->Int_vec->set_print(
 					cout, Row_split->subset, Row_split->subset_size);
 			cout << endl;
 		}

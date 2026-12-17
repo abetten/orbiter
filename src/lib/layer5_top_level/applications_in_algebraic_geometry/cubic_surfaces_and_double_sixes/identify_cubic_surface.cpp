@@ -8,7 +8,7 @@
 
 
 
-#include "orbiter.h"
+#include "../../../orbiter.h"
 
 using namespace std;
 
@@ -166,10 +166,10 @@ void identify_cubic_surface::identify(
 				<< " lines, but should have 27 lines" << endl;
 		cout << "something is wrong with the input surface, skipping" << endl;
 		cout << "Points:";
-		miscellaneous::orbiter_kernel_system::Orbiter->Lint_vec->print(cout, My_Points);
+		OrbiterBaseObject->Lint_vec->print(cout, My_Points);
 		cout << endl;
 		cout << "Lines:";
-		miscellaneous::orbiter_kernel_system::Orbiter->Lint_vec->print(cout, My_Lines);
+		OrbiterBaseObject->Lint_vec->print(cout, My_Lines);
 		cout << endl;
 
 		return;

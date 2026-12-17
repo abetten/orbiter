@@ -7,7 +7,7 @@
 
 
 
-#include "foundations.h"
+#include "../../foundations.h"
 
 using namespace std;
 
@@ -1514,7 +1514,7 @@ void linear_algebra::kernel_columns(
 // the kernel columns are the columns which are not base columns.
 // The function computes the set-wise complement of the base columns.
 {
-	miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->complement(
+	OrbiterBaseObject->Int_vec->complement(
 			base_cols, kernel_cols, n, nb_base_cols);
 }
 

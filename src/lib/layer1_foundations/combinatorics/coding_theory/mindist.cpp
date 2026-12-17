@@ -4,7 +4,7 @@
 // is due to Brouwer. It has been described in 
 // Betten, Fripertinger et al.~\cite{BettenCodes98}.
 
-#include "foundations.h"
+#include "../../foundations.h"
 
 using namespace std;
 

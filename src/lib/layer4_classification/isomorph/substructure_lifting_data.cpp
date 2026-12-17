@@ -7,13 +7,15 @@
 
 
 
+//
 
-#include "layer1_foundations/foundations.h"
-#include "layer2_discreta/discreta.h"
-#include "layer3_group_actions/group_actions.h"
-#include "classification.h"
 
-using namespace std;
+#include "../../layer2_discreta/discreta.h"
+#include "../../layer3_group_actions/group_actions.h"
+#include "../classification.h"
+
+ 
+ using namespace std;
 
 namespace orbiter {
 namespace layer4_classification {

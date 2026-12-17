@@ -5,10 +5,9 @@
 // moved out of poset_orbit_node.cpp: Nov 9, 2018
 // December 27, 2004
 
-#include "layer1_foundations/foundations.h"
-#include "layer2_discreta/discreta.h"
-#include "layer3_group_actions/group_actions.h"
-#include "classification.h"
+#include "../../layer2_discreta/discreta.h"
+#include "../../layer3_group_actions/group_actions.h"
+#include "../classification.h"
 
 using namespace std;
 

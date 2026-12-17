@@ -9,7 +9,7 @@
 
 #include "../combinatorics/graph_theory/Clique/KClique.h"
 #include "../combinatorics/graph_theory/Clique/RainbowClique.h"
-#include "foundations.h"
+#include "../../foundations.h"
 
 using namespace std;
 

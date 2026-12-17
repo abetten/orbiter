@@ -5,7 +5,7 @@
  *      Author: betten
  */
 
-#include "orbiter.h"
+#include "../../orbiter.h"
 
 using namespace std;
 

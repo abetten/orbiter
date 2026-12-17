@@ -3,7 +3,7 @@
 //
 // started:  May 6, 2008
 
-#include "foundations.h"
+#include "../../foundations.h"
 
 using namespace std;
 

@@ -8,7 +8,7 @@
 //
 //
 
-#include "foundations.h"
+#include "../../foundations.h"
 
 
 using namespace std;
@@ -1527,7 +1527,7 @@ void layered_graph::find_all_paths_between(
 	for (i = 0; i < All_Paths.size(); i++) {
 		cout << "path " << i << " is: ";
 
-		miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->print(cout, All_Paths[i]);
+		OrbiterBaseObject->Int_vec->print(cout, All_Paths[i]);
 
 		cout << "\\\\" << endl;
 
@@ -1565,7 +1565,7 @@ void layered_graph::find_all_paths_between_recursion(
 	N->find_all_parents(this, All_Parents, verbose_level);
 	if (f_v) {
 		cout << "layered_graph::find_all_paths_between_recursion All_Parents=";
-		miscellaneous::orbiter_kernel_system::Orbiter->Int_vec->print(cout, All_Parents);
+		OrbiterBaseObject->Int_vec->print(cout, All_Parents);
 		cout << endl;
 	}
 
