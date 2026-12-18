@@ -111,6 +111,8 @@ orbiter_session::orbiter_session()
 	f_show_births_and_deaths_stats = false;
 
 
+	seed_for_random_generator = 1;
+	
 	cout << "orbiter_session::orbiter_session done" << endl;
 
 }

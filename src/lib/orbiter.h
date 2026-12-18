@@ -29,7 +29,18 @@
  *
  * \section team_sec Orbiter Team members
  *
- * Anton Betten, Abdullah AlAzemi, Fatma Karaoglu, Sajeeb Chowdhury. Many contributors not listed here.
+ * Anton Betten, 
+ * Abdullah AlAzemi, 
+ * Fatma Karaoglu, 
+ * Sajeeb Chowdhury, 
+ * Tugberk Akbulut, 
+ * Alperen,
+ * Humeyra Karadeniz,
+ * Irem,
+ * Sudenaz,
+ * Yusuf Eray, 
+ * 
+ * Many contributors not listed here.
  *
  *
  *

@@ -173,11 +173,11 @@
 
 
 // define exactly one of the following to match your system:
-#undef int_HAS_2_charS
-#define int_HAS_4_charS
-#undef int_HAS_8_charS
+#undef INT_HAS_2_CHARS
+#define INT_HAS_4_CHARS
+#undef INT_HAS_8_CHARS
 
-#ifdef int_HAS_2_charS
+#ifdef INT_HAS_2_CHARS
 typedef short int_2;
 typedef long int_4;
 typedef long int_8;
@@ -185,7 +185,7 @@ typedef unsigned short uint_2;
 typedef unsigned long uint_4;
 typedef unsigned long uint_8;
 #endif
-#ifdef int_HAS_4_charS
+#ifdef INT_HAS_4_CHARS
 typedef short int_2;
 typedef int int_4;
 typedef long int_8;
@@ -193,7 +193,7 @@ typedef unsigned short uint_2;
 typedef unsigned int uint_4;
 typedef unsigned long uint_8;
 #endif
-#ifdef int_HAS_8_charS
+#ifdef INT_HAS_8_CHARS
 typedef short int_2;
 typedef short int int_4;
 typedef int int_8;
@@ -916,38 +916,40 @@ namespace miscellaneous {
 
 
 
-
+#define MEM OrbiterBaseObject->global_mem_object_registry
+#define MEM_COUNT_NEW OrbiterBaseObject->Action_pointer_stats->mem_nb_new++
+#define MEM_COUNT_FREE OrbiterBaseObject->Action_pointer_stats->mem_nb_free++
 
 
 #ifdef MEMORY_DEBUG
-#define NEW_int(n) OrbiterBaseObject->global_mem_object_registry->allocate_int(n, __FILE__, __LINE__)
-#define NEW_int_with_tracking(n, file, line) OrbiterBaseObject->global_mem_object_registry->allocate_int(n, file, line)
-#define NEW_pint(n) OrbiterBaseObject->global_mem_object_registry->allocate_pint(n, __FILE__, __LINE__)
-#define NEW_lint(n) OrbiterBaseObject->global_mem_object_registry->allocate_lint(n, __FILE__, __LINE__)
-#define NEW_plint(n) OrbiterBaseObject->global_mem_object_registry->allocate_plint(n, __FILE__, __LINE__)
-#define NEW_ppint(n) OrbiterBaseObject->global_mem_object_registry->allocate_ppint(n, __FILE__, __LINE__)
-#define NEW_pplint(n) OrbiterBaseObject->global_mem_object_registry->allocate_pplint(n, __FILE__, __LINE__)
-#define NEW_char(n) OrbiterBaseObject->global_mem_object_registry->allocate_char(n, __FILE__, __LINE__)
-#define NEW_char_with_tracking(n, file, line) OrbiterBaseObject->global_mem_object_registry->allocate_char(n, file, line)
-#define NEW_uchar(n) OrbiterBaseObject->global_mem_object_registry->allocate_uchar(n, __FILE__, __LINE__)
-#define NEW_pchar(n) OrbiterBaseObject->global_mem_object_registry->allocate_pchar(n, __FILE__, __LINE__)
-#define NEW_puchar(n) OrbiterBaseObject->global_mem_object_registry->allocate_puchar(n, __FILE__, __LINE__)
-#define NEW_pvoid(n) OrbiterBaseObject->global_mem_object_registry->allocate_pvoid(n, __FILE__, __LINE__)
-#define NEW_OBJECT(type) (type *)OrbiterBaseObject->global_mem_object_registry->allocate_OBJECT(new type, (std::size_t) sizeof(type), #type, __FILE__, __LINE__)
-#define NEW_OBJECTS(type, n) (type *)OrbiterBaseObject->global_mem_object_registry->allocate_OBJECTS(new type[n], n, (std::size_t) sizeof(type), #type, __FILE__, __LINE__)
-#define FREE_int(p) OrbiterBaseObject->global_mem_object_registry->free_int(p, __FILE__, __LINE__)
-#define FREE_pint(p) OrbiterBaseObject->global_mem_object_registry->free_pint(p, __FILE__, __LINE__)
-#define FREE_lint(p) OrbiterBaseObject->global_mem_object_registry->free_lint(p, __FILE__, __LINE__)
-#define FREE_plint(p) OrbiterBaseObject->global_mem_object_registry->free_plint(p, __FILE__, __LINE__)
-#define FREE_ppint(p) OrbiterBaseObject->global_mem_object_registry->free_ppint(p, __FILE__, __LINE__)
-#define FREE_pplint(p) OrbiterBaseObject->global_mem_object_registry->free_pplint(p, __FILE__, __LINE__)
-#define FREE_char(p) OrbiterBaseObject->global_mem_object_registry->free_char(p, __FILE__, __LINE__)
-#define FREE_uchar(p) OrbiterBaseObject->global_mem_object_registry->free_uchar(p, __FILE__, __LINE__)
-#define FREE_pchar(p) OrbiterBaseObject->global_mem_object_registry->free_pchar(p, __FILE__, __LINE__)
-#define FREE_puchar(p) OrbiterBaseObject->global_mem_object_registry->free_puchar(p, __FILE__, __LINE__)
-#define FREE_pvoid(p) OrbiterBaseObject->global_mem_object_registry->free_pvoid(p, __FILE__, __LINE__)
-#define FREE_OBJECT(p) {OrbiterBaseObject->global_mem_object_registry->free_OBJECT(p, __FILE__, __LINE__); delete p;}
-#define FREE_OBJECTS(p) {OrbiterBaseObject->global_mem_object_registry->free_OBJECTS(p, __FILE__, __LINE__); delete [] p;}
+#define NEW_int(n) MEM->allocate_int(n, __FILE__, __LINE__)
+#define NEW_int_with_tracking(n, file, line) MEM->allocate_int(n, file, line)
+#define NEW_pint(n) MEM->allocate_pint(n, __FILE__, __LINE__)
+#define NEW_lint(n) MEM->allocate_lint(n, __FILE__, __LINE__)
+#define NEW_plint(n) MEM->allocate_plint(n, __FILE__, __LINE__)
+#define NEW_ppint(n) MEM->allocate_ppint(n, __FILE__, __LINE__)
+#define NEW_pplint(n) MEM->allocate_pplint(n, __FILE__, __LINE__)
+#define NEW_char(n) MEM->allocate_char(n, __FILE__, __LINE__)
+#define NEW_char_with_tracking(n, file, line) MEM->allocate_char(n, file, line)
+#define NEW_uchar(n) MEM->allocate_uchar(n, __FILE__, __LINE__)
+#define NEW_pchar(n) MEM->allocate_pchar(n, __FILE__, __LINE__)
+#define NEW_puchar(n) MEM->allocate_puchar(n, __FILE__, __LINE__)
+#define NEW_pvoid(n) MEM->allocate_pvoid(n, __FILE__, __LINE__)
+#define NEW_OBJECT(type) (type *)MEM->allocate_OBJECT(new type, (std::size_t) sizeof(type), #type, __FILE__, __LINE__)
+#define NEW_OBJECTS(type, n) (type *)MEM->allocate_OBJECTS(new type[n], n, (std::size_t) sizeof(type), #type, __FILE__, __LINE__)
+#define FREE_int(p) MEM->free_int(p, __FILE__, __LINE__)
+#define FREE_pint(p) MEM->free_pint(p, __FILE__, __LINE__)
+#define FREE_lint(p) MEM->free_lint(p, __FILE__, __LINE__)
+#define FREE_plint(p) MEM->free_plint(p, __FILE__, __LINE__)
+#define FREE_ppint(p) MEM->free_ppint(p, __FILE__, __LINE__)
+#define FREE_pplint(p) MEM->free_pplint(p, __FILE__, __LINE__)
+#define FREE_char(p) MEM->free_char(p, __FILE__, __LINE__)
+#define FREE_uchar(p) MEM->free_uchar(p, __FILE__, __LINE__)
+#define FREE_pchar(p) MEM->free_pchar(p, __FILE__, __LINE__)
+#define FREE_puchar(p) MEM->free_puchar(p, __FILE__, __LINE__)
+#define FREE_pvoid(p) MEM->free_pvoid(p, __FILE__, __LINE__)
+#define FREE_OBJECT(p) {MEM->free_OBJECT(p, __FILE__, __LINE__); delete p;}
+#define FREE_OBJECTS(p) {MEM->free_OBJECTS(p, __FILE__, __LINE__); delete [] p;}
 #else
 
 #if 0
@@ -981,34 +983,34 @@ namespace miscellaneous {
 #define FREE_OBJECTS(p) delete [] p
 #endif
 
-#define NEW_int(n) { new int[n]; OrbiterBaseObject->Action_pointer_stats->mem_nb_new++;}
-#define NEW_int_with_tracking(n, file, line) { new int[n]; OrbiterBaseObject->Action_pointer_stats->mem_nb_new++;}
-#define NEW_pint(n) { new pint[n]; OrbiterBaseObject->Action_pointer_stats->mem_nb_new++;}
-#define NEW_lint(n) { new long int[n]; OrbiterBaseObject->Action_pointer_stats->mem_nb_new++;}
-#define NEW_lint(n) { new (long int *)[n]; OrbiterBaseObject->Action_pointer_stats->mem_nb_new++;}
-#define NEW_ppint(n) { new ppint[n]; OrbiterBaseObject->Action_pointer_stats->mem_nb_new++;}
-#define NEW_pplint(n) { new pplint[n]; OrbiterBaseObject->Action_pointer_stats->mem_nb_new++;}
-#define NEW_char(n) { new char[n]; OrbiterBaseObject->Action_pointer_stats->mem_nb_new++;}
-#define NEW_char_with_tracking(n, file, line) { new char[n]; OrbiterBaseObject->Action_pointer_stats->mem_nb_new++;}
-#define NEW_uchar(n) { new uchar[n]; OrbiterBaseObject->Action_pointer_stats->mem_nb_new++;}
-#define NEW_pchar(n) { new pchar[n]; OrbiterBaseObject->Action_pointer_stats->mem_nb_new++;}
-#define NEW_puchar(n) { new puchar[n]; OrbiterBaseObject->Action_pointer_stats->mem_nb_new++;}
-#define NEW_pvoid(n) { new pvoid[n]; OrbiterBaseObject->Action_pointer_stats->mem_nb_new++;}
-#define NEW_OBJECT(type) { new type; OrbiterBaseObject->Action_pointer_stats->mem_nb_new++;}
-#define NEW_OBJECTS(type, n) { new type[n]; OrbiterBaseObject->Action_pointer_stats->mem_nb_new++;}
-#define FREE_int(p) { delete [] p; OrbiterBaseObject->Action_pointer_stats->mem_nb_free++;}
-#define FREE_pint(p) { delete [] p; OrbiterBaseObject->Action_pointer_stats->mem_nb_free++;}
-#define FREE_lint(p) { delete [] p; OrbiterBaseObject->Action_pointer_stats->mem_nb_free++;}
-#define FREE_plint(p) { delete [] p; OrbiterBaseObject->Action_pointer_stats->mem_nb_free++;}
-#define FREE_ppint(p) { delete [] p; OrbiterBaseObject->Action_pointer_stats->mem_nb_free++;}
-#define FREE_pplint(p) { delete [] p; OrbiterBaseObject->Action_pointer_stats->mem_nb_free++;}
-#define FREE_char(p) { delete [] p; OrbiterBaseObject->Action_pointer_stats->mem_nb_free++;}
-#define FREE_uchar(p) { delete [] p; OrbiterBaseObject->Action_pointer_stats->mem_nb_free++;}
-#define FREE_pchar(p) { delete [] p; OrbiterBaseObject->Action_pointer_stats->mem_nb_free++;}
-#define FREE_puchar(p) { delete [] p; OrbiterBaseObject->Action_pointer_stats->mem_nb_free++;}
-#define FREE_pvoid(p) { delete [] p; OrbiterBaseObject->Action_pointer_stats->mem_nb_free++;}
-#define FREE_OBJECT(p) { delete p; OrbiterBaseObject->Action_pointer_stats->mem_nb_free++;}
-#define FREE_OBJECTS(p) { delete [] p; OrbiterBaseObject->Action_pointer_stats->mem_nb_free++;}
+#define NEW_int(n) { new int[n]; MEM_COUNT_NEW;}
+#define NEW_int_with_tracking(n, file, line) { new int[n]; MEM_COUNT_NEW;}
+#define NEW_pint(n) { new pint[n]; MEM_COUNT_NEW;}
+#define NEW_lint(n) { new long int[n]; MEM_COUNT_NEW;}
+#define NEW_lint(n) { new (long int *)[n]; MEM_COUNT_NEW;}
+#define NEW_ppint(n) { new ppint[n]; MEM_COUNT_NEW;}
+#define NEW_pplint(n) { new pplint[n]; MEM_COUNT_NEW;}
+#define NEW_char(n) { new char[n]; MEM_COUNT_NEW;}
+#define NEW_char_with_tracking(n, file, line) { new char[n]; MEM_COUNT_NEW;}
+#define NEW_uchar(n) { new uchar[n]; MEM_COUNT_NEW;}
+#define NEW_pchar(n) { new pchar[n]; MEM_COUNT_NEW;}
+#define NEW_puchar(n) { new puchar[n]; MEM_COUNT_NEW;}
+#define NEW_pvoid(n) { new pvoid[n]; MEM_COUNT_NEW;}
+#define NEW_OBJECT(type) { new type; MEM_COUNT_NEW;}
+#define NEW_OBJECTS(type, n) { new type[n]; MEM_COUNT_NEW;}
+#define FREE_int(p) { delete [] p; MEM_COUNT_FREE;}
+#define FREE_pint(p) { delete [] p; MEM_COUNT_FREE;}
+#define FREE_lint(p) { delete [] p; MEM_COUNT_FREE;}
+#define FREE_plint(p) { delete [] p; MEM_COUNT_FREE;}
+#define FREE_ppint(p) { delete [] p; MEM_COUNT_FREE;}
+#define FREE_pplint(p) { delete [] p; MEM_COUNT_FREE;}
+#define FREE_char(p) { delete [] p; MEM_COUNT_FREE;}
+#define FREE_uchar(p) { delete [] p; MEM_COUNT_FREE;}
+#define FREE_pchar(p) { delete [] p; MEM_COUNT_FREE;}
+#define FREE_puchar(p) { delete [] p; MEM_COUNT_FREE;}
+#define FREE_pvoid(p) { delete [] p; MEM_COUNT_FREE;}
+#define FREE_OBJECT(p) { delete p; MEM_COUNT_FREE;}
+#define FREE_OBJECTS(p) { delete [] p; MEM_COUNT_FREE;}
 
 
 #endif

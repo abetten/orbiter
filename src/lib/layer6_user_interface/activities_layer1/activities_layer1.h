@@ -9,10 +9,10 @@
 #define SRC_LIB_LAYER6_USER_INTERFACE_ACTIVITIES_LAYER1_ACTIVITIES_LAYER1_H_
 
 
-
 namespace orbiter {
 namespace layer6_user_interface {
 namespace activities_layer1 {
+
 
 
 // #############################################################################

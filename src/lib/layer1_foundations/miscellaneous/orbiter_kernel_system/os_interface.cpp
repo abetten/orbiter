@@ -286,7 +286,9 @@ std::string os_interface::stringify_delta_t(
 
 	tps = os_ticks_per_second();
 	//cout << "time_check_delta tps=" << tps << endl;
+	
 	os_ticks_to_dhms(dt, tps, d, h, min, s);
+	
 	if (d == 0 && h == 0 && min == 0 && s == 0) {
 		str = std::to_string((double) dt / (double) tps)
 				+ " of a second, dt=" + std::to_string(dt)
@@ -360,6 +362,14 @@ long int os_interface::delta_time(
 }
 
 
+//
+// random number generator
+//
+
+
+
+#if 0
+
 void os_interface::seed_random_generator_with_system_time()
 {
 	srand((unsigned int) time(0));
@@ -384,6 +394,140 @@ long int os_interface::random_integer(
 	n = (long int)(((double)rand() * (double)p / RAND_MAX)) % p;
 	return n;
 }
+
+
+#else
+
+
+void os_interface::seed_random_generator_with_system_time()
+{
+	//srand((unsigned int) time(0));
+	
+	OrbiterBaseObject->seed_for_random_generator = (unsigned int) time(0);
+}
+
+void os_interface::seed_random_generator(
+		int seed)
+{
+	//srand((unsigned int) seed);
+	
+	OrbiterBaseObject->seed_for_random_generator = seed;
+}
+
+long int os_interface::random_integer(
+		int p)
+// computes a random integer r with $0 \le r < p.$
+{
+	
+	long int n;
+
+	if (p == 0) {
+		cout << "os_interface::random_integer p = 0" << endl;
+		exit(1);
+	}
+	const int64_t m = 2147483647; // 2^32-1
+
+	
+	n = (long int)(((double)get_pseudo_random_number_of_Park_Miller_type() * (double)p / m)) % p;
+	return n;
+}
+
+long int os_interface::get_pseudo_random_number_of_Park_Miller_type()
+{
+	
+	const int64_t a = 16807; // 7^5
+	
+	const int64_t m = 2147483647; // 2^32-1
+	
+	int64_t x = OrbiterBaseObject->seed_for_random_generator;
+	
+	x = (a * x) % m;
+	
+	OrbiterBaseObject->seed_for_random_generator = x;
+	
+	return x;
+}
+
+
+
+#endif
+
+
+
+
+//
+// specific random number generator of Park Miller type:
+//
+// reference: Stephen K. Park and Keith W. Miller,  Random number generators: good ones are hard to find, 
+// Communications of the ACM, October 1988, Volume 31, Number 10, pp. 1192-1201
+//
+
+// 
+//The recurrence relation is
+//\[ \boxed{x_{n+1}=16807x_n\bmod(2^{31}-1)} \]
+//with initial value \(x_0=1\).
+//Since \(2^{31}-1=2147483647\), the first few iterations are
+//\[ \begin{aligned}
+//x_1&=16807,\\ x_2&=282475249,\\ x_3&=1622650073,\\ x_4&=984943658,\\ x_5&
+//=1144108930. \end{aligned} \]
+
+//\[ x_{n+1}\equiv ax_n+c\pmod m. \]
+//The multiplier is \(16807=7^5\).
+//• The modulus is the Mersenne prime \(2^{31}-1\).
+//• The period is \(2^{31}-2=2147483646\).
+//• Every nonzero residue modulo \(m\) occurs exactly once during a full period.
+//• The sequence has the explicit formula
+//\[ \boxed{x_n=7^{5n}\bmod(2^{31}-1).} \]
+//The generator is deterministic and easily predictable, making it unsuitable for
+//cryptographic applications.
+
+//The generator is described in the well-known paper:
+//S. K. Park and K. W. Miller, Random Number Generators: Good Ones Are Hard
+//to Find, Communications of the ACM, Vol. 31, No. 10, 1988, pp. 1192–1201.
+//Read the original paper (PDF)
+//It is commonly referred to as the Minimal Standard random number generator.
+
+
+//Conclusion: The Park–Miller generator with seed 1 reproduces all 100 numbers in
+//your file without a single discrepancy. Although a finite sequence cannot uniquely
+//determine an arbitrary algorithm or its original software implementation, this exact
+//match provides compelling evidence that we have identified the intended generator.
+
+
+
+//The following program reproduces your 100 numbers exactly.
+//#include <iostream>
+//#include <cstdint>
+//int main()
+//{
+//const int64_t a = 16807;
+//const int64_t m = 2147483647;
+//int64_t x = 1;
+//std::cout << "Case,R\n";
+//for (int i = 0; i < 100; i++) {
+//x = (a * x) % m;
+//std::cout << i << "," << x << "\n";
+//}
+//return 0;
+//}
+
+
+
+
+
+//#include <iostream>
+//#include <random>
+//int main()
+//{
+//std::minstd_rand0 generator(1);
+//std::cout << "Case,R\n";
+//for (int i = 0; i < 100; i++) {
+//std::cout << i << "," << generator() << "\n";
+//}
+//return 0;
+//}
+
+
 
 int os_interface::os_seconds_past_1970()
 {

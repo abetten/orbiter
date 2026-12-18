@@ -16403,6 +16403,7 @@ test_10_1:
 	make jacobi_a
 	make jacobi_5_19
 	make sqrt_mod_7817
+	make random_sample_of_size_100
 	make Chinese_remainders_A
 	make Chinese_remainders_B
 	make Chinese_remainders_C2
@@ -16617,6 +16618,10 @@ sqrt_mod_7817:
 
 
 
+random_sample_of_size_100:
+		$(ORBITER) -v 2 -random 100 random_100.csv
+
+#random_100.csv
 
 
 Chinese_remainders_A:

@@ -572,13 +572,6 @@ public:
 		int &nb_solutions, long int *&Solutions, int &solution_size,
 		int verbose_level);
 
-#if 0
-	void read_solution_file(
-			std::string &fname,
-		int *Inc, int nb_rows, int nb_cols,
-		int *&Solutions, int &sol_length, int &nb_sol,
-		int verbose_level);
-#endif
 
 	void read_solutions_from_file_and_get_solution_size(
 			std::string &fname,
@@ -1556,6 +1549,9 @@ public:
 
 	orbiter_kernel_system::action_pointer_stats *Action_pointer_stats;
 
+	int seed_for_random_generator;
+	
+	
 	orbiter_session();
 	~orbiter_session();
 	void print_help(
@@ -1932,11 +1928,14 @@ public:
 			std::ostream &ost, long int t0);
 	long int delta_time(
 			long int t0);
+			
 	void seed_random_generator_with_system_time();
 	void seed_random_generator(
 			int seed);
 	long int random_integer(
 			int p);
+	long int get_pseudo_random_number_of_Park_Miller_type();
+	
 	int os_seconds_past_1970();
 	void get_string_from_command_line(
 			std::string &p, int argc, std::string *argv,
