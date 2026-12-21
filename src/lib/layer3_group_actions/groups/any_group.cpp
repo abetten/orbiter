@@ -4224,7 +4224,8 @@ void any_group::get_conjugacy_classes_of_elements(
 				"before Magma.get_conjugacy_classes_and_normalizers" << endl;
 	}
 	Magma.get_conjugacy_classes_and_normalizers(
-			A_base,  // this used to be A here; ToDo
+		A_base,  // this used to be A here; ToDo
+		//A,  // this used to be A here; ToDo
 			Sims,
 			label, label_tex,
 			class_data,

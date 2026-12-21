@@ -391,6 +391,9 @@ public:
 				long int elt_rk,
 				int &class_idx, int &position, int verbose_level);
 	// returns true if the element was found
+	int find_class_in_Idx(
+			int order_of_elements, int class_idx, 
+			int verbose_level);
 
 
 };
@@ -523,6 +526,15 @@ public:
 			int class_order,
 			int class_id,
 			data_structures_groups::vector_ge *&vec,
+			int verbose_level);
+	void all_elements_by_class_numerically(
+			groups::sims *Sims,
+			groups::any_group *Any_group,
+			layer5_applications::apps_algebra::classes_of_elements_expanded *Classes_of_elements_expanded,
+			int class_order,
+			int class_id,
+			long int *&Elements_by_rank_sorted,
+			int &class_size, 
 			int verbose_level);
 
 	void get_classses_expanded(

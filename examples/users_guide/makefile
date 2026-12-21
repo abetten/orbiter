@@ -8228,6 +8228,7 @@ test_5_6:
 	make PGGL_2_4_classes
 	make PGLstar_3_2_classes
 	make PGL_4_2_classes
+	make PGGL_2_9_get_class_2A
 	make PGL_3_11_classes
 	make PGL_7_2_classes
 	make PGL_8_2_classes
@@ -8373,6 +8374,24 @@ PGGL_2_4_classes:
 	$(OPEN) PGGL_2_4_classes.pdf
 
 
+PGGL_2_9_get_class_2A:
+	$(ORBITER) -v 2 \
+		-define F -finite_field -q 9 -end \
+		-define G -linear_group -PGGL 2 F -end \
+		-define Orb -orbits \
+			-group G \
+			-conjugacy_classes_by_magma \
+		-end \
+		-assign 2A -from \
+		-with G -do \
+		-group_theoretic_activity \
+			-elements_by_class_numerically 2 0 Orb \
+		-end \
+		-with 2A -do \
+		-vector_activity \
+			-save \
+		-end \
+		-print_symbols
 
 
 PGLstar_3_2_classes:
@@ -32098,3 +32117,5 @@ sub_equation_CS_iso1:
 			-field Fq \
 			-expand eqn2 \
 		-end
+
+

@@ -48,107 +48,22 @@ void group_theory_with_magma::all_elements_by_class(
 	}
 
 
-	//algebra::ring_theory::longinteger_object go;
-	//long int goi;
-
-	//Sims->group_order(go);
-	//goi = go.as_int();
-
-
-	//classes_of_elements_expanded *Classes_of_elements_expanded;
-	//data_structures_groups::vector_ge *Reps;
-
-#if 0
-	if (f_v) {
-		cout << "group_theory_with_magma::all_elements_by_class "
-				"before get_classses_expanded" << endl;
-	}
-	get_classses_expanded(
-			Sims,
-			Any_group,
-			goi,
-			Classes_of_elements_expanded,
-			Reps,
-			verbose_level);
-	if (f_v) {
-		cout << "group_theory_with_magma::all_elements_by_class "
-				"after get_classses_expanded" << endl;
-	}
-#endif
-
-#if 0
-	interfaces::conjugacy_classes_and_normalizers *Classes;
-	groups::sims *sims_G;
-	groups::any_group *Any_group;
-	int expand_by_go;
-	std::string label;
-	std::string label_latex;
-
-	int *Idx;
-	int nb_idx;
-
-	actions::action *A_conj;
-
-	orbit_of_elements **Orbit_of_elements; // [nb_idx]
-#endif
-
-	int nb_classes;
-	int h, cnt;
-
-
-	nb_classes = Classes_of_elements_expanded->Classes->nb_classes;
-
-	cout << "nb_classes = " << nb_classes << endl;
-	cnt = 0;
-	for (h = 0; h < nb_classes; h++) {
-		if (Classes_of_elements_expanded->Classes->class_order_of_element[h] == class_order) {
-			cout << "class " << h << " consists of elements of order " << class_order << endl;
-			if (cnt == class_id) {
-				cout << "found class, h=" << h << endl;
-				break;
-			}
-			cnt++;
-		}
-	}
-	if (h == nb_classes) {
-		cout << "did not find class class_order =" << class_order << " class_id=" << class_id << endl;
-		exit(1);
-	}
-	cout << "found class, h=" << h << endl;
-
-	int idx;
-
-	for (idx = 0; idx < Classes_of_elements_expanded->nb_idx; idx++) {
-		if (Classes_of_elements_expanded->Idx[idx] == h) {
-			cout << "found class, idx=" << idx << endl;
-			break;
-		}
-	}
-	if (idx == Classes_of_elements_expanded->nb_idx) {
-		cout << "did not find class" << endl;
-		exit(1);
-	}
-
-
-
-	//int go_P;
-
-	//go_P = Classes_of_elements_expanded->Orbit_of_elements[h]->go_P;
-
-#if 0
 	int idx;
 
 
-	long int go_P;
-	int *Element;
-	long int Element_rk;
-	long int *Elements_P;
-	orbits_schreier::orbit_of_sets *Orbits_P;
+	if (f_v) {
+		cout << "group_theory_with_magma::all_elements_by_class "
+			"before Classes_of_elements_expanded->find_class_in_Idx" << endl;
+	}
+	idx = Classes_of_elements_expanded->find_class_in_Idx(
+			class_order /* order_of_elements */, 
+			class_id /* class_idx */, 
+			verbose_level - 2);
+	if (f_v) {
+		cout << "group_theory_with_magma::all_elements_by_class "
+			"after Classes_of_elements_expanded->find_class_in_Idx" << endl;
+	}
 
-	int orbit_length;
-	long int *Table_of_elements; // sorted
-
-#endif
 
 	int class_size;
 	long int *Table;
@@ -179,6 +94,72 @@ void group_theory_with_magma::all_elements_by_class(
 		cout << "group_theory_with_magma::all_elements_by_class done" << endl;
 	}
 }
+
+
+
+void group_theory_with_magma::all_elements_by_class_numerically(
+		groups::sims *Sims,
+		groups::any_group *Any_group,
+		layer5_applications::apps_algebra::classes_of_elements_expanded *Classes_of_elements_expanded,
+		int class_order,
+		int class_id,
+		long int *&Elements_by_rank_sorted,
+		int &class_size, 
+		int verbose_level)
+{
+	int f_v = (verbose_level >= 1);
+
+	if (f_v) {
+		cout << "group_theory_with_magma::all_elements_by_class_numerically, "
+				"class_order = " << class_order << " class_id = " << class_id << endl;
+	}
+
+
+	int idx;
+	
+	
+	idx = Classes_of_elements_expanded->find_class_in_Idx(
+			class_order /* order_of_elements */, 
+			class_id /* class_idx */, 
+			verbose_level - 2);
+	
+
+
+	long int *Table;
+
+	class_size = Classes_of_elements_expanded->Orbit_of_elements[idx]->orbit_length;
+	Table = Classes_of_elements_expanded->Orbit_of_elements[idx]->Table_of_elements;
+
+
+	cout << "class_size = " << class_size << endl;
+	cout << "Table_of_elements = ";
+	Lint_vec_print_fully(cout, Table, class_size);
+	cout << endl;
+
+	
+	Elements_by_rank_sorted = NEW_lint(class_size);
+	
+	Lint_vec_copy(Table, Elements_by_rank_sorted, class_size);
+
+#if 0
+	vec = NEW_OBJECT(data_structures_groups::vector_ge);
+	vec->init(Sims->A, 0 /*verbose_level*/);
+	vec->allocate(class_size, verbose_level);
+
+	int i;
+
+	for (i = 0; i < class_size; i++) {
+		Sims->element_unrank_lint(Table[i], vec->ith(i));
+	}
+#endif
+
+
+	if (f_v) {
+		cout << "group_theory_with_magma::all_elements_by_class_numerically done" << endl;
+	}
+}
+
+
 
 
 void group_theory_with_magma::get_classses_expanded(
@@ -229,7 +210,6 @@ void group_theory_with_magma::get_classses_expanded(
 
 
 
-	//classes_of_elements_expanded *Classes_of_elements_expanded;
 
 	Classes_of_elements_expanded = NEW_OBJECT(classes_of_elements_expanded);
 
@@ -252,8 +232,6 @@ void group_theory_with_magma::get_classses_expanded(
 	}
 
 
-	//FREE_OBJECT(class_data);
-	//FREE_OBJECT(Classes_of_elements_expanded);
 
 	if (f_v) {
 		cout << "group_theory_with_magma::get_classses_expanded done" << endl;
@@ -274,28 +252,6 @@ void group_theory_with_magma::split_by_classes(
 	if (f_v) {
 		cout << "group_theory_with_magma::split_by_classes" << endl;
 	}
-
-	//classes_of_elements_expanded *Classes_of_elements_expanded;
-	//data_structures_groups::vector_ge *Reps;
-
-
-#if 0
-	if (f_v) {
-		cout << "group_theory_with_magma::split_by_classes "
-				"before get_classses_expanded" << endl;
-	}
-	get_classses_expanded(
-			Sims,
-			Any_group,
-			expand_by_go,
-			Classes_of_elements_expanded,
-			Reps,
-			verbose_level);
-	if (f_v) {
-		cout << "group_theory_with_magma::split_by_classes "
-				"after get_classses_expanded" << endl;
-	}
-#endif
 
 
 
@@ -427,25 +383,7 @@ void group_theory_with_magma::split_by_classes(
 		Table2[(i + 1) * nb_cols2 + 1] = std::to_string(SoS->Set_size[i]);
 
 
-#if 0
-		int cur;
 
-		cur = 0;
-		for (j = 0; j < nb_classes; j++) {
-			long int *vec;
-			int len;
-
-			len = V[j].size();
-			vec = NEW_lint(len);
-			for (h = 0; h < len; h++) {
-				vec[h] = First[j] + V[j][h];
-			}
-			Lint_vec_copy(vec, vec_combined + cur, len);
-			cur += len;
-			FREE_lint(vec);
-		}
-		Table[i * nb_cols + 2] = "\"" + Lint_vec_stringify(vec_combined, SoS->Set_size[i]) + "\"";
-#endif
 		for (j = 0; j < nb_classes; j++) {
 
 			long int *vec;
@@ -574,26 +512,6 @@ void group_theory_with_magma::identify_elements_by_classes(
 	}
 
 
-	//classes_of_elements_expanded *Classes_of_elements_expanded;
-	//data_structures_groups::vector_ge *Reps;
-
-#if 0
-	if (f_v) {
-		cout << "group_theory_with_magma::identify_elements_by_classes "
-				"before get_classses_expanded" << endl;
-	}
-	get_classses_expanded(
-			Sims,
-			Any_group_H,
-			expand_by_go,
-			Classes_of_elements_expanded,
-			Reps,
-			verbose_level);
-	if (f_v) {
-		cout << "group_theory_with_magma::identify_elements_by_classes "
-				"after get_classses_expanded" << endl;
-	}
-#endif
 
 	miscellaneous::orbiter_kernel_system::file_io Fio;
 	miscellaneous::data_structures::set_of_sets *SoS;
@@ -739,8 +657,6 @@ void group_theory_with_magma::identify_elements_by_classes(
 	}
 
 
-	//FREE_OBJECT(Classes_of_elements_expanded);
-	//FREE_OBJECT(Reps);
 	FREE_OBJECT(SoS);
 	FREE_int(Elt);
 	FREE_int(data);
@@ -770,9 +686,6 @@ void group_theory_with_magma::diagram_of_elements(
 	int i;
 	long int *transversal_length;
 
-
-	//groups::strong_generators *Subgroup_gens;
-	//groups::sims *Subgroup_sims;
 
 	groups::sims *Sims;
 

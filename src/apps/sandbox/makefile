@@ -10,7 +10,8 @@ LFLAGS = -lm -Wl,-rpath -Wl,/usr/local/gcc-8.2.0/lib64
 
 TARGETS=\
 		sandbox.out \
-		rabbits_and_wolves.out
+		rabbits_and_wolves.out \
+		finite_simple_groups.out
 
 all: $(TARGETS)
 
@@ -20,6 +21,9 @@ sandbox.out:  sandbox.o ;
 
 rabbits_and_wolves.out:  rabbits_and_wolves.o ;
 	$(DISCRETA_CPP)  rabbits_and_wolves.o $(CPPFLAGS) $(LIB) $(LFLAGS) -o $@
+
+finite_simple_groups.out:  finite_simple_groups.o ;
+	$(DISCRETA_CPP)  finite_simple_groups.o $(CPPFLAGS) $(LIB) $(LFLAGS) -o $@
 
 
 install:

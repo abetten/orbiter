@@ -441,7 +441,58 @@ int classes_of_elements_expanded::find_element(
 	return f_found;
 }
 
+int classes_of_elements_expanded::find_class_in_Idx(
+		int order_of_elements, int class_idx, 
+		int verbose_level)
+{
+	int f_v = (verbose_level >= 1);
 
+	if (f_v) {
+		cout << "classes_of_elements_expanded::find_class_in_Idx" << endl;
+	}
+	int nb_classes;
+	int h, cnt;
+
+
+	nb_classes = Classes->nb_classes;
+
+	cout << "classes_of_elements_expanded::find_class_in_Idx "
+		"nb_classes = " << nb_classes << endl;
+	cnt = 0;
+	for (h = 0; h < nb_classes; h++) {
+		if (Classes->class_order_of_element[h] == order_of_elements) {
+			cout << "classes_of_elements_expanded::find_class "
+				"class " << h << " consists of elements of order " << order_of_elements << endl;
+			if (cnt == class_idx) {
+				cout << "classes_of_elements_expanded::find_class_in_Idx found class, h=" << h << endl;
+				break;
+			}
+			cnt++;
+		}
+	}
+	if (h == nb_classes) {
+		cout << "classes_of_elements_expanded::find_class_in_Idx "
+		"did not find class order_of_elements =" << order_of_elements << " class_id=" << class_idx << endl;
+		exit(1);
+	}
+	cout << "found class, h=" << h << endl;
+
+	int idx;
+
+	for (idx = 0; idx < nb_idx; idx++) {
+		if (Idx[idx] == h) {
+			cout << "classes_of_elements_expanded::find_class_in_Idx found class, idx=" << idx << endl;
+			break;
+		}
+	}
+	if (idx == nb_idx) {
+		cout << "classes_of_elements_expanded::find_class_in_Idx did not find class" << endl;
+		exit(1);
+	}
+	
+	return idx;
+
+}
 
 }}}
 

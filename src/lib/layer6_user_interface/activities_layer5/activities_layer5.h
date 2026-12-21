@@ -1609,25 +1609,27 @@ public:
 	//int f_classes;
 
 
-	// ToDo undocumented
 	int f_get_class_representatives;
 	std::string get_class_representatives_orbits_object;
 
-	// ToDo: changed!
 	int f_elements_by_class;
 	int elements_by_class_order;
 	int elements_by_class_id;
 	std::string elements_by_class_orbits_object;
 
+	int f_elements_by_class_numerically;
+	int elements_by_class_numerically_order;
+	int elements_by_class_numerically_id;
+	std::string elements_by_class_numerically_orbits_object;
 
-	// ToDo: changed!
+
+
 	int f_split_by_classes;
 	std::string split_by_classes_fname;
 	std::string split_by_classes_column;
 	std::string split_by_classes_orbits_object;
 
 
-	// ToDo: changed!
 	int f_identify_elements_by_class;
 	std::string identify_elements_by_class_fname;
 	std::string identify_elements_by_class_column;
@@ -1638,7 +1640,7 @@ public:
 
 
 
-	// undocumented (too specialized):
+	// (too specialized):
 	int f_find_subgroup;
 	int find_subgroup_order;
 

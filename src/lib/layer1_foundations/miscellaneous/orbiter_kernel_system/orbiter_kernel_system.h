@@ -1550,6 +1550,7 @@ public:
 	orbiter_kernel_system::action_pointer_stats *Action_pointer_stats;
 
 	int seed_for_random_generator;
+		// for use in os_interface::get_pseudo_random_number_of_Park_Miller_type
 	
 	
 	orbiter_session();

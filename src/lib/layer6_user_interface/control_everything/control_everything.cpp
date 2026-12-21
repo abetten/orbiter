@@ -163,11 +163,16 @@ void orbiter_handle_everything(
 			miscellaneous::orbiter_kernel_system::os_interface Os;
 
 			if (f_v) {
-				cout << "seeding random number generator with "
+				cout << "seeding the Park-Miller pseudo-random number generator with "
 						<< The_Orbiter_top_level_session->Orbiter_session->the_seed << endl;
 			}
-			srand(The_Orbiter_top_level_session->Orbiter_session->the_seed);
-			Os.random_integer(1000);
+			
+			//srand(The_Orbiter_top_level_session->Orbiter_session->the_seed);
+			
+			
+			Os.seed_random_generator(The_Orbiter_top_level_session->Orbiter_session->the_seed);
+			
+			//Os.random_integer(1000);
 		}
 		if (The_Orbiter_top_level_session->Orbiter_session->f_memory_debug) {
 			OrbiterBaseObject->f_memory_debug = true;

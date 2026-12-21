@@ -2604,6 +2604,84 @@ int group_theoretic_activity::perform_activity_part7(
 	}
 
 
+	
+	
+	else if (Descr->f_elements_by_class_numerically) {
+
+		if (f_v) {
+			cout << "group_theoretic_activity::perform_activity "
+					"f_elements_by_class_numerically, order = " << Descr->elements_by_class_numerically_order
+					<< " id=" << Descr->elements_by_class_numerically_id << endl;
+			cout << "group_theoretic_activity::perform_activity "
+					"orbits object for classes = " << Descr->elements_by_class_numerically_orbits_object << endl;
+		}
+
+
+
+		orbits::orbits_create *Orbits;
+
+		Orbits = Get_orbits(Descr->elements_by_class_numerically_orbits_object);
+
+
+		if (!Orbits->f_has_conjugacy_classes_by_magma) {
+			cout << "group_theoretic_activity::perform_activity "
+					"orbit object does not have conjugacy classes by magma" << endl;
+			exit(1);
+		}
+
+
+
+		//layer5_applications::apps_algebra::algebra_global_with_action Algebra_global_with_action;
+		apps_algebra::group_theory_with_magma Group_theory_with_magma;
+		long int *Elements;
+		int class_size;
+		//data_structures_groups::vector_ge *vec;
+
+		if (f_v) {
+			cout << "group_theoretic_activity::perform_activity "
+					"before Group_theory_with_magma.all_elements_by_class_numerically" << endl;
+		}
+
+		Group_theory_with_magma.all_elements_by_class_numerically(
+				AG->Subgroup_sims,
+				AG,
+				Orbits->Classes_of_elements_expanded,
+				Descr->elements_by_class_numerically_order,
+				Descr->elements_by_class_numerically_id,
+				Elements,
+				class_size, 
+				verbose_level);
+
+		if (f_v) {
+			cout << "group_theoretic_activity::perform_activity "
+					"after Group_theory_with_magma.all_elements_by_class_numerically" << endl;
+		}
+
+		nb_output = 1;
+		Output = NEW_OBJECT(miscellaneous::orbiter_kernel_system::orbiter_symbol_table_entry);
+
+		string output_label;
+
+		output_label = AG->label + "_elements_of_class_" + std::to_string(Descr->elements_by_class_order) + "_" + std::to_string(Descr->elements_by_class_id);
+
+		miscellaneous::data_structures::vector_builder *VB;
+		
+		VB = NEW_OBJECT(miscellaneous::data_structures::vector_builder);
+		
+		VB->v = Elements;
+		VB->len = class_size;
+		
+		VB->f_has_k = false;
+		VB->F = NULL;
+		VB->Descr = NULL;
+
+		Output->init_vector(output_label, VB, verbose_level);
+		
+
+	}
+
+	
+	
 	else if (Descr->f_split_by_classes) {
 		if (f_v) {
 			cout << "group_theoretic_activity::perform_activity "

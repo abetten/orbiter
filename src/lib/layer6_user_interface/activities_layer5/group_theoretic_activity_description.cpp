@@ -361,6 +361,12 @@ group_theoretic_activity_description::group_theoretic_activity_description()
 	elements_by_class_id = 1;
 	//std::string elements_by_class_orbits_object;
 
+	
+	f_elements_by_class_numerically = false;
+	elements_by_class_numerically_order = -1;
+	elements_by_class_numerically_id = 1;
+	//std::string elements_by_class_numerically_orbits_object;
+
 
 	f_split_by_classes = false;
 	//std::string split_by_classes_fname;
@@ -1245,6 +1251,22 @@ int group_theoretic_activity_description::read_arguments(
 			}
 		}
 
+
+		else if (ST.stringcmp(argv[i], "-elements_by_class_numerically") == 0) {
+			f_elements_by_class_numerically = true;
+			elements_by_class_numerically_order = ST.strtoi(argv[++i]);
+			elements_by_class_numerically_id = ST.strtoi(argv[++i]);
+			elements_by_class_numerically_orbits_object.assign(argv[++i]);
+			if (f_v) {
+				cout << "-elements_by_class_numerically " << elements_by_class_numerically_order
+						<< " " << elements_by_class_numerically_id
+						<< " " << elements_by_class_numerically_orbits_object
+						<< endl;
+			}
+		}
+
+
+		
 		else if (ST.stringcmp(argv[i], "-split_by_classes") == 0) {
 			f_split_by_classes = true;
 			split_by_classes_fname.assign(argv[++i]);
@@ -1706,6 +1728,12 @@ void group_theoretic_activity_description::print()
 				<< elements_by_class_order
 				<< " " << elements_by_class_id
 				<< " " << elements_by_class_orbits_object
+				<< endl;
+	}
+	if (f_elements_by_class_numerically) {
+		cout << "-elements_by_class_numerically " << elements_by_class_numerically_order
+				<< " " << elements_by_class_numerically_id
+				<< " " << elements_by_class_numerically_orbits_object
 				<< endl;
 	}
 	if (f_split_by_classes) {
