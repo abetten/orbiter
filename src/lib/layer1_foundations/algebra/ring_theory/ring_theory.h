@@ -92,6 +92,62 @@ public:
 };
 
 // #############################################################################
+// form_algebra.cpp
+// #############################################################################
+
+
+//! arithmetic with homogeneous polynomials of arbitrary degree
+
+
+class form_algebra {
+
+public:
+
+	form_algebra();
+	~form_algebra();
+	void multiply_forms(
+			homogeneous_polynomial_domain *Poly_f, int *f,
+			homogeneous_polynomial_domain *Poly_g, int *g,
+			homogeneous_polynomial_domain *Poly_h, int *h,
+			int verbose_level);
+	// h := f * g, where
+	// f[Poly_f->get_nb_monomials()],
+	// g[Poly_g->get_nb_monomials()],
+	// h[Poly_h->get_nb_monomials()],
+	// and degree(Poly_h) = degree(Poly_f) + degree(Poly_g).
+	// h must not overlap f or g.
+	int leading_monomial(
+			homogeneous_polynomial_domain *Poly, int *f);
+	// index of the lexicographically largest monomial of f,
+	// -1 if f = 0
+	int divide_forms_exactly(
+			homogeneous_polynomial_domain *Poly_f, int *f,
+			homogeneous_polynomial_domain *Poly_g, int *g,
+			homogeneous_polynomial_domain *Poly_h, int *h,
+			int verbose_level);
+	// If g divides f: returns true, and h is the quotient, f = g * h.
+	// Otherwise: returns false, and h = 0.
+	// degree(Poly_h) = degree(Poly_f) - degree(Poly_g), g != 0.
+	// h must not overlap f or g.
+	int divide_out_linear_form(
+			homogeneous_polynomial_domain **Poly,
+			int deg_f, int *f, int *l,
+			int *h, int &deg_h,
+			int verbose_level);
+	// Returns the largest e such that l^e divides f, and f = l^e * h.
+	// Poly[d] is the ring of forms of degree d, for d = 1,...,deg_f.
+	// Poly[0] is not used.
+	// f[Poly[deg_f]->get_nb_monomials()], f != 0
+	// l[Poly[1]->get_nb_monomials()], l != 0
+	// h[Poly[deg_f]->get_nb_monomials()] must be allocated.
+	// deg_h = deg_f - e. If deg_h = 0, then h is the constant h[0].
+	// h must not overlap f or l.
+
+};
+
+
+
+// #############################################################################
 // homogeneous_polynomial_domain.cpp
 // #############################################################################
 
@@ -1009,6 +1065,109 @@ public:
 
 };
 
+
+
+
+// #############################################################################
+// resultant_domain.cpp:
+// #############################################################################
+
+
+//! resultants and discriminants of polynomials over a finite field, and elimination for plane curves
+
+
+class resultant_domain {
+
+	// Coefficient vectors of polynomials in one variable
+	// are listed with the highest degree first.
+
+public:
+	algebra::field_theory::finite_field *F;
+	unipoly_domain *FX;
+
+	resultant_domain();
+	~resultant_domain();
+	void init(
+			algebra::field_theory::finite_field *F,
+			int verbose_level);
+	void Sylvester_matrix(
+			int *f, int m, int *g, int n,
+			int *&M, int verbose_level);
+	// f[m + 1], g[n + 1], M[(m + n) * (m + n)]
+	int resultant(
+			int *f, int m, int *g, int n,
+			int verbose_level);
+	// f[m + 1], g[n + 1]. m and n are the formal degrees:
+	// if both f[0] and g[0] are zero, the resultant is zero.
+	int discriminant(
+			int *f, int m, int verbose_level);
+	// f[m + 1], f[0] != 0, m >= 1
+	void determinant_Bareiss(
+			unipoly_object *M, int N,
+			unipoly_object &det, int verbose_level);
+	// M[N * N] is a matrix with polynomial entries
+	int center_is_on_curve(
+			homogeneous_polynomial_domain *Poly, int *f);
+	// tests if (0,0,1) lies on the curve f = 0
+	void ternary_form_coefficients(
+			homogeneous_polynomial_domain *Poly, int *f,
+			unipoly_object *&C, int verbose_level);
+	// f(1,t,x2) as a polynomial in x2, C[degree + 1],
+	// highest power of x2 first
+	void eliminant(
+			homogeneous_polynomial_domain *Poly_f, int *f,
+			homogeneous_polynomial_domain *Poly_g, int *g,
+			int *&R, int &deg_R, int verbose_level);
+	// eliminates x2 from two ternary forms of degrees m and n.
+	// deg_R = m * n, R[deg_R + 1],
+	// R[i] is the coefficient of x0^{m * n - i} * x1^i
+	int evaluate_binary_form(
+			int *R, int deg_R, int x0, int x1);
+	int find_center_of_projection(
+			homogeneous_polynomial_domain *Poly_f, int *f,
+			homogeneous_polynomial_domain *Poly_g, int *g,
+			int *Pts, int nb_pts,
+			int *center, int verbose_level);
+	// finds a point center[3] which lies on neither curve,
+	// and on no line through two of the points Pts[nb_pts * 3]
+	void eliminant_from_center(
+			homogeneous_polynomial_domain *Poly_f, int *f,
+			homogeneous_polynomial_domain *Poly_g, int *g,
+			int *center, int *T,
+			int *&R, int &deg_R, int verbose_level);
+	// eliminant of f(x * T) and g(x * T), the last row of T[3 * 3] is center[3]
+	void common_points(
+			homogeneous_polynomial_domain *Poly_f, int *f,
+			homogeneous_polynomial_domain *Poly_g, int *g,
+			int *T, int *R, int deg_R,
+			int *&Pts, int *&Roots, int &nb_pts, int verbose_level);
+	// Pts[nb_pts * 3] are the common points over F
+	int eliminant_with_change_of_coordinates(
+			homogeneous_polynomial_domain *Poly_f, int *f,
+			homogeneous_polynomial_domain *Poly_g, int *g,
+			int *T, int *&R, int &deg_R, int verbose_level);
+	// eliminant of f(x * T) and g(x * T), where T[3 * 3] is chosen such that
+	// (0,0,1) lies on neither curve. Returns 0 if there is no such T.
+	void check_ternary_forms(
+			homogeneous_polynomial_domain *Poly_f,
+			homogeneous_polynomial_domain *Poly_g);
+	void read_coefficients(
+			std::string &label, int *&v, int &len, int verbose_level);
+	void read_polynomial(
+			std::string &label, int *&f, int &m, int verbose_level);
+	void print_polynomial(
+			std::ostream &ost, int *f, int m);
+	void do_resultant(
+			std::string &A_coeffs, std::string &B_coeffs,
+			int verbose_level);
+	void do_discriminant(
+			std::string &A_coeffs, int verbose_level);
+	void do_eliminant(
+			homogeneous_polynomial_domain *Poly_f, std::string &f_coeffs,
+			homogeneous_polynomial_domain *Poly_g, std::string &g_coeffs,
+			int verbose_level);
+
+};
 
 
 

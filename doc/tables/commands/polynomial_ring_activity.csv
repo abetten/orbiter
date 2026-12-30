@@ -10,4 +10,5 @@ ROW,C1,C2,C3
 1,"\verb'-parse_equation_wo_parameters' "," label\_txt label\_tex eqn\_algebraic "," Parse an equation given in algebraic form. "
 1,"\verb'-parse_equation' "," label\_txt label\_tex eqn\_algebraic params param\_val "," Parse an equation given in algebraic form and perform parameter substitution. "
 1,"\verb'-table_of_monomials_write_csv' "," label "," Produce a csv file with the list of monomials in the chosen ordering. "
+1,"\verb'-eliminant' "," R2 f g "," Eliminate $X_2$ from two forms in three variables. $f$ is a coefficient vector in the given ring, $g$ is a coefficient vector in the ring R2. The coordinates are changed if $(0,0,1)$ lies on one of the curves. The roots of the eliminant are the projections of the common points. "
 END

@@ -48,6 +48,13 @@ finite_field_activity_description::finite_field_activity_description()
 	f_polynomial_find_roots = false;
 	//polynomial_find_roots_label;
 
+	f_resultant = false;
+	//std::string resultant_A;
+	//std::string resultant_B;
+
+	f_discriminant = false;
+	//std::string discriminant_A;
+
 	f_product_of = false;
 	//std::string product_of_elements;
 
@@ -337,6 +344,22 @@ int finite_field_activity_description::read_arguments(
 			polynomial_find_roots_label.assign(argv[++i]);
 			if (f_v) {
 				cout << "-polynomial_find_roots " << polynomial_find_roots_label << endl;
+			}
+		}
+		else if (ST.stringcmp(argv[i], "-resultant") == 0) {
+			f_resultant = true;
+			resultant_A.assign(argv[++i]);
+			resultant_B.assign(argv[++i]);
+			if (f_v) {
+				cout << "-resultant " << resultant_A
+						<< " " << resultant_B << endl;
+			}
+		}
+		else if (ST.stringcmp(argv[i], "-discriminant") == 0) {
+			f_discriminant = true;
+			discriminant_A.assign(argv[++i]);
+			if (f_v) {
+				cout << "-discriminant " << discriminant_A << endl;
 			}
 		}
 		else if (ST.stringcmp(argv[i], "-product_of") == 0) {
@@ -867,6 +890,12 @@ void finite_field_activity_description::print()
 	}
 	if (f_Berlekamp_matrix) {
 		cout << "-Berlekamp_matrix " << Berlekamp_matrix_label << endl;
+	}
+	if (f_resultant) {
+		cout << "-resultant " << resultant_A << " " << resultant_B << endl;
+	}
+	if (f_discriminant) {
+		cout << "-discriminant " << discriminant_A << endl;
 	}
 	if (f_polynomial_find_roots) {
 		cout << "-polynomial_find_roots " << polynomial_find_roots_label << endl;

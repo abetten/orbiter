@@ -346,6 +346,7 @@ namespace algebra {
 
 		// ring_theory:
 		class finite_ring;
+		class form_algebra;
 		class homogeneous_polynomial_domain;
 		class longinteger_domain;
 		class longinteger_object;
@@ -353,6 +354,7 @@ namespace algebra {
 		class polynomial_double_domain;
 		class polynomial_double;
 		class polynomial_ring_description;
+		class resultant_domain;
 		class ring_theory_global;
 		class table_of_irreducible_polynomials;
 		class unipoly_domain;
