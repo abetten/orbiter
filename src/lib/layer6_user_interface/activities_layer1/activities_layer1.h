@@ -140,6 +140,13 @@ public:
 		int f_polynomial_find_roots;
 		std::string polynomial_find_roots_label;
 
+		int f_resultant;
+		std::string resultant_A;
+		std::string resultant_B;
+
+		int f_discriminant;
+		std::string discriminant_A;
+
 
 		int f_product_of;
 		std::string product_of_elements;
@@ -453,6 +460,11 @@ public:
 
 	int f_table_of_monomials_write_csv;
 	std::string table_of_monomials_write_csv_label;
+
+	int f_eliminant;
+	std::string eliminant_ring_label;
+	std::string eliminant_f;
+	std::string eliminant_g;
 
 
 

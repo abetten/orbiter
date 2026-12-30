@@ -353,6 +353,7 @@ namespace algebra {
 		class polynomial_double_domain;
 		class polynomial_double;
 		class polynomial_ring_description;
+		class resultant_domain;
 		class ring_theory_global;
 		class table_of_irreducible_polynomials;
 		class unipoly_domain;

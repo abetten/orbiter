@@ -9533,6 +9533,10 @@ test_6_1:
 	make find_roots_c
 	make find_roots_d
 	make find_roots_e
+	make resultant_a
+	make resultant_b
+	make discriminant_a
+	make discriminant_b
 	make roots_over_F2
 	make roots_over_F8
 	make irred_3_2
@@ -9928,6 +9932,46 @@ find_roots_e:
 			-polynomial_find_roots v \
 		-end
 
+# A(X) = X-3, B(X) = X-5 over F_7. The resultant is 3-5 = 5:
+
+resultant_a:
+	$(ORBITER) -v 2 \
+		-define F -finite_field -q 7 -end \
+		-with F -do \
+		-finite_field_activity \
+			-resultant "-3,1" "-5,1" \
+		-end
+
+# A(X) = X^2-1, B(X) = X-1. The resultant is 0:
+
+resultant_b:
+	$(ORBITER) -v 2 \
+		-define F -finite_field -q 7 -end \
+		-with F -do \
+		-finite_field_activity \
+			-resultant "-1,0,1" "-1,1" \
+		-end
+
+# A(X) = X^2+3X+2 over F_7. The discriminant is 3^2-4*2 = 1:
+
+discriminant_a:
+	$(ORBITER) -v 2 \
+		-define F -finite_field -q 7 -end \
+		-with F -do \
+		-finite_field_activity \
+			-discriminant "2,3,1" \
+		-end
+
+# A(X) = (X-1)^2. The discriminant is 0:
+
+discriminant_b:
+	$(ORBITER) -v 2 \
+		-define F -finite_field -q 7 -end \
+		-with F -do \
+		-finite_field_activity \
+			-discriminant "1,-2,1" \
+		-end
+
 
 roots_over_F2:
 	$(ORBITER) -v 2 \
@@ -10111,6 +10155,8 @@ SECTION_MULTIVARIATE_POLYNOMIALS:
 
 
 test_6_2:
+	make eliminant_conic_line
+	make eliminant_two_conics
 	make polynomial_ring_degree3_vars4_q13
 	make parse_homogeneous_polynomial
 	make parse_homogeneous_polynomial_with_parameters
@@ -10165,6 +10211,68 @@ parse_homogeneous_polynomial:
 			-ring_theoretic_activity \
 			-parse_equation_wo_parameters "eqn" "eqn" "y0^3+y1^3+y2^3" \
 		-end
+
+# a conic and a line. The common points are (1,0,1) and (1,1,0):
+
+eliminant_conic_line:
+	$(ORBITER) -v 2 \
+		-define F -finite_field -q 7 -end \
+		-define R1 -polynomial_ring \
+			-field F \
+			-number_of_variables 3 \
+			-homogeneous_of_degree 1 \
+			-monomial_ordering_partition \
+			-variables "X0,X1,X2" "X_0,X_1,X_2" \
+		-end \
+		-define R2 -polynomial_ring \
+			-field F \
+			-number_of_variables 3 \
+			-homogeneous_of_degree 2 \
+			-monomial_ordering_partition \
+			-variables "X0,X1,X2" "X_0,X_1,X_2" \
+		-end \
+		-assign f -from \
+		-with R2 -do \
+			-ring_theoretic_activity \
+			-parse_equation_wo_parameters "f" "f" "X1^2+X2^2-X0^2" \
+		-end \
+		-assign g -from \
+		-with R1 -do \
+			-ring_theoretic_activity \
+			-parse_equation_wo_parameters "g" "g" "X1+X2-X0" \
+		-end \
+		-with R2 -do \
+			-ring_theoretic_activity \
+			-eliminant R1 f g \
+		-end
+
+# two conics through (0,0,1), so a change of coordinates is needed:
+
+eliminant_two_conics:
+	$(ORBITER) -v 2 \
+		-define F -finite_field -q 5 -end \
+		-define R2 -polynomial_ring \
+			-field F \
+			-number_of_variables 3 \
+			-homogeneous_of_degree 2 \
+			-monomial_ordering_partition \
+			-variables "X0,X1,X2" "X_0,X_1,X_2" \
+		-end \
+		-assign f -from \
+		-with R2 -do \
+			-ring_theoretic_activity \
+			-parse_equation_wo_parameters "f" "f" "X0*X2+X1^2" \
+		-end \
+		-assign g -from \
+		-with R2 -do \
+			-ring_theoretic_activity \
+			-parse_equation_wo_parameters "g" "g" "X1*X2+X0^2" \
+		-end \
+		-with R2 -do \
+			-ring_theoretic_activity \
+			-eliminant R2 f g \
+		-end
+
 
 parse_homogeneous_polynomial_with_parameters:
 	$(ORBITER) -v 6 \

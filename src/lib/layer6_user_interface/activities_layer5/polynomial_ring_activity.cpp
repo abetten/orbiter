@@ -580,6 +580,28 @@ void polynomial_ring_activity::perform_activity(
 
 	}
 
+	else if (Descr->f_eliminant) {
+		if (f_v) {
+			cout << "polynomial_ring_activity::perform_activity "
+					"-eliminant "
+					<< Descr->eliminant_ring_label << " "
+					<< Descr->eliminant_f << " "
+					<< Descr->eliminant_g << " "
+					<< endl;
+		}
+
+		algebra::ring_theory::homogeneous_polynomial_domain *HPD_g;
+		algebra::ring_theory::resultant_domain R;
+
+		HPD_g = Get_ring(Descr->eliminant_ring_label);
+		R.init(HPD->get_F(), 0 /* verbose_level */);
+		R.do_eliminant(
+				HPD, Descr->eliminant_f,
+				HPD_g, Descr->eliminant_g,
+				verbose_level);
+
+	}
+
 
 	//int f_table_of_monomials_write_csv;
 	//std::string table_of_monomials_write_csv_label;

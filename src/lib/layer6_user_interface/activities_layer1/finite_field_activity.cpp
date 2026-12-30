@@ -286,6 +286,35 @@ void finite_field_activity::perform_activity(
 		}
 	}
 
+	else if (Descr->f_resultant) {
+
+		if (f_v) {
+			cout << "finite_field_activity::perform_activity "
+					"f_resultant" << endl;
+		}
+		algebra::ring_theory::resultant_domain R;
+
+		R.init(F, 0 /* verbose_level */);
+		R.do_resultant(
+				Descr->resultant_A,
+				Descr->resultant_B,
+				verbose_level);
+	}
+
+	else if (Descr->f_discriminant) {
+
+		if (f_v) {
+			cout << "finite_field_activity::perform_activity "
+					"f_discriminant" << endl;
+		}
+		algebra::ring_theory::resultant_domain R;
+
+		R.init(F, 0 /* verbose_level */);
+		R.do_discriminant(
+				Descr->discriminant_A,
+				verbose_level);
+	}
+
 	else if (Descr->f_nullspace) {
 
 		if (f_v) {

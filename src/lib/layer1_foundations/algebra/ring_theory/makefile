@@ -15,6 +15,7 @@ MODULES = \
 	polynomial_double_domain.o \
 	polynomial_double.o \
 	polynomial_ring_description.o \
+	resultant_domain.o \
 	ring_theory_global.o \
 	table_of_irreducible_polynomials.o \
 	unipoly_domain.o \

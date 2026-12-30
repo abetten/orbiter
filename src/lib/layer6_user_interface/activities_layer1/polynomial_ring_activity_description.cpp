@@ -66,6 +66,11 @@ polynomial_ring_activity_description::polynomial_ring_activity_description()
 	f_table_of_monomials_write_csv = false;
 	//std::string table_of_monomials_write_csv_label;
 
+	f_eliminant = false;
+	//std::string eliminant_ring_label;
+	//std::string eliminant_f;
+	//std::string eliminant_g;
+
 }
 
 
@@ -197,6 +202,21 @@ int polynomial_ring_activity_description::read_arguments(
 			}
 		}
 
+		else if (ST.stringcmp(argv[i], "-eliminant") == 0) {
+			f_eliminant = true;
+			eliminant_ring_label.assign(argv[++i]);
+			eliminant_f.assign(argv[++i]);
+			eliminant_g.assign(argv[++i]);
+
+			if (f_v) {
+				cout << "-eliminant "
+						<< eliminant_ring_label << " "
+						<< eliminant_f << " "
+						<< eliminant_g << " "
+						<< endl;
+			}
+		}
+
 		else if (ST.stringcmp(argv[i], "-end") == 0) {
 			if (f_v) {
 				cout << "-end" << endl;
@@ -270,6 +290,13 @@ void polynomial_ring_activity_description::print()
 	if (f_table_of_monomials_write_csv) {
 		cout << "-table_of_monomials_write_csv "
 				<< table_of_monomials_write_csv_label << " "
+				<< endl;
+	}
+	if (f_eliminant) {
+		cout << "-eliminant "
+				<< eliminant_ring_label << " "
+				<< eliminant_f << " "
+				<< eliminant_g << " "
 				<< endl;
 	}
 }

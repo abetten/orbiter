@@ -61,6 +61,7 @@ ORBITER_MODULES= \
 		layer1_foundations/algebra/ring_theory/polynomial_double_domain.o \
 		layer1_foundations/algebra/ring_theory/polynomial_double.o \
 		layer1_foundations/algebra/ring_theory/polynomial_ring_description.o \
+		layer1_foundations/algebra/ring_theory/resultant_domain.o \
 		layer1_foundations/algebra/ring_theory/ring_theory_global.o \
 		layer1_foundations/algebra/ring_theory/table_of_irreducible_polynomials.o \
 		layer1_foundations/algebra/ring_theory/unipoly_domain.o \
