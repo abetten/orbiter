@@ -53,6 +53,7 @@ ORBITER_MODULES= \
 		layer1_foundations/algebra/number_theory/number_theoretic_transform.o \
 		layer1_foundations/algebra/number_theory/number_theory_domain.o \
 		layer1_foundations/algebra/ring_theory/finite_ring.o \
+		layer1_foundations/algebra/ring_theory/form_algebra.o \
 		layer1_foundations/algebra/ring_theory/homogeneous_polynomial_domain.o \
 		layer1_foundations/algebra/ring_theory/longinteger_domain.o \
 		layer1_foundations/algebra/ring_theory/longinteger_object.o \

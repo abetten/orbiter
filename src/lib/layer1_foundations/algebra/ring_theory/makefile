@@ -7,6 +7,7 @@ LFLAGS = -lm
 
 MODULES = \
 	finite_ring.o \
+	form_algebra.o \
 	homogeneous_polynomial_domain.o \
 	longinteger_domain.o \
 	longinteger_object.o \

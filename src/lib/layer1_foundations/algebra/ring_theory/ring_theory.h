@@ -92,6 +92,62 @@ public:
 };
 
 // #############################################################################
+// form_algebra.cpp
+// #############################################################################
+
+
+//! arithmetic with homogeneous polynomials of arbitrary degree
+
+
+class form_algebra {
+
+public:
+
+	form_algebra();
+	~form_algebra();
+	void multiply_forms(
+			homogeneous_polynomial_domain *Poly_f, int *f,
+			homogeneous_polynomial_domain *Poly_g, int *g,
+			homogeneous_polynomial_domain *Poly_h, int *h,
+			int verbose_level);
+	// h := f * g, where
+	// f[Poly_f->get_nb_monomials()],
+	// g[Poly_g->get_nb_monomials()],
+	// h[Poly_h->get_nb_monomials()],
+	// and degree(Poly_h) = degree(Poly_f) + degree(Poly_g).
+	// h must not overlap f or g.
+	int leading_monomial(
+			homogeneous_polynomial_domain *Poly, int *f);
+	// index of the lexicographically largest monomial of f,
+	// -1 if f = 0
+	int divide_forms_exactly(
+			homogeneous_polynomial_domain *Poly_f, int *f,
+			homogeneous_polynomial_domain *Poly_g, int *g,
+			homogeneous_polynomial_domain *Poly_h, int *h,
+			int verbose_level);
+	// If g divides f: returns true, and h is the quotient, f = g * h.
+	// Otherwise: returns false, and h = 0.
+	// degree(Poly_h) = degree(Poly_f) - degree(Poly_g), g != 0.
+	// h must not overlap f or g.
+	int divide_out_linear_form(
+			homogeneous_polynomial_domain **Poly,
+			int deg_f, int *f, int *l,
+			int *h, int &deg_h,
+			int verbose_level);
+	// Returns the largest e such that l^e divides f, and f = l^e * h.
+	// Poly[d] is the ring of forms of degree d, for d = 1,...,deg_f.
+	// Poly[0] is not used.
+	// f[Poly[deg_f]->get_nb_monomials()], f != 0
+	// l[Poly[1]->get_nb_monomials()], l != 0
+	// h[Poly[deg_f]->get_nb_monomials()] must be allocated.
+	// deg_h = deg_f - e. If deg_h = 0, then h is the constant h[0].
+	// h must not overlap f or l.
+
+};
+
+
+
+// #############################################################################
 // homogeneous_polynomial_domain.cpp
 // #############################################################################
 

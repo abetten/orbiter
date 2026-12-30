@@ -346,6 +346,7 @@ namespace algebra {
 
 		// ring_theory:
 		class finite_ring;
+		class form_algebra;
 		class homogeneous_polynomial_domain;
 		class longinteger_domain;
 		class longinteger_object;
